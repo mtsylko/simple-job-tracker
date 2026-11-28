@@ -10,6 +10,7 @@ import { JobStatusesService } from '../job-statuses/job-statuses.service';
 import { JobOutcomesService } from '../job-outcomes/job-outcomes.service';
 import { JobEmploymentTypesService } from '../job-employment-types/job-employment-types.service';
 import { JobContractTypesService } from '../job-contract-types/job-contract-types.service';
+import { JobTypesService } from '../job-types/job-types.service';
 
 interface GoogleProfile {
   googleId: string;
@@ -42,7 +43,8 @@ export class AuthService {
     private jobStatusesService: JobStatusesService,
     private jobOutcomesService: JobOutcomesService,
     private jobEmploymentTypesService: JobEmploymentTypesService,
-    private jobContractTypesService: JobContractTypesService
+    private jobContractTypesService: JobContractTypesService,
+    private jobTypesService: JobTypesService
   ) {}
 
   async findOrCreateGoogleUser(profile: GoogleProfile): Promise<UserEntity> {
@@ -66,15 +68,17 @@ export class AuthService {
           googleId: profile.googleId,
           displayName: profile.displayName,
           avatarUrl: profile.avatarUrl,
-          role: resolveRole(profile.email)
+          role: resolveRole(profile.email),
+          // The preset screen is off for now: an account starts with the built-in lists instead.
+          onboardedAt: new Date()
         })
       );
-      // Statuses and outcomes are picked lists, not typed like role/level/type, so
-      // a new user needs the built-ins before their first application form loads.
+      // The built-in lists exist before the first form loads; roles and levels start empty for the user to add.
       await this.jobStatusesService.seedDefaults(created.id, manager);
       await this.jobOutcomesService.seedDefaults(created.id, manager);
       await this.jobEmploymentTypesService.seedDefaults(created.id, manager);
       await this.jobContractTypesService.seedDefaults(created.id, manager);
+      await this.jobTypesService.seedDefaults(created.id, manager);
       return created;
     });
   }

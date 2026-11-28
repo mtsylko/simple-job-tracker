@@ -1,4 +1,5 @@
 import type { CreateJobFieldInput } from './job-fields';
+import { BUILT_IN_WORK_TYPES } from './job-taxonomy';
 
 /**
  * Starter configurations offered once, on the onboarding screen. A preset is
@@ -32,8 +33,7 @@ export type JobSpecialization = {
   direction?: string;
 };
 
-/** The work-type list is remoteness, the same three places for every field. */
-const WORK_TYPES = ['Remote', 'Hybrid', 'On-site'];
+const WORK_TYPES = [...BUILT_IN_WORK_TYPES];
 
 /** The "Other" choice, listed last: a profession-neutral minimum. */
 export const GENERIC_PRESET_KEY = 'generic';

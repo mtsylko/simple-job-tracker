@@ -96,6 +96,11 @@ export enum BuiltInJobOutcome {
 export const BUILT_IN_JOB_OUTCOMES: BuiltInJobOutcome[] =
   Object.values(BuiltInJobOutcome);
 
+// --- Work-type taxonomy ------------------------------------------------------
+
+/** The work types (remoteness) seeded for every user, the same for every field. */
+export const BUILT_IN_WORK_TYPES = ['Remote', 'Hybrid', 'On-site'] as const;
+
 // --- Employment-type taxonomy ------------------------------------------------
 // Work-time dimension (full-time/part-time/…). A plain value-only taxonomy like
 // role/level/type/outcome; the migration holds its own frozen copy, so editing

@@ -1,7 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import type { JwtService } from '@nestjs/jwt';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { BUILT_IN_JOB_STATUSES } from '@job-tracker/shared';
+import {
+  BUILT_IN_JOB_STATUSES,
+  BUILT_IN_WORK_TYPES
+} from '@job-tracker/shared';
 import { AuthService } from '../src/auth/auth.service';
 import { UserEntity } from '../src/auth/user.entity';
 import { JobContractTypeOptionEntity } from '../src/job-contract-types/job-contract-type-option.entity';
@@ -12,6 +15,8 @@ import { JobOutcomeOptionEntity } from '../src/job-outcomes/job-outcome-option.e
 import { JobOutcomesService } from '../src/job-outcomes/job-outcomes.service';
 import { JobStatusOptionEntity } from '../src/job-statuses/job-status-option.entity';
 import { JobStatusesService } from '../src/job-statuses/job-statuses.service';
+import { JobTypeOptionEntity } from '../src/job-types/job-type-option.entity';
+import { JobTypesService } from '../src/job-types/job-types.service';
 import { JobEntity } from '../src/jobs/job.entity';
 import { createTestDatabase, type TestDatabase } from './support/database';
 
@@ -38,7 +43,8 @@ beforeAll(async () => {
       repository(JobEmploymentTypeOptionEntity),
       jobRepository
     ),
-    contractTypes
+    contractTypes,
+    new JobTypesService(repository(JobTypeOptionEntity), jobRepository)
   );
 }, 120_000);
 
@@ -65,6 +71,18 @@ describe('signing up', () => {
     const user = await auth.findOrCreateGoogleUser(profile());
 
     expect(await statusCount(user.id)).toBe(BUILT_IN_JOB_STATUSES.length);
+    const workTypes = await db.dataSource
+      .getRepository(JobTypeOptionEntity)
+      .find({ where: { userId: user.id }, order: { sortOrder: 'ASC' } });
+    expect(workTypes.map((option) => option.value)).toEqual([
+      ...BUILT_IN_WORK_TYPES
+    ]);
+  });
+
+  it('skips the preset screen while it is off', async () => {
+    const user = await auth.findOrCreateGoogleUser(profile());
+
+    expect(user.onboardedAt).toBeInstanceOf(Date);
   });
 
   it('creates nothing when a list fails to seed, so the next sign-in starts over', async () => {

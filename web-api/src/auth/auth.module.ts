@@ -12,6 +12,7 @@ import { JobStatusesModule } from '../job-statuses/job-statuses.module';
 import { JobOutcomesModule } from '../job-outcomes/job-outcomes.module';
 import { JobEmploymentTypesModule } from '../job-employment-types/job-employment-types.module';
 import { JobContractTypesModule } from '../job-contract-types/job-contract-types.module';
+import { JobTypesModule } from '../job-types/job-types.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { JobContractTypesModule } from '../job-contract-types/job-contract-types
     JobOutcomesModule,
     JobEmploymentTypesModule,
     JobContractTypesModule,
+    JobTypesModule,
     PassportModule,
     JwtModule.registerAsync({
       useFactory: () => ({

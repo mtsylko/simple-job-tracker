@@ -35,7 +35,7 @@ export class UserEntity {
   @Column({ name: 'ai_call_date', type: 'text', nullable: true })
   aiCallDate!: string | null;
 
-  /** Set once the user picks a preset or skips it; null shows the onboarding screen. */
+  /** Set at sign-up while the preset screen is off, else once the user picks a preset or skips it; null shows that screen. */
   @Column({ name: 'onboarded_at', type: 'timestamptz', nullable: true })
   onboardedAt!: Date | null;
 
