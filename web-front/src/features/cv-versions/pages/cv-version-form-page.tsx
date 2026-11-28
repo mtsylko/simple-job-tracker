@@ -22,10 +22,8 @@ import {
 import { FileUploadField } from '@/components/ui/file-upload-field';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { uploadCvVersionAttachment } from '@/features/cv-versions/cv-version-api';
 import { isParsableUrl } from '@/features/utils';
 import { useUnsavedChangesGuard } from '@/hooks/use-unsaved-changes-guard';
-import { trackCvAttachmentUploaded } from '@/lib/analytics-events';
 import { dirtyKeys } from '@/lib/dirty-fields';
 import { useFileUploadLabels } from '@/lib/ui-labels';
 import type {
@@ -33,6 +31,7 @@ import type {
   CvVersionRow
 } from '@/features/cv-versions/types';
 import { emptyCvVersionFormValues } from '@/features/cv-versions/types';
+import { useCvAttachmentUpload } from '@/features/cv-versions/use-cv-attachment-upload';
 
 function buildCvVersionFormSchema(t: TFunction<'cvVersions'>) {
   return z
@@ -52,15 +51,6 @@ function buildCvVersionFormSchema(t: TFunction<'cvVersions'>) {
 }
 
 type CvVersionFormErrors = Partial<Record<keyof CvVersionFormValues, string>>;
-
-/** A local upload finishes in ~10ms, too fast to paint — hold the bar long enough to read. */
-const MIN_UPLOAD_VISIBLE_MS = 600;
-
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
-}
 
 /** Fields that render their own error message underneath the input. */
 const INLINE_ERROR_FIELDS = new Set<keyof CvVersionFormValues>([
@@ -123,11 +113,6 @@ export function CvVersionFormPage({
   const submitLock = useRef(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<CvVersionFormErrors>({});
-  // `values.attachment` holds the stored server path; the field shows a readable label
-  const [attachmentLabel, setAttachmentLabel] = useState(
-    cvVersion?.attachment ?? ''
-  );
-  const [uploadPercent, setUploadPercent] = useState<number | null>(null);
   const formId = 'cv-version-form';
 
   const dirtyFieldLabels = useMemo(
@@ -156,32 +141,17 @@ export function CvVersionFormPage({
     });
   }
 
-  async function uploadAttachment(file: File) {
-    const previousLabel = attachmentLabel;
-    const previousAttachment = values.attachment;
-    const startedAt = Date.now();
-
-    setAttachmentLabel(file.name);
-    handleChange('attachment', '');
-    setUploadPercent(0);
-
-    try {
-      const uploaded = await uploadCvVersionAttachment(file, setUploadPercent);
-      handleChange('attachment', uploaded);
-      trackCvAttachmentUploaded();
-      setUploadPercent(100);
-      await delay(
-        Math.max(0, MIN_UPLOAD_VISIBLE_MS - (Date.now() - startedAt))
-      );
-    } catch (error) {
-      // Keep whatever was attached before, and let the field render the message
-      setAttachmentLabel(previousLabel);
-      handleChange('attachment', previousAttachment);
-      throw error;
-    } finally {
-      setUploadPercent(null);
-    }
-  }
+  // `values.attachment` holds the stored server path; the field shows a readable label
+  const {
+    label: attachmentLabel,
+    setLabel: setAttachmentLabel,
+    uploadPercent,
+    upload: uploadAttachment
+  } = useCvAttachmentUpload({
+    attachment: values.attachment,
+    onAttachmentChange: (attachment) => handleChange('attachment', attachment),
+    initialLabel: cvVersion?.attachment ?? ''
+  });
 
   async function handleSubmit() {
     if (submitLock.current) return;

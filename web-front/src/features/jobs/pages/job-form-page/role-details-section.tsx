@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { TFunction } from 'i18next';
 
 import {
@@ -10,6 +10,7 @@ import {
   FieldSet
 } from '@/components/ui/field';
 import { SelectField } from '@/components/ui/select-field';
+import { AddCvVersionDialog } from '@/features/cv-versions/components/AddCvVersionDialog';
 import {
   createJobContractTypeOption,
   createJobEmploymentTypeOption,
@@ -67,6 +68,10 @@ export function RoleDetailsSection({
       await create(value);
       await reloadTaxonomy(kind);
     };
+
+  const [isAddingCv, setIsAddingCv] = useState(false);
+  // A new key per open gives the dialog a blank form, and keeps the old one through the fade-out
+  const [addCvKey, setAddCvKey] = useState(0);
 
   const mergedCvOptions = useMemo(() => {
     const valuesToMerge = normalizeUniqueValues([...cvOptions, values.cv]);
@@ -191,9 +196,20 @@ export function RoleDetailsSection({
           options={mergedCvOptions}
           value={values.cv}
           onChange={(value) => onFieldChange('cv', value)}
+          onAddNewOption={() => {
+            setAddCvKey((key) => key + 1);
+            setIsAddingCv(true);
+          }}
+          addNewOptionLabel={t('form.addNew.cv')}
           placeholder={t('form.placeholders.selectCv')}
         />
         <FieldError>{errors.cv}</FieldError>
+        <AddCvVersionDialog
+          key={addCvKey}
+          open={isAddingCv}
+          onCreated={(name) => onFieldChange('cv', name)}
+          onClose={() => setIsAddingCv(false)}
+        />
       </Field>
     )
   } satisfies Record<SectionField<'roleDetails'>, ReactElement>;

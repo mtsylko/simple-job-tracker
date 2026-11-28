@@ -108,5 +108,10 @@
     "invalidUploadResponse": "Invalid attachment upload response",
     "uploadFailed": "Failed to upload attachment",
     "uploadCancelled": "Attachment upload was cancelled"
+  },
+  "addDialog": {
+    "confirm": "Add",
+    "cancel": "Cancel",
+    "duplicate": "A CV version with this name already exists"
   }
 }

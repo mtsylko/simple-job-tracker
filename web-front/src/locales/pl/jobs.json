@@ -228,7 +228,8 @@
       "level": "Dodaj nowy poziom",
       "type": "Dodaj nowy tryb pracy",
       "employmentType": "Dodaj nowy wymiar pracy",
-      "contractType": "Dodaj nowy rodzaj umowy"
+      "contractType": "Dodaj nowy rodzaj umowy",
+      "cv": "Dodaj nowe CV"
     },
     "validation": {
       "valueRequired": "Wartość jest wymagana",

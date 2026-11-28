@@ -108,5 +108,10 @@
     "invalidUploadResponse": "Nieprawidłowa odpowiedź po przesłaniu załącznika",
     "uploadFailed": "Nie udało się przesłać załącznika",
     "uploadCancelled": "Przesyłanie załącznika zostało anulowane"
+  },
+  "addDialog": {
+    "confirm": "Dodaj",
+    "cancel": "Anuluj",
+    "duplicate": "Wersja CV o tej nazwie już istnieje"
   }
 }

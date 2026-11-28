@@ -220,7 +220,8 @@
       "level": "Add new level",
       "type": "Add new type",
       "employmentType": "Add new employment type",
-      "contractType": "Add new contract type"
+      "contractType": "Add new contract type",
+      "cv": "Add new CV"
     },
     "validation": {
       "valueRequired": "Value is required",
