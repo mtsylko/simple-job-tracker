@@ -217,6 +217,12 @@
   "multiSelect": {
     "empty": "Brak dostępnych opcji"
   },
+  "emptyState": {
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "clearFilters": "Wyczyść filtry",
+    "showArchived": "Pokaż zarchiwizowane",
+    "showActive": "Pokaż aktywne"
+  },
   "selectField": {
     "accept": "Zatwierdź",
     "cancel": "Anuluj"

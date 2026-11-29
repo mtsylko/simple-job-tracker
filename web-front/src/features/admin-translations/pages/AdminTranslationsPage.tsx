@@ -5,7 +5,7 @@ import {
   useRef,
   useState
 } from 'react';
-import { Search } from 'lucide-react';
+import { Languages, Search, SearchX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { TranslationOverride } from '@job-tracker/shared';
 
@@ -238,6 +238,9 @@ export function AdminTranslationsPage({
                       ? 'list.emptyEdited'
                       : 'list.empty'
                   )}
+                  emptyIcon={
+                    tab === 'edited' && !filtered ? Languages : SearchX
+                  }
                   keepLastRule={needsClearance}
                   getScrollElement={getScrollElement}
                   onOpen={open}

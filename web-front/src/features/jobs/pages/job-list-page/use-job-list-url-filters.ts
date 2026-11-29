@@ -87,6 +87,11 @@ export function countHiddenFilters(values: JobFilterValues): number {
   ].filter(Boolean).length;
 }
 
+/** True when the filter bar's Clear all would change anything. */
+export function hasActiveFilters(values: JobFilterValues): boolean {
+  return values.company.trim() !== '' || countHiddenFilters(values) > 0;
+}
+
 /** Produces the query string for a set of values, defaults omitted. */
 const serializeFilterState = createSerializer({
   ...FILTER_PARSERS,

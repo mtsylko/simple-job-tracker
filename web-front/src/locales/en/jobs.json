@@ -94,7 +94,6 @@
       "archivedMarker": "Archived",
       "archivedAt": "Archived {{date}}",
       "noMatch": "No applications match these filters",
-      "noMatchHint": "Try clearing a filter or logging a new application.",
       "loadedCount": "{{count}} of {{total}} loaded",
       "productCompany": "Product company",
       "agencyStudio": "Agency / Studio",
@@ -126,22 +125,7 @@
   },
   "empty": {
     "title": "No applications yet",
-    "subtitle": "Add the first job you applied to and it will show up here",
-    "cta": "New application",
-    "features": {
-      "capture": {
-        "title": "Application details",
-        "description": "Company, role, level, salary range and your own notes"
-      },
-      "funnel": {
-        "title": "Pipeline overview",
-        "description": "How many applications sit at each stage, from applied to offer"
-      },
-      "stayOut": {
-        "title": "CV versions",
-        "description": "Which CV you sent to each company, and how each version did"
-      }
-    }
+    "subtitle": "Add the first job you applied to and it will show up here"
   },
   "combobox": {
     "placeholder": "Search or type company",

@@ -95,7 +95,7 @@ export function CvVersionsCard({
   return (
     <AnalyticsCard title={t('cvs.title')} meta={meta} className={className}>
       {rows.length === 0 ? (
-        <p className="m-0 text-sm text-ink-3">{t('cvs.empty')}</p>
+        <p className="m-0 text-sm text-muted-foreground">{t('cvs.empty')}</p>
       ) : (
         <>
           <div className="-mx-5">

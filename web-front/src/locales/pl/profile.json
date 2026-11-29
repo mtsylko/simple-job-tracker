@@ -94,7 +94,8 @@
     "subtitle": "Napisane raz, używane wszędzie, gdzie formularz pyta o to samo innymi słowami",
     "add": "Dodaj odpowiedź",
     "loading": "Ładowanie…",
-    "empty": "Nic tu jeszcze nie ma — dodaj odpowiedź, którą ciągle wpisujesz od nowa, a trafi też do formularza, który pyta o to inaczej",
+    "empty": "Nie ma jeszcze odpowiedzi",
+    "emptyHint": "Dodaj odpowiedź, którą ciągle wpisujesz od nowa, a trafi też do formularza, który pyta o to inaczej",
     "full": "Możesz mieć najwyżej {{count}} odpowiedzi — edytuj lub usuń jedną, aby dodać kolejną",
     "card": {
       "edit": "Edytuj odpowiedź",

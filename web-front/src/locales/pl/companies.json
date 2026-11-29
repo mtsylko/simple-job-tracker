@@ -1,7 +1,6 @@
 {
   "page": {
     "title": "Firmy",
-    "subtitle": "Wszystkie firmy, do których aplikujesz lub które dodasz, oraz te, których chcesz unikać",
     "searchLabel": "Szukaj firm",
     "searchPlaceholder": "Szukaj firm",
     "loadFailed": "Nie udało się załadować firm",
@@ -21,7 +20,8 @@
     "productCompany": "Firma produktowa",
     "agencyStudio": "Agencja / studio",
     "noApplications": "Brak aplikacji",
-    "empty": "Nie ma jeszcze firm. Pojawią się tutaj, gdy dodasz aplikację, albo dodaj firmę przyciskiem Nowa firma",
+    "empty": "Nie ma jeszcze firm",
+    "emptyHint": "Pojawią się tutaj, gdy dodasz aplikację",
     "noMatch": "Żadna firma nie pasuje do wyszukiwania",
     "blacklistAction": "Dodaj do czarnej listy",
     "unblacklistAction": "Usuń z czarnej listy",

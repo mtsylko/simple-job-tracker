@@ -3,6 +3,7 @@
     "title": "Pola własne",
     "subtitle": "Dodatkowe dane do każdej aplikacji",
     "empty": "Nie ma jeszcze pól własnych",
+    "emptyAction": "Dodaj pole",
     "loadFailed": "Nie udało się załadować pól"
   },
   "list": {

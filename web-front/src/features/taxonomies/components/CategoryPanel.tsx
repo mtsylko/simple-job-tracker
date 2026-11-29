@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 
+import { EmptyState, type EmptyStateContent } from '@/components/EmptyState';
 import { cn } from '@/lib/utils';
 
 /** The frame every category list sits in: column labels and rows. */
@@ -11,6 +11,7 @@ export function CategoryPanel({
   isLoading,
   error,
   isEmpty,
+  empty,
   children
 }: {
   columnsClassName: string;
@@ -21,10 +22,10 @@ export function CategoryPanel({
   isLoading: boolean;
   error: string | null;
   isEmpty: boolean;
+  /** Named after the category, with the page's add action. */
+  empty: EmptyStateContent;
   children: ReactNode;
 }) {
-  const { t } = useTranslation('taxonomies');
-
   return (
     <div className="@container overflow-hidden rounded-xl border border-warm-line bg-card">
       {error ? (
@@ -44,11 +45,7 @@ export function CategoryPanel({
           )}
           <div className={cn(!isEmpty && 'border-t border-warm-line')}>
             {children}
-            {isEmpty && (
-              <p className="px-4 py-3 text-sm text-muted-foreground sm:px-5">
-                {t('empty')}
-              </p>
-            )}
+            {isEmpty && <EmptyState {...empty} />}
           </div>
         </>
       )}

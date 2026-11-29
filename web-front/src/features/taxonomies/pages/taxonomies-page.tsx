@@ -7,6 +7,7 @@ import type {
 } from '@job-tracker/shared';
 
 import {
+  CATEGORY_ICON_BY_SLUG,
   CATEGORY_KIND_BY_SLUG,
   type CategorySlug
 } from '@/features/taxonomies/categories';
@@ -57,6 +58,15 @@ export function TaxonomiesPage({
   const kind = CATEGORY_KIND_BY_SLUG[slug];
   const [isAddOpen, setIsAddOpen] = useState(false);
   const options = kind === 'status' ? statusState.options : state[kind].options;
+  const empty = {
+    icon: CATEGORY_ICON_BY_SLUG[slug],
+    title: t(`sections.${kind}.empty`),
+    action: {
+      label: t(`sections.${kind}.emptyAction`),
+      icon: Plus,
+      onClick: () => setIsAddOpen(true)
+    }
+  };
 
   return (
     <main className="flex min-h-0 flex-1 flex-col">
@@ -85,6 +95,7 @@ export function TaxonomiesPage({
             {kind === 'status' ? (
               <StatusManagerSection
                 state={statusState}
+                empty={empty}
                 onRename={onStatusRename}
                 onColorChange={onStatusColorChange}
                 onToggleTab={onStatusToggleTab}
@@ -97,6 +108,7 @@ export function TaxonomiesPage({
                 // Fresh rows per list, so an open rename never carries over.
                 key={kind}
                 state={state[kind]}
+                empty={empty}
                 onRename={(id, value) => onRename(kind, id, value)}
                 onDelete={(id) => onDelete(kind, id)}
                 onSetDefault={(id) => onSetDefault(kind, id)}

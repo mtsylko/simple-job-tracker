@@ -3,6 +3,7 @@
     "title": "Custom fields",
     "subtitle": "Extra details to track on each application",
     "empty": "No custom fields yet",
+    "emptyAction": "Add new field",
     "loadFailed": "Failed to load fields"
   },
   "list": {

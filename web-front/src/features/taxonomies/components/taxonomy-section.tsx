@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import type { EmptyStateContent } from '@/components/EmptyState';
 import { CategoryPanel } from '@/features/taxonomies/components/CategoryPanel';
 import { DefaultChipSpacer } from '@/features/taxonomies/components/DefaultChip';
 import { TaxonomyRow } from '@/features/taxonomies/components/taxonomy-row';
@@ -10,12 +11,15 @@ import { useDragReorder } from '@/hooks/use-drag-reorder';
 
 export function TaxonomySection({
   state,
+  empty,
   onRename,
   onDelete,
   onSetDefault,
   onReorder
 }: {
   state: TaxonomyListState;
+  /** Named after the category, with the page's add action. */
+  empty: EmptyStateContent;
   onRename: (id: string, value: string) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
   onSetDefault: (id: string) => Promise<void>;
@@ -32,6 +36,7 @@ export function TaxonomySection({
 
   return (
     <CategoryPanel
+      empty={empty}
       columnsClassName={TAXONOMY_GRID_CLASS}
       columnLabels={
         <>

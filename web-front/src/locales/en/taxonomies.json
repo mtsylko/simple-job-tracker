@@ -4,37 +4,49 @@
       "title": "Roles",
       "description": "The kind of position you're applying for",
       "addLabel": "New role",
-      "addPlaceholder": "Add a role (e.g. Engineering Manager)…"
+      "addPlaceholder": "Add a role (e.g. Engineering Manager)…",
+      "empty": "No roles yet",
+      "emptyAction": "Add new role"
     },
     "level": {
       "title": "Levels",
       "description": "Seniority tags applied to each role",
       "addLabel": "New level",
-      "addPlaceholder": "Add a level (e.g. Director)…"
+      "addPlaceholder": "Add a level (e.g. Director)…",
+      "empty": "No levels yet",
+      "emptyAction": "Add new level"
     },
     "type": {
       "title": "Work type",
       "description": "Where the work happens — remote, hybrid or on-site",
       "addLabel": "New work type",
-      "addPlaceholder": "Add a work type (e.g. Hybrid)…"
+      "addPlaceholder": "Add a work type (e.g. Hybrid)…",
+      "empty": "No work types yet",
+      "emptyAction": "Add new work type"
     },
     "employmentType": {
       "title": "Employment types",
       "description": "How much time the role takes — full-time, part-time and the like",
       "addLabel": "New employment type",
-      "addPlaceholder": "Add an employment type (e.g. Part-time)…"
+      "addPlaceholder": "Add an employment type (e.g. Part-time)…",
+      "empty": "No employment types yet",
+      "emptyAction": "Add new employment type"
     },
     "contractType": {
       "title": "Contract types",
       "description": "The contract a role is offered under — Contract of Employment, B2B and the like",
       "addLabel": "New contract type",
-      "addPlaceholder": "Add a contract type (e.g. B2B)…"
+      "addPlaceholder": "Add a contract type (e.g. B2B)…",
+      "empty": "No contract types yet",
+      "emptyAction": "Add new contract type"
     },
     "status": {
       "title": "Statuses",
       "description": "Pipeline stages an application moves through — each has a color and can be a tab on the Applications page",
       "addLabel": "New status",
       "addPlaceholder": "Add a status (e.g. Screening)…",
+      "empty": "No statuses yet",
+      "emptyAction": "Add new status",
       "colorLabel": "Color",
       "tabLabel": "Show as a tab on Applications"
     },
@@ -42,7 +54,9 @@
       "title": "Outcomes",
       "description": "Reasons an application ended — set on an application once it's closed",
       "addLabel": "New outcome",
-      "addPlaceholder": "Add an outcome (e.g. Offer declined)…"
+      "addPlaceholder": "Add an outcome (e.g. Offer declined)…",
+      "empty": "No outcomes yet",
+      "emptyAction": "Add new outcome"
     }
   },
   "columns": {
@@ -74,7 +88,6 @@
   "delete": "Delete",
   "default": "Default",
   "setDefault": "Set default",
-  "empty": "No values yet.",
   "usageCount_one": "{{count}} application",
   "usageCount_other": "{{count}} applications",
   "duplicate": "This value already exists.",

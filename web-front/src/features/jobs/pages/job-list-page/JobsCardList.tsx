@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { formatDisplayDate } from '@/lib/format-date';
+import type { EmptyStateAction } from '@/components/EmptyState';
 import type { JobRow } from '@/features/jobs/types';
 import { useInfiniteScrollBatches } from '@/hooks/use-infinite-scroll-batches';
 import { rowOpenHandlers, ROW_OPEN_CLASS } from '@/lib/row-open';
@@ -22,7 +23,8 @@ export function JobsCardList({
   onEdit,
   onToggleArchive,
   onBlacklistCompany,
-  onDelete
+  onDelete,
+  emptyAction
 }: {
   jobs: JobRow[];
   showArchivedMarker: boolean;
@@ -31,6 +33,8 @@ export function JobsCardList({
   onToggleArchive: (row: JobRow) => void;
   onBlacklistCompany: (row: JobRow) => void;
   onDelete: (row: JobRow) => void;
+  /** Undoes what emptied the list. */
+  emptyAction?: EmptyStateAction;
 }) {
   const { t } = useTranslation('jobs');
   const { sentinelRef, visibleCount, hasMore } = useInfiniteScrollBatches({
@@ -40,7 +44,12 @@ export function JobsCardList({
   });
 
   if (jobs.length === 0) {
-    return <EmptyResult />;
+    return (
+      <EmptyResult
+        className="mb-4 rounded-xl border border-warm-line bg-warm-surface"
+        action={emptyAction}
+      />
+    );
   }
 
   const visibleJobs = jobs.slice(0, visibleCount);

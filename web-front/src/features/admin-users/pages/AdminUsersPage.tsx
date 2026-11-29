@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search, SearchX, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { AdminUserSummary } from '@job-tracker/shared';
 
@@ -100,6 +100,7 @@ export function AdminUsersPage({
               <AdminUsersTable
                 users={visible}
                 emptyMessage={t(query ? 'list.noMatch' : 'list.empty')}
+                emptyIcon={query ? SearchX : Users}
                 openingId={openingId}
                 onOpen={onOpen}
               />

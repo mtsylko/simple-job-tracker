@@ -12,10 +12,14 @@
     "ignored": "Bulk"
   },
   "empty": {
-    "pending": "Nothing is waiting — forwarded mail turns up here as it arrives",
+    "pending": "Nothing is waiting",
     "updated": "No message has updated an application yet",
     "dismissed": "Nothing has been dismissed",
-    "ignored": "No bulk mail has arrived — alerts and digests are filed here instead of the queue"
+    "ignored": "No bulk mail has arrived"
+  },
+  "emptyHint": {
+    "pending": "Forwarded mail turns up here as it arrives",
+    "ignored": "Alerts and digests are filed here instead of the queue"
   },
   "card": {
     "noSubject": "No subject",

@@ -215,6 +215,12 @@
   "multiSelect": {
     "empty": "No options available"
   },
+  "emptyState": {
+    "clearSearch": "Clear search",
+    "clearFilters": "Clear filters",
+    "showArchived": "Show archived",
+    "showActive": "Show active"
+  },
   "selectField": {
     "accept": "Accept",
     "cancel": "Cancel"

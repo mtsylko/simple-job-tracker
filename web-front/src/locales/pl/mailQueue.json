@@ -12,10 +12,14 @@
     "ignored": "Masowe"
   },
   "empty": {
-    "pending": "Nic nie czeka — przekazane wiadomości pojawią się tutaj, gdy dotrą",
+    "pending": "Nic nie czeka",
     "updated": "Żadna wiadomość nie zaktualizowała jeszcze aplikacji",
     "dismissed": "Nic nie zostało odrzucone",
-    "ignored": "Nie dotarła żadna masowa wiadomość — alerty i podsumowania trafiają tutaj zamiast do kolejki"
+    "ignored": "Nie dotarła żadna masowa wiadomość"
+  },
+  "emptyHint": {
+    "pending": "Przekazane wiadomości pojawią się tutaj, gdy dotrą",
+    "ignored": "Alerty i podsumowania trafiają tutaj zamiast do kolejki"
   },
   "card": {
     "noSubject": "Bez tematu",

@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Plus, Search } from 'lucide-react';
+import { Ban, Building2, Plus, Search, SearchX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { normalizeCompanyName, type CompanySummary } from '@job-tracker/shared';
 
 import { ROUTES } from '@/app/routes';
 
+import { EmptyState } from '@/components/EmptyState';
 import { Modal } from '@/components/Modal';
 import { PageTabs } from '@/components/PageTabs';
 import { Button } from '@/components/ui/button';
@@ -26,6 +27,7 @@ import type { CompaniesTab } from '@/features/companies/types';
 import type { CompaniesState } from '@/features/companies/use-companies';
 import { useCompanyBlacklisting } from '@/features/companies/use-company-blacklisting';
 import { notify } from '@/lib/notifications';
+import { cn } from '@/lib/utils';
 
 export function CompaniesPage({
   state,
@@ -132,9 +134,33 @@ export function CompaniesPage({
   ).filter(
     (company) => !query || normalizeCompanyName(company.name).includes(query)
   );
-  const emptyMessage = query
-    ? t('list.noMatch')
-    : t(tab === 'blacklisted' ? 'blacklisted.empty' : 'list.empty');
+  // Fills the page when nothing is listed, as Applications and CV versions do
+  const fillsPage = !state.error && !state.isLoading && visible.length === 0;
+  // No company at all: nothing to switch between or search, so tabs and search wait
+  const isFirstRun = fillsPage && state.companies.length === 0;
+  const showsBlacklist = tab === 'blacklisted' && !isFirstRun;
+  const empty =
+    query && !isFirstRun ? (
+      <EmptyState
+        icon={SearchX}
+        title={t('list.noMatch')}
+        action={{
+          label: t('emptyState.clearSearch', { ns: 'common' }),
+          onClick: () => setSearch('')
+        }}
+      />
+    ) : (
+      <EmptyState
+        icon={showsBlacklist ? Ban : Building2}
+        title={t(showsBlacklist ? 'blacklisted.empty' : 'list.empty')}
+        hint={showsBlacklist ? undefined : t('list.emptyHint')}
+        action={{
+          label: t('page.newCompany'),
+          icon: Plus,
+          onClick: openNewCompany
+        }}
+      />
+    );
 
   const confirmRemoval = async () => {
     if (!pendingRemoval) {
@@ -185,41 +211,54 @@ export function CompaniesPage({
             {t('page.newCompany')}
           </Button>
         </div>
-        <p className="text-sm text-muted-foreground">{t('page.subtitle')}</p>
       </div>
 
-      <PageTabs
-        tabs={[
-          {
-            key: 'all',
-            label: t('tabs.all'),
-            count: state.isLoading ? undefined : state.companies.length
-          },
-          {
-            key: 'blacklisted',
-            label: t('tabs.blacklisted'),
-            count: state.isLoading ? undefined : blacklisted.length
-          }
-        ]}
-        value={tab}
-        onChange={onTabChange}
-      />
+      {!isFirstRun && (
+        <PageTabs
+          tabs={[
+            {
+              key: 'all',
+              label: t('tabs.all'),
+              count: state.isLoading ? undefined : state.companies.length
+            },
+            {
+              key: 'blacklisted',
+              label: t('tabs.blacklisted'),
+              count: state.isLoading ? undefined : blacklisted.length
+            }
+          ]}
+          value={tab}
+          onChange={onTabChange}
+        />
+      )}
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-20 pt-4 sm:px-7">
-        <div className="flex flex-col gap-4">
-          <InputGroup className="w-full sm:w-56">
-            <InputGroupAddon align="inline-start">
-              <Search className="size-3.5" aria-hidden="true" />
-            </InputGroupAddon>
-            <InputGroupInput
-              aria-label={t('page.searchLabel')}
-              placeholder={t('page.searchPlaceholder')}
-              value={search}
-              onChange={(event) => setSearch(event.currentTarget.value)}
-            />
-          </InputGroup>
+      <div
+        className={cn(
+          'min-h-0 flex-1 overflow-y-auto px-4 pt-4 sm:px-7',
+          fillsPage ? 'flex flex-col pb-7' : 'pb-20'
+        )}
+      >
+        <div className={cn('flex flex-col gap-4', fillsPage && 'flex-1')}>
+          {!isFirstRun && (
+            <InputGroup className="w-full sm:w-56">
+              <InputGroupAddon align="inline-start">
+                <Search className="size-3.5" aria-hidden="true" />
+              </InputGroupAddon>
+              <InputGroupInput
+                aria-label={t('page.searchLabel')}
+                placeholder={t('page.searchPlaceholder')}
+                value={search}
+                onChange={(event) => setSearch(event.currentTarget.value)}
+              />
+            </InputGroup>
+          )}
 
-          <div className="overflow-hidden rounded-xl border border-warm-line bg-card">
+          <div
+            className={cn(
+              'overflow-hidden rounded-xl border border-warm-line bg-card',
+              fillsPage && 'flex flex-1 flex-col'
+            )}
+          >
             {state.error ? (
               <p className="px-5 py-4 text-sm text-destructive">
                 {state.error}
@@ -229,7 +268,7 @@ export function CompaniesPage({
             ) : tab === 'blacklisted' ? (
               <BlacklistPanel
                 companies={visible}
-                emptyMessage={emptyMessage}
+                empty={empty}
                 onEditReason={requestReasonEdit}
                 onRemove={requestRemoval}
                 onDelete={requestDelete}
@@ -237,7 +276,7 @@ export function CompaniesPage({
             ) : (
               <CompaniesTable
                 companies={visible}
-                emptyMessage={emptyMessage}
+                empty={empty}
                 onBlacklist={(company) => requestBlacklist(company.name)}
                 onUnblacklist={requestRemoval}
                 onDelete={requestDelete}

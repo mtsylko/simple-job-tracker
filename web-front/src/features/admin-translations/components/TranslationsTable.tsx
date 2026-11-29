@@ -1,3 +1,4 @@
+import { type LucideIcon } from 'lucide-react';
 import {
   memo,
   useCallback,
@@ -10,6 +11,7 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { useTranslation } from 'react-i18next';
 
 import { LANGUAGES } from '@/app/language';
+import { EmptyState } from '@/components/EmptyState';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   TableBody,
@@ -140,6 +142,7 @@ export const TranslationsTable = memo(function TranslationsTable({
   rows,
   sectionLabels,
   emptyMessage,
+  emptyIcon,
   keepLastRule,
   getScrollElement,
   onOpen
@@ -147,6 +150,7 @@ export const TranslationsTable = memo(function TranslationsTable({
   rows: readonly TranslationRow[];
   sectionLabels: SectionLabels;
   emptyMessage: string;
+  emptyIcon: LucideIcon;
   /** The frame closes the table, so the last rule stays only above the launcher's room. */
   keepLastRule: boolean;
   /** The element that scrolls the rows: the card on desktop, the page on phones. */
@@ -172,11 +176,7 @@ export const TranslationsTable = memo(function TranslationsTable({
   });
 
   if (rows.length === 0) {
-    return (
-      <p className="px-5 py-8 text-center text-sm text-muted-foreground">
-        {emptyMessage}
-      </p>
-    );
+    return <EmptyState icon={emptyIcon} title={emptyMessage} />;
   }
 
   const items = virtualizer.getVirtualItems();

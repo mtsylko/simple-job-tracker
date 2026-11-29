@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ArrowLeft, Briefcase } from 'lucide-react';
 
 import { ROUTES } from '@/app/routes';
+import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -92,20 +94,19 @@ export function EditJobRoute() {
 
   if (!job) {
     return (
-      <main className="mx-auto w-full max-w-4xl py-8 md:py-10">
-        <section className="rounded-lg border bg-card p-4">
-          <h1 className="m-0 text-2xl font-medium text-foreground">
-            {t('route.notFoundTitle')}
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t('route.notFoundBody')}
-          </p>
-          <div className="mt-4">
-            <Button variant="outline" onClick={handleCancel}>
-              {t('form.backToApplications')}
-            </Button>
-          </div>
-        </section>
+      <main className="mx-auto w-full max-w-[960px] px-4 py-7 sm:px-7">
+        <EmptyState
+          framed
+          pageHeading
+          icon={Briefcase}
+          title={t('route.notFoundTitle')}
+          hint={t('route.notFoundBody')}
+          action={{
+            label: t('form.backToApplications'),
+            icon: ArrowLeft,
+            onClick: handleCancel
+          }}
+        />
       </main>
     );
   }

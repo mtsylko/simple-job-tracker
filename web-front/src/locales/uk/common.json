@@ -217,6 +217,12 @@
   "multiSelect": {
     "empty": "Немає доступних варіантів"
   },
+  "emptyState": {
+    "clearSearch": "Скинути пошук",
+    "clearFilters": "Скинути фільтри",
+    "showArchived": "Показати архів",
+    "showActive": "Показати активні"
+  },
   "selectField": {
     "accept": "Застосувати",
     "cancel": "Скасувати"

@@ -1,63 +1,90 @@
-import { Plus, type LucideIcon } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle
+} from '@/components/ui/empty';
+import { cn } from '@/lib/utils';
 
-export interface EmptyStateFeature {
-  key: string;
-  title: string;
-  description: string;
+export interface EmptyStateAction {
+  label: string;
+  onClick: () => void;
+  icon?: LucideIcon;
 }
 
-interface EmptyStateProps {
+export interface EmptyStateProps {
+  /** The section's sidebar icon, or SearchX when a search or filter found nothing. */
   icon: LucideIcon;
   title: string;
-  subtitle: string;
-  ctaLabel: string;
-  features: EmptyStateFeature[];
-  onAdd: () => void;
+  hint?: string;
+  action?: EmptyStateAction;
+  /** Draws the list frame itself, for a page that has no list to sit in. */
+  framed?: boolean;
+  /** Makes the title the page's heading, for a page with no other, such as a not-found route. */
+  pageHeading?: boolean;
+  className?: string;
 }
 
-/**
- * Shared list-page empty state. Owns its own outer spacing so every list page
- * places it identically below the tabs.
- */
+/** What an empty state says, for a component that draws it on another's behalf. */
+export type EmptyStateContent = Pick<
+  EmptyStateProps,
+  'icon' | 'title' | 'hint' | 'action'
+>;
+
+/** The one empty state on shadcn's Empty: a sentence, an optional hint and at most one action. */
 export function EmptyState({
   icon: Icon,
   title,
-  subtitle,
-  ctaLabel,
-  features,
-  onAdd
+  hint,
+  action,
+  framed = false,
+  pageHeading = false,
+  className
 }: EmptyStateProps) {
-  return (
-    <div className="mx-7 mt-5 mb-7 flex flex-col items-center rounded-2xl border border-dashed border-warm-line-2 bg-card px-7 py-16 text-center">
-      <div className="mb-5 grid size-23 place-items-center rounded-full bg-clay-soft text-clay-ink">
-        <Icon className="size-9" strokeWidth={1.5} aria-hidden="true" />
-      </div>
-      <h2 className="text-2xl font-medium tracking-display">{title}</h2>
-      <div className="mt-2 mb-6 max-w-100">
-        <p className="text-sm leading-normal text-muted-foreground">
-          {subtitle}
-        </p>
-      </div>
-      <Button size="lg" onClick={onAdd}>
-        <Plus className="size-4" aria-hidden="true" />
-        {ctaLabel}
-      </Button>
+  const ActionIcon = action?.icon;
 
-      <div className="mt-10 grid max-w-180 grid-cols-1 gap-4 text-left sm:grid-cols-3">
-        {features.map((feature) => (
-          <div
-            key={feature.key}
-            className="rounded-xl border border-border bg-background p-4"
+  return (
+    <Empty
+      className={cn(
+        'py-12',
+        framed && 'border border-solid border-warm-line bg-card',
+        className
+      )}
+    >
+      <EmptyHeader>
+        <EmptyMedia className="text-muted-foreground">
+          <Icon className="size-8" strokeWidth={1.5} aria-hidden="true" />
+        </EmptyMedia>
+        <EmptyTitle
+          className="text-base tracking-normal text-foreground"
+          {...(pageHeading && { role: 'heading', 'aria-level': 1 })}
+        >
+          {title}
+        </EmptyTitle>
+        {hint && (
+          <EmptyDescription className="text-sm">{hint}</EmptyDescription>
+        )}
+      </EmptyHeader>
+      {action && (
+        <EmptyContent>
+          <Button
+            variant="outline"
+            size="lg"
+            className="gap-1.5"
+            onClick={action.onClick}
           >
-            <div className="mb-1 text-base font-medium">{feature.title}</div>
-            <div className="text-xs leading-normal text-muted-foreground">
-              {feature.description}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+            {ActionIcon && (
+              <ActionIcon className="size-3.5" aria-hidden="true" />
+            )}
+            {action.label}
+          </Button>
+        </EmptyContent>
+      )}
+    </Empty>
   );
 }

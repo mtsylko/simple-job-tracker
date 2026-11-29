@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CompanySummary } from '@job-tracker/shared';
 
@@ -12,13 +13,14 @@ import { BlacklistRow } from '@/features/companies/components/BlacklistRow';
 
 export function BlacklistPanel({
   companies,
-  emptyMessage,
+  empty,
   onEditReason,
   onRemove,
   onDelete
 }: {
   companies: CompanySummary[];
-  emptyMessage: string;
+  /** Shown in place of the table when no company is listed. */
+  empty: ReactNode;
   onEditReason: (company: CompanySummary) => void;
   onRemove: (company: CompanySummary) => void;
   onDelete: (company: CompanySummary) => void;
@@ -28,9 +30,7 @@ export function BlacklistPanel({
   return (
     <>
       {companies.length === 0 ? (
-        <p className="px-5 py-4 text-sm text-muted-foreground">
-          {emptyMessage}
-        </p>
+        empty
       ) : (
         <Table className="table-fixed">
           <TableHeader className="bg-transparent">

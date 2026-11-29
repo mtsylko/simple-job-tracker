@@ -4,37 +4,49 @@
       "title": "Stanowiska",
       "description": "Rodzaj stanowiska, na które aplikujesz",
       "addLabel": "Nowe stanowisko",
-      "addPlaceholder": "Dodaj stanowisko (np. Engineering Manager)…"
+      "addPlaceholder": "Dodaj stanowisko (np. Engineering Manager)…",
+      "empty": "Nie ma jeszcze stanowisk",
+      "emptyAction": "Dodaj stanowisko"
     },
     "level": {
       "title": "Poziomy",
       "description": "Poziom doświadczenia przypisany do stanowiska",
       "addLabel": "Nowy poziom",
-      "addPlaceholder": "Dodaj poziom (np. Director)…"
+      "addPlaceholder": "Dodaj poziom (np. Director)…",
+      "empty": "Nie ma jeszcze poziomów",
+      "emptyAction": "Dodaj poziom"
     },
     "type": {
       "title": "Tryb pracy",
       "description": "Gdzie odbywa się praca — zdalnie, hybrydowo czy stacjonarnie",
       "addLabel": "Nowy tryb pracy",
-      "addPlaceholder": "Dodaj tryb pracy (np. Hybrydowo)…"
+      "addPlaceholder": "Dodaj tryb pracy (np. Hybrydowo)…",
+      "empty": "Nie ma jeszcze trybów pracy",
+      "emptyAction": "Dodaj tryb pracy"
     },
     "employmentType": {
       "title": "Wymiar pracy",
       "description": "Ile czasu zajmuje praca — pełny etat, część etatu i podobne",
       "addLabel": "Nowy wymiar pracy",
-      "addPlaceholder": "Dodaj wymiar pracy (np. Część etatu)…"
+      "addPlaceholder": "Dodaj wymiar pracy (np. Część etatu)…",
+      "empty": "Nie ma jeszcze wymiarów pracy",
+      "emptyAction": "Dodaj wymiar pracy"
     },
     "contractType": {
       "title": "Rodzaje umów",
       "description": "Umowa, na jakiej oferowane jest stanowisko — umowa o pracę, B2B i podobne",
       "addLabel": "Nowy rodzaj umowy",
-      "addPlaceholder": "Dodaj rodzaj umowy (np. B2B)…"
+      "addPlaceholder": "Dodaj rodzaj umowy (np. B2B)…",
+      "empty": "Nie ma jeszcze rodzajów umów",
+      "emptyAction": "Dodaj rodzaj umowy"
     },
     "status": {
       "title": "Statusy",
       "description": "Etapy, przez które przechodzi aplikacja — każdy ma kolor i może być zakładką na stronie Aplikacje",
       "addLabel": "Nowy status",
       "addPlaceholder": "Dodaj status (np. Screening)…",
+      "empty": "Nie ma jeszcze statusów",
+      "emptyAction": "Dodaj status",
       "colorLabel": "Kolor",
       "tabLabel": "Pokaż jako zakładkę w Aplikacjach"
     },
@@ -42,7 +54,9 @@
       "title": "Wyniki",
       "description": "Powody zakończenia aplikacji — ustawiane, gdy aplikacja zostanie zamknięta",
       "addLabel": "Nowy wynik",
-      "addPlaceholder": "Dodaj wynik (np. Odrzucona oferta)…"
+      "addPlaceholder": "Dodaj wynik (np. Odrzucona oferta)…",
+      "empty": "Nie ma jeszcze wyników",
+      "emptyAction": "Dodaj wynik"
     }
   },
   "columns": {
@@ -74,7 +88,6 @@
   "delete": "Usuń",
   "default": "Domyślna",
   "setDefault": "Ustaw domyślną",
-  "empty": "Brak wartości.",
   "usageCount_one": "{{count}} aplikacja",
   "usageCount_few": "{{count}} aplikacje",
   "usageCount_many": "{{count}} aplikacji",

@@ -1,7 +1,9 @@
+import { MessageSquareText } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AdminFeedback } from '@job-tracker/shared';
 
+import { EmptyState } from '@/components/EmptyState';
 import { PageTabs } from '@/components/PageTabs';
 import { Skeleton } from '@/components/ui/skeleton';
 import { FeedbackItem } from '@/features/admin-feedback/components/FeedbackItem';
@@ -74,9 +76,12 @@ export function AdminFeedbackPage({
               ))}
             </ul>
           ) : visible.length === 0 ? (
-            <p className="px-5 py-8 text-center text-sm text-muted-foreground">
-              {t(tab === 'open' ? 'list.emptyOpen' : 'list.emptyResolved')}
-            </p>
+            <EmptyState
+              icon={MessageSquareText}
+              title={t(
+                tab === 'open' ? 'list.emptyOpen' : 'list.emptyResolved'
+              )}
+            />
           ) : (
             <ul className="divide-y divide-warm-line">
               {visible.map((item) => (

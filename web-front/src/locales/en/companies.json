@@ -1,7 +1,6 @@
 {
   "page": {
     "title": "Companies",
-    "subtitle": "Every company you applied to or added, and the ones you've decided to avoid",
     "searchLabel": "Search companies",
     "searchPlaceholder": "Search companies",
     "loadFailed": "Failed to load companies",
@@ -21,7 +20,8 @@
     "productCompany": "Product company",
     "agencyStudio": "Agency / Studio",
     "noApplications": "No applications",
-    "empty": "No companies yet. They appear here once you log an application, or add one with New company",
+    "empty": "No companies yet",
+    "emptyHint": "They appear here once you log an application",
     "noMatch": "No companies match this search",
     "blacklistAction": "Blacklist",
     "unblacklistAction": "Remove from blacklist",

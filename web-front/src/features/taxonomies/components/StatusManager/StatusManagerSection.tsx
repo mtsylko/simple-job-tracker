@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { JobStatusColor } from '@job-tracker/shared';
 import { useTranslation } from 'react-i18next';
 
+import type { EmptyStateContent } from '@/components/EmptyState';
 import { CategoryPanel } from '@/features/taxonomies/components/CategoryPanel';
 import { DefaultChipSpacer } from '@/features/taxonomies/components/DefaultChip';
 import { STATUS_GRID_CLASS } from '@/features/taxonomies/taxonomy-grid';
@@ -12,6 +13,7 @@ import { StatusRow } from './StatusRow';
 
 export function StatusManagerSection({
   state,
+  empty,
   onRename,
   onColorChange,
   onToggleTab,
@@ -20,6 +22,8 @@ export function StatusManagerSection({
   onReorder
 }: {
   state: StatusListState;
+  /** Named after the category, with the page's add action. */
+  empty: EmptyStateContent;
   onRename: (id: string, value: string) => Promise<void>;
   onColorChange: (id: string, color: JobStatusColor) => Promise<void>;
   onToggleTab: (id: string, showAsTab: boolean) => Promise<void>;
@@ -38,6 +42,7 @@ export function StatusManagerSection({
 
   return (
     <CategoryPanel
+      empty={empty}
       columnsClassName={STATUS_GRID_CLASS}
       columnLabels={
         <>

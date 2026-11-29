@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, SlidersHorizontal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { UpdateJobFieldInput } from '@job-tracker/shared';
 
+import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import { JobFieldRow } from '@/features/job-fields/components/JobFieldRow';
 import {
@@ -95,10 +96,16 @@ export function JobFieldsPage({
                   onDelete={() => onDelete(definition.id)}
                 />
               ))}
-              {state.definitions.length === 0 && (
-                <p className="px-5 py-4 text-sm text-muted-foreground">
-                  {t('page.empty')}
-                </p>
+              {state.definitions.length === 0 && !isAdding && (
+                <EmptyState
+                  icon={SlidersHorizontal}
+                  title={t('page.empty')}
+                  action={{
+                    label: t('page.emptyAction'),
+                    icon: Plus,
+                    onClick: () => setOpenForm('add')
+                  }}
+                />
               )}
             </>
           )}

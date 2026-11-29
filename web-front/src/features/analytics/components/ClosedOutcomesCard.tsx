@@ -39,7 +39,7 @@ export function ClosedOutcomesCard({
       className={className}
     >
       {summary.total === 0 ? (
-        <p className="m-0 text-sm text-ink-3">{t('closed.empty')}</p>
+        <p className="m-0 text-sm text-muted-foreground">{t('closed.empty')}</p>
       ) : (
         <>
           <div className="-mx-5">

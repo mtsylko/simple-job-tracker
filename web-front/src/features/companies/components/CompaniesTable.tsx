@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CompanySummary } from '@job-tracker/shared';
 
@@ -20,13 +21,14 @@ import { cn } from '@/lib/utils';
 
 export function CompaniesTable({
   companies,
-  emptyMessage,
+  empty,
   onBlacklist,
   onUnblacklist,
   onDelete
 }: {
   companies: CompanySummary[];
-  emptyMessage: string;
+  /** Shown in place of the table when no company is listed. */
+  empty: ReactNode;
   onBlacklist: (company: CompanySummary) => void;
   onUnblacklist: (company: CompanySummary) => void;
   onDelete: (company: CompanySummary) => void;
@@ -34,9 +36,7 @@ export function CompaniesTable({
   const { t } = useTranslation('companies');
 
   if (companies.length === 0) {
-    return (
-      <p className="px-5 py-4 text-sm text-muted-foreground">{emptyMessage}</p>
-    );
+    return empty;
   }
 
   return (

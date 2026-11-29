@@ -86,22 +86,7 @@
   },
   "empty": {
     "title": "Nie masz jeszcze wersji CV",
-    "subtitle": "Dodaj dopasowane CV dla każdej grupy stanowisk, a pojawi się tutaj",
-    "cta": "Dodaj pierwszą wersję CV",
-    "features": {
-      "tailor": {
-        "title": "Dopasuj do stanowiska",
-        "description": "Frontend, full-stack, lead — osobne pliki, osobne historie"
-      },
-      "usage": {
-        "title": "Śledź użycie",
-        "description": "Zobacz, która wersja trafiła do której firmy i jak się sprawdziła"
-      },
-      "source": {
-        "title": "Źródło pod ręką",
-        "description": "Otwórz edytowalny oryginał jednym kliknięciem, bez ponownego przesyłania"
-      }
-    }
+    "subtitle": "Dodaj dopasowane CV dla każdej grupy stanowisk, a pojawi się tutaj"
   },
   "api": {
     "invalidId": "API zwróciło nieprawidłowy identyfikator wersji CV",

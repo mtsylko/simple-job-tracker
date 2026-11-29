@@ -217,6 +217,12 @@
   "multiSelect": {
     "empty": "Нет доступных вариантов"
   },
+  "emptyState": {
+    "clearSearch": "Сбросить поиск",
+    "clearFilters": "Сбросить фильтры",
+    "showArchived": "Показать архив",
+    "showActive": "Показать активные"
+  },
   "selectField": {
     "accept": "Применить",
     "cancel": "Отмена"

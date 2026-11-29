@@ -40,14 +40,6 @@ export function CvVersionsCardList({
 }) {
   const { t } = useTranslation('cvVersions');
 
-  if (cvVersions.length === 0) {
-    return (
-      <p className="py-10 text-center text-lg font-medium text-foreground">
-        {t('list.noMatch')}
-      </p>
-    );
-  }
-
   return (
     // One panel with hairlines, like the table it replaces, not a box per version
     <ul className="divide-y divide-warm-line overflow-hidden rounded-xl border border-warm-line bg-warm-surface">

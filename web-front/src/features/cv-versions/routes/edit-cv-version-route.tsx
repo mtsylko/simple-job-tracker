@@ -1,7 +1,9 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ArrowLeft, FileText } from 'lucide-react';
 
 import { ROUTES } from '@/app/routes';
+import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -68,25 +70,19 @@ export function EditCvVersionRoute() {
 
   if (!cvVersion) {
     return (
-      <main className="mx-auto w-full max-w-6xl py-8 md:py-10">
-        <section className="w-full max-w-3xl">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">
-                {t('route.notFoundTitle')}
-              </CardTitle>
-              <CardDescription>{t('route.notFoundBody')}</CardDescription>
-              <div className="pt-2">
-                <Button
-                  variant="outline"
-                  onClick={() => navigate(ROUTES.cvVersions)}
-                >
-                  {t('form.backToCvVersions')}
-                </Button>
-              </div>
-            </CardHeader>
-          </Card>
-        </section>
+      <main className="mx-auto w-full max-w-[960px] px-4 py-7 sm:px-7">
+        <EmptyState
+          framed
+          pageHeading
+          icon={FileText}
+          title={t('route.notFoundTitle')}
+          hint={t('route.notFoundBody')}
+          action={{
+            label: t('form.backToCvVersions'),
+            icon: ArrowLeft,
+            onClick: () => navigate(ROUTES.cvVersions)
+          }}
+        />
       </main>
     );
   }

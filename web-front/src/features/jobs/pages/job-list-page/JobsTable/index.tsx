@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { Table } from '@tanstack/react-table';
 
+import type { EmptyStateAction } from '@/components/EmptyState';
 import type { JobRow } from '@/features/jobs/types';
 import { useInfiniteScrollBatches } from '@/hooks/use-infinite-scroll-batches';
 import { cn } from '@/lib/utils';
@@ -22,9 +23,12 @@ const SCROLL_BATCH_SIZE = 50;
  */
 export function JobsTable({
   table,
-  hasActionBar = false
+  hasActionBar = false,
+  emptyAction
 }: {
   table: Table<JobRow>;
+  /** Undoes what emptied the table. */
+  emptyAction?: EmptyStateAction;
   /** The bulk action bar floats over the foot, so the last row needs room to scroll clear of it. */
   hasActionBar?: boolean;
 }) {
@@ -85,9 +89,7 @@ export function JobsTable({
         </tbody>
       </table>
 
-      {isEmpty && (
-        <EmptyResult className="flex flex-1 flex-col justify-center" />
-      )}
+      {isEmpty && <EmptyResult className="flex-1" action={emptyAction} />}
 
       {hasMore && (
         // Sticky so the count stays put while the next batch is fetched into

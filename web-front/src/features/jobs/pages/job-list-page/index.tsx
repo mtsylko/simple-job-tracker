@@ -9,6 +9,7 @@ import {
   type GroupingState,
   type RowSelectionState
 } from '@tanstack/react-table';
+import { Briefcase, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '@/app/routes';
@@ -17,7 +18,7 @@ import { exportApplicationsCSV } from '@/features/jobs/export-applications-csv';
 import { trackApplicationsExported } from '@/lib/analytics-events';
 
 import { Modal } from '@/components/Modal';
-import { EmptyState } from '@/features/jobs/components/empty-state';
+import { EmptyState, type EmptyStateAction } from '@/components/EmptyState';
 import { BlacklistDialog } from '@/features/companies/components/BlacklistDialog';
 import { useCompanyBlacklisting } from '@/features/companies/use-company-blacklisting';
 import { useCvVersionsLoadState } from '@/features/cv-versions/use-cv-versions-load-state';
@@ -40,7 +41,10 @@ import {
   useScopedJobs,
   useTabCounts
 } from './use-job-list-filters';
-import { useJobListUrlFilters } from './use-job-list-url-filters';
+import {
+  hasActiveFilters,
+  useJobListUrlFilters
+} from './use-job-list-url-filters';
 import { useSortedJobs } from './use-sorted-jobs';
 import { ALL_TAB } from './use-job-list-filters';
 import { Filters } from './Filters.tsx';
@@ -214,6 +218,25 @@ export function JobListPage({
   });
 
   const hasJobs = jobs.length > 0;
+  // Undo what hid every row: the filters first, then a scope that holds none of them
+  const emptyAction: EmptyStateAction | undefined = hasActiveFilters(
+    filterValues
+  )
+    ? {
+        label: t('emptyState.clearFilters', { ns: 'common' }),
+        onClick: clearFilters
+      }
+    : scopedJobs.length === 0 && filterValues.scope !== 'all'
+      ? filterValues.scope === 'active'
+        ? {
+            label: t('emptyState.showArchived', { ns: 'common' }),
+            onClick: () => setFilter('scope', 'archived')
+          }
+        : {
+            label: t('emptyState.showActive', { ns: 'common' }),
+            onClick: () => setFilter('scope', 'active')
+          }
+      : undefined;
 
   // Built from the rows in the table, so ids left over from an archived row drop out
   const selectedJobs = table
@@ -236,14 +259,32 @@ export function JobListPage({
     <main className="flex min-h-0 flex-1 flex-col">
       <Header onExport={handleExport} />
 
-      <StatusTabs
-        activeTab={effectiveTab}
-        tabStatuses={tabStatuses}
-        counts={tabCounts}
-        onChange={setActiveTab}
-      />
+      {/* Nothing to switch between until the first application */}
+      {hasJobs && (
+        <StatusTabs
+          activeTab={effectiveTab}
+          tabStatuses={tabStatuses}
+          counts={tabCounts}
+          onChange={setActiveTab}
+        />
+      )}
 
-      {!hasJobs && <EmptyState onAdd={() => navigate(ROUTES.jobsCreate)} />}
+      {!hasJobs && (
+        <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 pb-7 sm:px-7">
+          <EmptyState
+            framed
+            className="flex-1"
+            icon={Briefcase}
+            title={t('empty.title')}
+            hint={t('empty.subtitle')}
+            action={{
+              label: t('list.newApplication'),
+              icon: Plus,
+              onClick: () => navigate(ROUTES.jobsCreate)
+            }}
+          />
+        </div>
+      )}
 
       {hasJobs && (
         <>
@@ -274,7 +315,11 @@ export function JobListPage({
             </div>
 
             <div className="relative hidden min-h-0 flex-1 md:flex md:flex-col">
-              <JobsTable table={table} hasActionBar={selectedJobs.length > 0} />
+              <JobsTable
+                table={table}
+                hasActionBar={selectedJobs.length > 0}
+                emptyAction={emptyAction}
+              />
 
               {selectedJobs.length > 0 && (
                 <BulkActionBar
@@ -299,6 +344,7 @@ export function JobListPage({
                 onToggleArchive={toggleArchive}
                 onBlacklistCompany={requestRowBlacklist}
                 onDelete={requestDelete}
+                emptyAction={emptyAction}
               />
             </div>
           </div>

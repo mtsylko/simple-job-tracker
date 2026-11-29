@@ -96,7 +96,6 @@
       "archivedMarker": "Zarchiwizowana",
       "archivedAt": "Zarchiwizowano {{date}}",
       "noMatch": "Żadna aplikacja nie pasuje do tych filtrów",
-      "noMatchHint": "Spróbuj wyczyścić filtr albo dodaj nową aplikację.",
       "loadedCount": "Załadowano {{count}} z {{total}}",
       "productCompany": "Firma produktowa",
       "agencyStudio": "Agencja / studio",
@@ -134,22 +133,7 @@
   },
   "empty": {
     "title": "Nie masz jeszcze aplikacji",
-    "subtitle": "Dodaj pierwszą ofertę, na którą aplikujesz, a pojawi się tutaj",
-    "cta": "Nowa aplikacja",
-    "features": {
-      "capture": {
-        "title": "Szczegóły aplikacji",
-        "description": "Firma, stanowisko, poziom, widełki i własne notatki"
-      },
-      "funnel": {
-        "title": "Przegląd procesu",
-        "description": "Ile aplikacji jest na każdym etapie, od wysłania do oferty"
-      },
-      "stayOut": {
-        "title": "Wersje CV",
-        "description": "Które CV trafiło do której firmy i jak sprawdziła się każda wersja"
-      }
-    }
+    "subtitle": "Dodaj pierwszą ofertę, na którą aplikujesz, a pojawi się tutaj"
   },
   "combobox": {
     "placeholder": "Wyszukaj lub wpisz firmę",

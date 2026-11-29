@@ -1,7 +1,8 @@
-import { Eye } from 'lucide-react';
+import { Eye, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { AdminUserSummary } from '@job-tracker/shared';
 
+import { EmptyState } from '@/components/EmptyState';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -116,20 +117,20 @@ export function AdminUsersTableSkeleton() {
 export function AdminUsersTable({
   users,
   emptyMessage,
+  emptyIcon,
   openingId,
   onOpen
 }: {
   users: AdminUserSummary[];
   emptyMessage: string;
+  emptyIcon: LucideIcon;
   openingId: string | null;
   onOpen: (user: AdminUserSummary) => void;
 }) {
   const { t } = useTranslation('adminUsers');
 
   if (users.length === 0) {
-    return (
-      <p className="px-5 py-4 text-sm text-muted-foreground">{emptyMessage}</p>
-    );
+    return <EmptyState icon={emptyIcon} title={emptyMessage} />;
   }
 
   return (

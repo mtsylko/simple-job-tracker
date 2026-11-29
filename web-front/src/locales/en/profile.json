@@ -94,7 +94,8 @@
     "subtitle": "Written once, reused wherever a form asks the same thing in its own words",
     "add": "Add answer",
     "loading": "Loading…",
-    "empty": "Nothing here yet — add the answer you keep retyping, and a form asking for it differently will still get it",
+    "empty": "No answers yet",
+    "emptyHint": "Add the answer you keep retyping, and a form that asks for it differently still gets it",
     "full": "You can keep {{count}} answers — edit or remove one to add another",
     "card": {
       "edit": "Edit answer",

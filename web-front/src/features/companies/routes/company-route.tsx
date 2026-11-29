@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ArrowLeft, Building2 } from 'lucide-react';
 import type { CompanyDetails } from '@job-tracker/shared';
 
+import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -98,6 +100,25 @@ export function CompanyRoute() {
     );
   }
 
+  if (state.kind === 'notFound') {
+    return (
+      <main className="mx-auto w-full max-w-[960px] px-4 py-7 sm:px-7">
+        <EmptyState
+          framed
+          pageHeading
+          icon={Building2}
+          title={t('details.notFoundTitle')}
+          hint={t('details.notFoundBody')}
+          action={{
+            label: t('details.back'),
+            icon: ArrowLeft,
+            onClick: goBack
+          }}
+        />
+      </main>
+    );
+  }
+
   return (
     <main className="mx-auto w-full max-w-[960px] px-4 py-7 sm:px-7">
       <Card className="max-w-3xl">
@@ -105,13 +126,8 @@ export function CompanyRoute() {
           <CardTitle className="text-base">
             {state.kind === 'loading'
               ? t('details.loading')
-              : state.kind === 'notFound'
-                ? t('details.notFoundTitle')
-                : t('details.loadFailed')}
+              : t('details.loadFailed')}
           </CardTitle>
-          {state.kind === 'notFound' && (
-            <CardDescription>{t('details.notFoundBody')}</CardDescription>
-          )}
           {state.kind === 'failed' && (
             <CardDescription className="text-destructive">
               {state.message}

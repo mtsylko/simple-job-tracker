@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 
 import { FilterPopover } from './FilterPopover';
 import {
-  countHiddenFilters,
+  hasActiveFilters,
   type JobFilterValues
 } from './use-job-list-url-filters';
 
@@ -46,9 +46,6 @@ export function Filters({
 }: JobListFilterBarProps) {
   const { t } = useTranslation('jobs');
 
-  const hasActiveFilters =
-    values.company.trim() !== '' || countHiddenFilters(values) > 0;
-
   return (
     <div className={cn('flex flex-wrap items-center gap-2', className)}>
       <InputGroup className="w-56">
@@ -74,7 +71,7 @@ export function Filters({
         outcomeOptions={outcomeOptions}
       />
 
-      {hasActiveFilters && (
+      {hasActiveFilters(values) && (
         <Button type="button" variant="ghost" onClick={onClearAll}>
           {t('list.filters.clearAll')}
         </Button>

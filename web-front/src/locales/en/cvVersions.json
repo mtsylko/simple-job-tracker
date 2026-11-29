@@ -86,22 +86,7 @@
   },
   "empty": {
     "title": "No CV versions yet",
-    "subtitle": "Add a tailored CV per role family and it will show up here",
-    "cta": "Add first CV version",
-    "features": {
-      "tailor": {
-        "title": "Tailor per role",
-        "description": "Frontend, full-stack, lead — separate files, separate stories"
-      },
-      "usage": {
-        "title": "Track usage",
-        "description": "See which version went to which company and how it performed"
-      },
-      "source": {
-        "title": "Keep the source close",
-        "description": "Open the editable original in one click, with no re-uploads"
-      }
-    }
+    "subtitle": "Add a tailored CV per role family and it will show up here"
   },
   "api": {
     "invalidId": "Invalid CV version id returned by API",
