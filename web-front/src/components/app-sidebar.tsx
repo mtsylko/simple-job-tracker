@@ -147,7 +147,7 @@ export function AppSidebar() {
             alt={t('brand.name')}
             className="size-8 shrink-0 rounded-md"
           />
-          <div className="min-w-0 truncate font-serif text-lg font-medium tracking-tight text-foreground [text-box:cap_alphabetic]">
+          <div className="min-w-0 truncate text-lg font-medium tracking-display text-foreground [text-box:cap_alphabetic]">
             {t('brand.name')}
           </div>
         </Link>

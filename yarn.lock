@@ -1036,13 +1036,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/literata@npm:^5.3.0":
-  version: 5.3.0
-  resolution: "@fontsource-variable/literata@npm:5.3.0"
-  checksum: 10c0/5b9414e6427f29c653941f2d35dee794d490f002a70c33f61cd14374c2260722f13f41073966a621230ceb3ae9ea8831b7f186cbe35c9e4fa8e2ff2e084b9aae
-  languageName: node
-  linkType: hard
-
 "@hono/node-server@npm:^1.19.9":
   version: 1.19.14
   resolution: "@hono/node-server@npm:1.19.14"
@@ -9036,7 +9029,6 @@ __metadata:
     "@eslint/js": "npm:^9.39.4"
     "@fontsource-variable/golos-text": "npm:^5.3.0"
     "@fontsource-variable/jetbrains-mono": "npm:^5.2.8"
-    "@fontsource-variable/literata": "npm:^5.3.0"
     "@hugeicons/core-free-icons": "npm:^4.0.0"
     "@hugeicons/react": "npm:^1.1.6"
     "@job-tracker/shared": "workspace:*"

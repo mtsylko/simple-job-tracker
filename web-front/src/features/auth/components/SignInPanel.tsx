@@ -30,7 +30,7 @@ export function SignInPanel() {
       {/* Brand mark — the side panel is hidden on small screens */}
       <div className="mb-10 flex items-center gap-2.5 lg:hidden">
         <img src="/icon.svg" alt="" className="size-8 shrink-0 rounded-md" />
-        <span className="font-serif text-lg font-medium tracking-tight text-ink">
+        <span className="text-lg font-medium tracking-display text-ink">
           {t('brand.name', { ns: 'common' })}
         </span>
       </div>
@@ -38,7 +38,7 @@ export function SignInPanel() {
       <div className="flex flex-col gap-3">
         <p className="section-label">{t('signIn.label')}</p>
 
-        <h1 className="m-0 font-serif text-4xl leading-display tracking-display text-ink">
+        <h1 className="m-0 text-4xl font-medium leading-display tracking-display text-ink">
           {t('signIn.heading')}
         </h1>
 

@@ -16,8 +16,8 @@ export const Header = ({ onExport }: HeaderProps) => {
   const { search } = useLocation();
 
   return (
-    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-4 pt-5 pb-4 sm:px-7 sm:pt-7 sm:pb-5">
-      <h1 className="m-0 font-serif text-display font-light leading-display tracking-tight text-foreground">
+    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 pt-5 pb-4 sm:px-7 sm:pt-7 sm:pb-5">
+      <h1 className="m-0 text-2xl font-medium leading-display tracking-display text-foreground [text-box:cap_alphabetic]">
         {t('list.title')}
       </h1>
       <div className="flex shrink-0 items-center gap-2">

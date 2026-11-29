@@ -2,17 +2,16 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 @import '@fontsource-variable/golos-text';
-/* The opsz build: the browser picks the display cut for 30px headings and the text cut below. */
-@import '@fontsource-variable/literata/opsz.css';
 @import '@fontsource-variable/jetbrains-mono';
 
 @custom-variant dark (&:is(.dark *));
 
 /* =========================================================================
    Job Tracker — cool neutral palette
-   Blue accent on slate. Literata (serif) for headings only, Golos Text for
-   UI, body and figures (tabular), JetBrains Mono for code and raw text. Both
-   carry Cyrillic, so every locale sets the same faces.
+   Blue accent on slate. Golos Text for everything: headings (by weight and
+   size, never a second face), UI, body and figures (tabular). JetBrains Mono
+   for code and raw text. Both carry Cyrillic, so every locale sets the same
+   faces.
 
    The --warm-* / --clay-* token names predate this palette and are kept
    because ~80 call sites generate Tailwind utilities from them (bg-clay,
@@ -23,8 +22,6 @@
 :root {
   /* Type stacks */
   --sans:    'Golos Text Variable', 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --serif:   'Literata Variable', 'Literata', Georgia, serif;
-  --heading: var(--serif);
   --mono:    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
   /* Raw brand palette ------------------------------------------------------ */
@@ -188,14 +185,12 @@ body {
 /* Layered, so a class on the element wins; unlayered, these beat every utility. */
 @layer base {
   h1, h2, h3, h4 {
-    font-family: var(--heading);
     font-weight: 500;
     color: var(--ink);
     letter-spacing: -0.015em;
   }
   h1 {
     font-size: 40px;
-    font-weight: 400;
     line-height: 1.08;
     letter-spacing: -0.02em;
     margin: 24px 0 6px;
@@ -345,11 +340,6 @@ tr.group:last-child { border-bottom: 0 !important; }
     font-family: var(--sans);
   }
 
-  /* Headings only — data cells (company, CV names) stay in the text face. */
-  .font-serif {
-    font-family: var(--serif);
-    letter-spacing: -0.005em;
-  }
   .font-mono {
     font-family: var(--mono);
     font-feature-settings: 'tnum';
@@ -370,7 +360,6 @@ tr.group:last-child { border-bottom: 0 !important; }
 /* Theme inline (Tailwind v4 token export) --------------------------------- */
 @theme inline {
   --font-sans:  'Golos Text Variable', sans-serif;
-  --font-serif: 'Literata Variable', serif;
   --font-mono:  'JetBrains Mono Variable', ui-monospace, monospace;
 
   --color-background:            var(--background);
@@ -435,15 +424,9 @@ tr.group:last-child { border-bottom: 0 !important; }
      uses that instead; only 11px falls off the bottom of the scale. */
   --text-2xs: 0.6875rem;  /* 11px — micro labels, kbd hints, counters */
 
-  /* Display headings need tighter leading and a touch of negative tracking
-     than any built-in provides: leading-none (1) is 2.2px looser at 28px, and
-     tracking-tight (-0.025em) is more than twice this. */
+  /* Display headings: tighter leading than leading-tight (1.25), less tracking than tracking-tight (-0.025em). */
   --leading-display:  1.08;
   --tracking-display: -0.01em;
-  /* Page titles: 28px of Literata stands as tall as the 30px of Newsreader it
-     replaced, and the scale has nothing between text-2xl (24) and text-3xl (30). */
-  --text-display: 1.75rem;
-  --text-display--line-height: var(--leading-display);
 
   --color-danger-hover: #93231a;
 

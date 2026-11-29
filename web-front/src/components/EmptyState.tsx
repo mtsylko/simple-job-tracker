@@ -34,9 +34,7 @@ export function EmptyState({
       <div className="mb-5 grid size-23 place-items-center rounded-full bg-clay-soft text-clay-ink">
         <Icon className="size-9" strokeWidth={1.5} aria-hidden="true" />
       </div>
-      <h2 className="font-serif text-display font-light tracking-tight">
-        {title}
-      </h2>
+      <h2 className="text-2xl font-medium tracking-display">{title}</h2>
       <div className="mt-2 mb-6 max-w-100">
         <p className="text-sm leading-normal text-muted-foreground">
           {subtitle}
@@ -53,9 +51,7 @@ export function EmptyState({
             key={feature.key}
             className="rounded-xl border border-border bg-background p-4"
           >
-            <div className="mb-1 font-serif text-base font-medium">
-              {feature.title}
-            </div>
+            <div className="mb-1 text-base font-medium">{feature.title}</div>
             <div className="text-xs leading-normal text-muted-foreground">
               {feature.description}
             </div>

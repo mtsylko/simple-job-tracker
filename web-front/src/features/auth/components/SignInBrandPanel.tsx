@@ -27,14 +27,14 @@ export function SignInBrandPanel() {
         {/* `text-box` trims the line box to cap-height/baseline so `items-center`
             centres the letterforms against the icon rather than the font's
             asymmetric ascent/descent, which sat the wordmark ~2px high. */}
-        <span className="font-serif text-lg font-medium tracking-tight text-ink [text-box:cap_alphabetic]">
+        <span className="text-lg font-medium tracking-display text-ink [text-box:cap_alphabetic]">
           {t('brand.name', { ns: 'common' })}
         </span>
       </div>
 
       <div className="relative flex max-w-md flex-col gap-4">
         <p className="section-label">{t('signIn.brand.tagline')}</p>
-        <p className="text-balance font-serif text-4xl leading-display tracking-display text-ink">
+        <p className="text-balance text-4xl font-medium leading-display tracking-display text-ink">
           {t('signIn.brand.heading')}
         </p>
         <p className="text-base text-ink-2">{t('signIn.brand.body')}</p>

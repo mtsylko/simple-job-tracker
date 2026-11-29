@@ -44,7 +44,7 @@ export function LegalPage({ document }: { document: LegalDocument }) {
         </div>
 
         <header className="flex flex-col gap-3">
-          <h1 className="m-0 font-serif text-4xl leading-display tracking-display text-ink">
+          <h1 className="m-0 text-4xl font-medium leading-display tracking-display text-ink">
             {t(`${document}.title`)}
           </h1>
           <p className="text-sm text-ink-3">
@@ -85,7 +85,7 @@ export function LegalPage({ document }: { document: LegalDocument }) {
               id={key}
               className="flex scroll-mt-6 flex-col gap-3"
             >
-              <h2 className="m-0 font-serif text-xl text-ink">
+              <h2 className="m-0 text-xl font-medium text-ink">
                 {i + 1}. {t(`${document}.sections.${key}.title`)}
               </h2>
               <LegalText

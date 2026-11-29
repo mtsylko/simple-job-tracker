@@ -43,7 +43,7 @@ export function CvAttachmentViewer({
         <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 flex h-[92vh] w-[94vw] max-w-[1100px] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-warm-line bg-card shadow-lg transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0">
           <div className="flex items-center gap-3 border-b border-warm-line px-5 py-3">
             <div className="min-w-0 flex-1">
-              <Dialog.Title className="truncate font-serif text-base font-medium tracking-tight text-foreground">
+              <Dialog.Title className="truncate text-base font-medium text-foreground">
                 {title}
               </Dialog.Title>
               {fileName.length > 0 && (

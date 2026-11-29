@@ -187,8 +187,8 @@ export function CvVersionsListPage({
   return (
     <main className="flex min-h-0 flex-1 flex-col">
       {/* ── Page header ── */}
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-4 pt-5 pb-4 sm:px-7 sm:pt-7 sm:pb-5">
-        <h1 className="m-0 font-serif text-display font-light leading-display tracking-tight text-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 pt-5 pb-4 sm:px-7 sm:pt-7 sm:pb-5">
+        <h1 className="m-0 text-2xl font-medium leading-display tracking-display text-foreground [text-box:cap_alphabetic]">
           {t('list.title')}
         </h1>
         <div className="flex shrink-0 items-center gap-2">
@@ -395,7 +395,7 @@ export function CvVersionsListPage({
                     {filtered.length === 0 && (
                       <tr>
                         <td colSpan={4} className="py-10 text-center">
-                          <div className="font-serif text-lg font-normal text-foreground">
+                          <div className="text-lg font-medium text-foreground">
                             {t('list.noMatch')}
                           </div>
                         </td>

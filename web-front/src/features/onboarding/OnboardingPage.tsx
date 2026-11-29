@@ -326,7 +326,7 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
               alt=""
               className="size-8 shrink-0 rounded-md"
             />
-            <span className="font-serif text-lg font-medium tracking-tight text-ink">
+            <span className="text-lg font-medium tracking-display text-ink">
               {t('brand.name', { ns: 'common' })}
             </span>
           </div>
@@ -349,7 +349,7 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="m-0 font-serif text-display font-light leading-tight tracking-tight text-foreground outline-none"
+              className="m-0 text-2xl font-medium leading-tight tracking-display text-foreground outline-none"
             >
               {titles[step].title}
             </h1>

@@ -42,7 +42,7 @@ export function CvVersionsCardList({
 
   if (cvVersions.length === 0) {
     return (
-      <p className="py-10 text-center font-serif text-lg text-foreground">
+      <p className="py-10 text-center text-lg font-medium text-foreground">
         {t('list.noMatch')}
       </p>
     );

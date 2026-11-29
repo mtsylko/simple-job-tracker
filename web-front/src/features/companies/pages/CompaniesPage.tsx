@@ -172,8 +172,8 @@ export function CompaniesPage({
     <main className="flex min-h-0 flex-1 flex-col">
       <div className="flex flex-col gap-1 px-4 pb-4 pt-5 sm:px-7 sm:pb-5 sm:pt-7">
         {/* One list, so one way to add to it: the same button on both tabs */}
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-          <h1 className="m-0 font-serif text-display font-light leading-tight tracking-tight text-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+          <h1 className="m-0 text-2xl font-medium leading-tight tracking-display text-foreground [text-box:cap_alphabetic]">
             {t('page.title')}
           </h1>
           <Button

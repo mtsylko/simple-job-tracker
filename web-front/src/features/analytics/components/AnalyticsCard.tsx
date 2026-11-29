@@ -27,10 +27,7 @@ export function AnalyticsCard({
       )}
     >
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2
-          id={titleId}
-          className="m-0 font-serif text-lg font-normal text-foreground"
-        >
+        <h2 id={titleId} className="m-0 text-lg font-medium text-foreground">
           {title}
         </h2>
         {meta && <span className="num text-sm text-ink-3">{meta}</span>}

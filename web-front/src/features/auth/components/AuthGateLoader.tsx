@@ -16,7 +16,7 @@ export function AuthGateLoader() {
     >
       <div className="flex items-center gap-2.5">
         <img src="/icon.svg" alt="" className="size-8 shrink-0 rounded-md" />
-        <span className="font-serif text-lg font-medium tracking-tight text-ink">
+        <span className="text-lg font-medium tracking-display text-ink">
           {t('brand.name', { ns: 'common' })}
         </span>
       </div>

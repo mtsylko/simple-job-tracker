@@ -53,7 +53,7 @@ export function AppLayout() {
               {/* Opens the nav sheet on mobile, where the sidebar is hidden. */}
               <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-4 md:hidden">
                 <SidebarTrigger aria-label={t('layout.openMenu')} />
-                <span className="font-serif text-lg font-medium tracking-tight text-foreground [text-box:cap_alphabetic]">
+                <span className="text-lg font-medium tracking-display text-foreground [text-box:cap_alphabetic]">
                   {t('brand.name')}
                 </span>
               </header>

@@ -64,8 +64,8 @@ export function TaxonomiesPage({
         {/* As wide as Custom fields: a short list keeps its figures near its names */}
         <div className="max-w-3xl">
           {/* The same row as on Applications: the title, its actions on its right */}
-          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-            <h1 className="m-0 font-serif text-display font-light leading-display tracking-tight text-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            <h1 className="m-0 text-2xl font-medium leading-display tracking-display text-foreground [text-box:cap_alphabetic]">
               {t(`sections.${kind}.title`)}
             </h1>
             <Button

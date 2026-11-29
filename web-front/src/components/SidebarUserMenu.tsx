@@ -56,7 +56,7 @@ export function SidebarUserMenu() {
             className="size-7 shrink-0 rounded-full object-cover"
           />
         ) : (
-          <div className="grid size-7 shrink-0 place-items-center rounded-full bg-accent font-serif text-sm font-medium text-accent-foreground">
+          <div className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-sm font-medium text-accent-foreground">
             {user ? userInitials(user.displayName, user.email) : '…'}
           </div>
         )}

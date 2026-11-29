@@ -59,7 +59,7 @@ export function Modal({
           className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-[460px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-border bg-card shadow-popover outline-none duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
         >
           <div className="flex items-start justify-between gap-4 px-6 pt-5">
-            <AlertDialogPrimitive.Title className="mt-0.5 font-serif text-xl font-medium tracking-display text-foreground">
+            <AlertDialogPrimitive.Title className="mt-0.5 text-xl font-medium tracking-display text-foreground">
               {title}
             </AlertDialogPrimitive.Title>
             <AlertDialogPrimitive.Close
