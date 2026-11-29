@@ -9,7 +9,7 @@ test.describe('signed out', () => {
 
     await expect(page).toHaveURL('/sign-in?returnTo=%2Fapplications');
     await expect(
-      page.getByRole('heading', { name: 'Welcome back' })
+      page.getByRole('heading', { name: 'Sign in to Job Tracker' })
     ).toBeVisible();
   });
 
