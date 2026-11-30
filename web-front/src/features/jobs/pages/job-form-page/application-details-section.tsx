@@ -9,13 +9,8 @@ import {
   LOCALE_DATE_DISPLAY_FORMAT,
   LOCALE_DATE_PLACEHOLDER
 } from '@/lib/format-date';
-import {
-  Field,
-  FieldError,
-  FieldLabel,
-  FieldLegend,
-  FieldSet
-} from '@/components/ui/field';
+import { Field, FieldError, FieldLabel, FieldSet } from '@/components/ui/field';
+import { FormSectionLegend } from '@/components/FormSection';
 import {
   InputGroup,
   InputGroupAddon,
@@ -156,7 +151,9 @@ export function ApplicationDetailsSection({
 
   return (
     <FieldSet>
-      <FieldLegend>{t('form.sections.applicationDetails')}</FieldLegend>
+      <FormSectionLegend>
+        {t('form.sections.applicationDetails')}
+      </FormSectionLegend>
       <SortableFieldGroup
         order={order}
         onOrderChange={onOrderChange}

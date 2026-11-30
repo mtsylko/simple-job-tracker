@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import { Modal } from '@/components/Modal';
+import { FormCard } from '@/components/FormCard';
 import { Button } from '@/components/ui/button';
 import {
   Field,
@@ -77,7 +78,7 @@ export function AccountSection() {
   }
 
   return (
-    <div className="max-w-3xl rounded-2xl border border-border bg-card p-7.5">
+    <FormCard className="max-w-3xl">
       <PreferencesFieldSet />
 
       <div className="my-6 border-t border-border" />
@@ -177,6 +178,6 @@ export function AccountSection() {
           )}
         </Field>
       </Modal>
-    </div>
+    </FormCard>
   );
 }

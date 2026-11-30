@@ -1,12 +1,8 @@
 import type { ReactElement } from 'react';
 import type { TFunction } from 'i18next';
 
-import {
-  Field,
-  FieldLabel,
-  FieldLegend,
-  FieldSet
-} from '@/components/ui/field';
+import { Field, FieldLabel, FieldSet } from '@/components/ui/field';
+import { FormSectionLegend } from '@/components/FormSection';
 import { Input } from '@/components/ui/input';
 import type { JobFormValues } from '@/features/jobs/types';
 
@@ -67,7 +63,7 @@ export function CompensationSection({
 
   return (
     <FieldSet>
-      <FieldLegend>{t('form.sections.compensation')}</FieldLegend>
+      <FormSectionLegend>{t('form.sections.compensation')}</FormSectionLegend>
       <SortableFieldGroup
         order={order}
         onOrderChange={onOrderChange}

@@ -1,11 +1,11 @@
 import { SyntheticEvent, useMemo, useRef, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { normalizeCompanyName, type CompanyDetails } from '@job-tracker/shared';
 
 import { FormActionsFooter } from '@/components/FormActionsFooter';
+import { FormCard } from '@/components/FormCard';
+import { FormPageHead } from '@/components/FormPageHead';
 import { UnsavedChangesDialog } from '@/components/UnsavedChangesDialog';
-import { Button } from '@/components/ui/button';
 import { BlacklistedMarker } from '@/features/companies/components/BlacklistedMarker';
 import { CompanyApplications } from '@/features/companies/components/CompanyPage/CompanyApplications';
 import { CompanyFields } from '@/features/companies/components/CompanyPage/CompanyFields';
@@ -149,47 +149,44 @@ export function CompanyPage({
   }
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 py-7 pb-16 sm:px-7">
-      <div className="mb-6">
-        <Button
-          type="button"
-          variant="link"
-          onClick={onBack}
-          className="mb-2 px-0 text-sm text-muted-foreground hover:no-underline"
-        >
-          <ArrowLeft className="size-3.5" aria-hidden="true" />
-          {t('details.back')}
-        </Button>
-        <h1 className="m-0 text-2xl font-medium leading-display tracking-display text-foreground">
-          {details ? values.name.trim() || details.name : t('details.newTitle')}
-        </h1>
-        {details && (
-          // Every item draws its dot to its left; the first on each line has it clipped off
-          <div className="mt-2.5 overflow-hidden">
-            <div className="-ml-6 flex flex-wrap items-center gap-y-1.5 text-sm text-ink-3">
-              {details.blacklist && (
-                <span className={META_ITEM_CLASS}>
-                  <span className="text-xs">
-                    <BlacklistedMarker blacklist={details.blacklist} />
+    <main className="mx-auto w-full max-w-[960px] px-4 py-7 pb-16 sm:px-7 max-md:pt-4">
+      <FormPageHead
+        title={
+          details ? values.name.trim() || details.name : t('details.newTitle')
+        }
+        backLabel={t('details.back')}
+        onBack={onBack}
+        meta={
+          details && (
+            // Every item draws its dot to its left; the first on each line has it clipped off
+            <div className="overflow-hidden">
+              <div className="-ml-6 flex flex-wrap items-center gap-y-1.5 text-sm text-ink-3">
+                {details.blacklist && (
+                  <span className={META_ITEM_CLASS}>
+                    <span className="text-xs">
+                      <BlacklistedMarker blacklist={details.blacklist} />
+                    </span>
                   </span>
-                </span>
-              )}
-              <span className={META_ITEM_CLASS}>
-                {t('details.applicationCount', { count: applications.length })}
-              </span>
-              {latest && (
+                )}
                 <span className={META_ITEM_CLASS}>
-                  {t('details.lastApplied', {
-                    date: formatDisplayDate(latest.appliedAt.slice(0, 10))
+                  {t('details.applicationCount', {
+                    count: applications.length
                   })}
                 </span>
-              )}
+                {latest && (
+                  <span className={META_ITEM_CLASS}>
+                    {t('details.lastApplied', {
+                      date: formatDisplayDate(latest.appliedAt.slice(0, 10))
+                    })}
+                  </span>
+                )}
+              </div>
             </div>
-          </div>
-        )}
-      </div>
+          )
+        }
+      />
 
-      <div className="rounded-2xl border border-border bg-card p-7.5">
+      <FormCard>
         <form id={formId} onSubmit={handleFormSubmit} noValidate>
           {/* One disabled fieldset locks every control while the save is in flight */}
           <fieldset disabled={isSubmitting} className="min-w-0">
@@ -218,7 +215,7 @@ export function CompanyPage({
             />
           </>
         )}
-      </div>
+      </FormCard>
 
       <FormActionsFooter
         formId={formId}
@@ -226,6 +223,7 @@ export function CompanyPage({
         isDirty={isDirty}
         submitLabel={details ? t('details.save') : t('details.create')}
         onCancel={onBack}
+        cancelLeavesPage
       />
 
       <UnsavedChangesDialog

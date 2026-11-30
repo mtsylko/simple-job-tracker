@@ -1,14 +1,14 @@
 import { SyntheticEvent, useMemo, useRef, useState } from 'react';
 import type { TFunction } from 'i18next';
-import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
 import { ROUTES } from '@/app/routes';
 import { FormActionsFooter } from '@/components/FormActionsFooter';
+import { FormCard } from '@/components/FormCard';
+import { FormPageHead } from '@/components/FormPageHead';
 import { UnsavedChangesDialog } from '@/components/UnsavedChangesDialog';
-import { Button } from '@/components/ui/button.tsx';
 import { CheckboxField } from '@/components/ui/checkbox-field';
 import {
   Field,
@@ -16,9 +16,12 @@ import {
   FieldError,
   FieldGroup,
   FieldLabel,
-  FieldLegend,
   FieldSet
 } from '@/components/ui/field';
+import {
+  FormSectionDivider,
+  FormSectionLegend
+} from '@/components/FormSection';
 import { FileUploadField } from '@/components/ui/file-upload-field';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -208,34 +211,26 @@ export function CvVersionFormPage({
   }
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 py-7 pb-16 sm:px-7">
-      {/* Page head */}
-      <div className="mb-6 flex items-start justify-between gap-6">
-        <div>
-          <Button
-            type="button"
-            variant="link"
-            onClick={() => navigate(ROUTES.cvVersions)}
-            className="text-sm mb-2 px-0 text-muted-foreground hover:no-underline"
-          >
-            <ArrowLeft className="size-3.5" aria-hidden="true" />
-            {t('form.backToCvVersions')}
-          </Button>
-          <h1 className="m-0 text-2xl font-medium leading-display tracking-display text-foreground">
-            {mode === 'create'
-              ? t('form.newCvVersionTitle')
-              : values.name || t('form.editCvVersionTitle')}
-          </h1>
-        </div>
-      </div>
+    <main className="mx-auto w-full max-w-[960px] px-4 py-7 pb-16 sm:px-7 max-md:pt-4">
+      <FormPageHead
+        title={
+          mode === 'create'
+            ? t('form.newCvVersionTitle')
+            : values.name || t('form.editCvVersionTitle')
+        }
+        backLabel={t('form.backToCvVersions')}
+        onBack={() => navigate(ROUTES.cvVersions)}
+      />
 
       {/* Form card */}
-      <div className="rounded-2xl border border-border bg-card p-7.5">
+      <FormCard>
         <form id={formId} onSubmit={handleFormSubmit}>
           {/* One disabled fieldset locks every control while the save is in flight */}
           <fieldset disabled={isSubmitting} className="min-w-0">
             <FieldSet>
-              <FieldLegend>{t('form.sections.details')}</FieldLegend>
+              <FormSectionLegend>
+                {t('form.sections.details')}
+              </FormSectionLegend>
               <FieldGroup className="grid gap-4 md:grid-cols-2 md:items-start">
                 <Field className="gap-1.5">
                   <FieldLabel htmlFor="cv-version-name">
@@ -311,10 +306,12 @@ export function CvVersionFormPage({
               </FieldGroup>
             </FieldSet>
 
-            <div className="my-6 border-t border-border" />
+            <FormSectionDivider />
 
             <FieldSet>
-              <FieldLegend>{t('form.sections.visibility')}</FieldLegend>
+              <FormSectionLegend>
+                {t('form.sections.visibility')}
+              </FormSectionLegend>
               <FieldGroup>
                 <Field className="gap-1.5">
                   <CheckboxField
@@ -339,7 +336,7 @@ export function CvVersionFormPage({
             <p className="mt-4 text-xs text-destructive">{submitError}</p>
           )}
         </form>
-      </div>
+      </FormCard>
 
       <FormActionsFooter
         formId={formId}
@@ -349,6 +346,7 @@ export function CvVersionFormPage({
           mode === 'create' ? t('form.submit') : t('form.saveChanges')
         }
         onCancel={onCancel}
+        cancelLeavesPage
       />
 
       <UnsavedChangesDialog

@@ -9,7 +9,8 @@ import {
 } from '@job-tracker/shared';
 
 import { Button } from '@/components/ui/button';
-import { FieldLegend, FieldSet } from '@/components/ui/field';
+import { FieldSet } from '@/components/ui/field';
+import { FormSectionLegend } from '@/components/FormSection';
 import { FileUploadField } from '@/components/ui/file-upload-field';
 import { downloadJobAttachment } from '@/features/jobs/job-attachments-api';
 import { readErrorMessage } from '@/features/utils';
@@ -111,7 +112,7 @@ export function AttachmentsSection({
 
   return (
     <FieldSet>
-      <FieldLegend>{t('form.sections.attachments')}</FieldLegend>
+      <FormSectionLegend>{t('form.sections.attachments')}</FormSectionLegend>
       <div className="grid gap-4 md:grid-cols-2 md:items-start">
         <div className="grid min-w-0 grid-cols-1 gap-1.5">
           <FileUploadField

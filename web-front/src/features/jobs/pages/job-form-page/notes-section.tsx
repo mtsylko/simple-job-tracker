@@ -1,12 +1,8 @@
 import type { ReactElement } from 'react';
 import type { TFunction } from 'i18next';
 
-import {
-  Field,
-  FieldLabel,
-  FieldLegend,
-  FieldSet
-} from '@/components/ui/field';
+import { Field, FieldLabel, FieldSet } from '@/components/ui/field';
+import { FormSectionLegend } from '@/components/FormSection';
 import { LabelHint } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import type { JobFormValues } from '@/features/jobs/types';
@@ -66,7 +62,7 @@ export function NotesSection({
 
   return (
     <FieldSet>
-      <FieldLegend>{t('form.sections.notesQuestions')}</FieldLegend>
+      <FormSectionLegend>{t('form.sections.notesQuestions')}</FormSectionLegend>
       <SortableFieldGroup
         order={order}
         onOrderChange={onOrderChange}

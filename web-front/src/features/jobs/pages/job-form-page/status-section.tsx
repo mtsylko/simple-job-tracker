@@ -116,6 +116,7 @@ export function StatusSection({
 
   return (
     <FieldSet>
+      {/* Stays on phones: it is the only label the status chips have */}
       <FieldLegend className="mb-2">
         {t('form.sections.applicationStatus')}
       </FieldLegend>

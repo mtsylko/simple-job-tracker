@@ -7,9 +7,9 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { ViewAsBanner } from '@/features/admin-users/components/ViewAsBanner';
 import type { CurrentUser } from '@/features/auth/use-current-user';
-import { FeedbackLauncher } from '@/features/feedback/components/FeedbackLauncher';
 import { useTaxonomyStore } from '@/features/taxonomies/taxonomy-store';
 
+import { AppFeedbackLauncher } from './AppFeedbackLauncher';
 import { AppFooterActionPanel } from './AppFooterActionPanel';
 import { AppFooterActionProvider } from './app-footer-action-provider';
 import { AppHeaderActionProvider } from './app-header-action-provider';
@@ -69,7 +69,7 @@ export function AppLayout() {
                   </RouteErrorBoundary>
                 </div>
                 <AppFooterActionPanel />
-                <FeedbackLauncher
+                <AppFeedbackLauncher
                   email={user.email}
                   className="z-10 col-start-1 row-start-1 m-4 self-end justify-self-end sm:m-6"
                 />

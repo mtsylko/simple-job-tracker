@@ -5,7 +5,8 @@ import type {
   JobFieldDefinition
 } from '@job-tracker/shared';
 
-import { FieldLegend, FieldSet } from '@/components/ui/field';
+import { FieldSet } from '@/components/ui/field';
+import { FormSectionLegend } from '@/components/FormSection';
 
 import { CustomFieldInput } from './CustomFieldInput';
 import type { CustomFieldErrors } from './custom-field-validation';
@@ -34,7 +35,7 @@ export function CustomFieldsSection({
 
   return (
     <FieldSet>
-      <FieldLegend>{t('form.sections.customFields')}</FieldLegend>
+      <FormSectionLegend>{t('form.sections.customFields')}</FormSectionLegend>
       <div className="grid gap-4 md:grid-cols-2 md:items-start">
         {definitions.map((definition) => (
           <CustomFieldInput

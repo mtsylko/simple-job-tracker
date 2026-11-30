@@ -8,11 +8,13 @@ import {
   useState
 } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '@/app/routes';
 import { FormActionsFooter } from '@/components/FormActionsFooter';
+import { FormCard } from '@/components/FormCard';
+import { FormPageHead } from '@/components/FormPageHead';
+import { FormSectionDivider } from '@/components/FormSection';
 import { UnsavedChangesDialog } from '@/components/UnsavedChangesDialog';
 import { StatusBadge } from '../job-list-page/TableCells/StatusBadge.tsx';
 import { normalizeCompanyName } from '@/features/jobs/components/company-combobox-utils';
@@ -28,7 +30,6 @@ import {
   type JobFormValues,
   type JobRow
 } from '@/features/jobs/types';
-import { Button } from '@/components/ui/button';
 
 import { ApplicationDetailsSection } from './application-details-section';
 import { AttachmentsSection } from './AttachmentsSection';
@@ -266,26 +267,19 @@ export function JobFormPage({
   const backTo = ROUTES.applications;
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 py-7 pb-16 sm:px-7">
-      {/* Page head */}
-      <div className="mb-6 flex items-start justify-between gap-6">
-        <div>
-          <Button
-            type="button"
-            variant="link"
-            onClick={() => navigate(backTo)}
-            className="text-sm mb-2 px-0 text-muted-foreground hover:no-underline"
-          >
-            <ArrowLeft className="size-3.5" aria-hidden="true" />
-            {t('form.backToApplications')}
-          </Button>
-          <h1 className="m-0 text-2xl font-medium leading-display tracking-display text-foreground">
-            {mode === 'create'
-              ? t('form.newApplicationTitle')
-              : values.company || t('form.editApplicationTitle')}
-          </h1>
-          {mode === 'edit' && values.status && (
-            <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+    <main className="mx-auto w-full max-w-[960px] px-4 py-7 pb-16 sm:px-7 max-md:pt-4">
+      <FormPageHead
+        title={
+          mode === 'create'
+            ? t('form.newApplicationTitle')
+            : values.company || t('form.editApplicationTitle')
+        }
+        backLabel={t('form.backToApplications')}
+        onBack={() => navigate(backTo)}
+        meta={
+          mode === 'edit' &&
+          values.status && (
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm whitespace-nowrap text-muted-foreground">
               {[
                 values.role && <span key="role">{values.role}</span>,
                 values.appliedAt && (
@@ -309,12 +303,12 @@ export function JobFormPage({
                   </Fragment>
                 ))}
             </div>
-          )}
-        </div>
-      </div>
+          )
+        }
+      />
 
       {/* Form card */}
-      <div className="rounded-2xl border border-border bg-card p-7.5">
+      <FormCard>
         {/* The stored field order decides where every field sits, so the fields stay
             invisible until it arrives — painting the declaration order first makes them
             visibly reshuffle. `invisible` rather than `hidden`: visibility:hidden keeps
@@ -350,7 +344,7 @@ export function JobFormPage({
               t={t}
             />
 
-            <div className="my-6 border-t border-border" />
+            <FormSectionDivider />
 
             <RoleDetailsSection
               values={values}
@@ -367,7 +361,7 @@ export function JobFormPage({
               t={t}
             />
 
-            <div className="my-6 border-t border-border" />
+            <FormSectionDivider />
 
             {mode === 'edit' && (
               <>
@@ -382,7 +376,7 @@ export function JobFormPage({
                   t={t}
                 />
 
-                <div className="my-6 border-t border-border" />
+                <FormSectionDivider />
               </>
             )}
 
@@ -394,7 +388,7 @@ export function JobFormPage({
               t={t}
             />
 
-            <div className="my-6 border-t border-border" />
+            <FormSectionDivider />
 
             <NotesSection
               values={values}
@@ -406,7 +400,7 @@ export function JobFormPage({
 
             {custom.definitions.length > 0 && (
               <>
-                <div className="my-6 border-t border-border" />
+                <FormSectionDivider />
 
                 <CustomFieldsSection
                   definitions={custom.definitions}
@@ -418,7 +412,7 @@ export function JobFormPage({
               </>
             )}
 
-            <div className="my-6 border-t border-border" />
+            <FormSectionDivider />
 
             <AttachmentsSection
               jobId={job?.id}
@@ -432,7 +426,7 @@ export function JobFormPage({
             <p className="mt-4 text-xs text-destructive">{submitError}</p>
           )}
         </form>
-      </div>
+      </FormCard>
 
       <FormActionsFooter
         formId={formId}
@@ -442,6 +436,7 @@ export function JobFormPage({
           mode === 'create' ? t('form.submit') : t('form.saveChanges')
         }
         onCancel={onCancel}
+        cancelLeavesPage
       />
 
       <UnsavedChangesDialog

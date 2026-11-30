@@ -7,9 +7,9 @@ import {
   FieldError,
   FieldGroup,
   FieldLabel,
-  FieldLegend,
   FieldSet
 } from '@/components/ui/field';
+import { FormSectionLegend } from '@/components/FormSection';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { companyPath } from '@/app/routes';
@@ -45,7 +45,7 @@ export function CompanyFields({
 
   return (
     <FieldSet>
-      <FieldLegend>{t('details.sections.details')}</FieldLegend>
+      <FormSectionLegend>{t('details.sections.details')}</FormSectionLegend>
       <FieldGroup className="grid gap-4 md:grid-cols-2 md:items-start">
         <Field className="gap-1.5">
           <FieldLabel htmlFor="company-name">
