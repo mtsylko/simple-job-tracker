@@ -35,7 +35,7 @@ export function SignInPanel() {
         {t('signIn.continueWithGoogle')}
       </Button>
 
-      <p className="mt-8 text-balance text-xs text-ink-3">
+      <p className="mt-8 text-balance text-xs leading-normal text-ink-3">
         <Trans
           i18nKey="signInConsent"
           ns="legal"
