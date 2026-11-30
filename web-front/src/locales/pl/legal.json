@@ -34,7 +34,7 @@
       },
       "recipients": {
         "title": "Kto otrzymuje Twoje dane",
-        "body": "Nie sprzedajemy Twoich danych i nie wyświetlamy reklam. Twoje dane przetwarzają następujący dostawcy, tylko w zakresie potrzebnym do świadczenia ich usługi:\n\n- Hetzner Online GmbH, Niemcy: serwery, baza danych i przechowywanie plików, w Unii Europejskiej\n- Google Ireland Limited i Google LLC: logowanie przez Google oraz Google Analytics, jeśli zaakceptujesz analityczne pliki cookie\n- komoot GmbH, Niemcy: podpowiedzi lokalizacji. Nasz serwer wysyła tylko tekst wpisany w pole lokalizacji\n- Namecheap, Inc., USA: przekazywanie wiadomości wysłanych na {{email}}\n\nMożemy też ujawnić dane organom publicznym, gdy wymaga tego prawo"
+        "body": "Nie sprzedajemy Twoich danych i nie wyświetlamy reklam. Twoje dane przetwarzają następujący dostawcy, tylko w zakresie potrzebnym do świadczenia ich usługi:\n\n- Hetzner Online GmbH, Niemcy: serwery, baza danych i przechowywanie plików, w Unii Europejskiej\n- Google Ireland Limited i Google LLC: logowanie przez Google oraz Google Analytics, jeśli zaakceptujesz analityczne pliki cookie\n- komoot GmbH, Niemcy: podpowiedzi lokalizacji. Nasz serwer wysyła tylko tekst wpisany w pole lokalizacji\n- Namecheap, Inc., USA: przekazywanie wiadomości wysłanych na {{email}} i support@simplejobtracker.com\n\nMożemy też ujawnić dane organom publicznym, gdy wymaga tego prawo"
       },
       "transfers": {
         "title": "Przekazywanie danych poza UE",

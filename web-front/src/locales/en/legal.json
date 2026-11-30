@@ -34,7 +34,7 @@
       },
       "recipients": {
         "title": "Who receives your data",
-        "body": "We do not sell your data and do not show ads. Your data is processed by these providers, only as far as their service needs:\n\n- Hetzner Online GmbH, Germany: servers, database and file storage, in the European Union\n- Google Ireland Limited and Google LLC: sign-in with Google, and Google Analytics if you accept analytics cookies\n- komoot GmbH, Germany: location suggestions. Our server sends only the text you type into a location field\n- Namecheap, Inc., USA: forwarding of email sent to {{email}}\n\nWe may also disclose data to public authorities when the law requires it"
+        "body": "We do not sell your data and do not show ads. Your data is processed by these providers, only as far as their service needs:\n\n- Hetzner Online GmbH, Germany: servers, database and file storage, in the European Union\n- Google Ireland Limited and Google LLC: sign-in with Google, and Google Analytics if you accept analytics cookies\n- komoot GmbH, Germany: location suggestions. Our server sends only the text you type into a location field\n- Namecheap, Inc., USA: forwarding of email sent to {{email}} and support@simplejobtracker.com\n\nWe may also disclose data to public authorities when the law requires it"
       },
       "transfers": {
         "title": "Transfers outside the EU",
