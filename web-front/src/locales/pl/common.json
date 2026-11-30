@@ -67,7 +67,8 @@
   "layout": {
     "skipToContent": "Przejdź do treści",
     "documentTitle": "{{page}} — {{brand}}",
-    "openMenu": "Otwórz menu nawigacji"
+    "openMenu": "Otwórz menu nawigacji",
+    "closeMenu": "Zamknij menu nawigacji"
   },
   "notifications": {
     "entities": {

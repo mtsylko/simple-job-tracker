@@ -67,7 +67,8 @@
   "layout": {
     "skipToContent": "Перайсці да змесціва",
     "documentTitle": "{{page}} — {{brand}}",
-    "openMenu": "Адкрыць меню навігацыі"
+    "openMenu": "Адкрыць меню навігацыі",
+    "closeMenu": "Закрыць меню навігацыі"
   },
   "notifications": {
     "entities": {

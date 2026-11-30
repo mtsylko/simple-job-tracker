@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 import { SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
+import { cn } from '@/lib/utils';
 
 export type SidebarNavItem = {
   title: string;
@@ -11,7 +12,18 @@ export type SidebarNavItem = {
   matches: (pathname: string) => boolean;
 };
 
-export function SidebarNavLink({ item }: { item: SidebarNavItem }) {
+/** `touch` is the phone drawer: rows tall enough for a thumb. */
+export type SidebarNavSize = 'default' | 'touch';
+
+export const TOUCH_ROW_CLASS = 'h-12 gap-3 px-4 text-base [&_svg]:size-5';
+
+export function SidebarNavLink({
+  item,
+  size = 'default'
+}: {
+  item: SidebarNavItem;
+  size?: SidebarNavSize;
+}) {
   const { pathname } = useLocation();
 
   return (
@@ -20,7 +32,10 @@ export function SidebarNavLink({ item }: { item: SidebarNavItem }) {
         render={<Link to={item.href} />}
         isActive={item.matches(pathname)}
         tooltip={item.title}
-        className="font-medium text-sidebar-foreground"
+        className={cn(
+          'font-medium text-sidebar-foreground',
+          size === 'touch' && TOUCH_ROW_CLASS
+        )}
       >
         <item.icon />
         <span className="flex-1 truncate">{item.title}</span>

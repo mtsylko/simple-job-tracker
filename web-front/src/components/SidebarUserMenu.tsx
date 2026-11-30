@@ -13,6 +13,7 @@ import { useCurrentUser } from '@/features/auth/use-current-user';
 import { clearTaxonomyCache } from '@/features/taxonomies/taxonomy-store';
 import { useAnalyticsConsentStore } from '@/lib/analytics-consent-store';
 import { isAnalyticsEnabled } from '@/lib/google-analytics';
+import { cn } from '@/lib/utils';
 
 import { ROUTES } from '@/app/routes';
 import { LanguageSubmenu } from '@/app/LanguageSubmenu';
@@ -28,12 +29,23 @@ function userInitials(displayName: string | null, email: string): string {
   return email[0].toUpperCase();
 }
 
+// Phone rows, after Material 3's menu items.
+const TOUCH_ITEM_CLASS =
+  'min-h-12 px-3 text-base [&_svg]:size-5 [&>span]:gap-3';
+
 /**
  * The whole footer row is the menu trigger, rather than a text block with icon
  * buttons beside it: two competing buttons truncated the email, and anything
  * placed outside the trigger disappears when the sidebar collapses to icons.
  */
-export function SidebarUserMenu() {
+export function SidebarUserMenu({
+  size = 'default'
+}: {
+  /** `touch` is the phone drawer: a short menu as wide as the row, with thumb-sized items. */
+  size?: 'default' | 'touch';
+}) {
+  const touch = size === 'touch';
+  const itemClassName = touch ? TOUCH_ITEM_CLASS : undefined;
   const { user } = useCurrentUser();
   const { t } = useTranslation('common');
   const reviewCookieConsent = useAnalyticsConsentStore((state) => state.review);
@@ -74,37 +86,46 @@ export function SidebarUserMenu() {
         />
       </DropdownMenuTrigger>
 
+      {/* On phones, as shadcn's NavUser block does on mobile: as wide as the row it opens from. */}
       <DropdownMenuContent
         side="top"
         align="start"
-        alignOffset={32}
+        alignOffset={touch ? 0 : 32}
         sideOffset={8}
-        className="w-56"
+        className={cn('w-56', touch && 'w-(--anchor-width)')}
       >
         {/* `text-popover-foreground` overrides the base-layer anchor colour, so
             the link row reads the same as the plain menu rows beside it. */}
         <DropdownMenuItem
           render={<Link to={ROUTES.profile} />}
-          className="text-popover-foreground"
+          className={cn('text-popover-foreground', itemClassName)}
         >
           <span className="flex items-center gap-2">
             <UserRound className="size-4" aria-hidden="true" />
             {t('sidebar.profile')}
           </span>
         </DropdownMenuItem>
-        <LanguageSubmenu />
+        {!touch && <LanguageSubmenu />}
         {isAnalyticsEnabled && (
-          <DropdownMenuItem onClick={reviewCookieConsent}>
+          <DropdownMenuItem
+            onClick={reviewCookieConsent}
+            className={itemClassName}
+          >
             <span className="flex items-center gap-2">
               <Cookie className="size-4" aria-hidden="true" />
               {t('cookieConsent.settings')}
             </span>
           </DropdownMenuItem>
         )}
-        <DropdownMenuSeparator />
-        <ThemeMenuItems />
+        {!touch && (
+          <>
+            <DropdownMenuSeparator />
+            <ThemeMenuItems />
+          </>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem
+          className={itemClassName}
           onClick={() => {
             clearTaxonomyCache();
             window.location.href = '/auth/logout';

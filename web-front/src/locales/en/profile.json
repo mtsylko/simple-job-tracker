@@ -131,6 +131,9 @@
     "dismissFailed": "Question could not be removed from the list"
   },
   "account": {
+    "preferences": {
+      "title": "Preferences"
+    },
     "export": {
       "title": "Export your data",
       "body": "Download everything your account holds as one JSON file — CV PDFs download from each CV version",

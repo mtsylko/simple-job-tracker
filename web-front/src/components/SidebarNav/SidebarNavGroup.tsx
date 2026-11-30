@@ -18,7 +18,11 @@ import {
 } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 
-import type { SidebarNavItem } from './SidebarNavLink';
+import {
+  TOUCH_ROW_CLASS,
+  type SidebarNavItem,
+  type SidebarNavSize
+} from './SidebarNavLink';
 
 export type SidebarNavGroupItem = {
   title: string;
@@ -26,7 +30,13 @@ export type SidebarNavGroupItem = {
   items: SidebarNavItem[];
 };
 
-export function SidebarNavGroup({ group }: { group: SidebarNavGroupItem }) {
+export function SidebarNavGroup({
+  group,
+  size = 'default'
+}: {
+  group: SidebarNavGroupItem;
+  size?: SidebarNavSize;
+}) {
   const { pathname } = useLocation();
   const active = group.items.some((item) => item.matches(pathname));
   const [open, setOpen] = useState(active);
@@ -45,7 +55,10 @@ export function SidebarNavGroup({ group }: { group: SidebarNavGroupItem }) {
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         isActive={active && !open}
-        className="font-medium text-sidebar-foreground group-data-[collapsible=icon]:hidden"
+        className={cn(
+          'font-medium text-sidebar-foreground group-data-[collapsible=icon]:hidden',
+          size === 'touch' && TOUCH_ROW_CLASS
+        )}
       >
         <group.icon />
         <span className="flex-1 truncate">{group.title}</span>
@@ -58,13 +71,17 @@ export function SidebarNavGroup({ group }: { group: SidebarNavGroupItem }) {
         />
       </SidebarMenuButton>
       {open ? (
-        <SidebarMenuSub>
+        // On touch the rule sits under the group's icon and sub-row icons line up with its label.
+        <SidebarMenuSub className={cn(size === 'touch' && 'mx-6.5 gap-px')}>
           {group.items.map((item) => (
             <SidebarMenuSubItem key={item.href}>
               <SidebarMenuSubButton
                 render={<Link to={item.href} />}
                 isActive={item.matches(pathname)}
-                className="font-medium data-[size=md]:text-sm [&>svg]:text-current"
+                className={cn(
+                  'font-medium data-[size=md]:text-sm [&>svg]:text-current',
+                  size === 'touch' && 'h-12 gap-3 px-3 data-[size=md]:text-base'
+                )}
               >
                 <item.icon aria-hidden="true" />
                 <span>{item.title}</span>
@@ -75,41 +92,43 @@ export function SidebarNavGroup({ group }: { group: SidebarNavGroupItem }) {
       ) : null}
 
       {/* The icon rail hides sub-lists, so there the group opens as a flyout. */}
-      <DropdownMenu open={flyoutOpen} onOpenChange={setFlyoutOpen}>
-        <Menu.Trigger
-          render={
-            <SidebarMenuButton
-              isActive={active}
-              // The tooltip would cover the flyout's own heading.
-              tooltip={{ children: group.title, hidden: flyoutOpen }}
-              className="hidden font-medium text-sidebar-foreground group-data-[collapsible=icon]:flex"
-            />
-          }
-        >
-          <group.icon />
-          <span className="flex-1 truncate">{group.title}</span>
-        </Menu.Trigger>
-        <DropdownMenuContent
-          side="right"
-          align="start"
-          sideOffset={8}
-          className="w-44"
-        >
-          <DropdownMenuLabel className="text-muted-foreground">
-            {group.title}
-          </DropdownMenuLabel>
-          {group.items.map((item) => (
-            <DropdownMenuItem
-              key={item.href}
-              render={<Link to={item.href} />}
-              className="gap-2 text-popover-foreground"
-            >
-              <item.icon className="size-4" aria-hidden="true" />
-              {item.title}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+      {size === 'default' ? (
+        <DropdownMenu open={flyoutOpen} onOpenChange={setFlyoutOpen}>
+          <Menu.Trigger
+            render={
+              <SidebarMenuButton
+                isActive={active}
+                // The tooltip would cover the flyout's own heading.
+                tooltip={{ children: group.title, hidden: flyoutOpen }}
+                className="hidden font-medium text-sidebar-foreground group-data-[collapsible=icon]:flex"
+              />
+            }
+          >
+            <group.icon />
+            <span className="flex-1 truncate">{group.title}</span>
+          </Menu.Trigger>
+          <DropdownMenuContent
+            side="right"
+            align="start"
+            sideOffset={8}
+            className="w-44"
+          >
+            <DropdownMenuLabel className="text-muted-foreground">
+              {group.title}
+            </DropdownMenuLabel>
+            {group.items.map((item) => (
+              <DropdownMenuItem
+                key={item.href}
+                render={<Link to={item.href} />}
+                className="gap-2 text-popover-foreground"
+              >
+                <item.icon className="size-4" aria-hidden="true" />
+                {item.title}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : null}
     </SidebarMenuItem>
   );
 }

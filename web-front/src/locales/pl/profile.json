@@ -131,6 +131,9 @@
     "dismissFailed": "Nie udało się usunąć pytania z listy"
   },
   "account": {
+    "preferences": {
+      "title": "Preferencje"
+    },
     "export": {
       "title": "Eksport danych",
       "body": "Pobierz wszystko, co zawiera Twoje konto, jako jeden plik JSON — pliki PDF z CV pobierzesz z każdej wersji CV",

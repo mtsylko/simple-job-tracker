@@ -17,6 +17,7 @@ import { ROUTES } from '@/app/routes';
 import { clearTaxonomyCache } from '@/features/taxonomies/taxonomy-store';
 
 import { deleteAccount, downloadAccountExport } from '../account-api';
+import { PreferencesFieldSet } from './PreferencesFieldSet';
 
 function errorText(error: unknown, fallback: string): string {
   return error instanceof Error && error.message.trim().length > 0
@@ -24,7 +25,7 @@ function errorText(error: unknown, fallback: string): string {
     : fallback;
 }
 
-/** Export of everything the account holds, and its deletion. */
+/** The account's preferences, an export of everything it holds, and its deletion. */
 export function AccountSection() {
   const { t } = useTranslation(['profile', 'legal']);
 
@@ -77,6 +78,10 @@ export function AccountSection() {
 
   return (
     <div className="max-w-3xl rounded-2xl border border-border bg-card p-7.5">
+      <PreferencesFieldSet />
+
+      <div className="my-6 border-t border-border" />
+
       <FieldSet>
         <FieldLegend>{t('account.export.title')}</FieldLegend>
         <FieldDescription>{t('account.export.body')}</FieldDescription>

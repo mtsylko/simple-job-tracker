@@ -22,8 +22,10 @@ import {
 } from '@/components/SidebarNav/SidebarNavGroup';
 import {
   SidebarNavLink,
-  type SidebarNavItem
+  type SidebarNavItem,
+  type SidebarNavSize
 } from '@/components/SidebarNav/SidebarNavLink';
+import { MobileNavDrawer } from '@/components/SidebarNav/MobileNavDrawer';
 import { useCurrentUser } from '@/features/auth/use-current-user';
 import {
   CATEGORY_ICON_BY_SLUG,
@@ -40,11 +42,19 @@ import {
   SidebarMenu,
   SidebarTrigger
 } from '@/components/ui/sidebar';
+import { useIsMobile } from '@/hooks/use-mobile';
 
-export function AppSidebar() {
+export function AppSidebar({
+  mobileNavOpen,
+  onMobileNavOpenChange
+}: {
+  mobileNavOpen: boolean;
+  onMobileNavOpenChange: (open: boolean) => void;
+}) {
   const { t } = useTranslation('common');
   const { t: tTaxonomies } = useTranslation('taxonomies');
   const { user } = useCurrentUser();
+  const isMobile = useIsMobile();
 
   const workspaceItems: (SidebarNavItem | SidebarNavGroupItem)[] = [
     {
@@ -129,13 +139,34 @@ export function AppSidebar() {
       : [])
   ];
 
+  const renderNav = (size: SidebarNavSize) => (
+    <nav aria-label={t('sidebar.primaryNavigation')}>
+      <SidebarMenu className={size === 'touch' ? 'gap-0.5' : undefined}>
+        {workspaceItems.map((item) =>
+          'items' in item ? (
+            <SidebarNavGroup key={item.title} group={item} size={size} />
+          ) : (
+            <SidebarNavLink key={item.title} item={item} size={size} />
+          )
+        )}
+      </SidebarMenu>
+    </nav>
+  );
+
+  // Not the primitive's own mobile sheet: that is this desktop rail at desktop sizes.
+  if (isMobile) {
+    return (
+      <MobileNavDrawer
+        open={mobileNavOpen}
+        onOpenChange={onMobileNavOpenChange}
+      >
+        {renderNav('touch')}
+      </MobileNavDrawer>
+    );
+  }
+
   return (
-    <Sidebar
-      collapsible="icon"
-      variant="sidebar"
-      mobileTitle={t('sidebar.primaryNavigation')}
-      mobileDescription={t('sidebar.mobileDescription')}
-    >
+    <Sidebar collapsible="icon" variant="sidebar">
       <SidebarHeader className="h-16 flex-row items-center justify-between gap-1 bg-sidebar px-2 py-0 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
         <Link
           to={ROUTES.applications}
@@ -151,7 +182,7 @@ export function AppSidebar() {
             {t('brand.name')}
           </div>
         </Link>
-        {/* Collapses the rail on desktop, closes the sheet on mobile. */}
+        {/* Collapses the rail; phones close the drawer from its own button. */}
         <SidebarTrigger
           aria-label={t('sidebar.toggle')}
           className="size-8 shrink-0 text-sidebar-foreground/70 hover:text-sidebar-foreground [&_svg]:!size-4"
@@ -161,19 +192,7 @@ export function AppSidebar() {
       <SidebarContent className="pt-5">
         {/* Workspace */}
         <SidebarGroup>
-          <SidebarGroupContent>
-            <nav aria-label={t('sidebar.primaryNavigation')}>
-              <SidebarMenu>
-                {workspaceItems.map((item) =>
-                  'items' in item ? (
-                    <SidebarNavGroup key={item.title} group={item} />
-                  ) : (
-                    <SidebarNavLink key={item.title} item={item} />
-                  )
-                )}
-              </SidebarMenu>
-            </nav>
-          </SidebarGroupContent>
+          <SidebarGroupContent>{renderNav('default')}</SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
 

@@ -67,7 +67,8 @@
   "layout": {
     "skipToContent": "Skip to content",
     "documentTitle": "{{page}} — {{brand}}",
-    "openMenu": "Open navigation menu"
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
   },
   "notifications": {
     "entities": {
