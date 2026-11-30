@@ -21,7 +21,7 @@ export function CompaniesRoute() {
       onDelete={removeCompany}
       onUpdateReason={updateReason}
       onRemoveFromBlacklist={removeFromBlacklist}
-      onBlacklisted={() => void reload({ silent: true })}
+      onBlacklisted={() => void reload()}
     />
   );
 }

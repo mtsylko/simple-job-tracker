@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
+import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   CreateJobFieldInput,
   JobFieldDefinition,
@@ -13,8 +14,8 @@ import {
   listJobFields,
   updateJobField
 } from '@/features/jobs/job-api';
-import { invalidateJobFieldDefinitionsCache } from '@/features/jobs/pages/job-form-page/use-job-field-definitions';
 import { notifyActionError, notifyActionSuccess } from '@/lib/notifications';
+import { queryErrorMessage } from '@/lib/query-client';
 
 import { activeDefinitions } from './active-definitions';
 
@@ -24,49 +25,33 @@ export type JobFieldsState = {
   error: string | null;
 };
 
+/** The active definitions, read by this page and by the application form. */
+export const jobFieldsQuery = queryOptions({
+  queryKey: ['job-fields'],
+  queryFn: async () => activeDefinitions(await listJobFields())
+});
+
+const NONE: JobFieldDefinition[] = [];
+
 export function useJobFields() {
-  const [state, setState] = useState<JobFieldsState>({
-    definitions: [],
-    isLoading: true,
-    error: null
-  });
+  const queryClient = useQueryClient();
+  const query = useQuery(jobFieldsQuery);
+  const state: JobFieldsState = {
+    definitions: query.data ?? NONE,
+    isLoading: query.isPending,
+    error: query.error
+      ? queryErrorMessage(
+          query.error,
+          i18n.t('page.loadFailed', { ns: 'jobFields' })
+        )
+      : null
+  };
 
-  // `silent` keeps the current rows on screen while a mutation's refetch is in
-  // flight, matching the taxonomy page and avoiding a flash to the loader.
-  const load = useCallback(async ({ silent = false } = {}) => {
-    if (!silent) {
-      setState((prev) => ({ ...prev, isLoading: true, error: null }));
-    }
-
-    try {
-      const definitions = await listJobFields();
-      setState({
-        definitions: activeDefinitions(definitions),
-        isLoading: false,
-        error: null
-      });
-    } catch (error) {
-      setState((prev) => ({
-        definitions: prev.definitions,
-        isLoading: false,
-        error:
-          error instanceof Error
-            ? error.message
-            : i18n.t('page.loadFailed', { ns: 'jobFields' })
-      }));
-    }
-  }, []);
-
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  // Any change here can alter what the application form renders, so the form's
-  // session cache is invalidated on every successful mutation.
-  const afterMutation = useCallback(async () => {
-    invalidateJobFieldDefinitionsCache();
-    await load({ silent: true });
-  }, [load]);
+  // The form reads the same query, so it renders the change on its next open.
+  const afterMutation = useCallback(
+    () => queryClient.invalidateQueries({ queryKey: jobFieldsQuery.queryKey }),
+    [queryClient]
+  );
 
   const add = useCallback(
     async (input: CreateJobFieldInput) => {
@@ -102,5 +87,5 @@ export function useJobFields() {
     [afterMutation]
   );
 
-  return { state, add, update, remove, reload: load };
+  return { state, add, update, remove };
 }

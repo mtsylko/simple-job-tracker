@@ -213,18 +213,19 @@ export function CompaniesPage({
         </div>
       </div>
 
-      {!isFirstRun && (
+      {/* Until the first list arrives only the header shows, so nothing appears only to go */}
+      {!state.isLoading && !isFirstRun && (
         <PageTabs
           tabs={[
             {
               key: 'all',
               label: t('tabs.all'),
-              count: state.isLoading ? undefined : state.companies.length
+              count: state.companies.length
             },
             {
               key: 'blacklisted',
               label: t('tabs.blacklisted'),
-              count: state.isLoading ? undefined : blacklisted.length
+              count: blacklisted.length
             }
           ]}
           value={tab}
@@ -232,59 +233,59 @@ export function CompaniesPage({
         />
       )}
 
-      <div
-        className={cn(
-          'min-h-0 flex-1 overflow-y-auto px-4 pt-4 sm:px-7',
-          fillsPage ? 'flex flex-col pb-7' : 'pb-20'
-        )}
-      >
-        <div className={cn('flex flex-col gap-4', fillsPage && 'flex-1')}>
-          {!isFirstRun && (
-            <InputGroup className="w-full sm:w-56">
-              <InputGroupAddon align="inline-start">
-                <Search className="size-3.5" aria-hidden="true" />
-              </InputGroupAddon>
-              <InputGroupInput
-                aria-label={t('page.searchLabel')}
-                placeholder={t('page.searchPlaceholder')}
-                value={search}
-                onChange={(event) => setSearch(event.currentTarget.value)}
-              />
-            </InputGroup>
+      {!state.isLoading && (
+        <div
+          className={cn(
+            'min-h-0 flex-1 overflow-y-auto px-4 pt-4 sm:px-7',
+            fillsPage ? 'flex flex-col pb-7' : 'pb-20'
           )}
+        >
+          <div className={cn('flex flex-col gap-4', fillsPage && 'flex-1')}>
+            {!isFirstRun && (
+              <InputGroup className="w-full sm:w-56">
+                <InputGroupAddon align="inline-start">
+                  <Search className="size-3.5" aria-hidden="true" />
+                </InputGroupAddon>
+                <InputGroupInput
+                  aria-label={t('page.searchLabel')}
+                  placeholder={t('page.searchPlaceholder')}
+                  value={search}
+                  onChange={(event) => setSearch(event.currentTarget.value)}
+                />
+              </InputGroup>
+            )}
 
-          <div
-            className={cn(
-              'overflow-hidden rounded-xl border border-warm-line bg-card',
-              fillsPage && 'flex flex-1 flex-col'
-            )}
-          >
-            {state.error ? (
-              <p className="px-5 py-4 text-sm text-destructive">
-                {state.error}
-              </p>
-            ) : state.isLoading ? (
-              <p className="px-5 py-4 text-sm text-muted-foreground">…</p>
-            ) : tab === 'blacklisted' ? (
-              <BlacklistPanel
-                companies={visible}
-                empty={empty}
-                onEditReason={requestReasonEdit}
-                onRemove={requestRemoval}
-                onDelete={requestDelete}
-              />
-            ) : (
-              <CompaniesTable
-                companies={visible}
-                empty={empty}
-                onBlacklist={(company) => requestBlacklist(company.name)}
-                onUnblacklist={requestRemoval}
-                onDelete={requestDelete}
-              />
-            )}
+            <div
+              className={cn(
+                'overflow-hidden rounded-xl border border-warm-line bg-card',
+                fillsPage && 'flex flex-1 flex-col'
+              )}
+            >
+              {state.error ? (
+                <p className="px-5 py-4 text-sm text-destructive">
+                  {state.error}
+                </p>
+              ) : tab === 'blacklisted' ? (
+                <BlacklistPanel
+                  companies={visible}
+                  empty={empty}
+                  onEditReason={requestReasonEdit}
+                  onRemove={requestRemoval}
+                  onDelete={requestDelete}
+                />
+              ) : (
+                <CompaniesTable
+                  companies={visible}
+                  empty={empty}
+                  onBlacklist={(company) => requestBlacklist(company.name)}
+                  onUnblacklist={requestRemoval}
+                  onDelete={requestDelete}
+                />
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       <BlacklistDialog
         company={companyPendingBlacklist}

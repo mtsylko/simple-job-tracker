@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { TranslationOverride } from '@job-tracker/shared';
 
 import i18n from '@/i18n';
+import { queryErrorMessage } from '@/lib/query-client';
 import { listTranslationOverrides } from './admin-translations-api';
 
 export type AdminTranslationsState = {
@@ -9,6 +11,9 @@ export type AdminTranslationsState = {
   isLoading: boolean;
   error: string | null;
 };
+
+const QUERY_KEY = ['admin-translations'];
+const NONE: TranslationOverride[] = [];
 
 function sameString(a: TranslationOverride, b: TranslationOverride): boolean {
   return (
@@ -19,55 +24,39 @@ function sameString(a: TranslationOverride, b: TranslationOverride): boolean {
 export function useAdminTranslations(): AdminTranslationsState & {
   update: (saved: TranslationOverride[], removedIds: string[]) => void;
 } {
-  const [state, setState] = useState<AdminTranslationsState>({
-    overrides: [],
-    isLoading: true,
-    error: null
+  const queryClient = useQueryClient();
+  const query = useQuery({
+    queryKey: QUERY_KEY,
+    queryFn: listTranslationOverrides
   });
-
-  useEffect(() => {
-    let cancelled = false;
-
-    listTranslationOverrides()
-      .then((overrides) => {
-        if (!cancelled) {
-          setState({ overrides, isLoading: false, error: null });
-        }
-      })
-      .catch((error: unknown) => {
-        if (!cancelled) {
-          setState({
-            overrides: [],
-            isLoading: false,
-            error:
-              error instanceof Error
-                ? error.message
-                : i18n.t('list.loadFailed', { ns: 'adminTranslations' })
-          });
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const update = useCallback(
     (saved: TranslationOverride[], removedIds: string[]) => {
-      setState((current) => ({
-        ...current,
-        overrides: [
-          ...current.overrides.filter(
-            (item) =>
-              !removedIds.includes(item.id) &&
-              !saved.some((next) => sameString(next, item))
-          ),
-          ...saved
-        ]
-      }));
+      queryClient.setQueryData<TranslationOverride[]>(QUERY_KEY, (current) =>
+        current
+          ? [
+              ...current.filter(
+                (item) =>
+                  !removedIds.includes(item.id) &&
+                  !saved.some((next) => sameString(next, item))
+              ),
+              ...saved
+            ]
+          : current
+      );
     },
-    []
+    [queryClient]
   );
 
-  return { ...state, update };
+  return {
+    overrides: query.data ?? NONE,
+    isLoading: query.isPending,
+    error: query.error
+      ? queryErrorMessage(
+          query.error,
+          i18n.t('list.loadFailed', { ns: 'adminTranslations' })
+        )
+      : null,
+    update
+  };
 }

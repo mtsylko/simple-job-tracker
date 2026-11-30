@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
+import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { CompanySummary } from '@job-tracker/shared';
 
@@ -8,6 +9,7 @@ import {
   notifyActionError,
   notifyActionSuccess
 } from '@/lib/notifications';
+import { queryErrorMessage } from '@/lib/query-client';
 
 import {
   deleteCompany,
@@ -23,54 +25,45 @@ export type CompaniesState = {
   error: string | null;
 };
 
+/** The company list, shared by this page and the names the company forms check against. */
+export const companiesQuery = queryOptions({
+  queryKey: ['companies'],
+  queryFn: listCompanies
+});
+
+const NONE: CompanySummary[] = [];
+
 export function useCompanies() {
   const { t } = useTranslation('companies');
-  const [state, setState] = useState<CompaniesState>({
-    companies: [],
-    isLoading: true,
-    error: null
-  });
+  const queryClient = useQueryClient();
+  const query = useQuery(companiesQuery);
+  const state: CompaniesState = {
+    companies: query.data ?? NONE,
+    isLoading: query.isPending,
+    error: query.error
+      ? queryErrorMessage(
+          query.error,
+          i18n.t('page.loadFailed', { ns: 'companies' })
+        )
+      : null
+  };
 
-  // `silent` keeps the current rows on screen while a mutation's refetch is in
-  // flight, matching the taxonomy and custom-fields pages.
-  const load = useCallback(
-    async ({ silent = false } = {}): Promise<CompanySummary[] | null> => {
-      if (!silent) {
-        setState((prev) => ({ ...prev, isLoading: true, error: null }));
-      }
-
-      try {
-        const companies = await listCompanies();
-        setState({ companies, isLoading: false, error: null });
-        return companies;
-      } catch (error) {
-        setState((prev) => ({
-          companies: prev.companies,
-          isLoading: false,
-          error:
-            error instanceof Error
-              ? error.message
-              : i18n.t('page.loadFailed', { ns: 'companies' })
-        }));
-        return null;
-      }
-    },
-    []
+  // Rows stay on screen while it runs, so a write never flashes the list away.
+  const reload = useCallback(
+    () => queryClient.invalidateQueries({ queryKey: companiesQuery.queryKey }),
+    [queryClient]
   );
-
-  useEffect(() => {
-    void load();
-  }, [load]);
 
   // One read after a write refreshes both this page and the marks in the applications list.
   const afterMutation = useCallback(async () => {
-    const companies = await load({ silent: true });
-    if (companies) {
-      useBlacklistStore.getState().replace(companies);
+    await reload();
+    const read = queryClient.getQueryState(companiesQuery.queryKey);
+    if (read?.status === 'success' && read.data) {
+      useBlacklistStore.getState().replace(read.data);
     } else {
       void useBlacklistStore.getState().reload();
     }
-  }, [load]);
+  }, [queryClient, reload]);
 
   const updateReason = useCallback(
     async (id: string, reason: string | null) => {
@@ -123,6 +116,6 @@ export function useCompanies() {
     removeCompany,
     updateReason,
     removeFromBlacklist,
-    reload: load
+    reload
   };
 }

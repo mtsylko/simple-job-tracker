@@ -66,7 +66,13 @@ export function AdminTranslationsPage({
   const [isSaving, setIsSaving] = useState(false);
   const [confirmingOrphans, setConfirmingOrphans] = useState(false);
   const [isRemovingOrphans, setIsRemovingOrphans] = useState(false);
-  const scrollerRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  // Also state: a cached list mounts the table with the page, before this ref is set
+  const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
+  const attachScroller = useCallback((node: HTMLDivElement | null) => {
+    scrollerRef.current = node;
+    setScroller(node);
+  }, []);
   const contentRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   // Phones scroll the page, whose own padding clears the launcher.
@@ -74,11 +80,8 @@ export function AdminTranslationsPage({
     useLauncherClearance(scrollerRef, contentRef) && !isMobile;
   // The card scrolls on desktop; on phones it only scrolls sideways and the page above it scrolls the rows.
   const getScrollElement = useCallback(
-    () =>
-      isMobile
-        ? findNearestScrollContainer(scrollerRef.current)
-        : scrollerRef.current,
-    [isMobile]
+    () => (isMobile ? findNearestScrollContainer(scroller) : scroller),
+    [isMobile, scroller]
   );
 
   const query = useDeferredValue(search.trim().toLowerCase());
@@ -216,7 +219,7 @@ export function AdminTranslationsPage({
         {/* The box the page gives the table, which the launcher clearance is measured against */}
         <div className="flex flex-col md:min-h-0 md:flex-1">
           <div
-            ref={scrollerRef}
+            ref={attachScroller}
             className={cn(
               'overflow-x-auto rounded-xl border border-warm-line bg-card md:min-h-0 md:overflow-y-auto',
               needsClearance && 'pb-12'

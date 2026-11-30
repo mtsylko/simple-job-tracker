@@ -53,63 +53,67 @@ export function JobFieldsPage({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-20 sm:px-7">
-        <div className="max-w-3xl overflow-hidden rounded-xl border border-warm-line bg-card">
-          {isAdding && (
-            <div className="border-b border-warm-line bg-warm-surface-2">
-              <JobFieldForm
-                submitLabel={t('form.save')}
-                onSubmit={async (values) => {
-                  await onAdd(values);
-                  setOpenForm(null);
-                }}
-                onCancel={() => setOpenForm(null)}
-              />
-            </div>
-          )}
-          {state.error ? (
-            <p className="px-5 py-4 text-sm text-destructive">{state.error}</p>
-          ) : state.isLoading ? (
-            <p className="px-5 py-4 text-sm text-muted-foreground">…</p>
-          ) : (
-            <>
-              {state.definitions.map((definition) => (
-                <JobFieldRow
-                  key={definition.id}
-                  definition={definition}
-                  isEditing={openForm === definition.id}
-                  onEditingChange={(open) =>
-                    setOpenForm((current) =>
-                      open
-                        ? definition.id
-                        : current === definition.id
-                          ? null
-                          : current
-                    )
-                  }
-                  onUpdate={(values) =>
-                    onUpdate(definition.id, {
-                      label: values.label,
-                      required: values.required,
-                      options: values.options.length > 0 ? values.options : null
-                    })
-                  }
-                  onDelete={() => onDelete(definition.id)}
-                />
-              ))}
-              {state.definitions.length === 0 && !isAdding && (
-                <EmptyState
-                  icon={SlidersHorizontal}
-                  title={t('page.empty')}
-                  action={{
-                    label: t('page.emptyAction'),
-                    icon: Plus,
-                    onClick: () => setOpenForm('add')
+        {/* No frame until the first list arrives, unless a field is being added */}
+        {(!state.isLoading || isAdding) && (
+          <div className="max-w-3xl overflow-hidden rounded-xl border border-warm-line bg-card">
+            {isAdding && (
+              <div className="border-b border-warm-line bg-warm-surface-2">
+                <JobFieldForm
+                  submitLabel={t('form.save')}
+                  onSubmit={async (values) => {
+                    await onAdd(values);
+                    setOpenForm(null);
                   }}
+                  onCancel={() => setOpenForm(null)}
                 />
-              )}
-            </>
-          )}
-        </div>
+              </div>
+            )}
+            {state.error ? (
+              <p className="px-5 py-4 text-sm text-destructive">
+                {state.error}
+              </p>
+            ) : state.isLoading ? null : (
+              <>
+                {state.definitions.map((definition) => (
+                  <JobFieldRow
+                    key={definition.id}
+                    definition={definition}
+                    isEditing={openForm === definition.id}
+                    onEditingChange={(open) =>
+                      setOpenForm((current) =>
+                        open
+                          ? definition.id
+                          : current === definition.id
+                            ? null
+                            : current
+                      )
+                    }
+                    onUpdate={(values) =>
+                      onUpdate(definition.id, {
+                        label: values.label,
+                        required: values.required,
+                        options:
+                          values.options.length > 0 ? values.options : null
+                      })
+                    }
+                    onDelete={() => onDelete(definition.id)}
+                  />
+                ))}
+                {state.definitions.length === 0 && !isAdding && (
+                  <EmptyState
+                    icon={SlidersHorizontal}
+                    title={t('page.empty')}
+                    action={{
+                      label: t('page.emptyAction'),
+                      icon: Plus,
+                      onClick: () => setOpenForm('add')
+                    }}
+                  />
+                )}
+              </>
+            )}
+          </div>
+        )}
       </div>
     </main>
   );

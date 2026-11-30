@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import type { AdminUserSummary } from '@job-tracker/shared';
 
 import i18n from '@/i18n';
+import { queryErrorMessage } from '@/lib/query-client';
 import { listAdminUsers } from './admin-users-api';
 
 export type AdminUsersState = {
@@ -10,39 +11,22 @@ export type AdminUsersState = {
   error: string | null;
 };
 
+const NONE: AdminUserSummary[] = [];
+
 export function useAdminUsers(): AdminUsersState {
-  const [state, setState] = useState<AdminUsersState>({
-    users: [],
-    isLoading: true,
-    error: null
+  const query = useQuery({
+    queryKey: ['admin-users'],
+    queryFn: listAdminUsers
   });
 
-  useEffect(() => {
-    let cancelled = false;
-
-    listAdminUsers()
-      .then((users) => {
-        if (!cancelled) {
-          setState({ users, isLoading: false, error: null });
-        }
-      })
-      .catch((error: unknown) => {
-        if (!cancelled) {
-          setState({
-            users: [],
-            isLoading: false,
-            error:
-              error instanceof Error
-                ? error.message
-                : i18n.t('list.loadFailed', { ns: 'adminUsers' })
-          });
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return state;
+  return {
+    users: query.data ?? NONE,
+    isLoading: query.isPending,
+    error: query.error
+      ? queryErrorMessage(
+          query.error,
+          i18n.t('list.loadFailed', { ns: 'adminUsers' })
+        )
+      : null
+  };
 }

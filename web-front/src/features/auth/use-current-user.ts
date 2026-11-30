@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import type { UserRole } from '@job-tracker/shared';
 
 import { useTaxonomyStore } from '@/features/taxonomies/taxonomy-store';
@@ -20,45 +20,37 @@ export type CurrentUser = {
  */
 const SESSION_REQUEST_TIMEOUT_MS = 5000;
 
+/** The signed-in user, or null for no session, a failed probe or one past its time limit. */
+async function fetchCurrentUser(): Promise<CurrentUser | null> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(
+    () => controller.abort(),
+    SESSION_REQUEST_TIMEOUT_MS
+  );
+
+  try {
+    const res = await fetch('/auth/me', {
+      credentials: 'include',
+      signal: controller.signal
+    });
+    const user = res.ok ? ((await res.json()) as CurrentUser) : null;
+    if (user) {
+      useTaxonomyStore.getState().bindUser(user.id);
+    }
+    return user;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+// One probe shared by every gate, so entering a guarded section does not check the session again on screen
 export function useCurrentUser() {
-  const [user, setUser] = useState<CurrentUser | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { data, isPending } = useQuery({
+    queryKey: ['current-user'],
+    queryFn: fetchCurrentUser
+  });
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(
-      () => controller.abort(),
-      SESSION_REQUEST_TIMEOUT_MS
-    );
-    let cancelled = false;
-
-    const finish = (nextUser: CurrentUser | null) => {
-      clearTimeout(timeoutId);
-
-      // The cleanup aborts the request, which rejects the promise chain; without
-      // this guard that would write state after unmount.
-      if (cancelled) {
-        return;
-      }
-
-      if (nextUser) {
-        useTaxonomyStore.getState().bindUser(nextUser.id);
-      }
-      setUser(nextUser);
-      setIsLoading(false);
-    };
-
-    fetch('/auth/me', { credentials: 'include', signal: controller.signal })
-      .then((res) => (res.ok ? (res.json() as Promise<CurrentUser>) : null))
-      .then(finish)
-      .catch(() => finish(null));
-
-    return () => {
-      cancelled = true;
-      clearTimeout(timeoutId);
-      controller.abort();
-    };
-  }, []);
-
-  return { user, isLoading };
+  return { user: data ?? null, isLoading: isPending };
 }

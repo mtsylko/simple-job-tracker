@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Building2 } from 'lucide-react';
@@ -23,6 +24,7 @@ import {
   toUpdateCompanyInput
 } from '@/features/companies/components/CompanyPage/company-form';
 import { CompanyPage } from '@/features/companies/pages/CompanyPage';
+import { companiesQuery } from '@/features/companies/use-companies';
 import { useCompanyNames } from '@/features/companies/use-company-names';
 import { useJobsStore } from '@/features/jobs/job-store';
 import { ApiError } from '@/lib/api-client';
@@ -39,6 +41,7 @@ export function CompanyRoute() {
   const navigate = useNavigate();
   const location = useLocation();
   const { name = '' } = useParams();
+  const queryClient = useQueryClient();
   const back = companiesBackPath(location.state);
   const [state, setState] = useState<LoadState>({ kind: 'loading' });
   const existingNames = useCompanyNames();
@@ -90,6 +93,11 @@ export function CompanyRoute() {
           // A rename, the type and the blacklist all show on the applications list
           useJobsStore.getState().invalidateJobs();
           void useBlacklistStore.getState().reload();
+          // Read before going back, so the list does not show the old row first
+          await queryClient.invalidateQueries({
+            queryKey: companiesQuery.queryKey,
+            refetchType: 'all'
+          });
         }}
         onSaved={() => {
           notifyActionSuccess('updated', 'company');
