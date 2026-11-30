@@ -106,7 +106,8 @@ export function SidebarUserMenu({
           </span>
         </DropdownMenuItem>
         {!touch && <LanguageSubmenu />}
-        {isAnalyticsEnabled && (
+        {/* Phones answer under Profile: the banner would open behind the drawer. */}
+        {isAnalyticsEnabled && !touch && (
           <DropdownMenuItem
             onClick={reviewCookieConsent}
             className={itemClassName}

@@ -136,7 +136,11 @@
   },
   "account": {
     "preferences": {
-      "title": "Налады"
+      "title": "Налады",
+      "analytics": {
+        "granted": "Дазволены",
+        "denied": "Заблакіраваны"
+      }
     },
     "export": {
       "title": "Экспарт даных",

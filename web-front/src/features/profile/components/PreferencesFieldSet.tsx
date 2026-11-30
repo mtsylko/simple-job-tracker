@@ -11,15 +11,28 @@ import { DEFAULT_LANGUAGE, LANGUAGES, isLanguage } from '@/app/language';
 import { THEME_MODES, type ThemeMode } from '@/app/theme';
 import { useThemeStore } from '@/app/theme-store';
 import { setLanguage } from '@/i18n';
+import {
+  type AnalyticsConsent,
+  useAnalyticsConsentStore
+} from '@/lib/analytics-consent-store';
+import { isAnalyticsEnabled } from '@/lib/google-analytics';
+
+const ANALYTICS_CONSENTS: readonly AnalyticsConsent[] = ['granted', 'denied'];
 
 function isThemeMode(value: string): value is ThemeMode {
   return (THEME_MODES as readonly string[]).includes(value);
+}
+
+function isAnalyticsConsent(value: string): value is AnalyticsConsent {
+  return (ANALYTICS_CONSENTS as readonly string[]).includes(value);
 }
 
 export function PreferencesFieldSet() {
   const { t, i18n } = useTranslation(['profile', 'common']);
   const mode = useThemeStore((state) => state.mode);
   const setMode = useThemeStore((state) => state.setMode);
+  const consent = useAnalyticsConsentStore((state) => state.choice);
+  const chooseConsent = useAnalyticsConsentStore((state) => state.choose);
   const current = i18n.resolvedLanguage;
 
   return (
@@ -58,6 +71,25 @@ export function PreferencesFieldSet() {
             }}
           />
         </Field>
+        {isAnalyticsEnabled && (
+          <Field className="gap-1.5">
+            <FieldLabel htmlFor="preferences-analytics">
+              {t('cookieConsent.title', { ns: 'common' })}
+            </FieldLabel>
+            {/* Unanswered reads as blocked: nothing loads before a yes. */}
+            <SelectField
+              id="preferences-analytics"
+              options={ANALYTICS_CONSENTS.map((option) => ({
+                value: option,
+                label: t(`account.preferences.analytics.${option}`)
+              }))}
+              value={consent ?? 'denied'}
+              onChange={(next) => {
+                if (isAnalyticsConsent(next)) chooseConsent(next);
+              }}
+            />
+          </Field>
+        )}
       </div>
     </FieldSet>
   );

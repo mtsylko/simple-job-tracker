@@ -136,7 +136,11 @@
   },
   "account": {
     "preferences": {
-      "title": "Настройки"
+      "title": "Настройки",
+      "analytics": {
+        "granted": "Разрешены",
+        "denied": "Заблокированы"
+      }
     },
     "export": {
       "title": "Экспорт данных",

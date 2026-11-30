@@ -132,7 +132,11 @@
   },
   "account": {
     "preferences": {
-      "title": "Preferences"
+      "title": "Preferences",
+      "analytics": {
+        "granted": "Allowed",
+        "denied": "Blocked"
+      }
     },
     "export": {
       "title": "Export your data",
