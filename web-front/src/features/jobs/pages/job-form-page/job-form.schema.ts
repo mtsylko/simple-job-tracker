@@ -33,18 +33,20 @@ export function buildJobFormSchema(t: TFunction<'jobs'>) {
     jobPostLink: z
       .string()
       .trim()
-      .min(1, t('form.validation.jobPostLinkRequired'))
-      .pipe(z.url(t('form.validation.jobPostLinkInvalid'))),
+      .refine(
+        (value) => value === '' || z.url().safeParse(value).success,
+        t('form.validation.jobPostLinkInvalid')
+      ),
     location: z.string().trim(),
     role: z.string().trim().min(1, t('form.validation.roleRequired')),
-    level: z.string().trim().min(1, t('form.validation.levelRequired')),
+    level: z.string().trim(),
     salaryRange: z.string().trim(),
     salaryExpectations: z.string().trim(),
     appliedAt: z.string().trim().min(1, t('form.validation.dateRequired')),
-    type: z.string().trim().min(1, t('form.validation.typeRequired')),
+    type: z.string().trim(),
     employmentType: z.string().trim(),
     contractType: z.string().trim(),
-    cv: z.string().trim().min(1, t('form.validation.cvRequired')),
+    cv: z.string().trim(),
     status: z.string().trim().min(1, t('form.validation.statusRequired')),
     outcome: z.string().trim(),
     notes: z.string().trim(),

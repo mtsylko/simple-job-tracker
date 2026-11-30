@@ -26,9 +26,10 @@ import type { UserEntity } from '../auth/user.entity';
 import { apiError } from '../common/errors/api-error';
 
 const jobRoleSchema = z.string().trim().min(1);
-const jobLevelSchema = z.string().trim().min(1);
-const jobTypeSchema = z.string().trim().min(1);
-const jobCvSchema = z.string().trim().min(1);
+// Level, type, CV and the posting link are optional: null leaves them empty.
+const jobLevelSchema = z.string().trim().min(1).nullable().optional();
+const jobTypeSchema = z.string().trim().min(1).nullable().optional();
+const jobCvSchema = z.string().trim().min(1).nullable().optional();
 // A status option label; resolved to its option (find-only) in JobsService.
 const jobStatusSchema = z.string().trim().min(1).optional();
 // An outcome option label; resolved to its option (find-or-create) in
@@ -39,7 +40,7 @@ const createJobSchema = z
   .object({
     company: z.string().trim().min(1),
     isProductCompany: z.boolean(),
-    jobPostLink: z.string().trim().url(),
+    jobPostLink: z.string().trim().url().nullable().optional(),
     location: z.string().trim().min(1).nullable().optional(),
     role: jobRoleSchema,
     level: jobLevelSchema,

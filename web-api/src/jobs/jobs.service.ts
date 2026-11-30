@@ -195,9 +195,13 @@ export class JobsService {
       outcomeOption
     ] = await Promise.all([
       this.jobRolesService.resolveOption(userId, input.role),
-      this.jobLevelsService.resolveOption(userId, input.level),
-      this.jobTypesService.resolveOption(userId, input.type),
       // Optional and never defaulted: only resolve when a value is provided.
+      input.level
+        ? this.jobLevelsService.resolveOption(userId, input.level)
+        : Promise.resolve(null),
+      input.type
+        ? this.jobTypesService.resolveOption(userId, input.type)
+        : Promise.resolve(null),
       input.employmentType
         ? this.jobEmploymentTypesService.resolveOption(
             userId,
@@ -220,7 +224,8 @@ export class JobsService {
       userId,
       company: input.company,
       isProductCompany: input.isProductCompany,
-      jobPostLink: input.jobPostLink,
+      // Link and CV are NOT NULL text columns, so an absent one is stored as ''.
+      jobPostLink: input.jobPostLink ?? '',
       location: input.location ?? null,
       // The relation is set for the returned DTO; the FK id is what persists.
       roleOption,
@@ -236,7 +241,7 @@ export class JobsService {
       salaryRange: input.salaryRange ?? null,
       salaryExpectations: input.salaryExpectations ?? null,
       appliedAt: this.toDate(input.appliedAt),
-      cv: input.cv,
+      cv: input.cv ?? '',
       statusOption,
       statusOptionId: statusOption.id,
       outcomeOption,
@@ -321,23 +326,28 @@ export class JobsService {
     }
 
     if (input.level !== undefined) {
-      const option = await this.relink(
-        this.jobLevelsService,
-        userId,
-        row.levelOption,
-        input.level
-      );
+      // Clearing (null) drops the link; otherwise resolve it.
+      const option = input.level
+        ? await this.relink(
+            this.jobLevelsService,
+            userId,
+            row.levelOption,
+            input.level
+          )
+        : null;
       row.levelOption = option;
       row.levelOptionId = option?.id ?? null;
     }
 
     if (input.type !== undefined) {
-      const option = await this.relink(
-        this.jobTypesService,
-        userId,
-        row.typeOption,
-        input.type
-      );
+      const option = input.type
+        ? await this.relink(
+            this.jobTypesService,
+            userId,
+            row.typeOption,
+            input.type
+          )
+        : null;
       row.typeOption = option;
       row.typeOptionId = option?.id ?? null;
     }
@@ -378,7 +388,7 @@ export class JobsService {
     }
 
     if (input.jobPostLink !== undefined) {
-      row.jobPostLink = input.jobPostLink;
+      row.jobPostLink = input.jobPostLink ?? '';
     }
 
     if (input.location !== undefined) {
@@ -386,7 +396,7 @@ export class JobsService {
     }
 
     if (input.cv !== undefined) {
-      row.cv = input.cv;
+      row.cv = input.cv ?? '';
     }
 
     if (input.status !== undefined && input.status !== null) {

@@ -2,8 +2,11 @@ import type { Locator, Page } from '@playwright/test';
 
 type RequiredFields = {
   company: string;
-  jobPostLink: string;
   role: string;
+};
+
+type OptionalFields = {
+  jobPostLink: string;
   level: string;
   type: string;
   cv: string;
@@ -20,13 +23,16 @@ export class JobForm {
   async fillRequired(fields: RequiredFields): Promise<void> {
     await this.company.fill(fields.company);
     await this.option(fields.company).click();
-    await this.page
-      .getByRole('textbox', { name: 'Job post link *' })
-      .fill(fields.jobPostLink);
     await this.select('Role *', fields.role);
-    await this.select('Level *', fields.level);
-    await this.select('Work type *', fields.type);
-    await this.select('CV used *', fields.cv);
+  }
+
+  async fillOptional(fields: OptionalFields): Promise<void> {
+    await this.page
+      .getByRole('textbox', { name: 'Job post link', exact: true })
+      .fill(fields.jobPostLink);
+    await this.select('Level', fields.level);
+    await this.select('Work type', fields.type);
+    await this.select('CV used', fields.cv);
   }
 
   /** One stage of the status radio group, shown when editing. */
@@ -47,7 +53,7 @@ export class JobForm {
   }
 
   private async select(label: string, value: string): Promise<void> {
-    await this.page.getByRole('combobox', { name: label }).click();
+    await this.page.getByRole('combobox', { name: label, exact: true }).click();
     await this.option(value).click();
   }
 

@@ -11,21 +11,13 @@ test('files a new application through the form', async ({ page }) => {
   await expect(page).toHaveURL('/jobs/create');
 
   await form.submit();
-  for (const message of [
-    'Company name is required',
-    'Job post link is required',
-    'Role is required',
-    'Level is required',
-    'Type is required',
-    'CV is required'
-  ]) {
+  for (const message of ['Company name is required', 'Role is required']) {
     await expect(page.getByText(message)).toBeVisible();
   }
 
-  await form.fillRequired({
-    company: 'Globex',
+  await form.fillRequired({ company: 'Globex', role: SEED.role });
+  await form.fillOptional({
     jobPostLink: 'https://jobs.example.test/globex/frontend',
-    role: SEED.role,
     level: 'Senior',
     type: 'Remote',
     cv: SEED.cv
@@ -39,5 +31,19 @@ test('files a new application through the form', async ({ page }) => {
     row.getByRole('cell', { name: 'Applied', exact: true })
   ).toBeVisible();
   await expect(row.getByRole('cell', { name: SEED.cv })).toBeVisible();
+  await expect(statusTab(page, 'Applied', 1)).toBeVisible();
+});
+
+test('files an application with only the company and role', async ({
+  page
+}) => {
+  const form = new JobForm(page);
+  await page.goto('/jobs/create');
+
+  await form.fillRequired({ company: 'Initech', role: SEED.role });
+  await form.submit();
+
+  await expect(page.getByText('Application created')).toBeVisible();
+  await expect(applicationRow(page, 'Initech')).toBeVisible();
   await expect(statusTab(page, 'Applied', 1)).toBeVisible();
 });

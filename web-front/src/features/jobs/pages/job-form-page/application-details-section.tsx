@@ -80,8 +80,7 @@ export function ApplicationDetailsSection({
     jobPostLink: (
       <Field className="gap-1.5">
         <FieldLabel htmlFor="job-post-link">
-          {t('form.fields.jobPostLink')}{' '}
-          <span className="text-destructive">*</span>
+          {t('form.fields.jobPostLink')}
         </FieldLabel>
         <InputGroup>
           <InputGroupInput

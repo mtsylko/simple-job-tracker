@@ -119,9 +119,7 @@ export function useJobListColumns({
         labelKey: 'level',
         minWidth: 120,
         width: 130,
-        renderCell: (row) => (
-          <span className="text-foreground/80">{row.level}</span>
-        )
+        renderCell: (row) => <TextCell value={row.level} />
       },
       {
         key: 'type',
@@ -137,9 +135,7 @@ export function useJobListColumns({
         labelKey: 'employmentType',
         minWidth: 130,
         width: 140,
-        renderCell: (row) => (
-          <span className="text-foreground/80">{row.employmentType}</span>
-        )
+        renderCell: (row) => <TextCell value={row.employmentType} />
       },
       {
         key: 'contractType',
@@ -147,9 +143,7 @@ export function useJobListColumns({
         labelKey: 'contractType',
         minWidth: 150,
         width: 170,
-        renderCell: (row) => (
-          <span className="text-foreground/80">{row.contractType}</span>
-        )
+        renderCell: (row) => <TextCell value={row.contractType} />
       },
       {
         key: 'salaryRange',

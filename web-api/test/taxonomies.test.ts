@@ -138,6 +138,44 @@ describe('saving a job again', () => {
   });
 });
 
+describe('a job with only the company and role', () => {
+  it('saves with no link, level, work type or CV', async () => {
+    const userId = await newUser();
+    const job = await jobs.create(userId, {
+      company: 'Acme',
+      isProductCompany: false,
+      role: 'Frontend Lead',
+      appliedAt: new Date().toISOString()
+    });
+
+    expect(job).toMatchObject({
+      jobPostLink: '',
+      level: '',
+      type: '',
+      cv: ''
+    });
+  });
+
+  it('clears the link, level, work type and CV', async () => {
+    const userId = await newUser();
+    const job = await jobs.create(userId, jobInput());
+
+    const saved = await jobs.update(userId, job._id, {
+      level: null,
+      type: null,
+      cv: null,
+      jobPostLink: null
+    });
+
+    expect(saved).toMatchObject({
+      jobPostLink: '',
+      level: '',
+      type: '',
+      cv: ''
+    });
+  });
+});
+
 describe('taxonomy writes', () => {
   it('links parallel saves of one new label to a single option', async () => {
     const userId = await newUser();

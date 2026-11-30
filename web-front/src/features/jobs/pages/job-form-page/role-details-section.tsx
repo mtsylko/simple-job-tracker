@@ -100,9 +100,7 @@ export function RoleDetailsSection({
 
     level: (
       <Field className="gap-1.5">
-        <FieldLabel htmlFor="job-level">
-          {t('form.fields.level')} <span className="text-destructive">*</span>
-        </FieldLabel>
+        <FieldLabel htmlFor="job-level">{t('form.fields.level')}</FieldLabel>
         <EditableSelectField
           id="job-level"
           value={values.level}
@@ -127,10 +125,7 @@ export function RoleDetailsSection({
 
     type: (
       <Field className="gap-1.5">
-        <FieldLabel htmlFor="job-type">
-          {t('form.fields.workType')}{' '}
-          <span className="text-destructive">*</span>
-        </FieldLabel>
+        <FieldLabel htmlFor="job-type">{t('form.fields.workType')}</FieldLabel>
         <EditableSelectField
           id="job-type"
           value={values.type}
@@ -188,9 +183,7 @@ export function RoleDetailsSection({
 
     cv: (
       <Field className="gap-1.5">
-        <FieldLabel htmlFor="job-cv">
-          {t('form.fields.cvUsed')} <span className="text-destructive">*</span>
-        </FieldLabel>
+        <FieldLabel htmlFor="job-cv">{t('form.fields.cvUsed')}</FieldLabel>
         <SelectField
           id="job-cv"
           options={mergedCvOptions}
