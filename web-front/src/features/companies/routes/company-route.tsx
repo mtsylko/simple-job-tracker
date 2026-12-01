@@ -6,6 +6,7 @@ import { ArrowLeft, Building2 } from 'lucide-react';
 import type { CompanyDetails } from '@job-tracker/shared';
 
 import { EmptyState } from '@/components/EmptyState';
+import { LoadingState } from '@/components/LoadingState';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -127,32 +128,26 @@ export function CompanyRoute() {
     );
   }
 
+  if (state.kind === 'loading') {
+    return <LoadingState page label={t('details.loading')} />;
+  }
+
   return (
     <main className="mx-auto w-full max-w-[960px] px-4 py-7 sm:px-7">
       <Card className="max-w-3xl">
         <CardHeader>
-          <CardTitle className="text-base">
-            {state.kind === 'loading'
-              ? t('details.loading')
-              : t('details.loadFailed')}
-          </CardTitle>
-          {state.kind === 'failed' && (
-            <CardDescription className="text-destructive">
-              {state.message}
-            </CardDescription>
-          )}
-          {state.kind !== 'loading' && (
-            <div className="flex gap-2 pt-2">
-              {state.kind === 'failed' && (
-                <Button variant="outline" onClick={retry}>
-                  {t('details.retry')}
-                </Button>
-              )}
-              <Button variant="outline" onClick={goBack}>
-                {t('details.back')}
-              </Button>
-            </div>
-          )}
+          <CardTitle className="text-base">{t('details.loadFailed')}</CardTitle>
+          <CardDescription className="text-destructive">
+            {state.message}
+          </CardDescription>
+          <div className="flex gap-2 pt-2">
+            <Button variant="outline" onClick={retry}>
+              {t('details.retry')}
+            </Button>
+            <Button variant="outline" onClick={goBack}>
+              {t('details.back')}
+            </Button>
+          </div>
         </CardHeader>
       </Card>
     </main>

@@ -5,6 +5,7 @@ import { ArrowLeft, Briefcase } from 'lucide-react';
 
 import { ROUTES } from '@/app/routes';
 import { EmptyState } from '@/components/EmptyState';
+import { LoadingState } from '@/components/LoadingState';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -54,18 +55,7 @@ export function EditJobRoute() {
 
   // A job missing from a list being refetched may be the one just saved elsewhere.
   if (isLoading || (!job && isFetching)) {
-    return (
-      <main className="mx-auto w-full max-w-4xl py-8 md:py-10">
-        <section className="rounded-lg border bg-card p-4">
-          <h1 className="m-0 text-2xl font-medium text-foreground">
-            {t('route.loadingTitle')}
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t('route.loadingSubtitle')}
-          </p>
-        </section>
-      </main>
-    );
+    return <LoadingState page label={t('route.loadingJob')} />;
   }
 
   if (error) {

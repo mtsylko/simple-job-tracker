@@ -28,11 +28,9 @@
     "archivedMarker": "Archived"
   },
   "route": {
-    "loadingListTitle": "Loading CV versions",
-    "loadingListSubtitle": "Fetching CV versions from API...",
+    "loadingList": "Loading CV versions…",
     "loadListErrorTitle": "Failed to load CV versions",
-    "loadingTitle": "Loading CV version",
-    "loadingSubtitle": "Fetching CV version details from API...",
+    "loading": "Loading the CV version…",
     "loadErrorTitle": "Failed to load CV version",
     "notFoundTitle": "CV version not found",
     "notFoundBody": "This CV version does not exist or has been removed",

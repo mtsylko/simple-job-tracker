@@ -1,7 +1,6 @@
 {
   "route": {
-    "loadingTitle": "Loading",
-    "loadingSubtitle": "Fetching data…",
+    "loading": "Loading analytics…",
     "errorTitle": "Failed to load",
     "retry": "Retry"
   },

@@ -1,7 +1,6 @@
 {
   "route": {
-    "loadingTitle": "Загрузка",
-    "loadingSubtitle": "Получаем данные…",
+    "loading": "Загружаем аналитику…",
     "errorTitle": "Не удалось загрузить",
     "retry": "Повторить"
   },

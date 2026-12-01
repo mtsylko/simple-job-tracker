@@ -1,5 +1,6 @@
-import { Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+
+import { Spinner } from '@/components/ui/spinner';
 
 /**
  * Shown while `RequireAuth` waits on the session probe. Rendering nothing here
@@ -22,7 +23,7 @@ export function AuthGateLoader() {
       </div>
 
       <p className="flex items-center gap-2 text-sm text-ink-3">
-        <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+        <Spinner aria-hidden="true" />
         {t('gate.checkingSession')}
       </p>
     </div>

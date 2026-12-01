@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { FieldSet } from '@/components/ui/field';
 import { FormSectionLegend } from '@/components/FormSection';
 import { FileUploadField } from '@/components/ui/file-upload-field';
+import { Spinner } from '@/components/ui/spinner';
 import { downloadJobAttachment } from '@/features/jobs/job-attachments-api';
 import { readErrorMessage } from '@/features/utils';
 import i18n from '@/i18n';
@@ -149,7 +150,7 @@ export function AttachmentsSection({
                 className="flex size-9 items-center justify-center rounded-full bg-secondary text-muted-foreground"
                 aria-hidden="true"
               >
-                <Paperclip className="size-4" />
+                {isLoading ? <Spinner /> : <Paperclip className="size-4" />}
               </span>
               <p className="text-sm font-medium text-foreground">
                 {isLoading

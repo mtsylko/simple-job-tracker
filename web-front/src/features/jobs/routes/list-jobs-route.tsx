@@ -2,8 +2,9 @@ import { useRef } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@/components/ui/button';
 import { jobEditPath } from '@/app/routes';
+import { LoadingState } from '@/components/LoadingState';
+import { Button } from '@/components/ui/button';
 import { useJobsStore } from '@/features/jobs/job-store';
 import { JobListPage } from '@/features/jobs/pages/job-list-page';
 import { getPersistedListSearch } from '@/features/jobs/pages/job-list-page/use-job-list-url-filters';
@@ -39,18 +40,7 @@ export function ListJobsRoute() {
   }
 
   if (isLoading) {
-    return (
-      <main className="mx-auto w-full max-w-4xl py-8 md:py-10">
-        <section className="rounded-lg border bg-card p-4">
-          <h1 className="m-0 text-2xl font-medium text-foreground">
-            {t('route.loadingTitle')}
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t('route.loadingSubtitle')}
-          </p>
-        </section>
-      </main>
-    );
+    return <LoadingState page label={t('route.loadingList')} />;
   }
 
   if (error) {

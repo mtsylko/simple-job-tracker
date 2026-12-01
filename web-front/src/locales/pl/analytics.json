@@ -1,7 +1,6 @@
 {
   "route": {
-    "loadingTitle": "Ładowanie",
-    "loadingSubtitle": "Pobieranie danych…",
+    "loading": "Wczytywanie analityki…",
     "errorTitle": "Nie udało się załadować",
     "retry": "Spróbuj ponownie"
   },

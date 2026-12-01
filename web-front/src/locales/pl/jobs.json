@@ -139,8 +139,8 @@
     "useValue": "Użyj „{{value}}”"
   },
   "route": {
-    "loadingTitle": "Ładowanie aplikacji",
-    "loadingSubtitle": "Pobieranie listy aplikacji z API...",
+    "loadingList": "Wczytywanie listy aplikacji…",
+    "loadingJob": "Wczytywanie aplikacji…",
     "loadErrorTitle": "Nie udało się załadować aplikacji",
     "loadJobErrorTitle": "Nie udało się załadować aplikacji",
     "notFoundTitle": "Nie znaleziono aplikacji",

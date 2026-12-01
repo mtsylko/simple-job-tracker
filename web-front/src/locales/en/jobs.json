@@ -131,8 +131,8 @@
     "useValue": "Use \"{{value}}\""
   },
   "route": {
-    "loadingTitle": "Loading jobs",
-    "loadingSubtitle": "Fetching job list from API...",
+    "loadingList": "Loading applications…",
+    "loadingJob": "Loading the application…",
     "loadErrorTitle": "Failed to load jobs",
     "loadJobErrorTitle": "Failed to load job",
     "notFoundTitle": "Application not found",

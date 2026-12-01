@@ -28,11 +28,9 @@
     "archivedMarker": "Zarchiwizowana"
   },
   "route": {
-    "loadingListTitle": "Ładowanie wersji CV",
-    "loadingListSubtitle": "Pobieranie wersji CV z API...",
+    "loadingList": "Wczytywanie listy wersji CV…",
     "loadListErrorTitle": "Nie udało się załadować wersji CV",
-    "loadingTitle": "Ładowanie wersji CV",
-    "loadingSubtitle": "Pobieranie szczegółów wersji CV z API...",
+    "loading": "Wczytywanie wersji CV…",
     "loadErrorTitle": "Nie udało się załadować wersji CV",
     "notFoundTitle": "Nie znaleziono wersji CV",
     "notFoundBody": "Ta wersja CV nie istnieje albo została usunięta",

@@ -139,8 +139,8 @@
     "useValue": "Використати «{{value}}»"
   },
   "route": {
-    "loadingTitle": "Завантаження відгуків",
-    "loadingSubtitle": "Отримуємо список відгуків з API...",
+    "loadingList": "Завантажуємо відгуки…",
+    "loadingJob": "Завантажуємо відгук…",
     "loadErrorTitle": "Не вдалося завантажити відгуки",
     "loadJobErrorTitle": "Не вдалося завантажити відгук",
     "notFoundTitle": "Відгук не знайдено",

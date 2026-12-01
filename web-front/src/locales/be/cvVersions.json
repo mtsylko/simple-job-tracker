@@ -28,11 +28,9 @@
     "archivedMarker": "У архіве"
   },
   "route": {
-    "loadingListTitle": "Загрузка версій рэзюмэ",
-    "loadingListSubtitle": "Атрымліваем версіі рэзюмэ з API...",
+    "loadingList": "Загружаем версіі рэзюмэ…",
     "loadListErrorTitle": "Не ўдалося загрузіць версіі рэзюмэ",
-    "loadingTitle": "Загрузка версіі рэзюмэ",
-    "loadingSubtitle": "Атрымліваем даныя версіі рэзюмэ з API...",
+    "loading": "Загружаем версію рэзюмэ…",
     "loadErrorTitle": "Не ўдалося загрузіць версію рэзюмэ",
     "notFoundTitle": "Версія рэзюмэ не знойдзена",
     "notFoundBody": "Такой версіі рэзюмэ няма або яна была выдалена",

@@ -28,11 +28,9 @@
     "archivedMarker": "В архиве"
   },
   "route": {
-    "loadingListTitle": "Загрузка версий резюме",
-    "loadingListSubtitle": "Получаем версии резюме из API...",
+    "loadingList": "Загружаем версии резюме…",
     "loadListErrorTitle": "Не удалось загрузить версии резюме",
-    "loadingTitle": "Загрузка версии резюме",
-    "loadingSubtitle": "Получаем данные версии резюме из API...",
+    "loading": "Загружаем версию резюме…",
     "loadErrorTitle": "Не удалось загрузить версию резюме",
     "notFoundTitle": "Версия резюме не найдена",
     "notFoundBody": "Этой версии резюме нет или она была удалена",
