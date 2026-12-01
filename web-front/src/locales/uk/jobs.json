@@ -46,8 +46,7 @@
       "appliedToPlaceholder": "Відгук до",
       "clearDate": "Очистити дату",
       "clearFilter": "Скинути фільтр",
-      "clearAll": "Скинути все",
-      "matchingCount": "Підходить <filtered>{{filtered}}</filtered> з <total>{{total}}</total>"
+      "clearAll": "Скинути все"
     },
     "columns": {
       "button": "Стовпці",

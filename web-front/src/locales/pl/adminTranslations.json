@@ -8,8 +8,7 @@
     "searchLabel": "Szukaj tłumaczeń",
     "searchPlaceholder": "Szukaj po kluczu lub tekście",
     "namespaceLabel": "Sekcja",
-    "allNamespaces": "Wszystkie sekcje",
-    "matches": "{{shown}} z {{count}}"
+    "allNamespaces": "Wszystkie sekcje"
   },
   "tabs": {
     "all": "Wszystkie",

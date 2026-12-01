@@ -46,8 +46,7 @@
       "appliedToPlaceholder": "Applied to",
       "clearDate": "Clear date",
       "clearFilter": "Clear filter",
-      "clearAll": "Clear all",
-      "matchingCount": "<filtered>{{filtered}}</filtered> of <total>{{total}}</total> matching"
+      "clearAll": "Clear all"
     },
     "columns": {
       "button": "Columns",

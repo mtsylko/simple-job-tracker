@@ -8,8 +8,7 @@
     "searchLabel": "Пошук перекладів",
     "searchPlaceholder": "Пошук за ключем або текстом",
     "namespaceLabel": "Розділ",
-    "allNamespaces": "Усі розділи",
-    "matches": "{{shown}} з {{count}}"
+    "allNamespaces": "Усі розділи"
   },
   "tabs": {
     "all": "Усі",

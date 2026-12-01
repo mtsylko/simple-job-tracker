@@ -5,6 +5,7 @@ import { ExternalLink, FileText, Plus, Search, SearchX } from 'lucide-react';
 
 import { cvVersionEditPath, ROUTES } from '@/app/routes';
 import { EmptyState } from '@/components/EmptyState';
+import { MatchingCount } from '@/components/MatchingCount';
 import { Modal } from '@/components/Modal';
 import { Button } from '@/components/ui/button';
 import { SelectField } from '@/components/ui/select-field';
@@ -27,6 +28,7 @@ import {
   ROW_OPENER_CLASS,
   rowOpenHandlers
 } from '@/lib/row-open';
+import { SCROLLING_FRAME_CLASS } from '@/lib/scrolling-table';
 import { cn } from '@/lib/utils';
 
 /** Which versions the list shows, as the applications list scopes its rows. */
@@ -233,23 +235,11 @@ export function CvVersionsListPage({
               onChange={(value) => setScope(value as CvScope)}
             />
 
-            {/* "X of N", always, so the row holds its width as the scope changes */}
-            <div className="ml-auto text-sm text-muted-foreground">
-              <Trans
-                t={t}
-                i18nKey="list.matchingCount"
-                values={{ filtered: filtered.length, total: scoped.length }}
-                components={{
-                  filtered: (
-                    <span
-                      className="num inline-block text-right font-medium text-foreground"
-                      style={{ minWidth: `${String(scoped.length).length}ch` }}
-                    />
-                  ),
-                  total: <span className="num" />
-                }}
-              />
-            </div>
+            <MatchingCount
+              placement="toolbar"
+              filteredCount={filtered.length}
+              totalCount={scoped.length}
+            />
           </div>
 
           {filtered.length === 0 ? (
@@ -262,9 +252,15 @@ export function CvVersionsListPage({
                 title={t('list.noMatch')}
                 action={noMatchAction}
               />
+              <MatchingCount
+                placement="footer"
+                filteredCount={0}
+                totalCount={scoped.length}
+              />
             </div>
           ) : (
-            <div className="min-h-0 flex-1 overflow-y-auto">
+            // Phones scroll this box; on desktop the table frame scrolls instead, as on the applications list
+            <div className="min-h-0 flex-1 overflow-y-auto md:flex md:flex-col md:overflow-visible md:px-7 md:pb-7">
               {/* Phones get cards, as the applications list does */}
               <div className="mx-4 mb-20 md:hidden">
                 <CvVersionsCardList
@@ -281,134 +277,140 @@ export function CvVersionsListPage({
               </div>
 
               {/* Table */}
-              <div className="mx-4 mb-20 hidden overflow-hidden rounded-2xl border bg-card border-warm-line sm:mx-7 md:block">
-                {/* Scroll sideways on narrow screens rather than crushing columns. */}
-                <div className="overflow-x-auto">
-                  <table
-                    className="w-full border-collapse text-sm"
-                    style={{ tableLayout: 'fixed', minWidth: 860 }}
-                  >
-                    <thead>
-                      <tr>
-                        <th className="cv-th" style={{ width: 320 }}>
-                          {t('list.columns.version')}
-                        </th>
-                        <th className="cv-th">
-                          {t('list.columns.description')}
-                        </th>
-                        <th className="cv-th" style={{ width: 130 }}>
-                          {t('list.columns.source')}
-                        </th>
-                        <th className="cv-th" style={{ width: 92 }}>
-                          <span className="sr-only">
-                            {t('list.menu.column')}
-                          </span>
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {filtered.map((cv) => {
-                        return (
-                          <tr
-                            key={cv.id}
-                            {...rowOpenHandlers}
-                            className={cn('group', ROW_OPEN_CLASS)}
-                            style={{
-                              borderBottom: '1px solid var(--warm-line)'
-                            }}
-                          >
-                            {/* CV version: name + filename */}
-                            <td className="cv-td">
-                              <div className="min-w-0">
-                                <Link
-                                  to={cvVersionEditPath(cv.id)}
-                                  {...ROW_OPENER}
-                                  className={cn(
-                                    'block text-sm font-medium leading-tight',
-                                    ROW_OPENER_CLASS
-                                  )}
-                                  style={{ color: 'var(--ink)' }}
+              <div
+                className={cn(
+                  'hidden rounded-2xl border bg-card border-warm-line md:block',
+                  SCROLLING_FRAME_CLASS
+                )}
+              >
+                {/* border-separate keeps the sticky head's rule painted, so rows draw theirs on the cells */}
+                <table
+                  className="w-full border-separate border-spacing-0 text-sm"
+                  style={{ tableLayout: 'fixed', minWidth: 860 }}
+                >
+                  <thead className="sticky top-0 z-10 bg-card">
+                    <tr>
+                      <th className="cv-th" style={{ width: 320 }}>
+                        {t('list.columns.version')}
+                      </th>
+                      <th className="cv-th">{t('list.columns.description')}</th>
+                      <th className="cv-th" style={{ width: 130 }}>
+                        {t('list.columns.source')}
+                      </th>
+                      <th className="cv-th" style={{ width: 92 }}>
+                        <span className="sr-only">{t('list.menu.column')}</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filtered.map((cv) => {
+                      return (
+                        <tr
+                          key={cv.id}
+                          {...rowOpenHandlers}
+                          className={cn(
+                            'group',
+                            '[&>td]:border-b [&>td]:border-warm-line',
+                            ROW_OPEN_CLASS
+                          )}
+                        >
+                          {/* CV version: name + filename */}
+                          <td className="cv-td">
+                            <div className="min-w-0">
+                              <Link
+                                to={cvVersionEditPath(cv.id)}
+                                {...ROW_OPENER}
+                                className={cn(
+                                  'block text-sm font-medium leading-tight',
+                                  ROW_OPENER_CLASS
+                                )}
+                                style={{ color: 'var(--ink)' }}
+                              >
+                                {cv.name}
+                              </Link>
+                              {cv.attachment.trim().length > 0 && (
+                                <button
+                                  type="button"
+                                  title={t('viewer.preview')}
+                                  className="mt-0.5 block max-w-full truncate border-0 bg-transparent p-0 text-left text-xs text-ink-3 hover:text-ink-2 hover:underline"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setPreviewId(cv.id);
+                                  }}
                                 >
-                                  {cv.name}
-                                </Link>
-                                {cv.attachment.trim().length > 0 && (
-                                  <button
-                                    type="button"
-                                    title={t('viewer.preview')}
-                                    className="mt-0.5 block max-w-full truncate border-0 bg-transparent p-0 text-left text-xs text-ink-3 hover:text-ink-2 hover:underline"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setPreviewId(cv.id);
-                                    }}
-                                  >
-                                    {attachmentLabel(cv.attachment)}
-                                  </button>
-                                )}
-                                {scope === 'all' && !cv.enabled && (
-                                  <span className="mt-0.5 block text-xs font-medium text-muted-foreground">
-                                    {t('list.archivedMarker')}
-                                  </span>
-                                )}
-                              </div>
-                            </td>
-
-                            {/* Description */}
-                            <td className="cv-td">
-                              {cv.description.trim().length > 0 ? (
-                                <span className="text-ink-2">
-                                  {cv.description}
+                                  {attachmentLabel(cv.attachment)}
+                                </button>
+                              )}
+                              {scope === 'all' && !cv.enabled && (
+                                <span className="mt-0.5 block text-xs font-medium text-muted-foreground">
+                                  {t('list.archivedMarker')}
                                 </span>
-                              ) : (
-                                <span className="text-muted-foreground">—</span>
                               )}
-                            </td>
+                            </div>
+                          </td>
 
-                            {/* Source link */}
-                            <td className="cv-td" style={{ width: 130 }}>
-                              {cv.sourceLink.trim().length > 0 ? (
-                                <a
-                                  href={cv.sourceLink}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="inline-flex items-center gap-1 text-ink-2 no-underline transition-colors hover:text-clay"
-                                  onClick={(e) => e.stopPropagation()}
-                                >
-                                  {t('list.openSource')}
-                                  <ExternalLink
-                                    className="size-3"
-                                    aria-hidden="true"
-                                  />
-                                </a>
-                              ) : (
-                                <span className="text-muted-foreground">—</span>
-                              )}
-                            </td>
+                          {/* Description */}
+                          <td className="cv-td">
+                            {cv.description.trim().length > 0 ? (
+                              <span className="text-ink-2">
+                                {cv.description}
+                              </span>
+                            ) : (
+                              <span className="text-muted-foreground">—</span>
+                            )}
+                          </td>
 
-                            {/* Actions: the preview in view, the rest in one menu */}
-                            <td className="cv-td" style={{ width: 92 }}>
-                              <CvRowMenu
-                                cv={cv}
-                                disabled={
-                                  deletingId === cv.id || togglingId === cv.id
-                                }
-                                onToggleArchive={(target) =>
-                                  void handleToggleArchive(target)
-                                }
-                                onEdit={(id) => navigate(cvVersionEditPath(id))}
-                                onPreview={setPreviewId}
-                                onDownload={(attachment) =>
-                                  void handleDownload(attachment)
-                                }
-                                onDelete={setPendingDeleteId}
-                              />
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
+                          {/* Source link */}
+                          <td className="cv-td" style={{ width: 130 }}>
+                            {cv.sourceLink.trim().length > 0 ? (
+                              <a
+                                href={cv.sourceLink}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 text-ink-2 no-underline transition-colors hover:text-clay"
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                {t('list.openSource')}
+                                <ExternalLink
+                                  className="size-3"
+                                  aria-hidden="true"
+                                />
+                              </a>
+                            ) : (
+                              <span className="text-muted-foreground">—</span>
+                            )}
+                          </td>
+
+                          {/* Actions: the preview in view, the rest in one menu */}
+                          <td className="cv-td" style={{ width: 92 }}>
+                            <CvRowMenu
+                              cv={cv}
+                              disabled={
+                                deletingId === cv.id || togglingId === cv.id
+                              }
+                              onToggleArchive={(target) =>
+                                void handleToggleArchive(target)
+                              }
+                              onEdit={(id) => navigate(cvVersionEditPath(id))}
+                              onPreview={setPreviewId}
+                              onDownload={(attachment) =>
+                                void handleDownload(attachment)
+                              }
+                              onDelete={setPendingDeleteId}
+                            />
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               </div>
+
+              <MatchingCount
+                placement="footer"
+                filteredCount={filtered.length}
+                totalCount={scoped.length}
+              />
             </div>
           )}
         </>

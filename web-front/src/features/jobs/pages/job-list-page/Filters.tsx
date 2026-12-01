@@ -47,8 +47,14 @@ export function Filters({
   const { t } = useTranslation('jobs');
 
   return (
-    <div className={cn('flex flex-wrap items-center gap-2', className)}>
-      <InputGroup className="w-56">
+    // A row of its own on phones; beside the view controls, taking the space they leave, from @md
+    <div
+      className={cn(
+        'flex min-w-0 basis-full items-center gap-2 @md:flex-1',
+        className
+      )}
+    >
+      <InputGroup className="min-w-40 flex-1 @md:max-w-64">
         <InputGroupAddon align="inline-start">
           <Search className="size-3.5" aria-hidden="true" />
         </InputGroupAddon>

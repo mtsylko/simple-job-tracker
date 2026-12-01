@@ -25,7 +25,6 @@
       "archived": "Только архивные",
       "all": "Все версии"
     },
-    "matchingCount": "Подходит <filtered>{{filtered}}</filtered> из <total>{{total}}</total>",
     "archivedMarker": "В архиве"
   },
   "route": {

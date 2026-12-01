@@ -61,7 +61,10 @@ export function GroupByPicker({ table }: { table: Table<JobRow> }) {
         className={cn(buttonVariants({ variant: 'outline' }), 'gap-1.5')}
       >
         <ListTree className="size-3.5" aria-hidden="true" />
-        {t('list.grouping.label')}
+        {/* Icon only in a narrow toolbar, as shadcn's data table hides its view button */}
+        <span className="sr-only @3xl:not-sr-only">
+          {t('list.grouping.label')}
+        </span>
         {activeLabel && (
           <span className="rounded-full bg-primary/10 px-1.5 text-2xs text-primary">
             {activeLabel}

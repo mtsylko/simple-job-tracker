@@ -17,6 +17,7 @@ import { isArchived, type JobRow } from '@/features/jobs/types';
 import { exportApplicationsCSV } from '@/features/jobs/export-applications-csv';
 import { trackApplicationsExported } from '@/lib/analytics-events';
 
+import { MatchingCount } from '@/components/MatchingCount';
 import { Modal } from '@/components/Modal';
 import { EmptyState, type EmptyStateAction } from '@/components/EmptyState';
 import { BlacklistDialog } from '@/features/companies/components/BlacklistDialog';
@@ -289,7 +290,8 @@ export function JobListPage({
       {hasJobs && (
         <>
           <div className="flex min-h-0 flex-1 flex-col px-4 pb-7 sm:px-7">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4">
+            {/* shadcn's data-table toolbar: filters left, view controls right, one 8px gap, sized by the container */}
+            <div className="@container flex flex-wrap items-center gap-2 py-4">
               <Filters
                 values={filterValues}
                 onChange={setFilter}
@@ -306,11 +308,15 @@ export function JobListPage({
                 table={table}
                 hiddenColumnCount={hiddenColumnCount}
                 onResetColumns={resetLayout}
-                filteredCount={filteredJobs.length}
-                totalCount={scopedJobs.length}
                 scope={filterValues.scope}
                 scopeOptions={scopeOptions}
                 onScopeChange={(scope) => setFilter('scope', scope)}
+              />
+
+              <MatchingCount
+                placement="toolbar"
+                filteredCount={filteredJobs.length}
+                totalCount={scopedJobs.length}
               />
             </div>
 
@@ -334,6 +340,12 @@ export function JobListPage({
                 />
               )}
             </div>
+
+            <MatchingCount
+              placement="footer"
+              filteredCount={filteredJobs.length}
+              totalCount={scopedJobs.length}
+            />
 
             {/* Cards overflow the padded box above, so the launcher clearance goes here (mb-4 + pb-16) */}
             <div className="pb-16 md:hidden">

@@ -222,6 +222,9 @@
     "showArchived": "Show archived",
     "showActive": "Show active"
   },
+  "list": {
+    "matchingCount": "<filtered>{{filtered}}</filtered> of <total>{{total}}</total> matching"
+  },
   "selectField": {
     "accept": "Accept",
     "cancel": "Cancel"

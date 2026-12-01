@@ -224,6 +224,9 @@
     "showArchived": "Показать архив",
     "showActive": "Показать активные"
   },
+  "list": {
+    "matchingCount": "Подходит <filtered>{{filtered}}</filtered> из <total>{{total}}</total>"
+  },
   "selectField": {
     "accept": "Применить",
     "cancel": "Отмена"

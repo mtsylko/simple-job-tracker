@@ -46,8 +46,7 @@
       "appliedToPlaceholder": "Отклик по",
       "clearDate": "Очистить дату",
       "clearFilter": "Сбросить фильтр",
-      "clearAll": "Сбросить всё",
-      "matchingCount": "Подходит <filtered>{{filtered}}</filtered> из <total>{{total}}</total>"
+      "clearAll": "Сбросить всё"
     },
     "columns": {
       "button": "Столбцы",

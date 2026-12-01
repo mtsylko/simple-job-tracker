@@ -3,6 +3,7 @@ import { Search, SearchX, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { AdminUserSummary } from '@job-tracker/shared';
 
+import { MatchingCount } from '@/components/MatchingCount';
 import {
   InputGroup,
   InputGroupAddon,
@@ -18,6 +19,8 @@ import {
   sortByActivity,
   summarizeActivity
 } from '@/features/admin-users/user-activity';
+import { SCROLLING_FRAME_CLASS } from '@/lib/scrolling-table';
+import { cn } from '@/lib/utils';
 
 export function AdminUsersPage({
   state,
@@ -62,10 +65,11 @@ export function AdminUsersPage({
         </p>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-20 sm:px-7">
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <InputGroup className="w-full sm:w-64">
+      {/* Phones scroll this box; on desktop the table frame scrolls instead, as on the applications list */}
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-20 sm:px-7 md:flex md:flex-col md:overflow-visible md:pb-7">
+        <div className="flex flex-col gap-4 md:min-h-0 md:flex-1">
+          <div className="flex items-center gap-3">
+            <InputGroup className="flex-1 sm:w-64 sm:flex-none">
               <InputGroupAddon align="inline-start">
                 <Search className="size-3.5" aria-hidden="true" />
               </InputGroupAddon>
@@ -76,33 +80,45 @@ export function AdminUsersPage({
                 onChange={(event) => setSearch(event.currentTarget.value)}
               />
             </InputGroup>
-            {ready && query && (
-              <span
-                className="num text-sm text-muted-foreground"
-                aria-live="polite"
-              >
-                {t('page.matches', {
-                  shown: visible.length,
-                  count: state.users.length
-                })}
-              </span>
+            {ready && (
+              <MatchingCount
+                placement="toolbar"
+                filteredCount={visible.length}
+                totalCount={state.users.length}
+              />
             )}
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-warm-line bg-card">
-            {state.error ? (
-              <p className="px-5 py-4 text-sm text-destructive">
-                {state.error}
-              </p>
-            ) : state.isLoading ? (
-              <AdminUsersTableSkeleton />
-            ) : (
-              <AdminUsersTable
-                users={visible}
-                emptyMessage={t(query ? 'list.noMatch' : 'list.empty')}
-                emptyIcon={query ? SearchX : Users}
-                openingId={openingId}
-                onOpen={onOpen}
+          <div className="md:flex md:min-h-0 md:flex-1 md:flex-col">
+            <div
+              className={cn(
+                'overflow-hidden rounded-xl border border-warm-line bg-card',
+                SCROLLING_FRAME_CLASS,
+                ready && visible.length === 0 && 'md:flex md:flex-col'
+              )}
+            >
+              {state.error ? (
+                <p className="px-5 py-4 text-sm text-destructive">
+                  {state.error}
+                </p>
+              ) : state.isLoading ? (
+                <AdminUsersTableSkeleton />
+              ) : (
+                <AdminUsersTable
+                  users={visible}
+                  emptyMessage={t(query ? 'list.noMatch' : 'list.empty')}
+                  emptyIcon={query ? SearchX : Users}
+                  openingId={openingId}
+                  onOpen={onOpen}
+                />
+              )}
+            </div>
+            {ready && (
+              <MatchingCount
+                placement="footer"
+                columnInset="pl-5"
+                filteredCount={visible.length}
+                totalCount={state.users.length}
               />
             )}
           </div>

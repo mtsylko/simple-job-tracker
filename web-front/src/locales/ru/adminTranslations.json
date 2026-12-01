@@ -8,8 +8,7 @@
     "searchLabel": "Поиск переводов",
     "searchPlaceholder": "Поиск по ключу или тексту",
     "namespaceLabel": "Раздел",
-    "allNamespaces": "Все разделы",
-    "matches": "{{shown}} из {{count}}"
+    "allNamespaces": "Все разделы"
   },
   "tabs": {
     "all": "Все",

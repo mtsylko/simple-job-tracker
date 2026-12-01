@@ -36,9 +36,11 @@ export function ColumnPicker({
         className={cn(buttonVariants({ variant: 'outline' }), 'gap-1.5')}
       >
         <Columns3 className="size-3.5" aria-hidden="true" />
-        {t('list.columns.button')}
+        <span className="sr-only @3xl:not-sr-only">
+          {t('list.columns.button')}
+        </span>
         {hiddenColumnCount > 0 && (
-          <span className="num text-2xs text-muted-foreground">
+          <span className="num hidden text-2xs text-muted-foreground @3xl:inline">
             {t('list.columns.hiddenCount', { count: hiddenColumnCount })}
           </span>
         )}

@@ -6,8 +6,7 @@
     "summary_one": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}} — wywołania AI dzisiaj: {{ai}}",
     "summary_few": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}} — wywołania AI dzisiaj: {{ai}}",
     "summary_many": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}} — wywołania AI dzisiaj: {{ai}}",
-    "summary_other": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}} — wywołania AI dzisiaj: {{ai}}",
-    "matches": "{{shown}} z {{count}}"
+    "summary_other": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}} — wywołania AI dzisiaj: {{ai}}"
   },
   "list": {
     "user": "Użytkownik",

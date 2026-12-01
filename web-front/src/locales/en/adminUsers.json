@@ -4,8 +4,7 @@
     "searchLabel": "Search users",
     "searchPlaceholder": "Search by name or email",
     "summary_one": "{{active}} of {{count}} account active in the last {{days}} days — {{ai}} AI calls today",
-    "summary_other": "{{active}} of {{count}} accounts active in the last {{days}} days — {{ai}} AI calls today",
-    "matches": "{{shown}} of {{count}}"
+    "summary_other": "{{active}} of {{count}} accounts active in the last {{days}} days — {{ai}} AI calls today"
   },
   "list": {
     "user": "User",

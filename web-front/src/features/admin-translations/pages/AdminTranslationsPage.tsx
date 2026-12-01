@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import type { TranslationOverride } from '@job-tracker/shared';
 
 import type { Language } from '@/app/language';
+import { MatchingCount } from '@/components/MatchingCount';
 import { Modal } from '@/components/Modal';
 import { PageTabs } from '@/components/PageTabs';
 import { SelectField } from '@/components/SelectField';
@@ -182,7 +183,7 @@ export function AdminTranslationsPage({
           </label>
           <SelectField
             id={NAMESPACE_SELECT_ID}
-            className="w-full sm:w-72"
+            className="min-w-0 flex-1 sm:w-72 sm:flex-none"
             value={namespace}
             onChange={setNamespace}
             options={[
@@ -190,16 +191,12 @@ export function AdminTranslationsPage({
               ...sectionOptions
             ]}
           />
-          {ready && filtered && (
-            <span
-              className="num text-sm text-muted-foreground"
-              aria-live="polite"
-            >
-              {t('page.matches', {
-                shown: visible.length,
-                count: tab === 'all' ? rows.length : editedCount
-              })}
-            </span>
+          {ready && (
+            <MatchingCount
+              placement="toolbar"
+              filteredCount={visible.length}
+              totalCount={tab === 'all' ? rows.length : editedCount}
+            />
           )}
         </div>
 
@@ -216,41 +213,51 @@ export function AdminTranslationsPage({
           </div>
         )}
 
-        {/* The box the page gives the table, which the launcher clearance is measured against */}
         <div className="flex flex-col md:min-h-0 md:flex-1">
-          <div
-            ref={attachScroller}
-            className={cn(
-              'overflow-x-auto rounded-xl border border-warm-line bg-card md:min-h-0 md:overflow-y-auto',
-              needsClearance && 'pb-12'
-            )}
-          >
-            <div ref={contentRef}>
-              {state.error ? (
-                <p className="px-5 py-4 text-sm text-destructive">
-                  {state.error}
-                </p>
-              ) : state.isLoading ? (
-                <TranslationsTableSkeleton />
-              ) : (
-                <TranslationsTable
-                  rows={visible}
-                  sectionLabels={sectionLabels}
-                  emptyMessage={t(
-                    tab === 'edited' && !filtered
-                      ? 'list.emptyEdited'
-                      : 'list.empty'
-                  )}
-                  emptyIcon={
-                    tab === 'edited' && !filtered ? Languages : SearchX
-                  }
-                  keepLastRule={needsClearance}
-                  getScrollElement={getScrollElement}
-                  onOpen={open}
-                />
+          {/* The box the page gives the table, which the launcher clearance is measured against */}
+          <div className="flex flex-col md:min-h-0 md:flex-1">
+            <div
+              ref={attachScroller}
+              className={cn(
+                'overflow-x-auto rounded-xl border border-warm-line bg-card md:min-h-0 md:overflow-y-auto',
+                needsClearance && 'pb-12'
               )}
+            >
+              <div ref={contentRef}>
+                {state.error ? (
+                  <p className="px-5 py-4 text-sm text-destructive">
+                    {state.error}
+                  </p>
+                ) : state.isLoading ? (
+                  <TranslationsTableSkeleton />
+                ) : (
+                  <TranslationsTable
+                    rows={visible}
+                    sectionLabels={sectionLabels}
+                    emptyMessage={t(
+                      tab === 'edited' && !filtered
+                        ? 'list.emptyEdited'
+                        : 'list.empty'
+                    )}
+                    emptyIcon={
+                      tab === 'edited' && !filtered ? Languages : SearchX
+                    }
+                    keepLastRule={needsClearance}
+                    getScrollElement={getScrollElement}
+                    onOpen={open}
+                  />
+                )}
+              </div>
             </div>
           </div>
+          {ready && (
+            <MatchingCount
+              placement="footer"
+              columnInset="pl-5"
+              filteredCount={visible.length}
+              totalCount={tab === 'all' ? rows.length : editedCount}
+            />
+          )}
         </div>
       </div>
 

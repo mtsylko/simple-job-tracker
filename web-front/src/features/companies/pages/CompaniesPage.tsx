@@ -7,6 +7,7 @@ import { normalizeCompanyName, type CompanySummary } from '@job-tracker/shared';
 import { ROUTES } from '@/app/routes';
 
 import { EmptyState } from '@/components/EmptyState';
+import { MatchingCount } from '@/components/MatchingCount';
 import { Modal } from '@/components/Modal';
 import { PageTabs } from '@/components/PageTabs';
 import { Button } from '@/components/ui/button';
@@ -27,6 +28,7 @@ import type { CompaniesTab } from '@/features/companies/types';
 import type { CompaniesState } from '@/features/companies/use-companies';
 import { useCompanyBlacklisting } from '@/features/companies/use-company-blacklisting';
 import { notify } from '@/lib/notifications';
+import { SCROLLING_FRAME_CLASS } from '@/lib/scrolling-table';
 import { cn } from '@/lib/utils';
 
 export function CompaniesPage({
@@ -129,12 +131,11 @@ export function CompaniesPage({
   };
 
   const query = normalizeCompanyName(search);
-  const visible = (
-    tab === 'blacklisted' ? blacklisted : state.companies
-  ).filter(
+  const listed = tab === 'blacklisted' ? blacklisted : state.companies;
+  const visible = listed.filter(
     (company) => !query || normalizeCompanyName(company.name).includes(query)
   );
-  // Fills the page when nothing is listed, as Applications and CV versions do
+  // On phones the frame fills the page only when nothing is listed; on desktop it always does
   const fillsPage = !state.error && !state.isLoading && visible.length === 0;
   // No company at all: nothing to switch between or search, so tabs and search wait
   const isFirstRun = fillsPage && state.companies.length === 0;
@@ -236,50 +237,80 @@ export function CompaniesPage({
       {!state.isLoading && (
         <div
           className={cn(
-            'min-h-0 flex-1 overflow-y-auto px-4 pt-4 sm:px-7',
+            'min-h-0 flex-1 overflow-y-auto px-4 pt-4 sm:px-7 md:flex md:flex-col md:overflow-visible md:pb-7',
             fillsPage ? 'flex flex-col pb-7' : 'pb-20'
           )}
         >
-          <div className={cn('flex flex-col gap-4', fillsPage && 'flex-1')}>
+          <div
+            className={cn(
+              'flex flex-col gap-4 md:min-h-0 md:flex-1',
+              fillsPage && 'flex-1'
+            )}
+          >
             {!isFirstRun && (
-              <InputGroup className="w-full sm:w-56">
-                <InputGroupAddon align="inline-start">
-                  <Search className="size-3.5" aria-hidden="true" />
-                </InputGroupAddon>
-                <InputGroupInput
-                  aria-label={t('page.searchLabel')}
-                  placeholder={t('page.searchPlaceholder')}
-                  value={search}
-                  onChange={(event) => setSearch(event.currentTarget.value)}
-                />
-              </InputGroup>
+              <div className="flex items-center gap-2">
+                <InputGroup className="flex-1 sm:w-56 sm:flex-none">
+                  <InputGroupAddon align="inline-start">
+                    <Search className="size-3.5" aria-hidden="true" />
+                  </InputGroupAddon>
+                  <InputGroupInput
+                    aria-label={t('page.searchLabel')}
+                    placeholder={t('page.searchPlaceholder')}
+                    value={search}
+                    onChange={(event) => setSearch(event.currentTarget.value)}
+                  />
+                </InputGroup>
+                {!state.error && (
+                  <MatchingCount
+                    placement="toolbar"
+                    filteredCount={visible.length}
+                    totalCount={listed.length}
+                  />
+                )}
+              </div>
             )}
 
             <div
               className={cn(
-                'overflow-hidden rounded-xl border border-warm-line bg-card',
+                'md:flex md:min-h-0 md:flex-1 md:flex-col',
                 fillsPage && 'flex flex-1 flex-col'
               )}
             >
-              {state.error ? (
-                <p className="px-5 py-4 text-sm text-destructive">
-                  {state.error}
-                </p>
-              ) : tab === 'blacklisted' ? (
-                <BlacklistPanel
-                  companies={visible}
-                  empty={empty}
-                  onEditReason={requestReasonEdit}
-                  onRemove={requestRemoval}
-                  onDelete={requestDelete}
-                />
-              ) : (
-                <CompaniesTable
-                  companies={visible}
-                  empty={empty}
-                  onBlacklist={(company) => requestBlacklist(company.name)}
-                  onUnblacklist={requestRemoval}
-                  onDelete={requestDelete}
+              <div
+                className={cn(
+                  'overflow-hidden rounded-xl border border-warm-line bg-card',
+                  SCROLLING_FRAME_CLASS,
+                  fillsPage && 'flex flex-1 flex-col'
+                )}
+              >
+                {state.error ? (
+                  <p className="px-5 py-4 text-sm text-destructive">
+                    {state.error}
+                  </p>
+                ) : tab === 'blacklisted' ? (
+                  <BlacklistPanel
+                    companies={visible}
+                    empty={empty}
+                    onEditReason={requestReasonEdit}
+                    onRemove={requestRemoval}
+                    onDelete={requestDelete}
+                  />
+                ) : (
+                  <CompaniesTable
+                    companies={visible}
+                    empty={empty}
+                    onBlacklist={(company) => requestBlacklist(company.name)}
+                    onUnblacklist={requestRemoval}
+                    onDelete={requestDelete}
+                  />
+                )}
+              </div>
+              {!state.error && (
+                <MatchingCount
+                  placement="footer"
+                  columnInset="pl-5"
+                  filteredCount={visible.length}
+                  totalCount={listed.length}
                 />
               )}
             </div>

@@ -25,7 +25,6 @@
       "archived": "Archived only",
       "all": "All versions"
     },
-    "matchingCount": "<filtered>{{filtered}}</filtered> of <total>{{total}}</total> matching",
     "archivedMarker": "Archived"
   },
   "route": {

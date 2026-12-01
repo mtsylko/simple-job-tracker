@@ -25,7 +25,6 @@
       "archived": "Tylko zarchiwizowane",
       "all": "Wszystkie wersje"
     },
-    "matchingCount": "Pasuje <filtered>{{filtered}}</filtered> z <total>{{total}}</total>",
     "archivedMarker": "Zarchiwizowana"
   },
   "route": {

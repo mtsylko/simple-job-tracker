@@ -46,8 +46,7 @@
       "appliedToPlaceholder": "Wysłane do",
       "clearDate": "Wyczyść datę",
       "clearFilter": "Wyczyść filtr",
-      "clearAll": "Wyczyść wszystko",
-      "matchingCount": "Pasuje <filtered>{{filtered}}</filtered> z <total>{{total}}</total>"
+      "clearAll": "Wyczyść wszystko"
     },
     "columns": {
       "button": "Kolumny",

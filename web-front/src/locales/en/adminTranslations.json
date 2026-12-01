@@ -6,8 +6,7 @@
     "searchLabel": "Search translations",
     "searchPlaceholder": "Search by key or text",
     "namespaceLabel": "Section",
-    "allNamespaces": "All sections",
-    "matches": "{{shown}} of {{count}}"
+    "allNamespaces": "All sections"
   },
   "tabs": {
     "all": "All",

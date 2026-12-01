@@ -224,6 +224,9 @@
     "showArchived": "Показати архів",
     "showActive": "Показати активні"
   },
+  "list": {
+    "matchingCount": "Підходить <filtered>{{filtered}}</filtered> з <total>{{total}}</total>"
+  },
   "selectField": {
     "accept": "Застосувати",
     "cancel": "Скасувати"

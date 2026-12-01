@@ -224,6 +224,9 @@
     "showArchived": "Pokaż zarchiwizowane",
     "showActive": "Pokaż aktywne"
   },
+  "list": {
+    "matchingCount": "Pasuje <filtered>{{filtered}}</filtered> z <total>{{total}}</total>"
+  },
   "selectField": {
     "accept": "Zatwierdź",
     "cancel": "Anuluj"

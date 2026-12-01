@@ -1,4 +1,4 @@
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import type { Table } from '@tanstack/react-table';
 
 import {
@@ -14,8 +14,6 @@ interface ListToolbarProps {
   table: Table<JobRow>;
   hiddenColumnCount: number;
   onResetColumns: () => void;
-  filteredCount: number;
-  totalCount: number;
   scope: JobScope;
   scopeOptions: SelectFieldOption[];
   onScopeChange: (scope: JobScope) => void;
@@ -25,21 +23,18 @@ export const ListToolbar = ({
   table,
   hiddenColumnCount,
   onResetColumns,
-  filteredCount,
-  totalCount,
   scope,
   scopeOptions,
   onScopeChange
 }: ListToolbarProps) => {
   const { t } = useTranslation('jobs');
 
-  // Wraps rather than clips: with scope on the row, the cluster is wider than a phone.
+  // Right-aligned when the row runs out of room and this group wraps under the filters
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div className="flex shrink-0 items-center gap-2 @md:ml-auto">
       {/* Scope belongs with the view controls rather than the filters: it picks
-          which records exist before the tabs count them, and the count at the
-          end of this row is reporting the result. A fixed width keeps the
-          buttons beside it still as the label changes. */}
+          which records exist before the tabs count them. A fixed width keeps
+          the buttons beside it still as the label changes. */}
       <label htmlFor="job-list-scope" className="sr-only">
         {t('list.filters.scopeLabel')}
       </label>
@@ -59,31 +54,6 @@ export const ListToolbar = ({
           table={table}
           hiddenColumnCount={hiddenColumnCount}
           onReset={onResetColumns}
-        />
-      </div>
-
-      {/* How many rows the filters match, not how many are rendered — that is
-          the batch count at the foot of the table. Always "X of N", including
-          when they are equal: a phrase that changed shape with the tab dragged
-          the buttons beside it sideways.
-
-          The matched number is padded to the width of the total it cannot
-          exceed. `.num` is tabular, so a digit is exactly 1ch and the whole
-          line holds its width as the count changes. */}
-      <div className="text-sm text-muted-foreground">
-        <Trans
-          t={t}
-          i18nKey="list.filters.matchingCount"
-          values={{ filtered: filteredCount, total: totalCount }}
-          components={{
-            filtered: (
-              <span
-                className="num inline-block text-right font-medium text-foreground"
-                style={{ minWidth: `${String(totalCount).length}ch` }}
-              />
-            ),
-            total: <span className="num" />
-          }}
         />
       </div>
     </div>

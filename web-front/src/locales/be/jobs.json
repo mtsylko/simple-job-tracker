@@ -46,8 +46,7 @@
       "appliedToPlaceholder": "Водгук па",
       "clearDate": "Ачысціць дату",
       "clearFilter": "Скінуць фільтр",
-      "clearAll": "Скінуць усё",
-      "matchingCount": "Падыходзіць <filtered>{{filtered}}</filtered> з <total>{{total}}</total>"
+      "clearAll": "Скінуць усё"
     },
     "columns": {
       "button": "Слупкі",
