@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type RefObject } from 'react';
 import { Plus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -8,10 +8,12 @@ import { Input } from '@/components/ui/input';
 /** Edits the choice list of a select/multiselect field as removable chips. */
 export function OptionsEditor({
   inputId,
+  inputRef,
   options,
   onChange
 }: {
   inputId: string;
+  inputRef?: RefObject<HTMLInputElement | null>;
   options: string[];
   onChange: (next: string[]) => void;
 }) {
@@ -64,6 +66,7 @@ export function OptionsEditor({
       <div className="flex items-start gap-2">
         <div className="flex-1">
           <Input
+            ref={inputRef}
             id={inputId}
             value={draft}
             placeholder={t('form.optionPlaceholder')}
@@ -91,7 +94,6 @@ export function OptionsEditor({
           {t('form.optionAdd')}
         </Button>
       </div>
-      <p className="text-xs text-muted-foreground">{t('form.optionsHint')}</p>
     </div>
   );
 }

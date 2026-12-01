@@ -169,7 +169,7 @@ export function TaxonomyRow({
 
       <DefaultChip
         isDefault={option.isDefault}
-        disabled={isSettingDefault || isEditing}
+        disabled={isSettingDefault}
         onSetDefault={() => void handleSetDefault()}
         className="hidden @xl:inline-flex @xl:min-w-34"
       />
@@ -187,7 +187,7 @@ export function TaxonomyRow({
         <DefaultChip
           className="ml-auto"
           isDefault={option.isDefault}
-          disabled={isSettingDefault || isEditing}
+          disabled={isSettingDefault}
           onSetDefault={() => void handleSetDefault()}
         />
       </div>

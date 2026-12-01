@@ -185,14 +185,14 @@ export function StatusRow({
       <div className="hidden justify-center @min-[47.5rem]:flex">
         <ColorSwatchPicker
           color={resolveAccentHex(option.color)}
-          disabled={isBusy || isEditing}
+          disabled={isBusy}
           onChange={(color) => void runBusy(() => onColorChange(color))}
         />
       </div>
       <div className="hidden justify-center @min-[47.5rem]:flex">
         <Checkbox
           checked={option.showAsTab}
-          disabled={isBusy || isEditing}
+          disabled={isBusy}
           onCheckedChange={(next) =>
             void runBusy(() => onToggleTab(next === true))
           }
@@ -204,7 +204,7 @@ export function StatusRow({
 
       <DefaultChip
         isDefault={option.isDefault}
-        disabled={isBusy || isEditing}
+        disabled={isBusy}
         onSetDefault={() => void runBusy(onSetDefault)}
         className="hidden @min-[47.5rem]:inline-flex @min-[47.5rem]:min-w-34"
       />
@@ -220,13 +220,13 @@ export function StatusRow({
       <div className={cn(SECOND_LINE_CLASS, '@min-[47.5rem]:hidden')}>
         <ColorSwatchPicker
           color={resolveAccentHex(option.color)}
-          disabled={isBusy || isEditing}
+          disabled={isBusy}
           onChange={(color) => void runBusy(() => onColorChange(color))}
         />
         <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground">
           <Checkbox
             checked={option.showAsTab}
-            disabled={isBusy || isEditing}
+            disabled={isBusy}
             onCheckedChange={(next) =>
               void runBusy(() => onToggleTab(next === true))
             }
@@ -239,7 +239,7 @@ export function StatusRow({
           <UsageText className="@md:hidden" count={option.usageCount} />
           <DefaultChip
             isDefault={option.isDefault}
-            disabled={isBusy || isEditing}
+            disabled={isBusy}
             onSetDefault={() => void runBusy(onSetDefault)}
             className="ml-auto"
           />

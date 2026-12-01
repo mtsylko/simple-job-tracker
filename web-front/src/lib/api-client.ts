@@ -1,14 +1,20 @@
-import { isApiErrorCode } from '@job-tracker/shared';
+import {
+  isApiErrorCode,
+  type ApiErrorCode,
+  type ApiErrorParams
+} from '@job-tracker/shared';
 
 import i18n from '@/i18n';
 import { redirectIfSignedOut } from '@/lib/session-expiry';
 import { viewAsHeaders } from '@/lib/view-as';
 
-/** Carries the HTTP status so callers can react to specific failures, e.g. 429. */
+/** Carries the HTTP status, and the body's `code` and `params`, so callers can react to specific failures, e.g. 429. */
 export class ApiError extends Error {
   constructor(
     message: string,
-    readonly status: number
+    readonly status: number,
+    readonly code?: ApiErrorCode,
+    readonly params?: ApiErrorParams
   ) {
     super(message);
     this.name = 'ApiError';
@@ -66,6 +72,42 @@ export async function readApiError(response: Response): Promise<string> {
   }
 }
 
+/** Reads the body once for both our copy and the code a caller may branch on. */
+async function toApiError(response: Response): Promise<ApiError> {
+  if (response.status === 401) {
+    return new ApiError(i18n.t('api.sessionExpired'), response.status);
+  }
+  const fallback = apiErrorFallback(response.statusText);
+
+  let body: string;
+  try {
+    body = await response.text();
+  } catch {
+    return new ApiError(fallback, response.status);
+  }
+
+  let code: ApiErrorCode | undefined;
+  let params: ApiErrorParams | undefined;
+  try {
+    const data = JSON.parse(body) as { code?: unknown; params?: unknown };
+    if (isApiErrorCode(data.code)) {
+      code = data.code;
+      if (typeof data.params === 'object' && data.params !== null) {
+        params = data.params as ApiErrorParams;
+      }
+    }
+  } catch {
+    // not JSON: the message alone
+  }
+
+  return new ApiError(
+    parseApiErrorBody(body, fallback),
+    response.status,
+    code,
+    params
+  );
+}
+
 export async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {
     ...init,
@@ -78,7 +120,7 @@ export async function request<T>(url: string, init?: RequestInit): Promise<T> {
 
   if (!response.ok) {
     redirectIfSignedOut(response.status);
-    throw new ApiError(await readApiError(response), response.status);
+    throw await toApiError(response);
   }
 
   if (response.status === 204) {

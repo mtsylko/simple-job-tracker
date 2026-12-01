@@ -24,6 +24,7 @@
   "JOB_FIELD_NAME_TAKEN": "Поле з такой назвай ужо ёсць",
   "JOB_FIELD_OPTIONS_REQUIRED": "Патрэбны хаця б адзін варыянт",
   "JOB_FIELD_OPTIONS_IN_USE": "Гэтыя варыянты яшчэ выкарыстоўваюцца ў існых водгуках: {{options}}",
+  "JOB_FIELD_TYPE_CHANGE_CLEARS_VALUES": "Некаторыя значэнні не падыходзяць да новага тыпу",
   "COMPANY_NOT_FOUND": "Кампанія не знойдзена",
   "COMPANY_ALREADY_BLACKLISTED": "Гэта кампанія ўжо ў вашым чорным спісе",
   "COMPANY_HAS_APPLICATIONS": "Кампанію з водгукамі нельга выдаліць",

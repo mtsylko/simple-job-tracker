@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { randomUUID } from 'node:crypto';
-import { IsNull, Repository } from 'typeorm';
+import { IsNull, Repository, type EntityManager } from 'typeorm';
 import type {
   CreateJobFieldInput,
   JobFieldDefinition,
@@ -13,6 +13,7 @@ import type {
 } from '@job-tracker/shared';
 import { jobFieldTypeHasOptions } from '@job-tracker/shared';
 import { JobEntity } from '../jobs/job.entity';
+import { convertFieldValue } from './convert-field-value';
 import { JobFieldDefinitionEntity } from './job-field-definition.entity';
 import { apiError } from '../common/errors/api-error';
 
@@ -176,7 +177,16 @@ export class JobFieldsService {
       row.label = label;
     }
 
-    if (input.options !== undefined) {
+    const type = input.type ?? row.type;
+    const retyping = type !== row.type;
+
+    if (retyping) {
+      // Between the two choice types the options carry over unless new ones are sent
+      row.options = this.normalizeOptions(
+        type,
+        input.options !== undefined ? input.options : row.options
+      );
+    } else if (input.options !== undefined) {
       const options = this.normalizeOptions(row.type, input.options);
       await this.assertRemovedOptionsUnused(userId, row, options ?? []);
       row.options = options;
@@ -187,8 +197,84 @@ export class JobFieldsService {
     }
 
     row.updatedAt = new Date();
-    const saved = await this.repository.save(row);
+
+    if (!retyping) {
+      return this.mapEntity(await this.repository.save(row));
+    }
+
+    const saved = await this.repository.manager.transaction(async (manager) => {
+      await manager.query(
+        `SELECT pg_advisory_xact_lock(hashtext('job-fields:' || $1))`,
+        [userId]
+      );
+      await this.retypeStoredValues(manager, userId, row.key, {
+        type,
+        options: row.options,
+        discard: input.discardIncompatibleValues === true
+      });
+      row.type = type;
+      return manager.save(row);
+    });
     return this.mapEntity(saved);
+  }
+
+  /** Moves stored values to the new type: what fits stays, what converts is rewritten, the rest is cleared only once the caller agrees. */
+  private async retypeStoredValues(
+    manager: EntityManager,
+    userId: string,
+    key: string,
+    {
+      type,
+      options,
+      discard
+    }: {
+      type: JobFieldDefinition['type'];
+      options: string[] | null;
+      discard: boolean;
+    }
+  ): Promise<void> {
+    const rows = await manager.query<{ id: string; value: unknown }[]>(
+      `SELECT id, custom_fields -> $2 AS value
+       FROM jobs
+       WHERE user_id = $1 AND jsonb_typeof(custom_fields -> $2) <> 'null'`,
+      [userId, key]
+    );
+
+    const rewritten: { id: string; value: unknown }[] = [];
+    const cleared: string[] = [];
+    for (const { id, value } of rows) {
+      const next = convertFieldValue(value, type, options);
+      if (next === undefined) {
+        cleared.push(id);
+      } else if (JSON.stringify(next) !== JSON.stringify(value)) {
+        rewritten.push({ id, value: next });
+      }
+    }
+
+    if (cleared.length > 0 && !discard) {
+      throw new ConflictException(
+        apiError(
+          'JOB_FIELD_TYPE_CHANGE_CLEARS_VALUES',
+          `Values on ${cleared.length} applications do not fit the new type`,
+          { count: cleared.length }
+        )
+      );
+    }
+
+    for (const { id, value } of rewritten) {
+      await manager.query(
+        `UPDATE jobs SET custom_fields = jsonb_set(custom_fields, ARRAY[$3::text], $4::jsonb)
+         WHERE user_id = $1 AND id = $2`,
+        [userId, id, key, JSON.stringify(value)]
+      );
+    }
+    if (cleared.length > 0) {
+      await manager.query(
+        `UPDATE jobs SET custom_fields = custom_fields - $2::text
+         WHERE user_id = $1 AND id = ANY($3::text[])`,
+        [userId, key, cleared]
+      );
+    }
   }
 
   /**

@@ -8,7 +8,10 @@
   },
   "list": {
     "requiredBadge": "Обов’язкове",
-    "optionsLabel": "Варіанти"
+    "optionsLabel": "Варіанти",
+    "renameLabel": "Перейменувати {{label}}",
+    "optionsButton": "Варіанти: {{options}}",
+    "typeButton": "Тип: {{type}}"
   },
   "types": {
     "text": "Текст",
@@ -23,23 +26,36 @@
     "labelLabel": "Назва",
     "labelPlaceholder": "наприклад, хто дав рекомендацію",
     "typeLabel": "Тип",
-    "typeLockedHint": "Тип не можна змінити після створення поля",
     "requiredLabel": "Обов’язкове",
     "optionsLabel": "Варіанти",
     "optionPlaceholder": "Додати варіант…",
     "optionAdd": "Додати",
-    "optionsHint": "Для полів із вибором потрібен хоча б один варіант",
     "save": "Зберегти",
     "cancel": "Скасувати",
     "edit": "Змінити",
-    "delete": "Видалити"
+    "delete": "Видалити",
+    "saveError": "Не вдалося зберегти поле"
+  },
+  "addDialog": {
+    "title": "Нове поле",
+    "confirm": "Додати поле"
+  },
+  "optionsDialog": {
+    "title": "Варіанти поля «{{label}}»"
+  },
+  "typeChangeDialog": {
+    "title": "Змінити тип на «{{type}}»?",
+    "body_one": "У {{count}} відгуку значення не підходить до нового типу. Його буде очищено",
+    "body_few": "У {{count}} відгуках значення не підходять до нового типу. Їх буде очищено",
+    "body_many": "У {{count}} відгуках значення не підходять до нового типу. Їх буде очищено",
+    "body_other": "У {{count}} відгуках значення не підходять до нового типу. Їх буде очищено",
+    "confirm": "Змінити тип"
   },
   "deleteDialog": {
     "title": "Видалити «{{label}}»?",
     "body": "Поле зникне з форми. Значення, збережені в попередніх відгуках, залишаться, але більше не показуватимуться."
   },
   "validation": {
-    "labelRequired": "Вкажіть назву",
     "optionsRequired": "Додайте хоча б один варіант",
     "duplicateOption": "Такий варіант уже є"
   }

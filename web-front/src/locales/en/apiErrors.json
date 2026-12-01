@@ -24,6 +24,7 @@
   "JOB_FIELD_NAME_TAKEN": "A field with this name already exists",
   "JOB_FIELD_OPTIONS_REQUIRED": "At least one option is required",
   "JOB_FIELD_OPTIONS_IN_USE": "These options are still used by existing applications: {{options}}",
+  "JOB_FIELD_TYPE_CHANGE_CLEARS_VALUES": "Some values don't fit the new type",
   "COMPANY_NOT_FOUND": "Company not found",
   "COMPANY_ALREADY_BLACKLISTED": "This company is already on your blacklist",
   "COMPANY_HAS_APPLICATIONS": "A company with applications can't be deleted",

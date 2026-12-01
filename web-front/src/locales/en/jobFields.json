@@ -8,7 +8,10 @@
   },
   "list": {
     "requiredBadge": "Required",
-    "optionsLabel": "Options"
+    "optionsLabel": "Options",
+    "renameLabel": "Rename {{label}}",
+    "optionsButton": "Options: {{options}}",
+    "typeButton": "Type: {{type}}"
   },
   "types": {
     "text": "Text",
@@ -20,26 +23,37 @@
     "multiselect": "Multiple choice"
   },
   "form": {
-    "labelLabel": "Label",
+    "labelLabel": "Name",
     "labelPlaceholder": "e.g. Referral name",
     "typeLabel": "Type",
-    "typeLockedHint": "Type can't be changed after a field is created",
     "requiredLabel": "Required",
     "optionsLabel": "Options",
     "optionPlaceholder": "Add an option…",
     "optionAdd": "Add",
-    "optionsHint": "At least one option is needed for choice fields",
     "save": "Save",
     "cancel": "Cancel",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "saveError": "Failed to save the field"
+  },
+  "addDialog": {
+    "title": "New field",
+    "confirm": "Add field"
+  },
+  "optionsDialog": {
+    "title": "Options for \"{{label}}\""
+  },
+  "typeChangeDialog": {
+    "title": "Change the type to \"{{type}}\"?",
+    "body_one": "{{count}} application has a value that doesn't fit the new type. It will be cleared",
+    "body_other": "{{count}} applications have values that don't fit the new type. They will be cleared",
+    "confirm": "Change type"
   },
   "deleteDialog": {
     "title": "Delete \"{{label}}\"?",
     "body": "The field is removed from the form. Values saved on past applications are kept but no longer shown."
   },
   "validation": {
-    "labelRequired": "Label is required",
     "optionsRequired": "Add at least one option",
     "duplicateOption": "This option already exists"
   }

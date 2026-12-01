@@ -24,6 +24,7 @@
   "JOB_FIELD_NAME_TAKEN": "Поле з такою назвою вже є",
   "JOB_FIELD_OPTIONS_REQUIRED": "Потрібен хоча б один варіант",
   "JOB_FIELD_OPTIONS_IN_USE": "Ці варіанти ще використовуються в наявних відгуках: {{options}}",
+  "JOB_FIELD_TYPE_CHANGE_CLEARS_VALUES": "Деякі значення не підходять до нового типу",
   "COMPANY_NOT_FOUND": "Компанію не знайдено",
   "COMPANY_ALREADY_BLACKLISTED": "Ця компанія вже у вашому чорному списку",
   "COMPANY_HAS_APPLICATIONS": "Компанію з відгуками не можна видалити",

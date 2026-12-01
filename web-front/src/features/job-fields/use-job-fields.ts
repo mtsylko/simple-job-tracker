@@ -14,6 +14,7 @@ import {
   listJobFields,
   updateJobField
 } from '@/features/jobs/job-api';
+import { useJobsStore } from '@/features/jobs/job-store';
 import { notifyActionError, notifyActionSuccess } from '@/lib/notifications';
 import { queryErrorMessage } from '@/lib/query-client';
 
@@ -66,6 +67,8 @@ export function useJobFields() {
     async (id: string, input: UpdateJobFieldInput) => {
       await updateJobField(id, input);
       notifyActionSuccess('updated', 'jobField');
+      // A new type rewrites values on applications the list may hold
+      if (input.type) useJobsStore.getState().invalidateJobs();
       await afterMutation();
     },
     [afterMutation]

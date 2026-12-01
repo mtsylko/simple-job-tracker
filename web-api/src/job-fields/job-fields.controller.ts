@@ -58,12 +58,14 @@ const createJobFieldSchema = z
     path: ['options']
   });
 
-/** `key` and `type` are immutable — changing either would strand stored values. */
+/** `key` is immutable; a new `type` converts the stored values (see `JobFieldsService.update`). */
 const updateJobFieldSchema = z
   .object({
     label: z.string().trim().min(1).optional(),
+    type: jobFieldTypeSchema.optional(),
     options: optionsSchema,
-    required: z.boolean().optional()
+    required: z.boolean().optional(),
+    discardIncompatibleValues: z.boolean().optional()
   })
   .strict()
   .refine((value) => Object.keys(value).length > 0, {

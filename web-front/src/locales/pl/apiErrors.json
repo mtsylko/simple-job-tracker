@@ -24,6 +24,7 @@
   "JOB_FIELD_NAME_TAKEN": "Pole o tej nazwie już istnieje",
   "JOB_FIELD_OPTIONS_REQUIRED": "Dodaj co najmniej jedną opcję",
   "JOB_FIELD_OPTIONS_IN_USE": "Te opcje są nadal używane w istniejących aplikacjach: {{options}}",
+  "JOB_FIELD_TYPE_CHANGE_CLEARS_VALUES": "Niektóre wartości nie pasują do nowego typu",
   "COMPANY_NOT_FOUND": "Nie znaleziono firmy",
   "COMPANY_ALREADY_BLACKLISTED": "Ta firma jest już na Twojej czarnej liście",
   "COMPANY_HAS_APPLICATIONS": "Nie można usunąć firmy, do której są aplikacje",

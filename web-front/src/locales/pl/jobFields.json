@@ -8,7 +8,10 @@
   },
   "list": {
     "requiredBadge": "Wymagane",
-    "optionsLabel": "Opcje"
+    "optionsLabel": "Opcje",
+    "renameLabel": "Zmień nazwę {{label}}",
+    "optionsButton": "Opcje: {{options}}",
+    "typeButton": "Typ: {{type}}"
   },
   "types": {
     "text": "Tekst",
@@ -20,26 +23,39 @@
     "multiselect": "Wielokrotny wybór"
   },
   "form": {
-    "labelLabel": "Etykieta",
+    "labelLabel": "Nazwa",
     "labelPlaceholder": "np. Osoba polecająca",
     "typeLabel": "Typ",
-    "typeLockedHint": "Typu nie można zmienić po utworzeniu pola",
     "requiredLabel": "Wymagane",
     "optionsLabel": "Opcje",
     "optionPlaceholder": "Dodaj opcję…",
     "optionAdd": "Dodaj",
-    "optionsHint": "Pola wyboru potrzebują co najmniej jednej opcji",
     "save": "Zapisz",
     "cancel": "Anuluj",
     "edit": "Edytuj",
-    "delete": "Usuń"
+    "delete": "Usuń",
+    "saveError": "Nie udało się zapisać pola"
+  },
+  "addDialog": {
+    "title": "Nowe pole",
+    "confirm": "Dodaj pole"
+  },
+  "optionsDialog": {
+    "title": "Opcje pola „{{label}}”"
+  },
+  "typeChangeDialog": {
+    "title": "Zmienić typ na „{{type}}”?",
+    "body_one": "{{count}} aplikacja ma wartość, która nie pasuje do nowego typu. Zostanie wyczyszczona",
+    "body_few": "{{count}} aplikacje mają wartości, które nie pasują do nowego typu. Zostaną wyczyszczone",
+    "body_many": "{{count}} aplikacji ma wartości, które nie pasują do nowego typu. Zostaną wyczyszczone",
+    "body_other": "{{count}} aplikacji ma wartości, które nie pasują do nowego typu. Zostaną wyczyszczone",
+    "confirm": "Zmień typ"
   },
   "deleteDialog": {
     "title": "Usunąć „{{label}}”?",
     "body": "Pole zniknie z formularza. Wartości zapisane we wcześniejszych aplikacjach zostaną zachowane, ale nie będą już wyświetlane."
   },
   "validation": {
-    "labelRequired": "Etykieta jest wymagana",
     "optionsRequired": "Dodaj co najmniej jedną opcję",
     "duplicateOption": "Taka opcja już istnieje"
   }

@@ -25,7 +25,10 @@ export const JOB_FIELD_TYPES: JobFieldType[] = [
 ];
 
 /** Types whose values are picked from a fixed option list. */
-export const JOB_FIELD_TYPES_WITH_OPTIONS: JobFieldType[] = ['select', 'multiselect'];
+export const JOB_FIELD_TYPES_WITH_OPTIONS: JobFieldType[] = [
+  'select',
+  'multiselect'
+];
 
 export function jobFieldTypeHasOptions(type: JobFieldType): boolean {
   return JOB_FIELD_TYPES_WITH_OPTIONS.includes(type);
@@ -52,11 +55,14 @@ export type CreateJobFieldInput = {
   required?: boolean;
 };
 
-/** `key` and `type` are fixed after creation — changing either would strand stored values. */
+/** `key` is fixed after creation; a new `type` keeps the stored values that fit it and clears the rest. */
 export type UpdateJobFieldInput = {
   label?: string;
+  type?: JobFieldType;
   options?: string[] | null;
   required?: boolean;
+  /** Without it, a type change that would clear stored values is refused with `JOB_FIELD_TYPE_CHANGE_CLEARS_VALUES`. */
+  discardIncompatibleValues?: boolean;
 };
 
 export type JobCustomFieldValue = string | number | boolean | string[] | null;
