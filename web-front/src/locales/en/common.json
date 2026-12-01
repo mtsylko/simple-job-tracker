@@ -245,5 +245,9 @@
     "title": "Something went wrong",
     "body": "This page failed to display. The rest of the app still works",
     "reload": "Reload page"
+  },
+  "sourceRepo": {
+    "menuItem": "Open-source version",
+    "star": "Star on GitHub"
   }
 }

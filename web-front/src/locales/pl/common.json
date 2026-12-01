@@ -247,5 +247,9 @@
     "title": "Coś poszło nie tak",
     "body": "Nie udało się wyświetlić tej strony. Reszta aplikacji działa dalej",
     "reload": "Odśwież stronę"
+  },
+  "sourceRepo": {
+    "menuItem": "Wersja open source",
+    "star": "Daj gwiazdkę na GitHubie"
   }
 }

@@ -13,6 +13,7 @@ import { useCurrentUser } from '@/features/auth/use-current-user';
 import { clearTaxonomyCache } from '@/features/taxonomies/taxonomy-store';
 import { useAnalyticsConsentStore } from '@/lib/analytics-consent-store';
 import { isAnalyticsEnabled } from '@/lib/google-analytics';
+import { GitHubIcon, SOURCE_REPO_URL } from '@/lib/source-repo';
 import { cn } from '@/lib/utils';
 
 import { ROUTES } from '@/app/routes';
@@ -124,6 +125,16 @@ export function SidebarUserMenu({
             <ThemeMenuItems />
           </>
         )}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          render={<a href={SOURCE_REPO_URL} target="_blank" rel="noreferrer" />}
+          className={cn('text-popover-foreground', itemClassName)}
+        >
+          <span className="flex items-center gap-2">
+            <GitHubIcon className="size-4" aria-hidden="true" />
+            {t('sourceRepo.menuItem')}
+          </span>
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           className={itemClassName}
