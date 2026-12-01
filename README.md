@@ -126,7 +126,9 @@ The product lives in a private repository, which also holds the paid features.
 On every merge there, [Copybara](https://github.com/google/copybara) exports
 the free part to this repository: it leaves out the private modules and the
 lines that wire them in. The export then builds and tests the result, and
-publishes it only if every check passes. Each sync arrives here as one commit.
+publishes it only if every check passes. Each sync arrives here as one commit
+with the title of the change behind it. A change that also touches the paid
+features arrives as "Sync from the private repository".
 
 Pull requests are welcome. Changes are moved into the private repository by
 hand and come back here with the next sync.
