@@ -27,6 +27,7 @@ import {
 } from '@/components/SidebarNav/SidebarNavLink';
 import { MobileNavDrawer } from '@/components/SidebarNav/MobileNavDrawer';
 import { useCurrentUser } from '@/features/auth/use-current-user';
+import { FeedbackNavItem } from '@/features/feedback/components/FeedbackNavItem';
 import {
   CATEGORY_ICON_BY_SLUG,
   CATEGORY_KIND_BY_SLUG,
@@ -46,10 +47,12 @@ import { useIsMobile } from '@/hooks/use-mobile';
 
 export function AppSidebar({
   mobileNavOpen,
-  onMobileNavOpenChange
+  onMobileNavOpenChange,
+  onOpenFeedback
 }: {
   mobileNavOpen: boolean;
   onMobileNavOpenChange: (open: boolean) => void;
+  onOpenFeedback: () => void;
 }) {
   const { t } = useTranslation('common');
   const { t: tTaxonomies } = useTranslation('taxonomies');
@@ -159,6 +162,7 @@ export function AppSidebar({
       <MobileNavDrawer
         open={mobileNavOpen}
         onOpenChange={onMobileNavOpenChange}
+        secondary={<FeedbackNavItem size="touch" onOpen={onOpenFeedback} />}
       >
         {renderNav('touch')}
       </MobileNavDrawer>
@@ -194,6 +198,12 @@ export function AppSidebar({
         {/* Workspace */}
         <SidebarGroup>
           <SidebarGroupContent>{renderNav('default')}</SidebarGroupContent>
+        </SidebarGroup>
+        {/* shadcn's NavSecondary: pinned to the foot of the rail, above the user */}
+        <SidebarGroup className="mt-auto">
+          <SidebarGroupContent>
+            <FeedbackNavItem onOpen={onOpenFeedback} />
+          </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
 

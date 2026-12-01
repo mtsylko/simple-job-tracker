@@ -12,10 +12,13 @@ import { Button } from '@/components/ui/button';
 export function MobileNavDrawer({
   open,
   onOpenChange,
+  secondary,
   children
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Rows pinned under the scrolling nav, above the user, as the desktop rail's foot group. */
+  secondary?: ReactNode;
   children: ReactNode;
 }) {
   const { t } = useTranslation('common');
@@ -73,6 +76,8 @@ export function MobileNavDrawer({
             <Drawer.Content className="min-h-0 flex-1 overflow-y-auto px-3 pt-2 pb-4">
               {children}
             </Drawer.Content>
+
+            {secondary && <div className="shrink-0 px-3 pb-2">{secondary}</div>}
 
             {/* The avatar lines up with the nav icons above it. */}
             <div className="shrink-0 border-t border-sidebar-border px-5 py-3">

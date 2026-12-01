@@ -148,7 +148,7 @@ export function AdminTranslationsPage({
       />
 
       {/* As on the applications list: the filters stay put and the table scrolls in its own frame; phones scroll the page */}
-      <div className="flex flex-col gap-4 px-4 pt-4 pb-20 sm:px-7 md:min-h-0 md:flex-1 md:pb-7">
+      <div className="flex flex-col gap-4 px-4 pt-4 pb-7 sm:px-7 md:min-h-0 md:flex-1">
         <div className="flex flex-wrap items-center gap-3">
           <InputGroup className="w-full sm:w-72">
             <InputGroupAddon align="inline-start">

@@ -17,6 +17,10 @@ export type SidebarNavSize = 'default' | 'touch';
 
 export const TOUCH_ROW_CLASS = 'h-12 gap-3 px-4 text-base [&_svg]:size-5';
 
+/** Every sidebar row; the hand, as links get on their own, for rows that are buttons too. */
+export const NAV_ROW_CLASS =
+  'cursor-pointer font-medium text-sidebar-foreground';
+
 export function SidebarNavLink({
   item,
   size = 'default'
@@ -32,10 +36,7 @@ export function SidebarNavLink({
         render={<Link to={item.href} />}
         isActive={item.matches(pathname)}
         tooltip={item.title}
-        className={cn(
-          'font-medium text-sidebar-foreground',
-          size === 'touch' && TOUCH_ROW_CLASS
-        )}
+        className={cn(NAV_ROW_CLASS, size === 'touch' && TOUCH_ROW_CLASS)}
       >
         <item.icon />
         <span className="flex-1 truncate">{item.title}</span>

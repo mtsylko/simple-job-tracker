@@ -19,6 +19,7 @@ import {
 import { cn } from '@/lib/utils';
 
 import {
+  NAV_ROW_CLASS,
   TOUCH_ROW_CLASS,
   type SidebarNavItem,
   type SidebarNavSize
@@ -56,7 +57,8 @@ export function SidebarNavGroup({
         onClick={() => setOpen((value) => !value)}
         isActive={active && !open}
         className={cn(
-          'font-medium text-sidebar-foreground group-data-[collapsible=icon]:hidden',
+          NAV_ROW_CLASS,
+          'group-data-[collapsible=icon]:hidden',
           size === 'touch' && TOUCH_ROW_CLASS
         )}
       >
@@ -100,7 +102,10 @@ export function SidebarNavGroup({
                 isActive={active}
                 // The tooltip would cover the flyout's own heading.
                 tooltip={{ children: group.title, hidden: flyoutOpen }}
-                className="hidden font-medium text-sidebar-foreground group-data-[collapsible=icon]:flex"
+                className={cn(
+                  NAV_ROW_CLASS,
+                  'hidden group-data-[collapsible=icon]:flex'
+                )}
               />
             }
           >

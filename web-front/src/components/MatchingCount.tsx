@@ -4,8 +4,8 @@ import { cn } from '@/lib/utils';
 
 /** Where every list shows it: under the table as in shadcn's data table, or in the toolbar on phones, where the foot of the list is a long scroll away. */
 const PLACEMENT_CLASS = {
-  // As tall as the feedback launcher (h-10), which sits on this line; the transparent border stands for the frame's own
-  footer: 'mt-3 hidden h-10 border-l border-transparent leading-10 md:block',
+  // -mb-3 takes 12px of the page's pb-7, so the count sits on the sidebar email's baseline; the border stands for the frame's own
+  footer: 'mt-3 -mb-3 hidden h-5 border-l border-transparent md:block',
   toolbar: 'ml-auto md:hidden'
 } as const;
 
@@ -32,7 +32,7 @@ export function MatchingCount({
 }) {
   const { t } = useTranslation('common');
 
-  // "0 of 0" says nothing the empty state does not, but the footer keeps its row so the frame stays clear of the launcher
+  // "0 of 0" says nothing the empty state does not, but the footer keeps its row so the frame ends on one line across tabs
   if (totalCount === 0) {
     return placement === 'footer' ? (
       <div

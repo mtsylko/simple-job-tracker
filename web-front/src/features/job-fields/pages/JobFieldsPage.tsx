@@ -53,7 +53,7 @@ export function JobFieldsPage({
         </p>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-20 sm:px-7">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-7 sm:px-7">
         {/* No frame until the first list arrives */}
         {!state.isLoading && (
           <div className="@container max-w-3xl overflow-hidden rounded-xl border border-warm-line bg-card">

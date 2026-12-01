@@ -271,8 +271,8 @@ export function JobListPage({
       )}
 
       {!hasJobs && (
-        // md:pb-20 is pb-7 plus the count's row, so the frame ends where the list's does, above the feedback launcher
-        <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 pb-7 sm:px-7 md:pb-20">
+        // md:pb-12 is pb-7 plus the count's row (mt-3 h-5 -mb-3), so the frame ends where the list's does
+        <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 pb-7 sm:px-7 md:pb-12">
           <EmptyState
             framed
             className="flex-1"
@@ -348,8 +348,7 @@ export function JobListPage({
               totalCount={scopedJobs.length}
             />
 
-            {/* Cards overflow the padded box above, so the launcher clearance goes here (mb-4 + pb-16) */}
-            <div className="pb-16 md:hidden">
+            <div className="md:hidden">
               <JobsCardList
                 jobs={sortedJobs}
                 showArchivedMarker={filterValues.scope === 'all'}

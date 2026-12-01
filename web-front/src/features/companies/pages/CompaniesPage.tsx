@@ -237,8 +237,8 @@ export function CompaniesPage({
       {!state.isLoading && (
         <div
           className={cn(
-            'min-h-0 flex-1 overflow-y-auto px-4 pt-4 sm:px-7 md:flex md:flex-col md:overflow-visible md:pb-7',
-            fillsPage ? 'flex flex-col pb-7' : 'pb-20'
+            'min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-7 sm:px-7 md:flex md:flex-col md:overflow-visible',
+            fillsPage && 'flex flex-col'
           )}
         >
           <div

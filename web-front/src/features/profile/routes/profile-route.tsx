@@ -16,7 +16,7 @@ export function ProfileRoute() {
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-20 pt-5 sm:px-7">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-7 pt-5 sm:px-7">
         <AccountSection />
       </div>
     </main>

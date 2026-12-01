@@ -61,7 +61,7 @@ export function AdminFeedbackPage({
         onChange={setTab}
       />
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-20 sm:px-7">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-7 sm:px-7">
         <div className="overflow-hidden rounded-xl border border-warm-line bg-card">
           {state.error ? (
             <p className="px-5 py-4 text-sm text-destructive">{state.error}</p>

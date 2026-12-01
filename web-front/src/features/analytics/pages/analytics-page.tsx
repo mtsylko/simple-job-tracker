@@ -174,7 +174,7 @@ export function AnalyticsPage({
           <p className="text-sm text-muted-foreground">{finding}</p>
         </div>
 
-        <div className="@container px-4 pb-20 sm:px-7">
+        <div className="@container px-4 pb-7 sm:px-7">
           <div className="flex flex-col gap-4">
             <AnalyticsKpis
               items={[

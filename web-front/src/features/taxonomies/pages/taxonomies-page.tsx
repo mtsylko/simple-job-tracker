@@ -70,7 +70,7 @@ export function TaxonomiesPage({
 
   return (
     <main className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-20 pt-5 sm:px-7 sm:pt-7">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-7 pt-5 sm:px-7 sm:pt-7">
         {/* As wide as Custom fields: a short list keeps its figures near its names */}
         <div className="max-w-3xl">
           {/* The same row as on Applications: the title, its actions on its right */}

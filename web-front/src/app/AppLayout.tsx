@@ -7,9 +7,9 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { ViewAsBanner } from '@/features/admin-users/components/ViewAsBanner';
 import type { CurrentUser } from '@/features/auth/use-current-user';
+import { FeedbackDialog } from '@/features/feedback/components/FeedbackDialog';
 import { useTaxonomyStore } from '@/features/taxonomies/taxonomy-store';
 
-import { AppFeedbackLauncher } from './AppFeedbackLauncher';
 import { AppFooterActionPanel } from './AppFooterActionPanel';
 import { AppFooterActionProvider } from './app-footer-action-provider';
 import { AppHeaderActionProvider } from './app-header-action-provider';
@@ -21,6 +21,7 @@ export function AppLayout() {
   const user = useOutletContext<CurrentUser>();
   const { pathname } = useLocation();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const ensureTaxonomiesLoaded = useTaxonomyStore(
     (store) => store.ensureLoaded
   );
@@ -47,6 +48,10 @@ export function AppLayout() {
         <AppSidebar
           mobileNavOpen={mobileNavOpen}
           onMobileNavOpenChange={setMobileNavOpen}
+          onOpenFeedback={() => {
+            setMobileNavOpen(false);
+            setFeedbackOpen(true);
+          }}
         />
         <SidebarInset className="h-svh min-w-0 overflow-hidden">
           <AppHeaderActionProvider>
@@ -56,7 +61,6 @@ export function AppLayout() {
                 onOpenMenu={() => setMobileNavOpen(true)}
               />
               <ViewAsBanner />
-              {/* The launcher shares the content's cell, so it clears the form footer, yet comes after it in tab order */}
               <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto]">
                 {/* Focusable so the skip link moves focus here, not only the scroll */}
                 <div
@@ -69,15 +73,15 @@ export function AppLayout() {
                   </RouteErrorBoundary>
                 </div>
                 <AppFooterActionPanel />
-                {/* On the page gutter (px-4 sm:px-7); list pages keep the row under their table frame free for it */}
-                <AppFeedbackLauncher
-                  email={user.email}
-                  className="z-10 col-start-1 row-start-1 m-4 self-end justify-self-end sm:m-7"
-                />
               </div>
             </AppFooterActionProvider>
           </AppHeaderActionProvider>
         </SidebarInset>
+        <FeedbackDialog
+          open={feedbackOpen}
+          email={user.email}
+          onClose={() => setFeedbackOpen(false)}
+        />
       </SidebarProvider>
     </TooltipProvider>
   );

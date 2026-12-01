@@ -66,7 +66,7 @@ export function AdminUsersPage({
       </div>
 
       {/* Phones scroll this box; on desktop the table frame scrolls instead, as on the applications list */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-20 sm:px-7 md:flex md:flex-col md:overflow-visible md:pb-7">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-7 sm:px-7 md:flex md:flex-col md:overflow-visible">
         <div className="flex flex-col gap-4 md:min-h-0 md:flex-1">
           <div className="flex items-center gap-3">
             <InputGroup className="flex-1 sm:w-64 sm:flex-none">

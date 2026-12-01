@@ -59,7 +59,7 @@ export function SidebarUserMenu({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t('sidebar.userMenu')}
-        className="h-auto w-full justify-start gap-2.5 rounded-md border-transparent bg-transparent px-2 py-2 text-left hover:bg-sidebar-accent hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
+        className="h-auto w-full cursor-pointer justify-start gap-2.5 rounded-md border-transparent bg-transparent px-2 py-2 text-left hover:bg-sidebar-accent hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
       >
         {showAvatar ? (
           <img
