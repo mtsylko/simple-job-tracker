@@ -57,10 +57,10 @@ export function JobsTable({
   const isEmpty = rows.length === 0;
 
   return (
-    // Fills the page whatever the row count, so filtering never shifts the layout; pb-12 lets the last row scroll clear of the feedback launcher.
+    // Fills the page whatever the row count, so filtering never shifts the layout.
     <div
       className={cn(
-        'min-h-0 flex-1 overflow-auto rounded-xl border border-warm-line bg-warm-surface pb-12',
+        'min-h-0 flex-1 overflow-auto rounded-xl border border-warm-line bg-warm-surface',
         hasActionBar && 'pb-24',
         isEmpty && 'flex flex-col'
       )}

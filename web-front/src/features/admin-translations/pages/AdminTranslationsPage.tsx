@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useDeferredValue,
-  useMemo,
-  useRef,
-  useState
-} from 'react';
+import { useCallback, useDeferredValue, useMemo, useState } from 'react';
 import { Languages, Search, SearchX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { TranslationOverride } from '@job-tracker/shared';
@@ -37,9 +31,7 @@ import {
 } from '@/features/admin-translations/translation-catalog';
 import type { AdminTranslationsState } from '@/features/admin-translations/use-admin-translations';
 import { findNearestScrollContainer } from '@/hooks/use-infinite-scroll-batches';
-import { useLauncherClearance } from '@/hooks/use-launcher-clearance';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { cn } from '@/lib/utils';
 
 type TranslationsTab = 'all' | 'edited';
 
@@ -67,18 +59,9 @@ export function AdminTranslationsPage({
   const [isSaving, setIsSaving] = useState(false);
   const [confirmingOrphans, setConfirmingOrphans] = useState(false);
   const [isRemovingOrphans, setIsRemovingOrphans] = useState(false);
-  const scrollerRef = useRef<HTMLDivElement | null>(null);
-  // Also state: a cached list mounts the table with the page, before this ref is set
+  // State, not a ref: a cached list mounts the table with the page, before a ref would be set
   const [scroller, setScroller] = useState<HTMLDivElement | null>(null);
-  const attachScroller = useCallback((node: HTMLDivElement | null) => {
-    scrollerRef.current = node;
-    setScroller(node);
-  }, []);
-  const contentRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
-  // Phones scroll the page, whose own padding clears the launcher.
-  const needsClearance =
-    useLauncherClearance(scrollerRef, contentRef) && !isMobile;
   // The card scrolls on desktop; on phones it only scrolls sideways and the page above it scrolls the rows.
   const getScrollElement = useCallback(
     () => (isMobile ? findNearestScrollContainer(scroller) : scroller),
@@ -214,40 +197,34 @@ export function AdminTranslationsPage({
         )}
 
         <div className="flex flex-col md:min-h-0 md:flex-1">
-          {/* The box the page gives the table, which the launcher clearance is measured against */}
+          {/* Takes the page's height, so a short table keeps the count at the foot */}
           <div className="flex flex-col md:min-h-0 md:flex-1">
             <div
-              ref={attachScroller}
-              className={cn(
-                'overflow-x-auto rounded-xl border border-warm-line bg-card md:min-h-0 md:overflow-y-auto',
-                needsClearance && 'pb-12'
-              )}
+              ref={setScroller}
+              className="overflow-x-auto rounded-xl border border-warm-line bg-card md:min-h-0 md:overflow-y-auto"
             >
-              <div ref={contentRef}>
-                {state.error ? (
-                  <p className="px-5 py-4 text-sm text-destructive">
-                    {state.error}
-                  </p>
-                ) : state.isLoading ? (
-                  <TranslationsTableSkeleton />
-                ) : (
-                  <TranslationsTable
-                    rows={visible}
-                    sectionLabels={sectionLabels}
-                    emptyMessage={t(
-                      tab === 'edited' && !filtered
-                        ? 'list.emptyEdited'
-                        : 'list.empty'
-                    )}
-                    emptyIcon={
-                      tab === 'edited' && !filtered ? Languages : SearchX
-                    }
-                    keepLastRule={needsClearance}
-                    getScrollElement={getScrollElement}
-                    onOpen={open}
-                  />
-                )}
-              </div>
+              {state.error ? (
+                <p className="px-5 py-4 text-sm text-destructive">
+                  {state.error}
+                </p>
+              ) : state.isLoading ? (
+                <TranslationsTableSkeleton />
+              ) : (
+                <TranslationsTable
+                  rows={visible}
+                  sectionLabels={sectionLabels}
+                  emptyMessage={t(
+                    tab === 'edited' && !filtered
+                      ? 'list.emptyEdited'
+                      : 'list.empty'
+                  )}
+                  emptyIcon={
+                    tab === 'edited' && !filtered ? Languages : SearchX
+                  }
+                  getScrollElement={getScrollElement}
+                  onOpen={open}
+                />
+              )}
             </div>
           </div>
           {ready && (

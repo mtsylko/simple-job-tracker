@@ -271,7 +271,8 @@ export function JobListPage({
       )}
 
       {!hasJobs && (
-        <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 pb-7 sm:px-7">
+        // md:pb-20 is pb-7 plus the count's row, so the frame ends where the list's does, above the feedback launcher
+        <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 pb-7 sm:px-7 md:pb-20">
           <EmptyState
             framed
             className="flex-1"

@@ -143,7 +143,6 @@ export const TranslationsTable = memo(function TranslationsTable({
   sectionLabels,
   emptyMessage,
   emptyIcon,
-  keepLastRule,
   getScrollElement,
   onOpen
 }: {
@@ -151,8 +150,6 @@ export const TranslationsTable = memo(function TranslationsTable({
   sectionLabels: SectionLabels;
   emptyMessage: string;
   emptyIcon: LucideIcon;
-  /** The frame closes the table, so the last rule stays only above the launcher's room. */
-  keepLastRule: boolean;
   /** The element that scrolls the rows: the card on desktop, the page on phones. */
   getScrollElement: () => HTMLElement | null;
   onOpen: (row: TranslationRow) => void;
@@ -192,10 +189,7 @@ export const TranslationsTable = memo(function TranslationsTable({
     // The count counts the head as row 1, and tells assistive tech about the rows not in the DOM.
     <table className={TABLE_CLASS} aria-rowcount={rows.length + 1}>
       <ColumnHeads />
-      <TableBody
-        ref={bodyRef}
-        className={cn(!keepLastRule && CLOSED_LAST_ROW_CLASS)}
-      >
+      <TableBody ref={bodyRef} className={CLOSED_LAST_ROW_CLASS}>
         {paddingTop > 0 && <SpacerRow height={paddingTop} />}
         {items.map((item) => {
           const row = rows[item.index];

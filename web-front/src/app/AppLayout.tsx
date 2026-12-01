@@ -69,9 +69,10 @@ export function AppLayout() {
                   </RouteErrorBoundary>
                 </div>
                 <AppFooterActionPanel />
+                {/* On the page gutter (px-4 sm:px-7); list pages keep the row under their table frame free for it */}
                 <AppFeedbackLauncher
                   email={user.email}
-                  className="z-10 col-start-1 row-start-1 m-4 self-end justify-self-end sm:m-6"
+                  className="z-10 col-start-1 row-start-1 m-4 self-end justify-self-end sm:m-7"
                 />
               </div>
             </AppFooterActionProvider>

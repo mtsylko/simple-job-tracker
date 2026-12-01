@@ -14,11 +14,11 @@ function App() {
       </QueryClientProvider>
       {/* Outside the routes, so it shows on the sign-in page as well */}
       <CookieConsentBanner />
-      {/* Lifted to rest just above the feedback launcher in the same corner */}
+      {/* 1rem above the feedback launcher (m-4 sm:m-7, h-10) on its gutter; rem, so it follows the 15px root below lg */}
       <Toaster
         position="bottom-right"
-        offset={{ bottom: 80 }}
-        mobileOffset={{ bottom: 72 }}
+        offset={{ bottom: '5.25rem', right: '1.75rem' }}
+        mobileOffset={{ bottom: '4.5rem', right: '1rem' }}
         richColors
         closeButton
       />

@@ -167,7 +167,8 @@ export function AppSidebar({
 
   return (
     <Sidebar collapsible="icon" variant="sidebar">
-      <SidebarHeader className="h-16 flex-row items-center justify-between gap-1 bg-sidebar px-2 py-0 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+      {/* pt-7 and the 36px row under it are the page headers' title row, so the logo sits on the page title's line */}
+      <SidebarHeader className="h-16 flex-row items-center justify-between gap-1 bg-sidebar px-2 pt-7 pb-0 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
         <Link
           to={ROUTES.applications}
           className="flex h-full min-w-0 flex-1 items-center gap-2.5 text-sidebar-foreground outline-none group-data-[collapsible=icon]:hidden"

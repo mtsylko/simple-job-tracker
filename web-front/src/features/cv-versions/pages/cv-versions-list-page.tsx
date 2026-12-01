@@ -197,8 +197,8 @@ export function CvVersionsListPage({
 
       {/* ── Empty state ── */}
       {!hasVersions && (
-        // Fills the page, as the empty applications list does
-        <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 pb-7 sm:px-7">
+        // Fills the page and ends above the feedback launcher, as the empty applications list does
+        <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 pb-7 sm:px-7 md:pb-20">
           <EmptyState
             framed
             className="flex-1"

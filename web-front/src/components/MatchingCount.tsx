@@ -4,8 +4,8 @@ import { cn } from '@/lib/utils';
 
 /** Where every list shows it: under the table as in shadcn's data table, or in the toolbar on phones, where the foot of the list is a long scroll away. */
 const PLACEMENT_CLASS = {
-  // The transparent border stands for the frame's own, so the cell padding below lines up to the pixel
-  footer: 'hidden border-l border-transparent pt-3 md:block',
+  // As tall as the feedback launcher (h-10), which sits on this line; the transparent border stands for the frame's own
+  footer: 'mt-3 hidden h-10 border-l border-transparent leading-10 md:block',
   toolbar: 'ml-auto md:hidden'
 } as const;
 
@@ -32,8 +32,15 @@ export function MatchingCount({
 }) {
   const { t } = useTranslation('common');
 
-  // "0 of 0" says nothing the empty state does not
-  if (totalCount === 0) return null;
+  // "0 of 0" says nothing the empty state does not, but the footer keeps its row so the frame stays clear of the launcher
+  if (totalCount === 0) {
+    return placement === 'footer' ? (
+      <div
+        aria-hidden="true"
+        className={cn(PLACEMENT_CLASS.footer, className)}
+      />
+    ) : null;
+  }
 
   return (
     <p

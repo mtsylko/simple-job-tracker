@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 
 import { FeedbackDialog } from './FeedbackDialog';
 
-/** Placed by the caller over the content's corner; pages end with `pb-20` (the jobs and translations tables pad their own scrollers) so their last row scrolls clear of it. */
+/** Placed by the caller over the content's corner; pages end with `pb-20`, and list pages leave it the row under their table frame (MatchingCount's footer). */
 export function FeedbackLauncher({
   email,
   className
