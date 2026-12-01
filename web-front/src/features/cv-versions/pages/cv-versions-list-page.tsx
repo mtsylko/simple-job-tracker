@@ -10,6 +10,14 @@ import { Modal } from '@/components/Modal';
 import { Button } from '@/components/ui/button';
 import { SelectField } from '@/components/ui/select-field';
 import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from '@/components/ui/table';
+import {
   attachmentLabel,
   downloadAttachment
 } from '@/features/cv-versions/attachment';
@@ -283,131 +291,120 @@ export function CvVersionsListPage({
                   SCROLLING_FRAME_CLASS
                 )}
               >
-                {/* border-separate keeps the sticky head's rule painted, so rows draw theirs on the cells */}
-                <table
-                  className="w-full border-separate border-spacing-0 text-sm"
-                  style={{ tableLayout: 'fixed', minWidth: 860 }}
-                >
-                  <thead className="sticky top-0 z-10 bg-card">
-                    <tr>
-                      <th className="cv-th" style={{ width: 320 }}>
+                {/* Fixed layout: description, the one column without a width, takes the rest */}
+                <Table className="min-w-[860px] table-fixed">
+                  <TableHeader className="bg-transparent">
+                    <TableRow className="border-warm-line hover:bg-transparent">
+                      <TableHead className="w-[320px] pl-5">
                         {t('list.columns.version')}
-                      </th>
-                      <th className="cv-th">{t('list.columns.description')}</th>
-                      <th className="cv-th" style={{ width: 130 }}>
+                      </TableHead>
+                      <TableHead>{t('list.columns.description')}</TableHead>
+                      <TableHead className="w-[130px]">
                         {t('list.columns.source')}
-                      </th>
-                      <th className="cv-th" style={{ width: 92 }}>
+                      </TableHead>
+                      <TableHead className="w-[92px]">
                         <span className="sr-only">{t('list.menu.column')}</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filtered.map((cv) => {
-                      return (
-                        <tr
-                          key={cv.id}
-                          {...rowOpenHandlers}
-                          className={cn(
-                            'group',
-                            '[&>td]:border-b [&>td]:border-warm-line',
-                            ROW_OPEN_CLASS
-                          )}
-                        >
-                          {/* CV version: name + filename */}
-                          <td className="cv-td">
-                            <div className="min-w-0">
-                              <Link
-                                to={cvVersionEditPath(cv.id)}
-                                {...ROW_OPENER}
-                                className={cn(
-                                  'block text-sm font-medium leading-tight',
-                                  ROW_OPENER_CLASS
-                                )}
-                                style={{ color: 'var(--ink)' }}
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {filtered.map((cv) => (
+                      <TableRow
+                        key={cv.id}
+                        {...rowOpenHandlers}
+                        className={cn('border-warm-line', ROW_OPEN_CLASS)}
+                      >
+                        {/* CV version: name + filename */}
+                        <TableCell className="pl-5 whitespace-normal">
+                          <div className="min-w-0">
+                            <Link
+                              to={cvVersionEditPath(cv.id)}
+                              {...ROW_OPENER}
+                              className={cn(
+                                'block text-sm font-medium leading-tight text-ink',
+                                ROW_OPENER_CLASS
+                              )}
+                            >
+                              {cv.name}
+                            </Link>
+                            {cv.attachment.trim().length > 0 && (
+                              <button
+                                type="button"
+                                title={t('viewer.preview')}
+                                className="mt-0.5 block max-w-full truncate border-0 bg-transparent p-0 text-left text-xs text-ink-3 hover:text-ink-2 hover:underline"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setPreviewId(cv.id);
+                                }}
                               >
-                                {cv.name}
-                              </Link>
-                              {cv.attachment.trim().length > 0 && (
-                                <button
-                                  type="button"
-                                  title={t('viewer.preview')}
-                                  className="mt-0.5 block max-w-full truncate border-0 bg-transparent p-0 text-left text-xs text-ink-3 hover:text-ink-2 hover:underline"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setPreviewId(cv.id);
-                                  }}
-                                >
-                                  {attachmentLabel(cv.attachment)}
-                                </button>
-                              )}
-                              {scope === 'all' && !cv.enabled && (
-                                <span className="mt-0.5 block text-xs font-medium text-muted-foreground">
-                                  {t('list.archivedMarker')}
-                                </span>
-                              )}
-                            </div>
-                          </td>
-
-                          {/* Description */}
-                          <td className="cv-td">
-                            {cv.description.trim().length > 0 ? (
-                              <span className="text-ink-2">
-                                {cv.description}
+                                {attachmentLabel(cv.attachment)}
+                              </button>
+                            )}
+                            {scope === 'all' && !cv.enabled && (
+                              <span className="mt-0.5 block text-xs font-medium text-muted-foreground">
+                                {t('list.archivedMarker')}
                               </span>
-                            ) : (
-                              <span className="text-muted-foreground">—</span>
                             )}
-                          </td>
+                          </div>
+                        </TableCell>
 
-                          {/* Source link */}
-                          <td className="cv-td" style={{ width: 130 }}>
-                            {cv.sourceLink.trim().length > 0 ? (
-                              <a
-                                href={cv.sourceLink}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-ink-2 no-underline transition-colors hover:text-clay"
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                {t('list.openSource')}
-                                <ExternalLink
-                                  className="size-3"
-                                  aria-hidden="true"
-                                />
-                              </a>
-                            ) : (
-                              <span className="text-muted-foreground">—</span>
-                            )}
-                          </td>
+                        {/* Description */}
+                        <TableCell className="whitespace-normal">
+                          {cv.description.trim().length > 0 ? (
+                            <span className="text-ink-2">{cv.description}</span>
+                          ) : (
+                            <span className="text-muted-foreground">—</span>
+                          )}
+                        </TableCell>
 
-                          {/* Actions: the preview in view, the rest in one menu */}
-                          <td className="cv-td" style={{ width: 92 }}>
-                            <CvRowMenu
-                              cv={cv}
-                              disabled={
-                                deletingId === cv.id || togglingId === cv.id
-                              }
-                              onToggleArchive={(target) =>
-                                void handleToggleArchive(target)
-                              }
-                              onEdit={(id) => navigate(cvVersionEditPath(id))}
-                              onPreview={setPreviewId}
-                              onDownload={(attachment) =>
-                                void handleDownload(attachment)
-                              }
-                              onDelete={setPendingDeleteId}
-                            />
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+                        {/* Source link */}
+                        <TableCell>
+                          {cv.sourceLink.trim().length > 0 ? (
+                            <a
+                              href={cv.sourceLink}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-ink-2 no-underline transition-colors hover:text-clay"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              {t('list.openSource')}
+                              <ExternalLink
+                                className="size-3"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          ) : (
+                            <span className="text-muted-foreground">—</span>
+                          )}
+                        </TableCell>
+
+                        {/* Actions: the preview in view, the rest in one menu */}
+                        <TableCell>
+                          <CvRowMenu
+                            cv={cv}
+                            disabled={
+                              deletingId === cv.id || togglingId === cv.id
+                            }
+                            onToggleArchive={(target) =>
+                              void handleToggleArchive(target)
+                            }
+                            onEdit={(id) => navigate(cvVersionEditPath(id))}
+                            onPreview={setPreviewId}
+                            onDownload={(attachment) =>
+                              void handleDownload(attachment)
+                            }
+                            onDelete={setPendingDeleteId}
+                          />
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
               </div>
 
               <MatchingCount
                 placement="footer"
+                columnInset="pl-5"
                 filteredCount={filtered.length}
                 totalCount={scoped.length}
               />
