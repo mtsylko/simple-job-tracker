@@ -11,7 +11,6 @@
   },
   "list": {
     "title": "Applications",
-    "export": "Export",
     "newApplication": "New application",
     "tabs": {
       "all": "All",
@@ -116,6 +115,7 @@
       "selected": "{{count}} selected",
       "archive": "Archive",
       "restore": "Restore",
+      "export": "Export CSV",
       "clear": "Clear selection",
       "archivedToast_one": "{{count}} application archived",
       "archivedToast_other": "{{count}} applications archived",

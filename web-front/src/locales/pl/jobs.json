@@ -11,7 +11,6 @@
   },
   "list": {
     "title": "Aplikacje",
-    "export": "Eksportuj",
     "newApplication": "Nowa aplikacja",
     "tabs": {
       "all": "Wszystkie",
@@ -120,6 +119,7 @@
       "selected": "Zaznaczono: {{count}}",
       "archive": "Archiwizuj",
       "restore": "Przywróć",
+      "export": "Eksportuj do CSV",
       "clear": "Wyczyść zaznaczenie",
       "archivedToast_one": "Zarchiwizowano {{count}} aplikację",
       "archivedToast_few": "Zarchiwizowano {{count}} aplikacje",

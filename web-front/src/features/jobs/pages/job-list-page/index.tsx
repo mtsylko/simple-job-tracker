@@ -153,11 +153,6 @@ export function JobListPage({
 
   const sortedJobs = useSortedJobs(filteredJobs, sorting, statusOptions);
 
-  const handleExport = useCallback(() => {
-    exportApplicationsCSV(sortedJobs, t);
-    trackApplicationsExported(sortedJobs.length);
-  }, [sortedJobs, t]);
-
   const [grouping, setGrouping] = useState<GroupingState>([]);
   const [expanded, setExpanded] = useState<ExpandedState>({});
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
@@ -249,6 +244,11 @@ export function JobListPage({
     .filter((job) => isArchived(job))
     .map((job) => job.id);
 
+  const handleExport = () => {
+    exportApplicationsCSV(selectedJobs, t);
+    trackApplicationsExported(selectedJobs.length);
+  };
+
   const handleBulkArchive = (ids: string[], archived: boolean) => {
     void setManyArchived(ids, archived).then((done) => {
       if (done) setRowSelection({});
@@ -257,7 +257,7 @@ export function JobListPage({
 
   return (
     <main className="flex min-h-0 flex-1 flex-col">
-      <Header onExport={handleExport} />
+      <Header />
 
       {/* Nothing to switch between until the first application */}
       {hasJobs && (
@@ -329,6 +329,7 @@ export function JobListPage({
                   isPending={isBulkArchiving}
                   onArchive={() => handleBulkArchive(archivableIds, true)}
                   onRestore={() => handleBulkArchive(restorableIds, false)}
+                  onExport={handleExport}
                   onClear={() => setRowSelection({})}
                 />
               )}

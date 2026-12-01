@@ -11,7 +11,6 @@
   },
   "list": {
     "title": "Відгуки",
-    "export": "Експорт",
     "newApplication": "Новий відгук",
     "tabs": {
       "all": "Усі",
@@ -120,6 +119,7 @@
       "selected": "Вибрано: {{count}}",
       "archive": "В архів",
       "restore": "Відновити",
+      "export": "Експорт у CSV",
       "clear": "Зняти виділення",
       "archivedToast_one": "До архіву перенесено {{count}} відгук",
       "archivedToast_few": "До архіву перенесено {{count}} відгуки",
