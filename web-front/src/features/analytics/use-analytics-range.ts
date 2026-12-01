@@ -6,13 +6,13 @@ import { createSerializer, parseAsStringLiteral, useQueryState } from 'nuqs';
 import type { SelectFieldOption } from '@/components/ui/select-field';
 import type { JobRow } from '@/features/jobs/types';
 
-/** Rolling windows in months, plus the unbounded default. */
+/** Rolling windows in months, plus the unbounded `all`. */
 export const ANALYTICS_RANGE_VALUES = ['all', '1m', '3m', '6m', '12m'] as const;
 
 export type AnalyticsRange = (typeof ANALYTICS_RANGE_VALUES)[number];
 
-/** Unbounded: recent applications have not had time to progress, so a short default would understate every rate. */
-export const DEFAULT_ANALYTICS_RANGE: AnalyticsRange = 'all';
+/** The bare URL; `all` now needs `?range=all`. */
+export const DEFAULT_ANALYTICS_RANGE: AnalyticsRange = '1m';
 
 const RANGE_MONTHS: Record<Exclude<AnalyticsRange, 'all'>, number> = {
   '1m': 1,
