@@ -251,5 +251,8 @@
   "sourceRepo": {
     "menuItem": "Открытая версия",
     "star": "Поставить звезду на GitHub"
+  },
+  "extensionStore": {
+    "open": "Расширение для Chrome"
   }
 }

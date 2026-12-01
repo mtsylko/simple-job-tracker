@@ -251,5 +251,8 @@
   "sourceRepo": {
     "menuItem": "Адкрытая версія",
     "star": "Паставіць зорку на GitHub"
+  },
+  "extensionStore": {
+    "open": "Пашырэнне для Chrome"
   }
 }

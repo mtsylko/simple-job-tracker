@@ -249,5 +249,8 @@
   "sourceRepo": {
     "menuItem": "Open-source version",
     "star": "Star on GitHub"
+  },
+  "extensionStore": {
+    "open": "Chrome extension"
   }
 }
