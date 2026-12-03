@@ -2,8 +2,9 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { JobTaxonomyOption } from '@job-tracker/shared';
 
+import { LIST_TABLE_SECOND_LINE_CLASS } from '@/components/ListTable/list-table-classes';
+import { ListTableRow } from '@/components/ListTable/ListTableRow';
 import { Input } from '@/components/ui/input';
-import { ROW_OPEN_CLASS, rowOpenHandlers } from '@/lib/row-open';
 import { cn } from '@/lib/utils';
 
 import { DefaultChip } from '@/features/taxonomies/components/DefaultChip';
@@ -13,11 +14,7 @@ import {
   UsageCount,
   UsageText
 } from '@/features/taxonomies/components/UsageCell';
-import {
-  OPTION_ROW_CLASS,
-  SECOND_LINE_CLASS,
-  TAXONOMY_GRID_CLASS
-} from '@/features/taxonomies/taxonomy-grid';
+import { TAXONOMY_GRID_CLASS } from '@/features/taxonomies/taxonomy-grid';
 
 export function TaxonomyRow({
   option,
@@ -103,7 +100,8 @@ export function TaxonomyRow({
   };
 
   return (
-    <div
+    <ListTableRow
+      opens={!isEditing}
       draggable={!isEditing}
       onDragStart={(event) => {
         event.dataTransfer.effectAllowed = 'move';
@@ -118,13 +116,7 @@ export function TaxonomyRow({
         onDrop();
       }}
       onDragEnd={onDragEnd}
-      {...(isEditing ? {} : rowOpenHandlers)}
-      className={cn(
-        OPTION_ROW_CLASS,
-        TAXONOMY_GRID_CLASS,
-        !isEditing && ROW_OPEN_CLASS,
-        isDragging && 'opacity-40'
-      )}
+      className={cn(TAXONOMY_GRID_CLASS, isDragging && 'opacity-40')}
     >
       <RowHandle
         value={option.value}
@@ -182,7 +174,7 @@ export function TaxonomyRow({
       />
 
       {/* Narrow panels: the default on a second line, at the row's right end */}
-      <div className={cn(SECOND_LINE_CLASS, '@xl:hidden')}>
+      <div className={cn(LIST_TABLE_SECOND_LINE_CLASS, '@xl:hidden')}>
         <UsageText className="@md:hidden" count={option.usageCount} />
         <DefaultChip
           className="ml-auto"
@@ -191,6 +183,6 @@ export function TaxonomyRow({
           onSetDefault={() => void handleSetDefault()}
         />
       </div>
-    </div>
+    </ListTableRow>
   );
 }

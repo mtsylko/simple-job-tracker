@@ -71,6 +71,7 @@
     "save": "Зберегти профіль",
     "discard": "Скасувати зміни",
     "allSaved": "Усі зміни збережено",
+    "unsavedOnTab": "Незбережені зміни на вкладці «{{tab}}»",
     "saveFailed": "Не вдалося зберегти профіль",
     "flags": {
       "unset": "Без відповіді",
@@ -86,8 +87,89 @@
   },
   "tabs": {
     "details": "Дані",
+    "jobSearch": "Пошук роботи",
     "answers": "Відповіді",
     "account": "Акаунт"
+  },
+  "jobSearch": {
+    "sections": {
+      "lookFor": "Що я шукаю",
+      "bring": "Що я вмію",
+      "never": "Ніколи"
+    },
+    "sectionHints": {
+      "lookFor": "Вакансія поза цими налаштуваннями отримує в розширенні червону мітку. Порожнє поле означає будь-яке",
+      "bring": "Порівнюється з обов'язковими вимогами вакансії. Відповідь на питання мітки потрапляє в ці списки",
+      "never": "Вакансія, яка вимагає щось із цього, отримує червону мітку"
+    },
+    "fields": {
+      "roles": "Ролі",
+      "levels": "Рівні",
+      "workTypes": "Формат роботи",
+      "cities": "Офіс або гібрид у",
+      "employment": "Зайнятість",
+      "contracts": "Тип договору",
+      "skills": "Навички",
+      "missingSkills": "Чого не вмію",
+      "languages": "Мови",
+      "avoidSkills": "Не працюю з",
+      "avoidIndustries": "Які галузі пропускати",
+      "blacklist": "Чорний список"
+    },
+    "placeholders": {
+      "any": "Будь-які",
+      "cities": "Введіть місто",
+      "skills": "Введіть навичку й натисніть Enter",
+      "missingSkills": "Введіть навичку й натисніть Enter",
+      "avoidSkills": "Введіть технологію й натисніть Enter",
+      "avoidIndustries": "Введіть галузь і натисніть Enter"
+    },
+    "options": {
+      "roles": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "fullstack": "Full-stack",
+        "mobile": "Mobile",
+        "devops": "DevOps",
+        "data": "Data",
+        "qa": "QA",
+        "design": "Design",
+        "product": "Product"
+      },
+      "levels": {
+        "intern": "Стажер",
+        "junior": "Junior",
+        "mid": "Mid",
+        "senior": "Senior",
+        "lead": "Lead"
+      },
+      "workTypes": {
+        "remote": "Віддалено",
+        "hybrid": "Гібрид",
+        "on-site": "Офіс"
+      },
+      "employment": {
+        "full-time": "Повна зайнятість",
+        "part-time": "Часткова зайнятість",
+        "internship": "Стажування",
+        "temporary": "Тимчасова робота"
+      },
+      "contracts": {
+        "employment": "Трудовий договір",
+        "b2b": "B2B",
+        "mandate": "Договір доручення",
+        "specific-work": "Договір підряду"
+      },
+      "native": "Рідна"
+    },
+    "languages": {
+      "add": "Додати мову",
+      "remove": "Видалити: {{language}}",
+      "language": "Мова",
+      "level": "Рівень: {{language}}"
+    },
+    "remove": "Видалити: {{value}}",
+    "blacklistLink": "Відкрити чорний список"
   },
   "answers": {
     "title": "Готові відповіді",

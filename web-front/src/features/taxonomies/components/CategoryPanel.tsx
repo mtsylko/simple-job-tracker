@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 
 import { EmptyState, type EmptyStateContent } from '@/components/EmptyState';
+import { ListTable } from '@/components/ListTable/ListTable';
+import { ListTableLabels } from '@/components/ListTable/ListTableLabels';
 import { cn } from '@/lib/utils';
 
 /** The frame every category list sits in: column labels and rows. */
@@ -27,28 +29,29 @@ export function CategoryPanel({
   children: ReactNode;
 }) {
   return (
-    <div className="@container overflow-hidden rounded-xl border border-warm-line bg-card">
+    <ListTable>
       {error ? (
         <p className="px-4 py-3 text-sm text-destructive sm:px-5">{error}</p>
       ) : isLoading ? null : (
         <>
           {!isEmpty && (
-            <div
+            // The rule goes with the labels, so narrow frames that hide them draw none
+            <ListTableLabels
               className={cn(
-                'grid items-end gap-x-3 px-4 pb-2 pt-3 text-xs text-muted-foreground sm:px-5',
                 columnsClassName,
+                'border-b border-warm-line',
                 labelsClassName
               )}
             >
               {columnLabels}
-            </div>
+            </ListTableLabels>
           )}
-          <div className={cn(!isEmpty && 'border-t border-warm-line')}>
+          <div>
             {children}
             {isEmpty && <EmptyState {...empty} />}
           </div>
         </>
       )}
-    </div>
+    </ListTable>
   );
 }

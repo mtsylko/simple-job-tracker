@@ -2,10 +2,11 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { JobStatusColor, JobStatusOption } from '@job-tracker/shared';
 
+import { LIST_TABLE_SECOND_LINE_CLASS } from '@/components/ListTable/list-table-classes';
+import { ListTableRow } from '@/components/ListTable/ListTableRow';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { notifyActionError } from '@/lib/notifications';
-import { ROW_OPEN_CLASS, rowOpenHandlers } from '@/lib/row-open';
 import { cn } from '@/lib/utils';
 
 import {
@@ -19,11 +20,7 @@ import {
   UsageCount,
   UsageText
 } from '@/features/taxonomies/components/UsageCell';
-import {
-  OPTION_ROW_CLASS,
-  SECOND_LINE_CLASS,
-  STATUS_GRID_CLASS
-} from '@/features/taxonomies/taxonomy-grid';
+import { STATUS_GRID_CLASS } from '@/features/taxonomies/taxonomy-grid';
 
 import { ColorSwatchPicker } from './ColorSwatchPicker';
 
@@ -116,7 +113,8 @@ export function StatusRow({
   };
 
   return (
-    <div
+    <ListTableRow
+      opens={!isEditing}
       draggable={!isEditing}
       onDragStart={(event) => {
         event.dataTransfer.effectAllowed = 'move';
@@ -131,13 +129,7 @@ export function StatusRow({
         onDrop();
       }}
       onDragEnd={onDragEnd}
-      {...(isEditing ? {} : rowOpenHandlers)}
-      className={cn(
-        OPTION_ROW_CLASS,
-        STATUS_GRID_CLASS,
-        !isEditing && ROW_OPEN_CLASS,
-        isDragging && 'opacity-40'
-      )}
+      className={cn(STATUS_GRID_CLASS, isDragging && 'opacity-40')}
     >
       <RowHandle
         value={option.value}
@@ -217,7 +209,9 @@ export function StatusRow({
       />
 
       {/* Narrow panels: colour and tab under the name, the default at the right end */}
-      <div className={cn(SECOND_LINE_CLASS, '@min-[47.5rem]:hidden')}>
+      <div
+        className={cn(LIST_TABLE_SECOND_LINE_CLASS, '@min-[47.5rem]:hidden')}
+      >
         <ColorSwatchPicker
           color={resolveAccentHex(option.color)}
           disabled={isBusy}
@@ -245,6 +239,6 @@ export function StatusRow({
           />
         </div>
       </div>
-    </div>
+    </ListTableRow>
   );
 }

@@ -34,7 +34,7 @@ export const API_ENV = {
   GOOGLE_CALLBACK_URL: `${FRONT_URL}/auth/google/callback`,
   FRONTEND_URL: FRONT_URL,
   ADMIN_EMAILS: '',
-  ANTHROPIC_API_KEY: '',
+  AI_GATEWAY_API_KEY: '',
   LOG_LEVEL: 'warn'
 };
 

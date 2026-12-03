@@ -7,7 +7,7 @@ import type {
   UserRole
 } from '@job-tracker/shared';
 import { UserEntity } from '../auth/user.entity';
-import { utcDay } from '../common/guards/daily-quota.guard';
+import { MICROS_PER_USD, MONTH_START_SQL } from '../ai-usage/ai-usage.service';
 import { AdminViewSessionEntity } from './admin-view-session.entity';
 
 type AdminUserRow = {
@@ -16,8 +16,8 @@ type AdminUserRow = {
   display_name: string | null;
   role: UserRole;
   created_at: Date;
-  ai_call_count: number;
-  ai_call_date: string | null;
+  /** A bigint sum, which the driver hands back as a string. */
+  ai_cost_micros: string;
   application_count: number;
   cv_version_count: number;
   last_active_at: Date | null;
@@ -28,7 +28,7 @@ export type StartViewSessionResult =
   | { kind: 'not-found' }
   | { kind: 'not-allowed' };
 
-// Counts are grouped once per table rather than per user; GREATEST skips a NULL side.
+// Counts are grouped once per table rather than per user; GREATEST skips NULL arguments.
 const LIST_USERS_SQL = `
   SELECT
     u.id,
@@ -36,11 +36,10 @@ const LIST_USERS_SQL = `
     u.display_name,
     u.role,
     u.created_at,
-    u.ai_call_count,
-    u.ai_call_date,
+    COALESCE(a.cost_micros, 0) AS ai_cost_micros,
     COALESCE(j.count, 0) AS application_count,
     COALESCE(c.count, 0) AS cv_version_count,
-    GREATEST(j.last_updated_at, c.last_updated_at) AS last_active_at
+    GREATEST(u.last_seen_at, j.last_updated_at, c.last_updated_at) AS last_active_at
   FROM users u
   LEFT JOIN (
     SELECT user_id, COUNT(*)::int AS count, MAX(updated_at) AS last_updated_at
@@ -52,6 +51,12 @@ const LIST_USERS_SQL = `
     FROM cv_versions
     GROUP BY user_id
   ) c ON c.user_id = u.id
+  LEFT JOIN (
+    SELECT user_id, SUM(cost_micros) AS cost_micros
+    FROM ai_usage
+    WHERE created_at >= ${MONTH_START_SQL}
+    GROUP BY user_id
+  ) a ON a.user_id = u.id
   ORDER BY u.created_at DESC
 `;
 
@@ -66,7 +71,6 @@ export class AdminService {
 
   async listUsers(): Promise<AdminUserSummary[]> {
     const rows = await this.userRepo.query<AdminUserRow[]>(LIST_USERS_SQL);
-    const today = utcDay();
 
     return rows.map((row) => ({
       id: row.id,
@@ -77,7 +81,7 @@ export class AdminService {
       lastActiveAt: row.last_active_at?.toISOString() ?? null,
       applicationCount: row.application_count,
       cvVersionCount: row.cv_version_count,
-      aiCallsToday: row.ai_call_date === today ? row.ai_call_count : 0
+      aiCostThisMonth: Number(row.ai_cost_micros) / MICROS_PER_USD
     }));
   }
 

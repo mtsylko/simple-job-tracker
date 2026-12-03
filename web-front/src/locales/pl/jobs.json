@@ -273,7 +273,6 @@
     "booleanFalse": "Nie"
   },
   "api": {
-    "invalidJobId": "API zwróciło nieprawidłowy identyfikator aplikacji",
-    "aiLimitReached": "Wykorzystano dzienny limit {{limit}} odczytów AI. Spróbuj ponownie jutro."
+    "invalidJobId": "API zwróciło nieprawidłowy identyfikator aplikacji"
   }
 }

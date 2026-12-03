@@ -7,6 +7,9 @@ import type { MouseEvent } from 'react';
  */
 export const ROW_OPENER = { 'data-row-opener': '' } as const;
 
+/** A column that edits one thing: a click in it goes to the `ROW_OPENER` inside it, not to the row's. */
+export const ROW_CELL = { 'data-row-cell': '' } as const;
+
 /** The pointer and the hover fill say the row opens; rows that don't open get neither. */
 export const ROW_OPEN_CLASS = 'cursor-pointer hover:bg-row-hover';
 
@@ -51,7 +54,13 @@ function findOpener(
     return null;
   }
 
-  return row.querySelector<HTMLElement>('[data-row-opener]');
+  const cell = target.closest('[data-row-cell]');
+  if (cell && row.contains(cell)) {
+    return cell.querySelector<HTMLElement>('[data-row-opener]');
+  }
+  return row.querySelector<HTMLElement>(
+    '[data-row-opener]:not([data-row-cell] *)'
+  );
 }
 
 function openInNewTab(opener: HTMLElement): boolean {

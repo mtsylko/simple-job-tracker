@@ -7,6 +7,8 @@ import {
   type JobFieldType
 } from '@job-tracker/shared';
 
+import { ListTableCell } from '@/components/ListTable/ListTableCell';
+import { ListTableRow } from '@/components/ListTable/ListTableRow';
 import { Modal } from '@/components/Modal';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -16,10 +18,8 @@ import {
   useFieldTypeChange,
   type FieldTypeChange
 } from '@/features/job-fields/use-field-type-change';
-import { OPTION_ROW_CLASS } from '@/features/taxonomies/taxonomy-grid';
 import { notifyActionError } from '@/lib/notifications';
-import { ROW_OPEN_CLASS, ROW_OPENER, rowOpenHandlers } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { ROW_OPENER } from '@/lib/row-open';
 
 import { FieldTypeMenu } from './FieldTypeMenu';
 import { OptionsDialog } from './OptionsDialog';
@@ -146,16 +146,19 @@ export function JobFieldRow({
     </button>
   );
 
-  const typeMenu = (
+  // Only the wide columns' copies are openers: the narrow ones sit under the name, whose clicks rename
+  const typeMenu = (isCellOpener: boolean) => (
     <FieldTypeMenu
       type={definition.type}
       disabled={typeChange.isChanging}
+      isCellOpener={isCellOpener}
       onPick={pickType}
     />
   );
 
-  const requiredCheckbox = (
+  const requiredCheckbox = (isCellOpener: boolean) => (
     <Checkbox
+      {...(isCellOpener ? ROW_OPENER : {})}
       checked={definition.required}
       disabled={isTogglingRequired}
       onCheckedChange={(next) => void toggleRequired(next === true)}
@@ -164,14 +167,7 @@ export function JobFieldRow({
   );
 
   return (
-    <div
-      {...(isEditing ? {} : rowOpenHandlers)}
-      className={cn(
-        OPTION_ROW_CLASS,
-        JOB_FIELD_GRID_CLASS,
-        !isEditing && ROW_OPEN_CLASS
-      )}
-    >
+    <ListTableRow opens={!isEditing} className={JOB_FIELD_GRID_CLASS}>
       <div className="min-w-0">
         {isEditing ? (
           // Enter and leaving the field save, Escape cancels, as a rename on Categories
@@ -204,9 +200,9 @@ export function JobFieldRow({
 
         {/* Narrow frames: the type, its options and Required under the name */}
         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 @md:hidden">
-          <span className="min-w-0 text-xs">{typeMenu}</span>
+          <span className="min-w-0 text-xs">{typeMenu(false)}</span>
           <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground">
-            {requiredCheckbox}
+            {requiredCheckbox(false)}
             <span aria-hidden="true">{t('form.requiredLabel')}</span>
           </label>
           {optionsButton && (
@@ -215,12 +211,18 @@ export function JobFieldRow({
         </div>
       </div>
 
-      <div className="hidden min-w-0 @md:block">
-        <div>{typeMenu}</div>
+      {/* Wide frames: a click anywhere in a column edits that column, the rest of the row renames */}
+      <ListTableCell className="hidden @md:flex">
+        <div>{typeMenu(true)}</div>
         {optionsButton && <div className="mt-0.5">{optionsButton}</div>}
-      </div>
+      </ListTableCell>
 
-      <div className="hidden justify-center @md:flex">{requiredCheckbox}</div>
+      <ListTableCell
+        fitLabel={t('list.requiredBadge')}
+        className="hidden @md:grid"
+      >
+        {requiredCheckbox(true)}
+      </ListTableCell>
 
       <div className="flex items-center justify-end gap-1">
         <Button
@@ -291,6 +293,6 @@ export function JobFieldRow({
         onConfirm={() => void confirmDelete()}
         onCancel={() => setIsDeleteOpen(false)}
       />
-    </div>
+    </ListTableRow>
   );
 }

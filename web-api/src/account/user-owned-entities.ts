@@ -1,5 +1,6 @@
 import type { EntityTarget, ObjectLiteral } from 'typeorm';
 import { AdminViewSessionEntity } from '../admin/admin-view-session.entity';
+import { AiUsageEntity } from '../ai-usage/ai-usage.entity';
 import { CompanyEntity } from '../companies/company.entity';
 import { CvAttachmentEntity } from '../cv-versions/cv-attachment.entity';
 import { CvVersionEntity } from '../cv-versions/cv-version.entity';
@@ -33,5 +34,6 @@ export const USER_OWNED_ENTITIES: readonly EntityTarget<ObjectLiteral>[] = [
   JobFieldDefinitionEntity,
   FormLayoutEntity,
   FeedbackEntity,
+  AiUsageEntity,
   AdminViewSessionEntity
 ];

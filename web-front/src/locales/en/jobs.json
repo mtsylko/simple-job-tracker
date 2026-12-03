@@ -265,7 +265,6 @@
     "booleanFalse": "False"
   },
   "api": {
-    "invalidJobId": "Invalid job id returned by API",
-    "aiLimitReached": "You've reached your daily limit of {{limit}} AI extractions. Please try again tomorrow."
+    "invalidJobId": "Invalid job id returned by API"
   }
 }

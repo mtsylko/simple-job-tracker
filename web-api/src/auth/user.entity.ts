@@ -27,17 +27,13 @@ export class UserEntity {
   @Column({ type: 'text', default: DEFAULT_USER_ROLE })
   role!: UserRole;
 
-  /** AI extraction calls used on `aiCallDate`. */
-  @Column({ name: 'ai_call_count', type: 'int', default: 0 })
-  aiCallCount!: number;
-
-  /** UTC day `aiCallCount` belongs to, as `YYYY-MM-DD`. */
-  @Column({ name: 'ai_call_date', type: 'text', nullable: true })
-  aiCallDate!: string | null;
-
   /** Set at sign-up while the preset screen is off, else once the user picks a preset or skips it; null shows that screen. */
   @Column({ name: 'onboarded_at', type: 'timestamptz', nullable: true })
   onboardedAt!: Date | null;
+
+  /** Last signed-in request, kept to `LAST_SEEN_RESOLUTION_MS`; null until the first one after this column existed. */
+  @Column({ name: 'last_seen_at', type: 'timestamptz', nullable: true })
+  lastSeenAt!: Date | null;
 
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt!: Date;

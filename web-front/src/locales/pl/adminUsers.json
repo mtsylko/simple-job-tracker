@@ -3,10 +3,10 @@
     "title": "Użytkownicy",
     "searchLabel": "Szukaj użytkowników",
     "searchPlaceholder": "Szukaj po imieniu lub adresie e-mail",
-    "summary_one": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}} — wywołania AI dzisiaj: {{ai}}",
-    "summary_few": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}} — wywołania AI dzisiaj: {{ai}}",
-    "summary_many": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}} — wywołania AI dzisiaj: {{ai}}",
-    "summary_other": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}} — wywołania AI dzisiaj: {{ai}}"
+    "summary_one": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}}, AI w tym miesiącu: {{ai}}",
+    "summary_few": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}}, AI w tym miesiącu: {{ai}}",
+    "summary_many": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}}, AI w tym miesiącu: {{ai}}",
+    "summary_other": "Aktywne konta w ciągu ostatnich {{days}} dni: {{active}} z {{count}}, AI w tym miesiącu: {{ai}}"
   },
   "list": {
     "user": "Użytkownik",
@@ -15,7 +15,7 @@
     "lastActive": "Ostatnia aktywność",
     "applications": "Aplikacje",
     "cvVersions": "CV",
-    "aiToday": "AI dzisiaj",
+    "aiThisMonth": "AI w miesiącu",
     "empty": "Brak użytkowników",
     "noMatch": "Żaden użytkownik nie pasuje do wyszukiwania",
     "loadFailed": "Nie udało się załadować użytkowników",

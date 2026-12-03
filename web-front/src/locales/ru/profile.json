@@ -71,6 +71,7 @@
     "save": "Сохранить профиль",
     "discard": "Отменить изменения",
     "allSaved": "Все изменения сохранены",
+    "unsavedOnTab": "Несохранённые изменения на вкладке «{{tab}}»",
     "saveFailed": "Не удалось сохранить профиль",
     "flags": {
       "unset": "Нет ответа",
@@ -86,8 +87,89 @@
   },
   "tabs": {
     "details": "Данные",
+    "jobSearch": "Поиск работы",
     "answers": "Ответы",
     "account": "Аккаунт"
+  },
+  "jobSearch": {
+    "sections": {
+      "lookFor": "Что я ищу",
+      "bring": "Что я умею",
+      "never": "Никогда"
+    },
+    "sectionHints": {
+      "lookFor": "Вакансия вне этих настроек получает в расширении красную метку. Пустое поле значит любое",
+      "bring": "Сравнивается с обязательными требованиями вакансии. Ответ на вопрос метки попадает в эти списки",
+      "never": "Вакансия, которая требует что-то из этого, получает красную метку"
+    },
+    "fields": {
+      "roles": "Роли",
+      "levels": "Уровни",
+      "workTypes": "Формат работы",
+      "cities": "Офис или гибрид в",
+      "employment": "Занятость",
+      "contracts": "Тип договора",
+      "skills": "Навыки",
+      "missingSkills": "Чего не умею",
+      "languages": "Языки",
+      "avoidSkills": "Не работаю с",
+      "avoidIndustries": "Какие отрасли пропускать",
+      "blacklist": "Чёрный список"
+    },
+    "placeholders": {
+      "any": "Любые",
+      "cities": "Введите город",
+      "skills": "Введите навык и нажмите Enter",
+      "missingSkills": "Введите навык и нажмите Enter",
+      "avoidSkills": "Введите технологию и нажмите Enter",
+      "avoidIndustries": "Введите отрасль и нажмите Enter"
+    },
+    "options": {
+      "roles": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "fullstack": "Full-stack",
+        "mobile": "Mobile",
+        "devops": "DevOps",
+        "data": "Data",
+        "qa": "QA",
+        "design": "Design",
+        "product": "Product"
+      },
+      "levels": {
+        "intern": "Стажёр",
+        "junior": "Junior",
+        "mid": "Mid",
+        "senior": "Senior",
+        "lead": "Lead"
+      },
+      "workTypes": {
+        "remote": "Удалённо",
+        "hybrid": "Гибрид",
+        "on-site": "Офис"
+      },
+      "employment": {
+        "full-time": "Полная занятость",
+        "part-time": "Частичная занятость",
+        "internship": "Стажировка",
+        "temporary": "Временная работа"
+      },
+      "contracts": {
+        "employment": "Трудовой договор",
+        "b2b": "B2B",
+        "mandate": "Договор поручения",
+        "specific-work": "Договор подряда"
+      },
+      "native": "Родной"
+    },
+    "languages": {
+      "add": "Добавить язык",
+      "remove": "Удалить: {{language}}",
+      "language": "Язык",
+      "level": "Уровень: {{language}}"
+    },
+    "remove": "Удалить: {{value}}",
+    "blacklistLink": "Открыть чёрный список"
   },
   "answers": {
     "title": "Готовые ответы",

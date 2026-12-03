@@ -3,6 +3,7 @@ import { DragDropProvider } from '@dnd-kit/react';
 import { move } from '@dnd-kit/helpers';
 
 import { FieldGroup } from '@/components/ui/field';
+import { cn } from '@/lib/utils';
 
 import { SortableFormField } from './sortable-form-field';
 
@@ -40,7 +41,8 @@ export function SortableFieldGroup<T extends string>({
         onOrderChange(move([...order], event));
       }}
     >
-      <FieldGroup className={className}>
+      {/* Not a size container: Chrome drops the boxes of fields React leaves in place while it reorders their siblings inside one */}
+      <FieldGroup className={cn('@container-normal', className)}>
         {order.map((field, index) => (
           <SortableFormField
             key={field}

@@ -8,7 +8,6 @@ export * from './job-taxonomy';
 export * from './companies';
 export * from './user-roles';
 export * from './admin-users';
-export * from './quotas';
 export * from './feedback';
 export * from './api-errors';
 export * from './translations';

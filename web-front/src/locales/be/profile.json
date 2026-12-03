@@ -71,6 +71,7 @@
     "save": "Захаваць профіль",
     "discard": "Скасаваць змены",
     "allSaved": "Усе змены захаваны",
+    "unsavedOnTab": "Незахаваныя змены на ўкладцы «{{tab}}»",
     "saveFailed": "Не ўдалося захаваць профіль",
     "flags": {
       "unset": "Без адказу",
@@ -86,8 +87,89 @@
   },
   "tabs": {
     "details": "Даныя",
+    "jobSearch": "Пошук працы",
     "answers": "Адказы",
     "account": "Акаўнт"
+  },
+  "jobSearch": {
+    "sections": {
+      "lookFor": "Што я шукаю",
+      "bring": "Што я ўмею",
+      "never": "Ніколі"
+    },
+    "sectionHints": {
+      "lookFor": "Вакансія па-за гэтымі наладамі атрымлівае ў пашырэнні чырвоную метку. Пустое поле значыць любое",
+      "bring": "Параўноўваецца з абавязковымі патрабаваннямі вакансіі. Адказ на пытанне меткі трапляе ў гэтыя спісы",
+      "never": "Вакансія, якая патрабуе штосьці з гэтага, атрымлівае чырвоную метку"
+    },
+    "fields": {
+      "roles": "Ролі",
+      "levels": "Узроўні",
+      "workTypes": "Фармат працы",
+      "cities": "Офіс або гібрыд у",
+      "employment": "Занятасць",
+      "contracts": "Тып дагавора",
+      "skills": "Навыкі",
+      "missingSkills": "Чаго не ўмею",
+      "languages": "Мовы",
+      "avoidSkills": "Не працую з",
+      "avoidIndustries": "Якія галіны прапускаць",
+      "blacklist": "Чорны спіс"
+    },
+    "placeholders": {
+      "any": "Любыя",
+      "cities": "Увядзіце горад",
+      "skills": "Увядзіце навык і націсніце Enter",
+      "missingSkills": "Увядзіце навык і націсніце Enter",
+      "avoidSkills": "Увядзіце тэхналогію і націсніце Enter",
+      "avoidIndustries": "Увядзіце галіну і націсніце Enter"
+    },
+    "options": {
+      "roles": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "fullstack": "Full-stack",
+        "mobile": "Mobile",
+        "devops": "DevOps",
+        "data": "Data",
+        "qa": "QA",
+        "design": "Design",
+        "product": "Product"
+      },
+      "levels": {
+        "intern": "Стажор",
+        "junior": "Junior",
+        "mid": "Mid",
+        "senior": "Senior",
+        "lead": "Lead"
+      },
+      "workTypes": {
+        "remote": "Аддалена",
+        "hybrid": "Гібрыд",
+        "on-site": "Офіс"
+      },
+      "employment": {
+        "full-time": "Поўная занятасць",
+        "part-time": "Частковая занятасць",
+        "internship": "Стажыроўка",
+        "temporary": "Часовая праца"
+      },
+      "contracts": {
+        "employment": "Працоўны дагавор",
+        "b2b": "B2B",
+        "mandate": "Дагавор даручэння",
+        "specific-work": "Дагавор падраду"
+      },
+      "native": "Родная"
+    },
+    "languages": {
+      "add": "Дадаць мову",
+      "remove": "Выдаліць: {{language}}",
+      "language": "Мова",
+      "level": "Узровень: {{language}}"
+    },
+    "remove": "Выдаліць: {{value}}",
+    "blacklistLink": "Адкрыць чорны спіс"
   },
   "answers": {
     "title": "Гатовыя адказы",

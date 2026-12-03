@@ -14,7 +14,10 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
-import { describeRecency } from '@/features/admin-users/user-activity';
+import {
+  describeRecency,
+  formatUsd
+} from '@/features/admin-users/user-activity';
 import { useDateLocale } from '@/lib/date-locale';
 import { formatDisplayDate } from '@/lib/format-date';
 
@@ -65,7 +68,7 @@ function ColumnHeads() {
           {t('list.cvVersions')}
         </TableHead>
         <TableHead className="hidden w-24 text-center md:table-cell">
-          {t('list.aiToday')}
+          {t('list.aiThisMonth')}
         </TableHead>
         <TableHead className="w-14 pr-5 sm:w-24">
           <span className="sr-only">{t('list.actions')}</span>
@@ -195,7 +198,7 @@ export function AdminUsersTable({
                 {user.cvVersionCount.toLocaleString()}
               </TableCell>
               <TableCell className="num hidden text-center text-sm text-muted-foreground md:table-cell">
-                {user.aiCallsToday.toLocaleString()}
+                {formatUsd(user.aiCostThisMonth)}
               </TableCell>
               <TableCell className="py-1.5 pr-5">
                 {canOpen && (

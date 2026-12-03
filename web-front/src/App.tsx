@@ -14,11 +14,18 @@ function App() {
       </QueryClientProvider>
       {/* Outside the routes, so it shows on the sign-in page as well */}
       <CookieConsentBanner />
-      {/* Clear of a form's save bar, on the page gutter; rem, so it follows the 15px root below lg */}
+      {/* On the page gutter, above a form's save bar while one is up; rem, so it follows the 15px root below lg */}
       <Toaster
         position="bottom-right"
-        offset={{ bottom: '5.25rem', right: '1.75rem' }}
-        mobileOffset={{ bottom: '4.5rem', right: '1rem' }}
+        offset={{
+          bottom: 'calc(var(--app-footer-height, 0px) + 1.75rem)',
+          right: '1.75rem'
+        }}
+        mobileOffset={{
+          bottom: 'calc(var(--app-footer-height, 0px) + 1rem)',
+          right: '1rem'
+        }}
+        expand
         richColors
         closeButton
       />

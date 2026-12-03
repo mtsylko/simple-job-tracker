@@ -11,8 +11,8 @@ export interface AdminUserSummary {
   lastActiveAt: string | null;
   applicationCount: number;
   cvVersionCount: number;
-  /** AI calls used on the current UTC day. */
-  aiCallsToday: number;
+  /** What the user's AI calls have cost since the current UTC month began, in US dollars. */
+  aiCostThisMonth: number;
 }
 
 /** The account an admin is viewing, as the app's banner names it. */

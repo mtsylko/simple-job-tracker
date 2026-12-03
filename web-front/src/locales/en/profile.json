@@ -71,6 +71,7 @@
     "save": "Save profile",
     "discard": "Discard changes",
     "allSaved": "All changes saved",
+    "unsavedOnTab": "Unsaved changes in {{tab}}",
     "saveFailed": "Profile could not be saved",
     "flags": {
       "unset": "Not answered",
@@ -86,8 +87,89 @@
   },
   "tabs": {
     "details": "Details",
+    "jobSearch": "Job search",
     "answers": "Answers",
     "account": "Account"
+  },
+  "jobSearch": {
+    "sections": {
+      "lookFor": "What I look for",
+      "bring": "What I bring",
+      "never": "Never"
+    },
+    "sectionHints": {
+      "lookFor": "A posting outside these gets a red pill in the extension. An empty field means any",
+      "bring": "Checked against a posting's must-haves. Answering a pill's question adds to these lists",
+      "never": "A posting that asks for any of these gets a red pill"
+    },
+    "fields": {
+      "roles": "Roles",
+      "levels": "Levels",
+      "workTypes": "Work type",
+      "cities": "Office or hybrid in",
+      "employment": "Employment type",
+      "contracts": "Contract type",
+      "skills": "Skills",
+      "missingSkills": "Skills I don't have",
+      "languages": "Languages",
+      "avoidSkills": "Won't work with",
+      "avoidIndustries": "Industries to skip",
+      "blacklist": "Blacklisted companies"
+    },
+    "placeholders": {
+      "any": "Any",
+      "cities": "Type a city",
+      "skills": "Type a skill and press Enter",
+      "missingSkills": "Type a skill and press Enter",
+      "avoidSkills": "Type a technology and press Enter",
+      "avoidIndustries": "Type an industry and press Enter"
+    },
+    "options": {
+      "roles": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "fullstack": "Full-stack",
+        "mobile": "Mobile",
+        "devops": "DevOps",
+        "data": "Data",
+        "qa": "QA",
+        "design": "Design",
+        "product": "Product"
+      },
+      "levels": {
+        "intern": "Intern",
+        "junior": "Junior",
+        "mid": "Mid",
+        "senior": "Senior",
+        "lead": "Lead"
+      },
+      "workTypes": {
+        "remote": "Remote",
+        "hybrid": "Hybrid",
+        "on-site": "On-site"
+      },
+      "employment": {
+        "full-time": "Full-time",
+        "part-time": "Part-time",
+        "internship": "Internship",
+        "temporary": "Temporary"
+      },
+      "contracts": {
+        "employment": "Contract of Employment",
+        "b2b": "B2B",
+        "mandate": "Contract of Mandate",
+        "specific-work": "Contract for Specific Work"
+      },
+      "native": "Native"
+    },
+    "languages": {
+      "add": "Add language",
+      "remove": "Remove {{language}}",
+      "language": "Language",
+      "level": "{{language}} level"
+    },
+    "remove": "Remove {{value}}",
+    "blacklistLink": "Open the Blacklisted list"
   },
   "answers": {
     "title": "Prepared answers",

@@ -71,6 +71,7 @@
     "save": "Zapisz profil",
     "discard": "Odrzuć zmiany",
     "allSaved": "Wszystkie zmiany zapisane",
+    "unsavedOnTab": "Niezapisane zmiany w zakładce „{{tab}}”",
     "saveFailed": "Nie udało się zapisać profilu",
     "flags": {
       "unset": "Bez odpowiedzi",
@@ -86,8 +87,89 @@
   },
   "tabs": {
     "details": "Dane",
+    "jobSearch": "Szukanie pracy",
     "answers": "Odpowiedzi",
     "account": "Konto"
+  },
+  "jobSearch": {
+    "sections": {
+      "lookFor": "Czego szukam",
+      "bring": "Co wnoszę",
+      "never": "Nigdy"
+    },
+    "sectionHints": {
+      "lookFor": "Oferta spoza tych ustawień dostaje w rozszerzeniu czerwoną etykietę. Puste pole oznacza dowolne",
+      "bring": "Porównywane z wymaganiami oferty. Odpowiedź na pytanie z etykiety trafia do tych list",
+      "never": "Oferta, która wymaga czegokolwiek z tej listy, dostaje czerwoną etykietę"
+    },
+    "fields": {
+      "roles": "Role",
+      "levels": "Poziomy",
+      "workTypes": "Tryb pracy",
+      "cities": "Biuro lub hybryda w",
+      "employment": "Wymiar pracy",
+      "contracts": "Rodzaj umowy",
+      "skills": "Umiejętności",
+      "missingSkills": "Czego nie umiem",
+      "languages": "Języki",
+      "avoidSkills": "Nie pracuję z",
+      "avoidIndustries": "Branże do pominięcia",
+      "blacklist": "Czarna lista"
+    },
+    "placeholders": {
+      "any": "Dowolne",
+      "cities": "Wpisz miasto",
+      "skills": "Wpisz umiejętność i naciśnij Enter",
+      "missingSkills": "Wpisz umiejętność i naciśnij Enter",
+      "avoidSkills": "Wpisz technologię i naciśnij Enter",
+      "avoidIndustries": "Wpisz branżę i naciśnij Enter"
+    },
+    "options": {
+      "roles": {
+        "frontend": "Frontend",
+        "backend": "Backend",
+        "fullstack": "Full-stack",
+        "mobile": "Mobile",
+        "devops": "DevOps",
+        "data": "Data",
+        "qa": "QA",
+        "design": "Design",
+        "product": "Product"
+      },
+      "levels": {
+        "intern": "Stażysta",
+        "junior": "Junior",
+        "mid": "Mid",
+        "senior": "Senior",
+        "lead": "Lead"
+      },
+      "workTypes": {
+        "remote": "Zdalnie",
+        "hybrid": "Hybrydowo",
+        "on-site": "Stacjonarnie"
+      },
+      "employment": {
+        "full-time": "Pełny etat",
+        "part-time": "Część etatu",
+        "internship": "Staż",
+        "temporary": "Praca tymczasowa"
+      },
+      "contracts": {
+        "employment": "Umowa o pracę",
+        "b2b": "B2B",
+        "mandate": "Umowa zlecenie",
+        "specific-work": "Umowa o dzieło"
+      },
+      "native": "Ojczysty"
+    },
+    "languages": {
+      "add": "Dodaj język",
+      "remove": "Usuń: {{language}}",
+      "language": "Język",
+      "level": "Poziom: {{language}}"
+    },
+    "remove": "Usuń: {{value}}",
+    "blacklistLink": "Otwórz czarną listę"
   },
   "answers": {
     "title": "Przygotowane odpowiedzi",

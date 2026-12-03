@@ -34,11 +34,11 @@
       },
       "recipients": {
         "title": "Who receives your data",
-        "body": "We do not sell your data and do not show ads. Your data is processed by these providers, only as far as their service needs:\n\n- Hetzner Online GmbH, Germany: servers, database and file storage, in the European Union\n- Google Ireland Limited and Google LLC: sign-in with Google, and Google Analytics if you accept analytics cookies\n- komoot GmbH, Germany: location suggestions. Our server sends only the text you type into a location field\n- Namecheap, Inc., USA: forwarding of email sent to {{email}} and support@simplejobtracker.com\n\nWe may also disclose data to public authorities when the law requires it"
+        "body": "We do not sell your data and do not show ads. Your data is processed by these providers, only as far as their service needs:\n\n- Hetzner Online GmbH, Germany: servers, database and file storage, in the European Union\n- Google Ireland Limited and Google LLC: sign-in with Google, and Google Analytics if you accept analytics cookies\n- komoot GmbH, Germany: location suggestions. Our server sends only the text you type into a location field\n- Namecheap, Inc., USA: forwarding of email sent to {{email}} and support@simplejobtracker.com\n- Vercel Inc., USA: the AI gateway that passes AI requests to Anthropic and bills them. It deletes the content of each request and its answer as soon as the request is complete\n- Anthropic PBC, USA: the AI model that reads job postings and helps fill in employer forms. If you refresh a job posting in the app and the extension cannot read it, our server sends the text of the posting page and the names of your roles, levels and work types. If the extension asks for help with employer form fields it does not recognise, our server sends your profile, your email address and the form's questions, and for open questions also your prepared answers and the text of the form page\n\nWe may also disclose data to public authorities when the law requires it"
       },
       "transfers": {
         "title": "Transfers outside the EU",
-        "body": "Google and Namecheap may process data in the USA. These transfers rely on the EU-US Data Privacy Framework or on the standard contractual clauses approved by the European Commission. You can ask us for a copy of the safeguards"
+        "body": "Google, Namecheap, Vercel and Anthropic may process data in the USA. These transfers rely on the EU-US Data Privacy Framework or on the standard contractual clauses approved by the European Commission. You can ask us for a copy of the safeguards"
       },
       "retention": {
         "title": "How long we keep it",

@@ -7,6 +7,8 @@ import type {
 } from '@job-tracker/shared';
 
 import { EmptyState } from '@/components/EmptyState';
+import { ListTable } from '@/components/ListTable/ListTable';
+import { ListTableLabels } from '@/components/ListTable/ListTableLabels';
 import { Button } from '@/components/ui/button';
 import { AddJobFieldDialog } from '@/features/job-fields/components/AddJobFieldDialog';
 import { JobFieldRow } from '@/features/job-fields/components/JobFieldRow';
@@ -56,7 +58,7 @@ export function JobFieldsPage({
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-7 sm:px-7">
         {/* No frame until the first list arrives */}
         {!state.isLoading && (
-          <div className="@container max-w-3xl overflow-hidden rounded-xl border border-warm-line bg-card">
+          <ListTable className="max-w-3xl">
             {state.error ? (
               <p className="px-5 py-4 text-sm text-destructive">
                 {state.error}
@@ -64,11 +66,11 @@ export function JobFieldsPage({
             ) : (
               <>
                 {state.definitions.length > 0 && (
-                  // The same labels row as on Categories
-                  <div
+                  // The rule goes with the labels, so narrow frames that hide them draw none
+                  <ListTableLabels
                     className={cn(
-                      'hidden items-end gap-x-3 border-b border-warm-line px-4 pb-2 pt-3 text-xs text-muted-foreground @md:grid sm:px-5',
-                      JOB_FIELD_GRID_CLASS
+                      JOB_FIELD_GRID_CLASS,
+                      'hidden border-b border-warm-line @md:grid'
                     )}
                   >
                     <span>{t('form.labelLabel')}</span>
@@ -77,7 +79,7 @@ export function JobFieldsPage({
                       {t('list.requiredBadge')}
                     </span>
                     <span />
-                  </div>
+                  </ListTableLabels>
                 )}
                 {state.definitions.map((definition) => (
                   <JobFieldRow
@@ -117,7 +119,7 @@ export function JobFieldsPage({
                 )}
               </>
             )}
-          </div>
+          </ListTable>
         )}
       </div>
 

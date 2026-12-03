@@ -38,8 +38,18 @@ export function summarizeActivity(users: AdminUserSummary[], now = new Date()) {
         differenceInCalendarDays(now, last) < ACTIVE_WINDOW_DAYS
       );
     }).length,
-    aiCallsToday: users.reduce((sum, user) => sum + user.aiCallsToday, 0)
+    aiCostThisMonth: users.reduce((sum, user) => sum + user.aiCostThisMonth, 0)
   };
+}
+
+/** US dollars, to four places below a dollar, where a month of light calls still shows. */
+export function formatUsd(value: number): string {
+  return new Intl.NumberFormat(undefined, {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: value < 1 ? 4 : 2
+  }).format(value);
 }
 
 /** "today", "yesterday", or a rounded distance such as "3 days ago"; null when there is no date. */

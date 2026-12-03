@@ -8,15 +8,19 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
+import { ROW_OPENER } from '@/lib/row-open';
 
 /** The field's type as text that opens the list of types, as its options open their dialog. */
 export function FieldTypeMenu({
   type,
   disabled,
+  isCellOpener = false,
   onPick
 }: {
   type: JobFieldType;
   disabled: boolean;
+  /** Opens on a click anywhere in its column (`ROW_CELL`). */
+  isCellOpener?: boolean;
   onPick: (type: JobFieldType) => void;
 }) {
   const { t } = useTranslation('jobFields');
@@ -25,6 +29,7 @@ export function FieldTypeMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
+        {...(isCellOpener ? ROW_OPENER : {})}
         // Text at rest, underlined as the options under it; the primitive's button look is undone here
         className="size-auto max-w-full justify-start rounded-sm border-0 bg-transparent p-0 text-left text-sm font-normal whitespace-normal text-muted-foreground underline decoration-dotted underline-offset-2 hover:bg-transparent hover:text-foreground hover:decoration-solid active:translate-y-0 aria-expanded:bg-transparent aria-expanded:text-foreground dark:bg-transparent"
         aria-label={t('list.typeButton', { type: label })}
