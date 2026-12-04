@@ -2,6 +2,7 @@ import { useMemo, type ReactNode } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import { useTranslation } from 'react-i18next';
 
+import { useRootFontSize } from '@/hooks/use-root-font-size';
 import { formatDisplayDate } from '@/lib/format-date';
 import type { JobRow } from '@/features/jobs/types';
 import { DateCell } from './TableCells/DateCell.tsx';
@@ -58,8 +59,13 @@ export function useJobListColumns({
   onDeleteJob
 }: UseJobListColumnsArgs) {
   const { t } = useTranslation('jobs');
+  const rootFontSize = useRootFontSize();
 
   return useMemo(() => {
+    // Widths below are px at a 16px root, as Tailwind's figures are, so columns grow with the type.
+    const atRootSize = (width: number) =>
+      Math.round((width * rootFontSize) / 16);
+
     const dataColumns: JobColumnSpec[] = [
       {
         key: 'appliedAt',
@@ -207,8 +213,8 @@ export function useJobListColumns({
       {
         accessorKey: 'company',
         header: t('list.table.columns.company'),
-        minSize: 240,
-        size: 280,
+        minSize: atRootSize(240),
+        size: atRootSize(280),
         enableHiding: false,
         cell: ({ row }) => {
           // Under a company group the company is redundant — the header carries
@@ -247,9 +253,9 @@ export function useJobListColumns({
       {
         id: 'actions',
         header: '',
-        minSize: 64,
-        size: 64,
-        maxSize: 64,
+        minSize: atRootSize(64),
+        size: atRootSize(64),
+        maxSize: atRootSize(64),
         enableSorting: false,
         enableResizing: false,
         enableHiding: false,
@@ -279,8 +285,8 @@ export function useJobListColumns({
         }): ColumnDef<JobRow> => ({
           accessorKey: key,
           header: t(`list.table.columns.${labelKey}`),
-          minSize: minWidth,
-          size: width,
+          minSize: atRootSize(minWidth),
+          size: atRootSize(width),
           enableGrouping: groupable === true,
           sortDescFirst,
           cell: ({ row }) => renderCell(row.original)
@@ -293,6 +299,7 @@ export function useJobListColumns({
     onBlacklistCompany,
     onDeleteJob,
     onEditJob,
+    rootFontSize,
     showArchivedMarker,
     t
   ]);

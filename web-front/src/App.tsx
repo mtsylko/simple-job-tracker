@@ -14,7 +14,7 @@ function App() {
       </QueryClientProvider>
       {/* Outside the routes, so it shows on the sign-in page as well */}
       <CookieConsentBanner />
-      {/* On the page gutter, above a form's save bar while one is up; rem, so it follows the 15px root below lg */}
+      {/* On the page gutter, above a form's save bar while one is up; rem, so it follows the root size */}
       <Toaster
         position="bottom-right"
         offset={{

@@ -302,7 +302,7 @@ export function CvVersionsListPage({
                       <TableHead className="w-[130px]">
                         {t('list.columns.source')}
                       </TableHead>
-                      <TableHead className="w-[92px]">
+                      <TableHead className="w-24">
                         <span className="sr-only">{t('list.menu.column')}</span>
                       </TableHead>
                     </TableRow>
