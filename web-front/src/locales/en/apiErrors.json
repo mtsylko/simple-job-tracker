@@ -2,6 +2,7 @@
   "VALIDATION_FAILED": "Some details were not accepted — {{detail}}",
   "LIST_ORDER_MISMATCH": "The list changed since it was loaded — reload the page and try again",
   "INSUFFICIENT_PERMISSIONS": "You don't have permission to do this",
+  "TOO_MANY_REQUESTS": "Too many requests, wait a moment and try again",
   "JOB_NOT_FOUND": "Application not found",
   "JOB_ATTACHMENT_NOT_FOUND": "Attachment not found",
   "JOB_ATTACHMENT_REQUIRED": "Choose a file to attach",

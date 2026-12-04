@@ -2,6 +2,7 @@
   "VALIDATION_FAILED": "Część danych nie została przyjęta — {{detail}}",
   "LIST_ORDER_MISMATCH": "Lista zmieniła się od czasu wczytania — odśwież stronę i spróbuj ponownie",
   "INSUFFICIENT_PERMISSIONS": "Nie masz uprawnień do tej operacji",
+  "TOO_MANY_REQUESTS": "Zbyt wiele żądań, odczekaj chwilę i spróbuj ponownie",
   "JOB_NOT_FOUND": "Nie znaleziono aplikacji",
   "JOB_ATTACHMENT_NOT_FOUND": "Nie znaleziono załącznika",
   "JOB_ATTACHMENT_REQUIRED": "Wybierz plik",

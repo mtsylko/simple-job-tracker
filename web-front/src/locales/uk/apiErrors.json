@@ -2,6 +2,7 @@
   "VALIDATION_FAILED": "Деякі дані не прийнято — {{detail}}",
   "LIST_ORDER_MISMATCH": "Список змінився після завантаження — оновіть сторінку й спробуйте ще раз",
   "INSUFFICIENT_PERMISSIONS": "У вас немає прав на цю дію",
+  "TOO_MANY_REQUESTS": "Забагато запитів, зачекайте трохи й спробуйте знову",
   "JOB_NOT_FOUND": "Відгук не знайдено",
   "JOB_ATTACHMENT_NOT_FOUND": "Вкладення не знайдено",
   "JOB_ATTACHMENT_REQUIRED": "Виберіть файл",

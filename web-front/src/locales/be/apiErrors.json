@@ -2,6 +2,7 @@
   "VALIDATION_FAILED": "Некаторыя даныя не прыняты — {{detail}}",
   "LIST_ORDER_MISMATCH": "Спіс змяніўся пасля загрузкі — абнавіце старонку і паспрабуйце зноў",
   "INSUFFICIENT_PERMISSIONS": "У вас няма правоў на гэта дзеянне",
+  "TOO_MANY_REQUESTS": "Занадта шмат запытаў, пачакайце крыху і паспрабуйце зноў",
   "JOB_NOT_FOUND": "Водгук не знойдзены",
   "JOB_ATTACHMENT_NOT_FOUND": "Укладанне не знойдзена",
   "JOB_ATTACHMENT_REQUIRED": "Выберыце файл",

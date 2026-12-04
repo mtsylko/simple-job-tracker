@@ -7,6 +7,8 @@ export const API_ERROR_CODES = [
   'VALIDATION_FAILED',
   'LIST_ORDER_MISMATCH',
   'INSUFFICIENT_PERMISSIONS',
+  // Sent by nginx (nginx.conf), never by the API.
+  'TOO_MANY_REQUESTS',
 
   'JOB_NOT_FOUND',
   'JOB_ATTACHMENT_NOT_FOUND',
