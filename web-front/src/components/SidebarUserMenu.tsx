@@ -31,8 +31,7 @@ function userInitials(displayName: string | null, email: string): string {
 }
 
 // Phone rows, after Material 3's menu items.
-const TOUCH_ITEM_CLASS =
-  'min-h-12 px-3 text-base [&_svg]:size-5 [&>span]:gap-3';
+const TOUCH_ITEM_CLASS = 'min-h-12 px-3 text-sm [&_svg]:size-5 [&>span]:gap-3';
 
 /**
  * The whole footer row is the menu trigger, rather than a text block with icon

@@ -82,7 +82,7 @@ export function SidebarNavGroup({
                 isActive={item.matches(pathname)}
                 className={cn(
                   'font-medium data-[size=md]:text-sm [&>svg]:text-current',
-                  size === 'touch' && 'h-12 gap-3 px-3 data-[size=md]:text-base'
+                  size === 'touch' && 'h-12 gap-3 px-3'
                 )}
               >
                 <item.icon aria-hidden="true" />

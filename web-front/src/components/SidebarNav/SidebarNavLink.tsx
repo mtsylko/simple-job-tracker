@@ -15,7 +15,7 @@ export type SidebarNavItem = {
 /** `touch` is the phone drawer: rows tall enough for a thumb. */
 export type SidebarNavSize = 'default' | 'touch';
 
-export const TOUCH_ROW_CLASS = 'h-12 gap-3 px-4 text-base [&_svg]:size-5';
+export const TOUCH_ROW_CLASS = 'h-12 gap-3 px-4 text-sm [&_svg]:size-5';
 
 /** Every sidebar row; the hand, as links get on their own, for rows that are buttons too. */
 export const NAV_ROW_CLASS =

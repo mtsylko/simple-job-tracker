@@ -62,7 +62,7 @@ export function useJobListColumns({
   const rootFontSize = useRootFontSize();
 
   return useMemo(() => {
-    // Widths below are px at a 16px root, as Tailwind's figures are, so columns grow with the type.
+    // Widths below are px at a 16px root, as Tailwind's figures are, so columns grow with the root as their padding does.
     const atRootSize = (width: number) =>
       Math.round((width * rootFontSize) / 16);
 

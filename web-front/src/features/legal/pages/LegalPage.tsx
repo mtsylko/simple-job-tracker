@@ -56,7 +56,7 @@ export function LegalPage({ document }: { document: LegalDocument }) {
               </>
             )}
           </p>
-          <p className="text-base text-ink-2">{t(`${document}.intro`)}</p>
+          <p className="text-sm text-ink-2">{t(`${document}.intro`)}</p>
         </header>
 
         <nav

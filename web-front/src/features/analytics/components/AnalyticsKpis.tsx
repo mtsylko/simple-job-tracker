@@ -36,9 +36,11 @@ export function AnalyticsKpis({ items }: { items: Kpi[] }) {
           )}
         >
           <span className="truncate text-sm text-ink-2">{item.label}</span>
+          {/* eslint-disable-next-line no-restricted-syntax -- a KPI figure is display type, like a heading */}
           <span className="num flex items-baseline gap-1.5 text-3xl leading-tight text-foreground">
             {item.value}
             {item.suffix && (
+              // eslint-disable-next-line no-restricted-syntax -- the unit is sized against the figure
               <span className="text-base text-ink-3">{item.suffix}</span>
             )}
           </span>
