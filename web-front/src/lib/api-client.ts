@@ -8,7 +8,7 @@ import i18n from '@/i18n';
 import { redirectIfSignedOut } from '@/lib/session-expiry';
 import { viewAsHeaders } from '@/lib/view-as';
 
-/** Carries the HTTP status, and the body's `code` and `params`, so callers can react to specific failures, e.g. `AI_MONTHLY_LIMIT_REACHED`. */
+/** Carries the HTTP status, and the body's `code` and `params`, so callers can react to specific failures, e.g. `FEEDBACK_DAILY_LIMIT_REACHED`. */
 export class ApiError extends Error {
   constructor(
     message: string,

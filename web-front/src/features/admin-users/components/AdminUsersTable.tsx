@@ -14,10 +14,7 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
-import {
-  describeRecency,
-  formatUsd
-} from '@/features/admin-users/user-activity';
+import { describeRecency } from '@/features/admin-users/user-activity';
 import { useDateLocale } from '@/lib/date-locale';
 import { formatDisplayDate } from '@/lib/format-date';
 
@@ -67,9 +64,6 @@ function ColumnHeads() {
         <TableHead className="hidden w-16 text-center md:table-cell">
           {t('list.cvVersions')}
         </TableHead>
-        <TableHead className="hidden w-24 text-center md:table-cell">
-          {t('list.aiThisMonth')}
-        </TableHead>
         <TableHead className="w-14 pr-5 sm:w-24">
           <span className="sr-only">{t('list.actions')}</span>
         </TableHead>
@@ -102,9 +96,6 @@ export function AdminUsersTableSkeleton() {
             </TableCell>
             <TableCell>
               <Skeleton className="mx-auto h-3.5 w-8 animate-none" />
-            </TableCell>
-            <TableCell className="hidden md:table-cell">
-              <Skeleton className="mx-auto h-3.5 w-5 animate-none" />
             </TableCell>
             <TableCell className="hidden md:table-cell">
               <Skeleton className="mx-auto h-3.5 w-5 animate-none" />
@@ -196,9 +187,6 @@ export function AdminUsersTable({
               </TableCell>
               <TableCell className="num hidden text-center text-sm text-muted-foreground md:table-cell">
                 {user.cvVersionCount.toLocaleString()}
-              </TableCell>
-              <TableCell className="num hidden text-center text-sm text-muted-foreground md:table-cell">
-                {formatUsd(user.aiCostThisMonth)}
               </TableCell>
               <TableCell className="py-1.5 pr-5">
                 {canOpen && (

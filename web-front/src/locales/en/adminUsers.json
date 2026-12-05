@@ -3,8 +3,8 @@
     "title": "Users",
     "searchLabel": "Search users",
     "searchPlaceholder": "Search by name or email",
-    "summary_one": "{{active}} of {{count}} account active in the last {{days}} days, {{ai}} on AI this month",
-    "summary_other": "{{active}} of {{count}} accounts active in the last {{days}} days, {{ai}} on AI this month"
+    "summary_one": "{{active}} of {{count}} account active in the last {{days}} days",
+    "summary_other": "{{active}} of {{count}} accounts active in the last {{days}} days"
   },
   "list": {
     "user": "User",
@@ -13,7 +13,6 @@
     "lastActive": "Last active",
     "applications": "Applications",
     "cvVersions": "CVs",
-    "aiThisMonth": "AI this month",
     "empty": "No users yet",
     "noMatch": "No users match this search",
     "loadFailed": "Failed to load users",

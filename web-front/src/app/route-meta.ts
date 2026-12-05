@@ -195,8 +195,7 @@ const routeMetaRules: RouteMetaRule[] = [
     matches: (pathname) => pathname === ROUTES.profile,
     meta: (t) => ({
       crumbs: [t('breadcrumbs.workspace'), t('breadcrumbs.profile')],
-      title: t('routes.profile.title'),
-      subtitle: t('routes.profile.subtitle')
+      title: t('routes.profile.title')
     })
   },
   {

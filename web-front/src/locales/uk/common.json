@@ -34,10 +34,6 @@
       "taxonomies": "Категорії",
       "jobFields": "Власні поля",
       "companies": "Компанії",
-      "mail": "Пошта",
-      "mailConnection": "Налаштування пересилання",
-      "mailMatch": "Перевірити лист",
-      "mailQueue": "Вхідні",
       "admin": "Адміністрування",
       "adminUsers": "Користувачі",
       "adminFeedback": "Зворотний зв’язок",
@@ -82,8 +78,7 @@
       "jobStatus": "Статус",
       "jobOutcome": "Результат",
       "jobField": "Поле",
-      "company": "Компанія",
-      "candidateProfile": "Профіль"
+      "company": "Компанія"
     },
     "success": {
       "created": "{{entity}}: створено",
@@ -163,18 +158,8 @@
     "analytics": {
       "title": "Аналітика"
     },
-    "mailConnection": {
-      "title": "Підключення пошти"
-    },
-    "mailMatch": {
-      "title": "Зіставлення листів"
-    },
-    "mailQueue": {
-      "title": "Черга листів"
-    },
     "profile": {
-      "title": "Профіль",
-      "subtitle": "Ваші дані зберігаються в одному місці, щоб не вводити їх заново для кожного відгуку"
+      "title": "Профіль"
     },
     "adminUsers": {
       "title": "Користувачі"
@@ -251,8 +236,5 @@
   "sourceRepo": {
     "menuItem": "Відкрита версія",
     "star": "Поставити зірку на GitHub"
-  },
-  "extensionStore": {
-    "open": "Розширення для Chrome"
   }
 }

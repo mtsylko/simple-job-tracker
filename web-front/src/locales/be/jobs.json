@@ -224,9 +224,7 @@
       "statusRequired": "Пазначце статус",
       "customFieldRequired": "Запоўніце поле «{{label}}»",
       "genericValidationError": "Памылка праверкі даных",
-      "failedToSaveJob": "Не ўдалося захаваць водгук",
-      "extractNoData": "Не ўдалося здабыць даныя па гэтай спасылцы. Запоўніце палі ўручную.",
-      "extractFailed": "Не ўдалося атрымаць даныя вакансіі па гэтай спасылцы"
+      "failedToSaveJob": "Не ўдалося захаваць водгук"
     },
     "attachments": {
       "add": "Дадаць файл",

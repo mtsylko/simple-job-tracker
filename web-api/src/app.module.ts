@@ -6,7 +6,6 @@ import { LoggerModule } from 'nestjs-pino';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { loggerOptions } from './common/logging/logger.options';
 import { AccountModule } from './account/account.module';
-import { AiUsageModule } from './ai-usage/ai-usage.module';
 import { PresetsModule } from './presets/presets.module';
 import { AuthModule } from './auth/auth.module';
 import { CvVersionsModule } from './cv-versions/cv-versions.module';
@@ -62,7 +61,6 @@ import { TranslationsModule } from './translations/translations.module';
     AdminModule,
     FeedbackModule,
     TranslationsModule,
-    AiUsageModule,
     AccountModule
   ],
   providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }]

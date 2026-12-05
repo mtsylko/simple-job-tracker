@@ -224,9 +224,7 @@
       "statusRequired": "Status jest wymagany",
       "customFieldRequired": "Pole „{{label}}” jest wymagane",
       "genericValidationError": "Błąd walidacji",
-      "failedToSaveJob": "Nie udało się zapisać aplikacji",
-      "extractNoData": "Nie udało się odczytać żadnych szczegółów z tego linku. Uzupełnij pola ręcznie.",
-      "extractFailed": "Nie udało się pobrać szczegółów oferty z tego linku"
+      "failedToSaveJob": "Nie udało się zapisać aplikacji"
     },
     "attachments": {
       "add": "Dodaj plik",

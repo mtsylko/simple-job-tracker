@@ -7,7 +7,6 @@ import type {
   UserRole
 } from '@job-tracker/shared';
 import { UserEntity } from '../auth/user.entity';
-import { MICROS_PER_USD, MONTH_START_SQL } from '../ai-usage/ai-usage.service';
 import { AdminViewSessionEntity } from './admin-view-session.entity';
 
 type AdminUserRow = {
@@ -16,8 +15,6 @@ type AdminUserRow = {
   display_name: string | null;
   role: UserRole;
   created_at: Date;
-  /** A bigint sum, which the driver hands back as a string. */
-  ai_cost_micros: string;
   application_count: number;
   cv_version_count: number;
   last_active_at: Date | null;
@@ -36,7 +33,6 @@ const LIST_USERS_SQL = `
     u.display_name,
     u.role,
     u.created_at,
-    COALESCE(a.cost_micros, 0) AS ai_cost_micros,
     COALESCE(j.count, 0) AS application_count,
     COALESCE(c.count, 0) AS cv_version_count,
     GREATEST(u.last_seen_at, j.last_updated_at, c.last_updated_at) AS last_active_at
@@ -51,12 +47,6 @@ const LIST_USERS_SQL = `
     FROM cv_versions
     GROUP BY user_id
   ) c ON c.user_id = u.id
-  LEFT JOIN (
-    SELECT user_id, SUM(cost_micros) AS cost_micros
-    FROM ai_usage
-    WHERE created_at >= ${MONTH_START_SQL}
-    GROUP BY user_id
-  ) a ON a.user_id = u.id
   ORDER BY u.created_at DESC
 `;
 
@@ -80,8 +70,7 @@ export class AdminService {
       createdAt: row.created_at.toISOString(),
       lastActiveAt: row.last_active_at?.toISOString() ?? null,
       applicationCount: row.application_count,
-      cvVersionCount: row.cv_version_count,
-      aiCostThisMonth: Number(row.ai_cost_micros) / MICROS_PER_USD
+      cvVersionCount: row.cv_version_count
     }));
   }
 

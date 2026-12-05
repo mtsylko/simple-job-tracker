@@ -224,9 +224,7 @@
       "statusRequired": "Вкажіть статус",
       "customFieldRequired": "Заповніть поле «{{label}}»",
       "genericValidationError": "Помилка перевірки даних",
-      "failedToSaveJob": "Не вдалося зберегти відгук",
-      "extractNoData": "Не вдалося видобути дані за цим посиланням. Заповніть поля вручну.",
-      "extractFailed": "Не вдалося отримати дані вакансії за цим посиланням"
+      "failedToSaveJob": "Не вдалося зберегти відгук"
     },
     "attachments": {
       "add": "Додати файл",

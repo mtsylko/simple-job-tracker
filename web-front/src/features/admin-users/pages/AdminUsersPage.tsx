@@ -16,7 +16,6 @@ import {
 import type { AdminUsersState } from '@/features/admin-users/use-admin-users';
 import {
   ACTIVE_WINDOW_DAYS,
-  formatUsd,
   sortByActivity,
   summarizeActivity
 } from '@/features/admin-users/user-activity';
@@ -60,8 +59,7 @@ export function AdminUsersPage({
             t('page.summary', {
               active: summary.active,
               count: summary.total,
-              days: ACTIVE_WINDOW_DAYS,
-              ai: formatUsd(summary.aiCostThisMonth)
+              days: ACTIVE_WINDOW_DAYS
             })}
         </p>
       </div>

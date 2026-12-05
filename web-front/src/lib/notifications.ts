@@ -22,8 +22,7 @@ export type NotificationEntity =
   | 'jobStatus'
   | 'jobOutcome'
   | 'jobField'
-  | 'company'
-  | 'candidateProfile';
+  | 'company';
 
 function entityLabel(entity: NotificationEntity): string {
   return i18n.t(`notifications.entities.${entity}`, { ns: 'common' });

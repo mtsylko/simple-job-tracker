@@ -34,10 +34,6 @@
       "taxonomies": "Categories",
       "jobFields": "Custom fields",
       "companies": "Companies",
-      "mail": "Email",
-      "mailConnection": "Forwarding setup",
-      "mailMatch": "Check a message",
-      "mailQueue": "Inbox",
       "admin": "Admin",
       "adminUsers": "Users",
       "adminFeedback": "Feedback",
@@ -82,8 +78,7 @@
       "jobStatus": "Status",
       "jobOutcome": "Outcome",
       "jobField": "Field",
-      "company": "Company",
-      "candidateProfile": "Profile"
+      "company": "Company"
     },
     "success": {
       "created": "{{entity}} created",
@@ -163,18 +158,8 @@
     "analytics": {
       "title": "Analytics"
     },
-    "mailConnection": {
-      "title": "Email connection"
-    },
-    "mailMatch": {
-      "title": "Mail match"
-    },
-    "mailQueue": {
-      "title": "Mail queue"
-    },
     "profile": {
-      "title": "Profile",
-      "subtitle": "Your details, stored once so they don't have to be retyped on every application"
+      "title": "Profile"
     },
     "adminUsers": {
       "title": "Users"
@@ -249,8 +234,5 @@
   "sourceRepo": {
     "menuItem": "Open-source version",
     "star": "Star on GitHub"
-  },
-  "extensionStore": {
-    "open": "Chrome extension"
   }
 }

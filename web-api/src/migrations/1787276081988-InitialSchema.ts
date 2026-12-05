@@ -35,7 +35,7 @@ export class InitialSchema1787276081988 implements MigrationInterface {
       `CREATE INDEX "IDX_e21272b64d4f4c1badf1d7eaf4" ON "cv_versions" ("user_id") `
     );
     await queryRunner.query(
-      `CREATE TABLE "users" ("id" text NOT NULL, "email" text NOT NULL, "display_name" text, "avatar_url" text, "google_id" text, "role" text NOT NULL DEFAULT 'user', "ai_call_count" integer NOT NULL DEFAULT '0', "ai_call_date" text, "created_at" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(), "updated_at" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(), CONSTRAINT "UQ_97672ac88f789774dd47f7c8be3" UNIQUE ("email"), CONSTRAINT "UQ_0bd5012aeb82628e07f6a1be53b" UNIQUE ("google_id"), CONSTRAINT "PK_a3ffb1c0c8416b9fc6f907b7433" PRIMARY KEY ("id"))`
+      `CREATE TABLE "users" ("id" text NOT NULL, "email" text NOT NULL, "display_name" text, "avatar_url" text, "google_id" text, "role" text NOT NULL DEFAULT 'user', "created_at" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(), "updated_at" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now(), CONSTRAINT "UQ_97672ac88f789774dd47f7c8be3" UNIQUE ("email"), CONSTRAINT "UQ_0bd5012aeb82628e07f6a1be53b" UNIQUE ("google_id"), CONSTRAINT "PK_a3ffb1c0c8416b9fc6f907b7433" PRIMARY KEY ("id"))`
     );
     await queryRunner.query(
       `ALTER TABLE "jobs" ADD CONSTRAINT "FK_fab1e2943b6fa7e3c2270579e64" FOREIGN KEY ("role_option_id") REFERENCES "job_roles"("id") ON DELETE RESTRICT ON UPDATE NO ACTION`

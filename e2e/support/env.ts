@@ -24,7 +24,7 @@ export const POSTGRES_URL =
   'postgres://postgres:postgres@localhost:5432/postgres';
 export const DATABASE_NAME = 'job_tracker_e2e';
 
-/** Set in full so nothing falls through to `web-api/.env`: no real Google client, AI key or admins. */
+/** Set in full so nothing falls through to `web-api/.env`: no real Google client, keys or admins. */
 export const API_ENV = {
   DATABASE_URL: withDatabase(POSTGRES_URL, DATABASE_NAME),
   PORT: String(apiPort),
@@ -34,7 +34,6 @@ export const API_ENV = {
   GOOGLE_CALLBACK_URL: `${FRONT_URL}/auth/google/callback`,
   FRONTEND_URL: FRONT_URL,
   ADMIN_EMAILS: '',
-  AI_GATEWAY_API_KEY: '',
   LOG_LEVEL: 'warn'
 };
 

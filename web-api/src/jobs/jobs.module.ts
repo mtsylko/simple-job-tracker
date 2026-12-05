@@ -38,7 +38,6 @@ import { JobOutcomesModule } from '../job-outcomes/job-outcomes.module';
     JobAttachmentsService,
     JobAttachmentsSweepScheduler
   ],
-  // `mail` matches a message against the applications this service reads.
   // `account` removes a deleted user's attachment files.
   exports: [JobsService, JobAttachmentFiles]
 })

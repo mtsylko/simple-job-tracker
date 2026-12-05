@@ -19,9 +19,6 @@ import taxonomies from '@/locales/en/taxonomies.json';
 import jobFields from '@/locales/en/jobFields.json';
 import companies from '@/locales/en/companies.json';
 import profile from '@/locales/en/profile.json';
-import mailConnection from '@/locales/en/mailConnection.json';
-import mailMatch from '@/locales/en/mailMatch.json';
-import mailQueue from '@/locales/en/mailQueue.json';
 import adminUsers from '@/locales/en/adminUsers.json';
 import feedback from '@/locales/en/feedback.json';
 import adminFeedback from '@/locales/en/adminFeedback.json';
@@ -38,9 +35,6 @@ import plTaxonomies from '@/locales/pl/taxonomies.json';
 import plJobFields from '@/locales/pl/jobFields.json';
 import plCompanies from '@/locales/pl/companies.json';
 import plProfile from '@/locales/pl/profile.json';
-import plMailConnection from '@/locales/pl/mailConnection.json';
-import plMailMatch from '@/locales/pl/mailMatch.json';
-import plMailQueue from '@/locales/pl/mailQueue.json';
 import plAdminUsers from '@/locales/pl/adminUsers.json';
 import plFeedback from '@/locales/pl/feedback.json';
 import plAdminFeedback from '@/locales/pl/adminFeedback.json';
@@ -57,9 +51,6 @@ import ruTaxonomies from '@/locales/ru/taxonomies.json';
 import ruJobFields from '@/locales/ru/jobFields.json';
 import ruCompanies from '@/locales/ru/companies.json';
 import ruProfile from '@/locales/ru/profile.json';
-import ruMailConnection from '@/locales/ru/mailConnection.json';
-import ruMailMatch from '@/locales/ru/mailMatch.json';
-import ruMailQueue from '@/locales/ru/mailQueue.json';
 import ruAdminUsers from '@/locales/ru/adminUsers.json';
 import ruFeedback from '@/locales/ru/feedback.json';
 import ruAdminFeedback from '@/locales/ru/adminFeedback.json';
@@ -76,9 +67,6 @@ import beTaxonomies from '@/locales/be/taxonomies.json';
 import beJobFields from '@/locales/be/jobFields.json';
 import beCompanies from '@/locales/be/companies.json';
 import beProfile from '@/locales/be/profile.json';
-import beMailConnection from '@/locales/be/mailConnection.json';
-import beMailMatch from '@/locales/be/mailMatch.json';
-import beMailQueue from '@/locales/be/mailQueue.json';
 import beAdminUsers from '@/locales/be/adminUsers.json';
 import beFeedback from '@/locales/be/feedback.json';
 import beAdminFeedback from '@/locales/be/adminFeedback.json';
@@ -95,9 +83,6 @@ import ukTaxonomies from '@/locales/uk/taxonomies.json';
 import ukJobFields from '@/locales/uk/jobFields.json';
 import ukCompanies from '@/locales/uk/companies.json';
 import ukProfile from '@/locales/uk/profile.json';
-import ukMailConnection from '@/locales/uk/mailConnection.json';
-import ukMailMatch from '@/locales/uk/mailMatch.json';
-import ukMailQueue from '@/locales/uk/mailQueue.json';
 import ukAdminUsers from '@/locales/uk/adminUsers.json';
 import ukFeedback from '@/locales/uk/feedback.json';
 import ukAdminFeedback from '@/locales/uk/adminFeedback.json';
@@ -117,9 +102,6 @@ const en = {
   jobFields,
   companies,
   profile,
-  mailConnection,
-  mailMatch,
-  mailQueue,
   adminUsers,
   feedback,
   adminFeedback,
@@ -144,9 +126,6 @@ const pl: Translation<typeof en> = {
   jobFields: plJobFields,
   companies: plCompanies,
   profile: plProfile,
-  mailConnection: plMailConnection,
-  mailMatch: plMailMatch,
-  mailQueue: plMailQueue,
   adminUsers: plAdminUsers,
   feedback: plFeedback,
   adminFeedback: plAdminFeedback,
@@ -165,9 +144,6 @@ const ru: Translation<typeof en> = {
   jobFields: ruJobFields,
   companies: ruCompanies,
   profile: ruProfile,
-  mailConnection: ruMailConnection,
-  mailMatch: ruMailMatch,
-  mailQueue: ruMailQueue,
   adminUsers: ruAdminUsers,
   feedback: ruFeedback,
   adminFeedback: ruAdminFeedback,
@@ -186,9 +162,6 @@ const be: Translation<typeof en> = {
   jobFields: beJobFields,
   companies: beCompanies,
   profile: beProfile,
-  mailConnection: beMailConnection,
-  mailMatch: beMailMatch,
-  mailQueue: beMailQueue,
   adminUsers: beAdminUsers,
   feedback: beFeedback,
   adminFeedback: beAdminFeedback,
@@ -207,9 +180,6 @@ const uk: Translation<typeof en> = {
   jobFields: ukJobFields,
   companies: ukCompanies,
   profile: ukProfile,
-  mailConnection: ukMailConnection,
-  mailMatch: ukMailMatch,
-  mailQueue: ukMailQueue,
   adminUsers: ukAdminUsers,
   feedback: ukFeedback,
   adminFeedback: ukAdminFeedback,

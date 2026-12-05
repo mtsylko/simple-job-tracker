@@ -224,9 +224,7 @@
       "statusRequired": "Укажите статус",
       "customFieldRequired": "Заполните поле «{{label}}»",
       "genericValidationError": "Ошибка проверки данных",
-      "failedToSaveJob": "Не удалось сохранить отклик",
-      "extractNoData": "Не удалось извлечь данные по этой ссылке. Заполните поля вручную.",
-      "extractFailed": "Не удалось получить данные вакансии по этой ссылке"
+      "failedToSaveJob": "Не удалось сохранить отклик"
     },
     "attachments": {
       "add": "Добавить файл",

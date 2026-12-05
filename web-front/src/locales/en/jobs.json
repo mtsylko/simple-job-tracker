@@ -216,9 +216,7 @@
       "statusRequired": "Status is required",
       "customFieldRequired": "{{label}} is required",
       "genericValidationError": "Validation error",
-      "failedToSaveJob": "Failed to save job",
-      "extractNoData": "Could not extract any details from this link. Please fill in the fields manually.",
-      "extractFailed": "Failed to fetch job details from this link"
+      "failedToSaveJob": "Failed to save job"
     },
     "attachments": {
       "add": "Add a file",

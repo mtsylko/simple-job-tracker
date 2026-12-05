@@ -34,10 +34,6 @@
       "taxonomies": "Категории",
       "jobFields": "Свои поля",
       "companies": "Компании",
-      "mail": "Почта",
-      "mailConnection": "Настройка пересылки",
-      "mailMatch": "Проверить письмо",
-      "mailQueue": "Входящие",
       "admin": "Администрирование",
       "adminUsers": "Пользователи",
       "adminFeedback": "Обратная связь",
@@ -82,8 +78,7 @@
       "jobStatus": "Статус",
       "jobOutcome": "Результат",
       "jobField": "Поле",
-      "company": "Компания",
-      "candidateProfile": "Профиль"
+      "company": "Компания"
     },
     "success": {
       "created": "{{entity}}: создано",
@@ -163,18 +158,8 @@
     "analytics": {
       "title": "Аналитика"
     },
-    "mailConnection": {
-      "title": "Подключение почты"
-    },
-    "mailMatch": {
-      "title": "Сопоставление писем"
-    },
-    "mailQueue": {
-      "title": "Очередь писем"
-    },
     "profile": {
-      "title": "Профиль",
-      "subtitle": "Ваши данные хранятся в одном месте, чтобы не вводить их заново для каждого отклика"
+      "title": "Профиль"
     },
     "adminUsers": {
       "title": "Пользователи"
@@ -251,8 +236,5 @@
   "sourceRepo": {
     "menuItem": "Открытая версия",
     "star": "Поставить звезду на GitHub"
-  },
-  "extensionStore": {
-    "open": "Расширение для Chrome"
   }
 }

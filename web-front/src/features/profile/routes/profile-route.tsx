@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AccountSection } from '@/features/profile/components/AccountSection';
 
-/** Public build: the candidate profile and answer bank serve the extension, so only the account tab is left. */
+/** Public build: the account tab alone. */
 export function ProfileRoute() {
   const { t } = useTranslation('profile');
 
