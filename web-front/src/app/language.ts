@@ -1,9 +1,6 @@
-import { UI_LANGUAGES, type UiLanguage } from '@job-tracker/shared';
+export const LANGUAGES = ['en', 'pl', 'ru', 'be', 'uk'] as const;
 
-// Shared with the API, which accepts translation overrides for these only.
-export const LANGUAGES = UI_LANGUAGES;
-
-export type Language = UiLanguage;
+export type Language = (typeof LANGUAGES)[number];
 
 export const DEFAULT_LANGUAGE: Language = 'en';
 

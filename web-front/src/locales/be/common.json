@@ -15,8 +15,7 @@
     "profile": "Профіль",
     "admin": "Адміністраванне",
     "users": "Карыстальнікі",
-    "feedback": "Зваротная сувязь",
-    "translations": "Пераклады"
+    "feedback": "Зваротная сувязь"
   },
   "sidebar": {
     "workspaceGroup": "Працоўная прастора",
@@ -36,8 +35,7 @@
       "companies": "Кампаніі",
       "admin": "Адміністраванне",
       "adminUsers": "Карыстальнікі",
-      "adminFeedback": "Зваротная сувязь",
-      "adminTranslations": "Пераклады"
+      "adminFeedback": "Зваротная сувязь"
     }
   },
   "header": {
@@ -166,9 +164,6 @@
     },
     "adminFeedback": {
       "title": "Зваротная сувязь"
-    },
-    "adminTranslations": {
-      "title": "Пераклады"
     }
   },
   "api": {

@@ -3,7 +3,6 @@ import {
   Briefcase,
   Building2,
   FileText,
-  Languages,
   MessageSquareText,
   ShieldCheck,
   SlidersHorizontal,
@@ -128,13 +127,6 @@ export function AppSidebar({
                 href: ROUTES.adminFeedback,
                 icon: MessageSquareText,
                 matches: (pathname: string) => pathname === ROUTES.adminFeedback
-              },
-              {
-                title: t('sidebar.nav.adminTranslations'),
-                href: ROUTES.adminTranslations,
-                icon: Languages,
-                matches: (pathname: string) =>
-                  pathname === ROUTES.adminTranslations
               }
             ]
           }

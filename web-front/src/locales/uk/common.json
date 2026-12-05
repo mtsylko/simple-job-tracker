@@ -15,8 +15,7 @@
     "profile": "Профіль",
     "admin": "Адміністрування",
     "users": "Користувачі",
-    "feedback": "Зворотний зв’язок",
-    "translations": "Переклади"
+    "feedback": "Зворотний зв’язок"
   },
   "sidebar": {
     "workspaceGroup": "Робочий простір",
@@ -36,8 +35,7 @@
       "companies": "Компанії",
       "admin": "Адміністрування",
       "adminUsers": "Користувачі",
-      "adminFeedback": "Зворотний зв’язок",
-      "adminTranslations": "Переклади"
+      "adminFeedback": "Зворотний зв’язок"
     }
   },
   "header": {
@@ -166,9 +164,6 @@
     },
     "adminFeedback": {
       "title": "Зворотний зв’язок"
-    },
-    "adminTranslations": {
-      "title": "Переклади"
     }
   },
   "api": {

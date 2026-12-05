@@ -32,7 +32,6 @@
   "COMPANY_NAME_TAKEN": "A company with this name is already in your list",
   "FEEDBACK_NOT_FOUND": "Feedback not found",
   "FEEDBACK_DAILY_LIMIT_REACHED": "You have sent several messages today — please try again tomorrow",
-  "TRANSLATION_OVERRIDE_NOT_FOUND": "Translation override not found",
   "LOCATION_SUGGEST_UNAVAILABLE": "Location suggestions are unavailable right now — please type it in",
   "USER_NOT_FOUND": "User not found",
   "ADMIN_ACCOUNT_NOT_VIEWABLE": "An admin account cannot be opened",

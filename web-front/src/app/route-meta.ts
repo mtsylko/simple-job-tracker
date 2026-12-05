@@ -185,13 +185,6 @@ const routeMetaRules: RouteMetaRule[] = [
     })
   },
   {
-    matches: (pathname) => pathname === ROUTES.adminTranslations,
-    meta: (t) => ({
-      crumbs: [t('breadcrumbs.admin'), t('breadcrumbs.translations')],
-      title: t('routes.adminTranslations.title')
-    })
-  },
-  {
     matches: (pathname) => pathname === ROUTES.profile,
     meta: (t) => ({
       crumbs: [t('breadcrumbs.workspace'), t('breadcrumbs.profile')],

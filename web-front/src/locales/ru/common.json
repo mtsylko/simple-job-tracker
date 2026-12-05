@@ -15,8 +15,7 @@
     "profile": "Профиль",
     "admin": "Администрирование",
     "users": "Пользователи",
-    "feedback": "Обратная связь",
-    "translations": "Переводы"
+    "feedback": "Обратная связь"
   },
   "sidebar": {
     "workspaceGroup": "Рабочее пространство",
@@ -36,8 +35,7 @@
       "companies": "Компании",
       "admin": "Администрирование",
       "adminUsers": "Пользователи",
-      "adminFeedback": "Обратная связь",
-      "adminTranslations": "Переводы"
+      "adminFeedback": "Обратная связь"
     }
   },
   "header": {
@@ -166,9 +164,6 @@
     },
     "adminFeedback": {
       "title": "Обратная связь"
-    },
-    "adminTranslations": {
-      "title": "Переводы"
     }
   },
   "api": {

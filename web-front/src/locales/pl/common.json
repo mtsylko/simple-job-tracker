@@ -15,8 +15,7 @@
     "profile": "Profil",
     "admin": "Administracja",
     "users": "Użytkownicy",
-    "feedback": "Opinie",
-    "translations": "Tłumaczenia"
+    "feedback": "Opinie"
   },
   "sidebar": {
     "workspaceGroup": "Obszar roboczy",
@@ -36,8 +35,7 @@
       "companies": "Firmy",
       "admin": "Administracja",
       "adminUsers": "Użytkownicy",
-      "adminFeedback": "Opinie",
-      "adminTranslations": "Tłumaczenia"
+      "adminFeedback": "Opinie"
     }
   },
   "header": {
@@ -166,9 +164,6 @@
     },
     "adminFeedback": {
       "title": "Opinie"
-    },
-    "adminTranslations": {
-      "title": "Tłumaczenia"
     }
   },
   "api": {

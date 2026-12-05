@@ -23,7 +23,6 @@ import { CompanyCreateRoute } from '@/features/companies/routes/company-create-r
 import { CompanyRoute } from '@/features/companies/routes/company-route';
 import { AdminUsersRoute } from '@/features/admin-users/routes/admin-users-route';
 import { AdminFeedbackRoute } from '@/features/admin-feedback/routes/admin-feedback-route';
-import { AdminTranslationsRoute } from '@/features/admin-translations/routes/admin-translations-route';
 import { ProfileRoute } from '@/features/profile/routes/profile-route';
 
 import { HomeRedirect } from '@/features/auth/HomeRedirect';
@@ -85,10 +84,6 @@ export const router = createBrowserRouter(
             <Route
               path={ROUTES.adminFeedback}
               element={<AdminFeedbackRoute />}
-            />
-            <Route
-              path={ROUTES.adminTranslations}
-              element={<AdminTranslationsRoute />}
             />
           </Route>
           <Route path={ROUTES.profile} element={<ProfileRoute />} />

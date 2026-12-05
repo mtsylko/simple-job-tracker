@@ -22,7 +22,6 @@ import profile from '@/locales/en/profile.json';
 import adminUsers from '@/locales/en/adminUsers.json';
 import feedback from '@/locales/en/feedback.json';
 import adminFeedback from '@/locales/en/adminFeedback.json';
-import adminTranslations from '@/locales/en/adminTranslations.json';
 import apiErrors from '@/locales/en/apiErrors.json';
 import legal from '@/locales/en/legal.json';
 
@@ -40,7 +39,6 @@ import plFeedback from '@/locales/pl/feedback.json';
 import plAdminFeedback from '@/locales/pl/adminFeedback.json';
 import plApiErrors from '@/locales/pl/apiErrors.json';
 import plLegal from '@/locales/pl/legal.json';
-import plAdminTranslations from '@/locales/pl/adminTranslations.json';
 
 import ruCommon from '@/locales/ru/common.json';
 import ruAuth from '@/locales/ru/auth.json';
@@ -54,7 +52,6 @@ import ruProfile from '@/locales/ru/profile.json';
 import ruAdminUsers from '@/locales/ru/adminUsers.json';
 import ruFeedback from '@/locales/ru/feedback.json';
 import ruAdminFeedback from '@/locales/ru/adminFeedback.json';
-import ruAdminTranslations from '@/locales/ru/adminTranslations.json';
 import ruApiErrors from '@/locales/ru/apiErrors.json';
 import ruLegal from '@/locales/ru/legal.json';
 
@@ -70,7 +67,6 @@ import beProfile from '@/locales/be/profile.json';
 import beAdminUsers from '@/locales/be/adminUsers.json';
 import beFeedback from '@/locales/be/feedback.json';
 import beAdminFeedback from '@/locales/be/adminFeedback.json';
-import beAdminTranslations from '@/locales/be/adminTranslations.json';
 import beApiErrors from '@/locales/be/apiErrors.json';
 import beLegal from '@/locales/be/legal.json';
 
@@ -86,7 +82,6 @@ import ukProfile from '@/locales/uk/profile.json';
 import ukAdminUsers from '@/locales/uk/adminUsers.json';
 import ukFeedback from '@/locales/uk/feedback.json';
 import ukAdminFeedback from '@/locales/uk/adminFeedback.json';
-import ukAdminTranslations from '@/locales/uk/adminTranslations.json';
 import ukApiErrors from '@/locales/uk/apiErrors.json';
 import ukLegal from '@/locales/uk/legal.json';
 
@@ -105,7 +100,6 @@ const en = {
   adminUsers,
   feedback,
   adminFeedback,
-  adminTranslations,
   // A code the API can send without English copy fails the build.
   apiErrors: apiErrors satisfies Record<ApiErrorCode, string>,
   legal
@@ -129,7 +123,6 @@ const pl: Translation<typeof en> = {
   adminUsers: plAdminUsers,
   feedback: plFeedback,
   adminFeedback: plAdminFeedback,
-  adminTranslations: plAdminTranslations,
   apiErrors: plApiErrors,
   legal: plLegal
 };
@@ -147,7 +140,6 @@ const ru: Translation<typeof en> = {
   adminUsers: ruAdminUsers,
   feedback: ruFeedback,
   adminFeedback: ruAdminFeedback,
-  adminTranslations: ruAdminTranslations,
   apiErrors: ruApiErrors,
   legal: ruLegal
 };
@@ -165,7 +157,6 @@ const be: Translation<typeof en> = {
   adminUsers: beAdminUsers,
   feedback: beFeedback,
   adminFeedback: beAdminFeedback,
-  adminTranslations: beAdminTranslations,
   apiErrors: beApiErrors,
   legal: beLegal
 };
@@ -183,12 +174,10 @@ const uk: Translation<typeof en> = {
   adminUsers: ukAdminUsers,
   feedback: ukFeedback,
   adminFeedback: ukAdminFeedback,
-  adminTranslations: ukAdminTranslations,
   apiErrors: ukApiErrors,
   legal: ukLegal
 };
 
-/** The copy as shipped; the live store starts as a copy, so admin overrides never reach these. */
 export const bundledResources = { en, pl, ru, be, uk };
 
 i18n.on('languageChanged', (language) => {
@@ -200,14 +189,9 @@ void i18n.use(initReactI18next).init({
   fallbackLng: DEFAULT_LANGUAGE,
   supportedLngs: LANGUAGES,
   defaultNS,
-  // i18next writes into the objects it is given, so it gets its own copy.
-  resources: structuredClone(bundledResources),
+  resources: bundledResources,
   interpolation: {
     escapeValue: false
-  },
-  // Re-renders on overrides added after the first paint.
-  react: {
-    bindI18nStore: 'added'
   }
 });
 

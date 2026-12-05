@@ -23,7 +23,6 @@ import { JobsModule } from './jobs/jobs.module';
 import { LocationsModule } from './locations/locations.module';
 import { AdminModule } from './admin/admin.module';
 import { FeedbackModule } from './feedback/feedback.module';
-import { TranslationsModule } from './translations/translations.module';
 
 @Module({
   imports: [
@@ -60,7 +59,6 @@ import { TranslationsModule } from './translations/translations.module';
     LocationsModule,
     AdminModule,
     FeedbackModule,
-    TranslationsModule,
     AccountModule
   ],
   providers: [{ provide: APP_FILTER, useClass: AllExceptionsFilter }]

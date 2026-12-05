@@ -10,4 +10,3 @@ export * from './user-roles';
 export * from './admin-users';
 export * from './feedback';
 export * from './api-errors';
-export * from './translations';

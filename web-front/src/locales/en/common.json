@@ -15,8 +15,7 @@
     "profile": "Profile",
     "admin": "Admin",
     "users": "Users",
-    "feedback": "Feedback",
-    "translations": "Translations"
+    "feedback": "Feedback"
   },
   "sidebar": {
     "workspaceGroup": "Workspace",
@@ -36,8 +35,7 @@
       "companies": "Companies",
       "admin": "Admin",
       "adminUsers": "Users",
-      "adminFeedback": "Feedback",
-      "adminTranslations": "Translations"
+      "adminFeedback": "Feedback"
     }
   },
   "header": {
@@ -166,9 +164,6 @@
     },
     "adminFeedback": {
       "title": "Feedback"
-    },
-    "adminTranslations": {
-      "title": "Translations"
     }
   },
   "api": {

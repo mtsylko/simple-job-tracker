@@ -19,7 +19,6 @@ export const ROUTES = {
   company: '/companies/:name',
   adminUsers: '/admin/users',
   adminFeedback: '/admin/feedback',
-  adminTranslations: '/admin/translations',
   profile: '/profile',
   fallback: '*'
 } as const;
