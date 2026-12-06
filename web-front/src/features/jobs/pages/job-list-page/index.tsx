@@ -23,6 +23,7 @@ import { EmptyState, type EmptyStateAction } from '@/components/EmptyState';
 import { BlacklistDialog } from '@/features/companies/components/BlacklistDialog';
 import { useCompanyBlacklisting } from '@/features/companies/use-company-blacklisting';
 import { useCvVersionsLoadState } from '@/features/cv-versions/use-cv-versions-load-state';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 import { BulkActionBar } from './BulkActionBar';
 import { Header } from './Header';
@@ -65,6 +66,8 @@ export function JobListPage({
 }) {
   const navigate = useNavigate();
   const { t } = useTranslation('jobs');
+  // Only the list on screen is mounted, so the hidden one never virtualizes against the visible scroller.
+  const isMobile = useIsMobile();
 
   // Filters and sort live in the URL so they outlive the round trip through the
   // job form and survive a reload.
@@ -321,26 +324,28 @@ export function JobListPage({
               />
             </div>
 
-            <div className="relative hidden min-h-0 flex-1 md:flex md:flex-col">
-              <JobsTable
-                table={table}
-                hasActionBar={selectedJobs.length > 0}
-                emptyAction={emptyAction}
-              />
-
-              {selectedJobs.length > 0 && (
-                <BulkActionBar
-                  selectedCount={selectedJobs.length}
-                  archivableCount={archivableIds.length}
-                  restorableCount={restorableIds.length}
-                  isPending={isBulkArchiving}
-                  onArchive={() => handleBulkArchive(archivableIds, true)}
-                  onRestore={() => handleBulkArchive(restorableIds, false)}
-                  onExport={handleExport}
-                  onClear={() => setRowSelection({})}
+            {!isMobile && (
+              <div className="relative flex min-h-0 flex-1 flex-col">
+                <JobsTable
+                  table={table}
+                  hasActionBar={selectedJobs.length > 0}
+                  emptyAction={emptyAction}
                 />
-              )}
-            </div>
+
+                {selectedJobs.length > 0 && (
+                  <BulkActionBar
+                    selectedCount={selectedJobs.length}
+                    archivableCount={archivableIds.length}
+                    restorableCount={restorableIds.length}
+                    isPending={isBulkArchiving}
+                    onArchive={() => handleBulkArchive(archivableIds, true)}
+                    onRestore={() => handleBulkArchive(restorableIds, false)}
+                    onExport={handleExport}
+                    onClear={() => setRowSelection({})}
+                  />
+                )}
+              </div>
+            )}
 
             <MatchingCount
               placement="footer"
@@ -348,18 +353,21 @@ export function JobListPage({
               totalCount={scopedJobs.length}
             />
 
-            <div className="md:hidden">
-              <JobsCardList
-                jobs={sortedJobs}
-                showArchivedMarker={filterValues.scope === 'all'}
-                busyJobId={deletingJobId ?? archivingJobId}
-                onEdit={onEdit}
-                onToggleArchive={toggleArchive}
-                onBlacklistCompany={requestRowBlacklist}
-                onDelete={requestDelete}
-                emptyAction={emptyAction}
-              />
-            </div>
+            {isMobile && (
+              // A block, so the column neither shrinks the list nor stretches its empty state
+              <div>
+                <JobsCardList
+                  jobs={sortedJobs}
+                  showArchivedMarker={filterValues.scope === 'all'}
+                  busyJobId={deletingJobId ?? archivingJobId}
+                  onEdit={onEdit}
+                  onToggleArchive={toggleArchive}
+                  onBlacklistCompany={requestRowBlacklist}
+                  onDelete={requestDelete}
+                  emptyAction={emptyAction}
+                />
+              </div>
+            )}
           </div>
         </>
       )}

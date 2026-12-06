@@ -94,7 +94,6 @@
       "archivedMarker": "Zarchiwizowana",
       "archivedAt": "Zarchiwizowano {{date}}",
       "noMatch": "Żadna aplikacja nie pasuje do tych filtrów",
-      "loadedCount": "Załadowano {{count}} z {{total}}",
       "productCompany": "Firma produktowa",
       "agencyStudio": "Agencja / studio",
       "askPrefix": "oczekuję {{value}}",

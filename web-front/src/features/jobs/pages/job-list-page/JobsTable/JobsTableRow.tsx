@@ -1,4 +1,5 @@
-import { flexRender, type Row } from '@tanstack/react-table';
+import { memo, type Ref } from 'react';
+import { flexRender, type Row, type TableState } from '@tanstack/react-table';
 
 import type { JobRow } from '@/features/jobs/types';
 import { rowOpenHandlers, ROW_OPEN_CLASS } from '@/lib/row-open';
@@ -12,18 +13,30 @@ import {
   pinnedCellStyle
 } from './column-pinning';
 
-export function JobsTableRow({
+/** Memoized, so rows already on screen skip the render each time the table scrolls. */
+export const JobsTableRow = memo(function JobsTableRow({
+  index,
   row,
-  companyWidth
+  companyWidth,
+  rowRef
 }: {
+  /** The row's place in the whole list, not among the rendered rows. */
+  index: number;
   row: Row<JobRow>;
   companyWidth: number;
+  rowRef: Ref<HTMLTableRowElement>;
+  /** A new object whenever the page renders, so selection, sizing and column changes still reach the rows. */
+  tableState: TableState;
 }) {
   const groupLabel = useGroupLabel();
   const isGroupHeader = row.getIsGrouped();
 
   return (
     <tr
+      ref={rowRef}
+      // The virtualizer reads data-index to measure the row; the head is aria row 1.
+      data-index={index}
+      aria-rowindex={index + 2}
       // A group header only folds; every other row opens through its title link
       {...(isGroupHeader ? {} : rowOpenHandlers)}
       className={cn(
@@ -75,4 +88,4 @@ export function JobsTableRow({
       })}
     </tr>
   );
-}
+});

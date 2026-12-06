@@ -92,7 +92,6 @@
       "archivedMarker": "Archived",
       "archivedAt": "Archived {{date}}",
       "noMatch": "No applications match these filters",
-      "loadedCount": "{{count}} of {{total}} loaded",
       "productCompany": "Product company",
       "agencyStudio": "Agency / Studio",
       "askPrefix": "ask {{value}}",

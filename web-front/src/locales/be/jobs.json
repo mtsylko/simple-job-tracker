@@ -94,7 +94,6 @@
       "archivedMarker": "У архіве",
       "archivedAt": "У архіве з {{date}}",
       "noMatch": "Няма водгукаў, якія адпавядаюць гэтым фільтрам",
-      "loadedCount": "Загружана {{count}} з {{total}}",
       "productCompany": "Прадуктовая кампанія",
       "agencyStudio": "Агенцтва / студыя",
       "askPrefix": "чакаю {{value}}",

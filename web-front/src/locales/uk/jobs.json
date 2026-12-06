@@ -94,7 +94,6 @@
       "archivedMarker": "В архіві",
       "archivedAt": "В архіві з {{date}}",
       "noMatch": "Немає відгуків, що відповідають цим фільтрам",
-      "loadedCount": "Завантажено {{count}} з {{total}}",
       "productCompany": "Продуктова компанія",
       "agencyStudio": "Агенція / студія",
       "askPrefix": "очікую {{value}}",

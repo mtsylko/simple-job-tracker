@@ -1,21 +1,19 @@
-import { useTranslation } from 'react-i18next';
+import { useCallback } from 'react';
 
-import { formatDisplayDate } from '@/lib/format-date';
 import type { EmptyStateAction } from '@/components/EmptyState';
+import { VirtualSpacerItem } from '@/components/VirtualSpacerItem';
 import type { JobRow } from '@/features/jobs/types';
-import { useInfiniteScrollBatches } from '@/hooks/use-infinite-scroll-batches';
-import { rowOpenHandlers, ROW_OPEN_CLASS } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { useListScroller, useVirtualRows } from '@/hooks/use-virtual-rows';
 
-import { CompanyCell } from './TableCells/CompanyCell';
-import { RowMenu } from './TableCells/RowMenu';
-import { StatusBadge } from './TableCells/StatusBadge';
 import { EmptyResult } from './EmptyResult';
+import { JobCard } from './JobCard';
 
-/** Rows revealed per batch as the list is scrolled. */
-const SCROLL_BATCH_SIZE = 50;
+// A card with one line of company and one of details; measuring corrects the rest.
+const ESTIMATED_CARD_PX = 96;
 
-/** The phone view of the applications list: one stacked card per application. */
+const OVERSCAN = 6;
+
+/** The phone view of the applications list: one stacked card per application, only those near the viewport rendered. */
 export function JobsCardList({
   jobs,
   showArchivedMarker,
@@ -36,12 +34,24 @@ export function JobsCardList({
   /** Undoes what emptied the list. */
   emptyAction?: EmptyStateAction;
 }) {
-  const { t } = useTranslation('jobs');
-  const { sentinelRef, visibleCount, hasMore } = useInfiniteScrollBatches({
-    enabled: true,
-    totalCount: jobs.length,
-    batchSize: SCROLL_BATCH_SIZE
-  });
+  const { cardRef, getScrollElement } = useListScroller();
+  const getItemKey = useCallback((index: number) => jobs[index].id, [jobs]);
+  const { bodyRef, items, paddingTop, paddingBottom, measureRow } =
+    useVirtualRows<HTMLUListElement>({
+      count: jobs.length,
+      getItemKey,
+      getScrollElement,
+      estimateRowPx: ESTIMATED_CARD_PX,
+      overscan: OVERSCAN
+    });
+  // The list is both the card the page scroller is found from and the body the rows start in.
+  const listRef = useCallback(
+    (node: HTMLUListElement | null) => {
+      cardRef(node);
+      bodyRef.current = node;
+    },
+    [cardRef, bodyRef]
+  );
 
   if (jobs.length === 0) {
     return (
@@ -52,61 +62,32 @@ export function JobsCardList({
     );
   }
 
-  const visibleJobs = jobs.slice(0, visibleCount);
-
   return (
     // One panel with hairlines, like the table it replaces, not a box per job
-    <ul className="mb-4 divide-y divide-warm-line overflow-hidden rounded-xl border border-warm-line bg-warm-surface">
-      {visibleJobs.map((job) => (
-        <li key={job.id}>
-          {/* The company name opens the card; a tap anywhere else is forwarded to it, the menu and markers keep their own */}
-          <div {...rowOpenHandlers} className={cn('p-3.5', ROW_OPEN_CLASS)}>
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0 flex-1">
-                <CompanyCell
-                  row={job}
-                  showArchivedMarker={showArchivedMarker}
-                />
-              </div>
-              <div className="-mt-2.5 -mr-3 shrink-0">
-                <RowMenu
-                  row={job}
-                  disabled={busyJobId === job.id}
-                  // A thumb-sized target; the margins keep the dots where they were
-                  triggerClassName="size-9"
-                  onEdit={onEdit}
-                  onToggleArchive={onToggleArchive}
-                  onBlacklistCompany={onBlacklistCompany}
-                  onDelete={onDelete}
-                />
-              </div>
-            </div>
-
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
-              {job.status && (
-                <StatusBadge status={job.status} color={job.statusColor} />
-              )}
-              {job.appliedAt && (
-                <span className="num">{formatDisplayDate(job.appliedAt)}</span>
-              )}
-              {job.role && <span className="truncate">{job.role}</span>}
-            </div>
-          </div>
-        </li>
-      ))}
-
-      {hasMore && (
-        <li>
-          <div ref={sentinelRef} className="py-3 text-center">
-            <span className="num text-xs text-muted-foreground">
-              {t('list.table.loadedCount', {
-                count: visibleCount,
-                total: jobs.length
-              })}
-            </span>
-          </div>
-        </li>
-      )}
+    <ul
+      ref={listRef}
+      className="mb-4 divide-y divide-warm-line overflow-hidden rounded-xl border border-warm-line bg-warm-surface"
+    >
+      <VirtualSpacerItem height={paddingTop} />
+      {items.map((item) => {
+        const job = jobs[item.index];
+        return (
+          <JobCard
+            key={item.key}
+            job={job}
+            index={item.index}
+            total={jobs.length}
+            cardRef={measureRow}
+            showArchivedMarker={showArchivedMarker}
+            busy={busyJobId === job.id}
+            onEdit={onEdit}
+            onToggleArchive={onToggleArchive}
+            onBlacklistCompany={onBlacklistCompany}
+            onDelete={onDelete}
+          />
+        );
+      })}
+      <VirtualSpacerItem height={paddingBottom} />
     </ul>
   );
 }
