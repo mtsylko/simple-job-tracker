@@ -17,8 +17,7 @@ export abstract class TaxonomyOptionEntity {
   @Column({ name: 'is_default', type: 'boolean', default: false })
   isDefault!: boolean;
 
-  /** Soft delete: hidden from the active list, but kept so jobs that reference it
-   *  still resolve their label. Unused options are hard-deleted instead. */
+  /** Set on an option jobs still use; an unused one is deleted outright. */
   @Column({ name: 'archived_at', type: 'timestamptz', nullable: true })
   archivedAt!: Date | null;
 

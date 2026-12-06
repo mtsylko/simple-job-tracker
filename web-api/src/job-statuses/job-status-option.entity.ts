@@ -5,8 +5,7 @@ import { TaxonomyOptionEntity } from '../taxonomies/taxonomy-option.entity';
 @Entity({ name: 'job_statuses' })
 @Unique(['userId', 'value'])
 export class JobStatusOptionEntity extends TaxonomyOptionEntity {
-  /** Accent hex (`#rrggbb`) chosen with the colour picker; the badge fill/text
-   *  are derived from it on the client. */
+  /** Accent hex (`#rrggbb`); the client derives the badge's fill and text from it. */
   @Column({ type: 'text' })
   color!: JobStatusColor;
 

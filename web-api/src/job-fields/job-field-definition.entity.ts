@@ -11,10 +11,7 @@ export class JobFieldDefinitionEntity {
   @Column({ name: 'user_id', type: 'text', nullable: true })
   userId!: string;
 
-  /**
-   * Immutable slug derived from the label on create; the jsonb key under
-   * `jobs.custom_fields`. Never updated, so renaming the label keeps the data.
-   */
+  /** The `jobs.custom_fields` key, slugged once from the label, so a rename keeps the data. */
   @Column({ type: 'text' })
   key!: string;
 

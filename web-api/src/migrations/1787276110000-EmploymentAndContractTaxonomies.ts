@@ -1,13 +1,6 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-/**
- * Adds two new per-user taxonomies: `job_employment_types` (work-time) and
- * `job_contract_types` (legal contract form). Both are brand-new fields, so
- * there is no legacy column to backfill — the migration just creates the tables,
- * seeds every existing user with the built-ins, and adds the nullable FK columns
- * to `jobs`. The seeded `value`s must match `BUILT_IN_EMPLOYMENT_TYPES` and
- * `BUILT_IN_CONTRACT_TYPES` in shared.
- */
+/** New fields, nothing to backfill; seeds match `BUILT_IN_EMPLOYMENT_TYPES` and `BUILT_IN_CONTRACT_TYPES`. */
 export class EmploymentAndContractTaxonomies1787276110000 implements MigrationInterface {
   name = 'EmploymentAndContractTaxonomies1787276110000';
 
@@ -19,8 +12,7 @@ export class EmploymentAndContractTaxonomies1787276110000 implements MigrationIn
       `CREATE TABLE "job_contract_types" ("id" text NOT NULL, "user_id" text, "value" text NOT NULL, "sort_order" integer NOT NULL DEFAULT '0', "is_default" boolean NOT NULL DEFAULT false, "archived_at" TIMESTAMP WITH TIME ZONE, "created_at" TIMESTAMP WITH TIME ZONE NOT NULL, "updated_at" TIMESTAMP WITH TIME ZONE NOT NULL, CONSTRAINT "UQ_job_contract_types_user_value" UNIQUE ("user_id", "value"), CONSTRAINT "PK_job_contract_types" PRIMARY KEY ("id"))`
     );
 
-    // Seed the built-ins for every owner (users, plus any user_id referenced by
-    // existing jobs). ON CONFLICT keeps it idempotent if re-run.
+    // Owners include any user_id a job names, not only rows of `users`.
     await queryRunner.query(`
       WITH owners AS (
         SELECT "id" AS user_id FROM "users"

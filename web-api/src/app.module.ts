@@ -34,11 +34,9 @@ import { FeedbackModule } from './feedback/feedback.module';
         process.env.POSTGRES_URL ||
         'postgres://postgres:postgres@localhost:5432/job_tracker',
       autoLoadEntities: true,
-      // Schema is owned by migrations now, so synchronize stays off everywhere.
-      // Pending migrations are applied on boot. `__dirname` is `src` under ts-node
-      // and `dist` once compiled, so the {ts,js} glob covers both.
       synchronize: false,
       migrationsRun: true,
+      // `__dirname` is `src` under ts-node and `dist` once built, hence the {ts,js} glob.
       migrations: [`${__dirname}/migrations/*.{ts,js}`]
     }),
     ScheduleModule.forRoot(),

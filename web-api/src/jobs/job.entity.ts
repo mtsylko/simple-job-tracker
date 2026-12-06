@@ -48,9 +48,7 @@ export class JobEntity {
   @Column({ type: 'text' })
   cv!: string;
 
-  // Taxonomy is referenced by id, so a rename on the option propagates here and
-  // the label is resolved from these relations. RESTRICT: an option in use cannot
-  // be hard-deleted — the service archives it instead.
+  // RESTRICT: the service archives an option in use instead of deleting it.
   @ManyToOne(() => JobRoleOptionEntity, {
     onDelete: 'RESTRICT',
     nullable: true
@@ -81,9 +79,7 @@ export class JobEntity {
   @Column({ name: 'type_option_id', type: 'text', nullable: true })
   typeOptionId!: string | null;
 
-  // Employment type (work-time) and contract type (legal form) are per-user
-  // taxonomies referenced by id like role/level/type. Nullable: both are optional
-  // and never auto-filled. RESTRICT: an option in use is archived, not deleted.
+  // Employment type is the working time, contract type the legal form.
   @ManyToOne(() => JobEmploymentTypeOptionEntity, {
     onDelete: 'RESTRICT',
     nullable: true
@@ -104,9 +100,6 @@ export class JobEntity {
   @Column({ name: 'contract_type_option_id', type: 'text', nullable: true })
   contractTypeOptionId!: string | null;
 
-  // Status is a taxonomy referenced by id (like role/level/type): a rename on
-  // the option propagates here and the label/kind/color resolve from the
-  // relation. RESTRICT: a status in use is archived by the service, not deleted.
   @ManyToOne(() => JobStatusOptionEntity, {
     onDelete: 'RESTRICT',
     nullable: true
@@ -117,10 +110,7 @@ export class JobEntity {
   @Column({ name: 'status_option_id', type: 'text', nullable: true })
   statusOptionId!: string | null;
 
-  // Outcome ("why the application ended") is a per-user taxonomy referenced by id,
-  // like role/level/type — a rename propagates and the label resolves from the
-  // relation. Nullable: outcome is optional and never auto-filled. RESTRICT: an
-  // outcome in use is archived by the service, not deleted.
+  // Outcome is why the application ended.
   @ManyToOne(() => JobOutcomeOptionEntity, {
     onDelete: 'RESTRICT',
     nullable: true
@@ -145,10 +135,7 @@ export class JobEntity {
   })
   customFields!: JobCustomFields;
 
-  /**
-   * Soft archive: the row is kept and stays editable, it just drops out of the
-   * default list view. Set from the row menu or by the auto-archive sweep.
-   */
+  /** Drops the job out of the default list; set from the row menu or by the nightly sweep. */
   @Column({ name: 'archived_at', type: 'timestamptz', nullable: true })
   archivedAt!: Date | null;
 
@@ -158,8 +145,7 @@ export class JobEntity {
   @Column({ name: 'updated_at', type: 'timestamptz' })
   updatedAt!: Date;
 
-  // When the status last changed, distinct from `updatedAt` (which any edit
-  // bumps). Set on create and only when an update actually changes the status.
+  // Unlike `updatedAt`, moves only when the status itself changes.
   @Column({ name: 'status_changed_at', type: 'timestamptz' })
   statusChangedAt!: Date;
 }

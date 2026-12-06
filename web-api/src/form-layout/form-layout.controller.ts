@@ -10,11 +10,7 @@ import { FormLayoutService } from './form-layout.service';
 const MAX_SECTIONS = 50;
 const MAX_FIELDS_PER_SECTION = 200;
 
-/**
- * Ids are opaque frontend presentation keys, so they are bounded rather than
- * enumerated — the API must not need a redeploy every time the form gains a field.
- * The caps exist so a malformed client cannot grow the jsonb without limit.
- */
+/** Front-end keys the API does not enumerate, capped so a client cannot grow the jsonb without limit. */
 const fieldIdsSchema = z
   .array(z.string().trim().min(1).max(100))
   .max(MAX_FIELDS_PER_SECTION)

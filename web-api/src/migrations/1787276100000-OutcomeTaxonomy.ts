@@ -1,14 +1,6 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-/**
- * Turns `jobs.outcome` from a fixed text enum into the fifth per-user taxonomy.
- * Creates `job_outcomes`, seeds every existing user with the four built-ins,
- * repoints jobs at the seeded option by FK, then drops the text column. The
- * built-in `value`s below must match `BUILT_IN_JOB_OUTCOMES` in shared. The
- * backfill CASE collapses the eight legacy slugs into the four labels (lossy by
- * design): rejected-by-* -> Rejected; withdrawn-by-* and offer-withdrawn-by-company
- * -> Withdrawn; ghosted and no-response -> Ghosted; position-closed -> Position closed.
- */
+/** Turns `jobs.outcome` into a per-user taxonomy; the seeded values must match `BUILT_IN_JOB_OUTCOMES`. */
 export class OutcomeTaxonomy1787276100000 implements MigrationInterface {
   name = 'OutcomeTaxonomy1787276100000';
 
@@ -17,8 +9,7 @@ export class OutcomeTaxonomy1787276100000 implements MigrationInterface {
       `CREATE TABLE "job_outcomes" ("id" text NOT NULL, "user_id" text, "value" text NOT NULL, "sort_order" integer NOT NULL DEFAULT '0', "is_default" boolean NOT NULL DEFAULT false, "archived_at" TIMESTAMP WITH TIME ZONE, "created_at" TIMESTAMP WITH TIME ZONE NOT NULL, "updated_at" TIMESTAMP WITH TIME ZONE NOT NULL, CONSTRAINT "UQ_job_outcomes_user_value" UNIQUE ("user_id", "value"), CONSTRAINT "PK_job_outcomes" PRIMARY KEY ("id"))`
     );
 
-    // Seed the built-ins for every owner (users, plus any user_id referenced by
-    // existing jobs). ON CONFLICT keeps it idempotent if re-run.
+    // Owners include any user_id a job names, not only rows of `users`.
     await queryRunner.query(`
       WITH owners AS (
         SELECT "id" AS user_id FROM "users"
@@ -39,8 +30,7 @@ export class OutcomeTaxonomy1787276100000 implements MigrationInterface {
 
     await queryRunner.query(`ALTER TABLE "jobs" ADD "outcome_option_id" text`);
 
-    // Backfill: collapse each legacy slug to the seeded label, matched per user.
-    // Rows with no outcome (or an unrecognised value) stay NULL.
+    // A row with no outcome, or one not recognised, stays NULL.
     await queryRunner.query(`
       UPDATE "jobs" j
       SET "outcome_option_id" = s."id"
@@ -68,8 +58,7 @@ export class OutcomeTaxonomy1787276100000 implements MigrationInterface {
   public async down(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.query(`ALTER TABLE "jobs" ADD "outcome" text`);
 
-    // Best-effort restore: map the seeded label back to a representative slug.
-    // The by-company/by-me distinction was dropped in `up`, so it cannot return.
+    // Lossy: `up` dropped the by-company/by-me distinction.
     await queryRunner.query(`
       UPDATE "jobs" j
       SET "outcome" = CASE s."value"

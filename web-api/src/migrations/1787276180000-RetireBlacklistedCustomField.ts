@@ -1,18 +1,11 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-/**
- * Retires the legacy "Blacklisted" custom field. Its tick lived in
- * `jobs.custom_fields->>'blacklisted'` and was never wired to `job_blacklist`,
- * the list the Blacklist page reads, so every marked company moves there first
- * (one entry per user and normalized name), then the key and the definition
- * rows go. `company_normalized` must match `normalizeCompanyName` in shared.
- */
+/** Moves "Blacklisted" ticks into `job_blacklist`; `company_normalized` must match `normalizeCompanyName`. */
 export class RetireBlacklistedCustomField1787276180000 implements MigrationInterface {
   name = 'RetireBlacklistedCustomField1787276180000';
 
   public async up(queryRunner: QueryRunner): Promise<void> {
-    // DISTINCT ON keeps the oldest job's spelling when several name the same
-    // company; ON CONFLICT skips what the user has already blacklisted by hand.
+    // The oldest job's spelling wins; a company already blacklisted by hand is skipped.
     await queryRunner.query(`
       INSERT INTO "job_blacklist" ("id", "user_id", "company", "company_normalized", "reason", "created_at", "updated_at")
       SELECT gen_random_uuid()::text, m.user_id, m.company, m.company_normalized, NULL, now(), now()
@@ -43,7 +36,6 @@ export class RetireBlacklistedCustomField1787276180000 implements MigrationInter
   }
 
   public async down(): Promise<void> {
-    // One-way: which job carried a tick is not recoverable once the companies
-    // live in `job_blacklist`, so neither the keys nor the definitions come back.
+    // One-way: which job carried a tick is lost.
   }
 }

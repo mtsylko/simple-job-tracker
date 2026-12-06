@@ -19,8 +19,6 @@ interface GoogleProfile {
   avatarUrl: string | null;
 }
 
-// Read per call rather than once at import: `main.ts` loads `.env` after the
-// module graph, so a set built out here would never see the file.
 function adminEmails(): Set<string> {
   return new Set(
     (process.env.ADMIN_EMAILS || '')

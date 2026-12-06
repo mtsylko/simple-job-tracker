@@ -10,10 +10,7 @@ import { ROLES_KEY } from '../decorators/roles.decorator';
 import type { UserEntity } from '../../auth/user.entity';
 import { apiError } from '../errors/api-error';
 
-/**
- * Must run after JwtAuthGuard, which populates `request.user`.
- * Routes without @Roles() are unrestricted.
- */
+/** Runs after JwtAuthGuard, which sets `request.user`. */
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(private reflector: Reflector) {}

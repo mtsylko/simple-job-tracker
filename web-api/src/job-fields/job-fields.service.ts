@@ -277,11 +277,7 @@ export class JobFieldsService {
     }
   }
 
-  /**
-   * Dropping an option that jobs still hold would leave those rows unable to pass
-   * validation on their next save, so it is refused the same way an in-use
-   * taxonomy value would be.
-   */
+  /** A job holding a removed option would fail validation on its next save. */
   private async assertRemovedOptionsUnused(
     userId: string,
     row: JobFieldDefinitionEntity,

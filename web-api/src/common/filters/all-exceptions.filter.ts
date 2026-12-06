@@ -10,11 +10,7 @@ import type { Request } from 'express';
 
 type RequestWithUser = Request & { user?: { id?: string } };
 
-/**
- * Logs every unhandled exception with the request context, then delegates to
- * Nest's default handling so response shapes are unchanged. Without this an
- * upstream failure reaches the client as a bare 500 and leaves no trace of why.
- */
+/** Logs, then leaves the response to Nest's default handling, so its shape never changes. */
 @Catch()
 export class AllExceptionsFilter extends BaseExceptionFilter {
   private readonly logger = new Logger('UnhandledException');

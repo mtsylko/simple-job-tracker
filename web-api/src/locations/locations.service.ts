@@ -5,8 +5,7 @@ import {
 } from '@nestjs/common';
 import { apiError } from '../common/errors/api-error';
 
-// Photon (Komoot) is a keyless geocoder built for as-you-type search. Overridable
-// so a self-hosted deployment can point at its own Photon instance.
+// Photon (Komoot): keyless and built for as-you-type search.
 const PHOTON_ENDPOINT =
   process.env.LOCATION_GEOCODER_URL || 'https://photon.komoot.io/api/';
 const FETCH_TIMEOUT_MS = 5_000;
@@ -28,12 +27,7 @@ type PhotonFeature = {
 export class LocationsService {
   private readonly logger = new Logger(LocationsService.name);
 
-  /**
-   * Returns up to MAX_SUGGESTIONS unique "City, Country" strings for the query,
-   * via Photon (Komoot) — a keyless geocoder built for as-you-type search. An
-   * upstream failure maps to a 503 rather than an opaque 500; a too-short or
-   * empty query short-circuits to an empty list without a network call.
-   */
+  /** Up to MAX_SUGGESTIONS unique "City, Country" strings. */
   async suggest(query: string): Promise<string[]> {
     const trimmed = query.trim();
     if (trimmed.length < 2) {

@@ -35,14 +35,7 @@ export class PresetsService {
     private readonly users: Repository<UserEntity>
   ) {}
 
-  /**
-   * Seeds the values the user kept from a preset, then marks them onboarded.
-   * Values outside what the picked specializations offer are ignored, so the
-   * client can only narrow the preset.
-   * Every step is idempotent (`saveValue` dedupes, existing field labels are
-   * skipped), so a run that fails midway converges on the next try; the user is
-   * marked onboarded only after the seeding succeeds.
-   */
+  /** Idempotent, so a failed run converges on retry; values the preset does not offer are ignored. */
   async apply(userId: string, input: ApplyPresetInput): Promise<void> {
     const preset = findJobPreset(input.key);
     if (!preset) {

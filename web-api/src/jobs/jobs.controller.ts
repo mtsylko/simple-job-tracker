@@ -32,8 +32,7 @@ const jobTypeSchema = z.string().trim().min(1).nullable().optional();
 const jobCvSchema = z.string().trim().min(1).nullable().optional();
 // A status option label; resolved to its option (find-only) in JobsService.
 const jobStatusSchema = z.string().trim().min(1).optional();
-// An outcome option label; resolved to its option (find-or-create) in
-// JobsService. Optional and nullable — an application need not have an outcome.
+// A label; JobsService finds or creates its option.
 const jobOutcomeSchema = z.string().trim().min(1).nullable().optional();
 
 const createJobSchema = z
@@ -61,8 +60,7 @@ const createJobSchema = z
     outcome: jobOutcomeSchema,
     notes: z.string().trim().min(1).nullable().optional(),
     applicationQuestions: z.string().trim().min(1).nullable().optional(),
-    // Shape only — the accepted keys and value types depend on the caller's own
-    // field definitions, so JobsService validates this against them.
+    // Shape only: JobsService checks it against the caller's own field definitions.
     customFields: z.record(z.string(), z.unknown()).optional()
   })
   .strict();

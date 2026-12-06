@@ -1,12 +1,6 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-/**
- * Follow-up to StatusTaxonomy: status colours moved from named swatches to hex.
- * Rows seeded by the earlier build still hold names, so convert them in place.
- * Also drops the `kind` column an even earlier build may have created (the
- * lifecycle concept was removed), which otherwise breaks inserts if it is NOT
- * NULL. Both steps are idempotent.
- */
+/** Converts swatch names to hex, and drops the `kind` column an earlier build may have left NOT NULL. */
 export class StatusColorHex1787276095000 implements MigrationInterface {
   name = 'StatusColorHex1787276095000';
 

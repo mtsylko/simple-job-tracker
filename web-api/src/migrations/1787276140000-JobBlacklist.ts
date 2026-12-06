@@ -1,11 +1,6 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-/**
- * Creates `job_blacklist`: a per-user list of companies the user has decided not
- * to apply to. `company_normalized` (lowercased/whitespace-collapsed) backs the
- * per-user uniqueness constraint and future match-on-entry. No FK from `jobs` —
- * the list is standalone.
- */
+/** Companies a user will not apply to, unique per user by `company_normalized`; no FK from `jobs`. */
 export class JobBlacklist1787276140000 implements MigrationInterface {
   name = 'JobBlacklist1787276140000';
 

@@ -24,11 +24,6 @@ function valueSchema(definition: JobFieldDefinition): z.ZodTypeAny {
   }
 }
 
-/**
- * Guards against an option list that is somehow empty: `z.enum([])` would accept
- * nothing useful, so be explicit that no value is valid rather than silently
- * degrading to an unvalidated string.
- */
 function optionSchema(definition: JobFieldDefinition): z.ZodTypeAny {
   const options = definition.options ?? [];
   return options.length > 0
@@ -54,13 +49,7 @@ function requiredSchema(definition: JobFieldDefinition): z.ZodTypeAny {
   return base;
 }
 
-/**
- * Builds the validation schema for one user's `customFields` payload.
- *
- * Only active definitions are accepted, so writes to an archived field are
- * rejected while its stored values stay readable. `.strict()` means a key with no
- * definition is a 400 rather than a silent write of unreachable data.
- */
+/** Only active fields take writes; an archived field's stored values stay readable. */
 export function buildCustomFieldsSchema(
   definitions: JobFieldDefinition[]
 ): z.ZodType<Record<string, unknown>> {

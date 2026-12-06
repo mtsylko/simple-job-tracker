@@ -2,24 +2,14 @@ import type { Params } from 'nestjs-pino';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
-/**
- * Auth rides in a cookie and the bearer header, so both are redacted before a
- * line is ever written — request logging must never make a session stealable
- * from the log stream.
- */
+/** Response headers still reach the log, and the session cookie with them. */
 const REDACTED_PATHS = [
   'req.headers.cookie',
   'req.headers.authorization',
   'res.headers["set-cookie"]'
 ];
 
-/**
- * Values safe to log: fixed enums, booleans and dates. Everything else is either
- * free text (`notes`, `company`) or a user-authored taxonomy (`role`, `level`,
- * `cv`), which the analytics rule in web-front/src/CLAUDE.md already keeps out of
- * anything we persist. `type` is deliberately absent — a fixed enum on job-fields
- * but a user taxonomy on jobs, so allowing it by name would leak on one route.
- */
+/** Logged by value. `type` is user text and stays out, but so are `status` and `outcome` now. */
 const LOGGABLE_BODY_VALUES = new Set([
   'status',
   'outcome',
@@ -31,10 +21,7 @@ const LOGGABLE_BODY_VALUES = new Set([
 
 const MAX_LOGGED_VALUE_LENGTH = 64;
 
-/**
- * Field *names* are schema, not user data, so the full list is safe and shows the
- * shape of a failing request; only allow-listed primitives get their value logged.
- */
+/** Field names are schema, not user data, so all are logged; a value only when allow-listed. */
 function summarizeBody(body: unknown): Record<string, unknown> | undefined {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return undefined;
@@ -49,8 +36,7 @@ function summarizeBody(body: unknown): Record<string, unknown> | undefined {
   const values: Record<string, unknown> = {};
   for (const key of fields) {
     const value = source[key];
-    // Objects and arrays are skipped even when allow-listed: nesting could carry
-    // free text a name-based list cannot see.
+    // A nested value could carry free text a list of names cannot see.
     if (
       !LOGGABLE_BODY_VALUES.has(key) ||
       (value !== null && typeof value === 'object')
@@ -76,8 +62,7 @@ export const loggerOptions: Params = {
       if (res.statusCode >= 400) return 'warn';
       return 'info';
     },
-    // Headers are dropped wholesale (auth lives there) and bodies are reduced to
-    // field names plus allow-listed values.
+    // Request headers are left out whole: auth lives there.
     serializers: {
       req: (req: {
         id: unknown;

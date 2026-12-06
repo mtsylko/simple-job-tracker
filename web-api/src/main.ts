@@ -7,8 +7,7 @@ import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module';
 
 async function bootstrap(): Promise<void> {
-  // bufferLogs holds bootstrap output until pino is resolved, so nothing is
-  // written in the default format before the logger is swapped in.
+  // Holds bootstrap output until pino replaces the default logger.
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
   app.useLogger(app.get(Logger));
 

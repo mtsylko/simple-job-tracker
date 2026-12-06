@@ -1,14 +1,6 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-/**
- * Adds `jobs.status_changed_at`: when the application's status last changed,
- * distinct from `updated_at`, which any edit bumps. New rows set it on create
- * and only when an update actually changes the status.
- *
- * Existing rows have no history to draw on, so they are backfilled from
- * `updated_at` — the closest available approximation — before the column is
- * made NOT NULL.
- */
+/** Existing rows have no status history, so `status_changed_at` starts from `updated_at`. */
 export class JobStatusChangedAt1787276130000 implements MigrationInterface {
   name = 'JobStatusChangedAt1787276130000';
 

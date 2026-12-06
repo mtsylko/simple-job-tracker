@@ -1,12 +1,6 @@
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
-/**
- * Turns `jobs.status` from a fixed text enum into the fourth per-user taxonomy.
- * Creates `job_statuses`, seeds every existing user with the six built-ins,
- * repoints jobs at the seeded option by FK, then drops the text column. The
- * built-in `value`s below must match `BUILT_IN_JOB_STATUSES` in shared, and the
- * CASE maps each legacy slug to its seeded label so the backfill is lossless.
- */
+/** Turns `jobs.status` into a per-user taxonomy; the seeded values must match `BUILT_IN_JOB_STATUSES`. */
 export class StatusTaxonomy1787276090000 implements MigrationInterface {
   name = 'StatusTaxonomy1787276090000';
 
@@ -15,8 +9,7 @@ export class StatusTaxonomy1787276090000 implements MigrationInterface {
       `CREATE TABLE "job_statuses" ("id" text NOT NULL, "user_id" text, "value" text NOT NULL, "color" text NOT NULL, "show_as_tab" boolean NOT NULL DEFAULT false, "sort_order" integer NOT NULL DEFAULT '0', "is_default" boolean NOT NULL DEFAULT false, "archived_at" TIMESTAMP WITH TIME ZONE, "created_at" TIMESTAMP WITH TIME ZONE NOT NULL, "updated_at" TIMESTAMP WITH TIME ZONE NOT NULL, CONSTRAINT "UQ_job_statuses_user_value" UNIQUE ("user_id", "value"), CONSTRAINT "PK_job_statuses" PRIMARY KEY ("id"))`
     );
 
-    // Seed the built-ins for every owner (users, plus any user_id referenced by
-    // existing jobs). ON CONFLICT keeps it idempotent if re-run.
+    // Owners include any user_id a job names, not only rows of `users`.
     await queryRunner.query(`
       WITH owners AS (
         SELECT "id" AS user_id FROM "users"

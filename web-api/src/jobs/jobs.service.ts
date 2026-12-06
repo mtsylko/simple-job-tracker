@@ -46,8 +46,6 @@ export type Job = {
   contractType: JobContractType | null;
   cv: JobCv;
   status: JobStatus;
-  // Resolved from the status option so the client can render the badge without
-  // a second lookup.
   statusColor: JobStatusColor;
   outcome: JobOutcome | null;
   notes: string | null;
@@ -60,10 +58,7 @@ export type Job = {
   statusChangedAt: Date;
 };
 
-/**
- * Days a closed application stays in the active list before the sweep archives
- * it. Counted from `updatedAt`, so editing the record starts the count over.
- */
+/** Counted from `updatedAt`, so any edit restarts the count. */
 const AUTO_ARCHIVE_AFTER_DAYS = 30;
 
 @Injectable()
@@ -82,13 +77,7 @@ export class JobsService {
     private readonly attachments: JobAttachmentsService
   ) {}
 
-  /**
-   * Validates `customFields` against the caller's own field definitions.
-   *
-   * This cannot live in `ZodValidationPipe` on the controller: the pipe is
-   * constructed once at decoration time and has no access to the current user,
-   * while the accepted shape is per-user data.
-   */
+  /** Not in the controller's pipe: the accepted shape is per user, and the pipe never sees the user. */
   private async validateCustomFields(
     userId: string,
     input: Record<string, unknown> | undefined
@@ -259,11 +248,7 @@ export class JobsService {
     return this.mapEntityToJob(saved);
   }
 
-  /**
-   * Archives every closed application that nobody has touched for
-   * AUTO_ARCHIVE_AFTER_DAYS, across all users. Returns how many it archived.
-   * Called from `JobsArchiveScheduler`, not from a request.
-   */
+  /** Runs across every user, so only `JobsArchiveScheduler` calls it, never a request. */
   async runAutoArchive(): Promise<number> {
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - AUTO_ARCHIVE_AFTER_DAYS);
@@ -406,8 +391,6 @@ export class JobsService {
         row.statusOption,
         input.status
       );
-      // Only a real change of status advances the timestamp; re-saving the same
-      // status (e.g. an edit to other fields) leaves it alone.
       if (option.id !== row.statusOptionId) {
         row.statusChangedAt = new Date();
       }
@@ -445,8 +428,7 @@ export class JobsService {
       row.applicationQuestions = input.applicationQuestions ?? null;
     }
 
-    // Merged, not replaced, so a PATCH touching only some keys leaves the rest —
-    // including values of archived fields — intact.
+    // Merged, so the values of archived fields survive an update.
     if (input.customFields !== undefined) {
       const customFields = await this.validateCustomFields(
         userId,
@@ -464,10 +446,7 @@ export class JobsService {
     return this.mapEntityToJob(saved);
   }
 
-  /**
-   * Separate from `update`: the client sends the whole record when it updates,
-   * so an edit would overwrite this flag.
-   */
+  /** Not part of `update`: the client sends the whole record there, which would overwrite the flag. */
   async setArchived(
     userId: string,
     id: string,
@@ -482,19 +461,14 @@ export class JobsService {
     }
 
     row.archivedAt = archived ? new Date() : null;
-    // Restoring must bump `updatedAt`, or the sweep would archive the record
-    // again on the next list read.
+    // Without a fresh `updatedAt`, the nightly sweep would archive a restored record again.
     row.updatedAt = new Date();
 
     const saved = await this.repository.save(row);
     return this.mapEntityToJob(saved);
   }
 
-  /**
-   * `setArchived` for many records at once. Only rows that change state are
-   * touched, so an archived row keeps its original `archivedAt`. Ids that are
-   * not the caller's are skipped; returns the rows it changed.
-   */
+  /** Touches only rows that change state, so an archived row keeps its `archivedAt`. */
   async setArchivedMany(
     userId: string,
     ids: string[],

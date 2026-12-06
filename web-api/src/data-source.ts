@@ -4,12 +4,7 @@ import './load-env';
 import path from 'node:path';
 import { DataSource } from 'typeorm';
 
-/**
- * Standalone DataSource for the TypeORM CLI (generate/run/revert). It has no
- * access to Nest's `autoLoadEntities`, so entities and migrations are globbed by
- * path. `__dirname` resolves to `src` under ts-node and `dist` once compiled, so
- * the `{ts,js}` globs cover both without branching on the environment.
- */
+/** Without Nest's `autoLoadEntities`, entities are globbed from `src` under ts-node or `dist` once built. */
 export const AppDataSource = new DataSource({
   type: 'postgres',
   url:
