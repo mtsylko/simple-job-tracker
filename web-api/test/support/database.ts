@@ -24,12 +24,15 @@ function sourceFiles(match: (file: string) => boolean): string[] {
 
 /** Every class the files export: entities, or one migration per file. */
 async function classesIn(files: string[]): Promise<unknown[]> {
-  const modules = await Promise.all(
-    files.map((file) => import(file) as Promise<Record<string, unknown>>)
-  );
-  return modules.flatMap((module) =>
-    Object.values(module).filter((value) => typeof value === 'function')
-  );
+  const classes: unknown[] = [];
+  // One at a time: entities import each other, and imported in parallel they failed in CI with a relation to an unknown entity.
+  for (const file of files) {
+    const module = (await import(file)) as Record<string, unknown>;
+    classes.push(
+      ...Object.values(module).filter((value) => typeof value === 'function')
+    );
+  }
+  return classes;
 }
 
 /** A database of its own for one test file, migrated the way prod is. */
