@@ -14,6 +14,7 @@ const DENIED_BY_DEFAULT = {
 } as const;
 
 let hasConsent = false;
+let pageLocation: string | undefined;
 
 // gtag's own opt-out flag, read on every hit, since a loaded script cannot be unloaded.
 function setOptOut(id: string, optedOut: boolean): void {
@@ -73,18 +74,31 @@ export function disableGoogleAnalytics(): void {
   removeAnalyticsCookies();
 }
 
+// A full referrer can carry another page's path and query string; its origin still names the source.
+function referrerOrigin(): string {
+  if (!document.referrer) return '';
+  try {
+    return new URL(document.referrer).origin;
+  } catch {
+    return '';
+  }
+}
+
 // `path` is expected to be a route pattern (`/jobs/edit/:id`), never a resolved
 // URL — record IDs and filter query strings must not reach Google.
 export function trackPageView(path: string): void {
   // Uninitialized calls still reach window.dataLayer, so the guard stays.
   if (!hasConsent) return;
 
-  ReactGA.send({
-    hitType: 'pageview',
-    page: path,
-    location: `${window.location.origin}${path}`,
-    title: document.title
+  const location = `${window.location.origin}${path}`;
+  // Without `set`, every later hit (events and gtag's own) reports document.location with its query string.
+  ReactGA.gtag('set', {
+    page_location: location,
+    page_referrer: pageLocation ?? referrerOrigin()
   });
+  pageLocation = location;
+
+  ReactGA.send({ hitType: 'pageview', page: path, title: document.title });
 }
 
 export function trackEvent(
