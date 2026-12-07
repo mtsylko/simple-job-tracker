@@ -1,23 +1,20 @@
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
-
 import { CompaniesPage } from '@/features/companies/pages/CompaniesPage';
 import { COMPANIES_TABS } from '@/features/companies/types';
 import { useCompanies } from '@/features/companies/use-companies';
+import { pageTabParser, usePageTab } from '@/hooks/use-page-tab';
+
+const TAB_PARSER = pageTabParser(COMPANIES_TABS, 'all');
 
 export function CompaniesRoute() {
   const { state, removeCompany, updateReason, removeFromBlacklist, reload } =
     useCompanies();
-  // In the URL so the old /blacklist link can land on its tab.
-  const [tab, setTab] = useQueryState(
-    'tab',
-    parseAsStringLiteral(COMPANIES_TABS).withDefault('all')
-  );
+  const [tab, setTab] = usePageTab(TAB_PARSER);
 
   return (
     <CompaniesPage
       state={state}
       tab={tab}
-      onTabChange={(next) => void setTab(next)}
+      onTabChange={setTab}
       onDelete={removeCompany}
       onUpdateReason={updateReason}
       onRemoveFromBlacklist={removeFromBlacklist}

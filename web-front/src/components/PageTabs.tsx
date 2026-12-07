@@ -34,6 +34,8 @@ export function PageTabs<K extends string>({
           <TabsTrigger
             key={tab.key}
             value={tab.key}
+            // Base UI reports no change for the open tab, so its click is passed on here.
+            onClick={tab.key === value ? () => onChange(tab.key) : undefined}
             className="jt-tab h-auto flex-none rounded-none border-0 bg-transparent font-normal shadow-none data-[active]:bg-transparent data-[active]:shadow-none"
           >
             {tab.label}

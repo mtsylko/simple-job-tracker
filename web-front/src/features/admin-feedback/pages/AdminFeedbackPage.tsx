@@ -1,5 +1,4 @@
 import { MessageSquareText } from 'lucide-react';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AdminFeedback } from '@job-tracker/shared';
 
@@ -8,8 +7,9 @@ import { PageTabs } from '@/components/PageTabs';
 import { Skeleton } from '@/components/ui/skeleton';
 import { FeedbackItem } from '@/features/admin-feedback/components/FeedbackItem';
 import type { AdminFeedbackState } from '@/features/admin-feedback/use-admin-feedback';
+import { pageTabParser, usePageTab } from '@/hooks/use-page-tab';
 
-type FeedbackTab = 'open' | 'resolved';
+const TAB_PARSER = pageTabParser(['open', 'resolved'], 'open');
 
 const SKELETON_ITEMS = 3;
 
@@ -23,7 +23,7 @@ export function AdminFeedbackPage({
   onToggleResolved: (item: AdminFeedback) => void;
 }) {
   const { t } = useTranslation('adminFeedback');
-  const [tab, setTab] = useState<FeedbackTab>('open');
+  const [tab, setTab] = usePageTab(TAB_PARSER);
 
   const open = state.items.filter((item) => item.resolvedAt === null);
   const resolved = state.items.filter((item) => item.resolvedAt !== null);

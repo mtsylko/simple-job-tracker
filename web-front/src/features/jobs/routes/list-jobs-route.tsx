@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -19,16 +19,13 @@ export function ListJobsRoute() {
   const setJobArchived = useJobsStore((state) => state.setJobArchived);
   const setJobsArchived = useJobsStore((state) => state.setJobsArchived);
 
-  // Restore stored filters/sort on a bare URL before the list paints, so they
-  // never flash in from a second render. A one-shot at mount: once redirected
-  // the URL carries the query, and this must not re-fire and undo a cleared URL.
-  const restoreChecked = useRef<true | null>(null);
-  if (restoreChecked.current == null) {
-    restoreChecked.current = true;
-    const restore = getPersistedListSearch();
-    if (restore) {
-      return <Navigate to={{ search: restore }} replace />;
-    }
+  // Dropped once the redirect lands, so a URL cleared later is never undone.
+  const [restore, setRestore] = useState(getPersistedListSearch);
+  if (restore !== null && location.search !== '') {
+    setRestore(null);
+  }
+  if (restore !== null && location.search === '') {
+    return <Navigate to={{ search: restore }} replace />;
   }
 
   /**

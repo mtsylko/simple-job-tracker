@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import type { OnChangeFn, SortingState } from '@tanstack/react-table';
 import {
   createSerializer,
@@ -6,12 +6,12 @@ import {
   parseAsBoolean,
   parseAsString,
   parseAsStringLiteral,
-  useQueryState,
   useQueryStates,
   type inferParserType
 } from 'nuqs';
 
 import { DEFAULT_JOB_SCOPE, JOB_SCOPE_VALUES } from '@/features/jobs/types';
+import { PAGE_TAB_OPTIONS, usePageTab } from '@/hooks/use-page-tab';
 
 import { DEFAULT_TAB, type TabKey } from './use-job-list-filters';
 import { HIDEABLE_JOB_COLUMN_IDS } from './use-job-table-layout';
@@ -37,7 +37,9 @@ const FILTER_PARSERS = {
 
 // The tab set is user-defined (statuses flagged as tabs), so it cannot be a
 // fixed literal here; the list page falls back to `all` for an unknown value.
-const TAB_PARSER = parseAsString.withDefault(DEFAULT_TAB);
+const TAB_PARSER = parseAsString
+  .withDefault(DEFAULT_TAB)
+  .withOptions(PAGE_TAB_OPTIONS);
 
 /** Every column the table can sort by: the pinned company plus the data columns. */
 const SORTABLE_COLUMN_IDS = ['company', ...HIDEABLE_JOB_COLUMN_IDS] as const;
@@ -170,7 +172,7 @@ export function useJobListUrlFilters(): {
   setSorting: OnChangeFn<SortingState>;
 } {
   const [filterValues, setFilters] = useQueryStates(FILTER_PARSERS);
-  const [activeTab, setTab] = useQueryState('tab', TAB_PARSER);
+  const [activeTab, setActiveTab] = usePageTab(TAB_PARSER);
   const [sortState, setSortState] = useQueryStates(SORT_PARSERS);
 
   // The table always keeps exactly one active sort, so a single-entry state is
@@ -180,12 +182,13 @@ export function useJobListUrlFilters(): {
     [sortState]
   );
 
-  const persist = useCallback(
-    (values: JobFilterValues, tab: TabKey, sort: SortValues) => {
-      writeStoredSearch(serializeFilterState({ ...values, ...sort, tab }));
-    },
-    []
-  );
+  // Back and Forward move the tab without a setter, so storage follows the URL.
+  const search = serializeFilterState({
+    ...filterValues,
+    ...sortState,
+    tab: activeTab
+  });
+  useEffect(() => writeStoredSearch(search), [search]);
 
   const setFilter = useCallback(
     <K extends keyof JobFilterValues>(name: K, value: JobFilterValues[K]) => {
@@ -193,9 +196,8 @@ export function useJobListUrlFilters(): {
         { [name]: value } as Partial<JobFilterValues>,
         name === 'company' ? { limitUrlUpdates: TEXT_INPUT_UPDATES } : undefined
       );
-      persist({ ...filterValues, [name]: value }, activeTab, sortState);
     },
-    [activeTab, filterValues, persist, setFilters, sortState]
+    [setFilters]
   );
 
   /**
@@ -204,18 +206,8 @@ export function useJobListUrlFilters(): {
    * button belongs to.
    */
   const clearFilters = useCallback(() => {
-    const cleared = { ...DEFAULT_FILTER_VALUES, scope: filterValues.scope };
-    void setFilters(cleared);
-    persist(cleared, activeTab, sortState);
-  }, [activeTab, filterValues.scope, persist, setFilters, sortState]);
-
-  const setActiveTab = useCallback(
-    (tab: TabKey) => {
-      void setTab(tab);
-      persist(filterValues, tab, sortState);
-    },
-    [filterValues, persist, setTab, sortState]
-  );
+    void setFilters({ ...DEFAULT_FILTER_VALUES, scope: filterValues.scope });
+  }, [filterValues.scope, setFilters]);
 
   const setSorting = useCallback<OnChangeFn<SortingState>>(
     (updater) => {
@@ -227,9 +219,8 @@ export function useJobListUrlFilters(): {
         dir: entry.desc ? 'desc' : 'asc'
       };
       void setSortState(nextSort);
-      persist(filterValues, activeTab, nextSort);
     },
-    [activeTab, filterValues, persist, setSortState, sorting]
+    [setSortState, sorting]
   );
 
   return {
