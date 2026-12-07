@@ -4,6 +4,6 @@ export const LEGAL_ENTITY = {
 } as const;
 
 /** The date both documents take effect, shown as "Last updated". */
-export const LEGAL_EFFECTIVE_DATE = '2026-12-01';
+export const LEGAL_EFFECTIVE_DATE = '2026-12-07';
 
 export type LegalDocument = 'privacy' | 'terms';

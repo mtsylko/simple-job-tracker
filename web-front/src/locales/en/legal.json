@@ -22,7 +22,7 @@
       },
       "data": {
         "title": "What data we process",
-        "body": "- Account data: your name, email address and profile picture from Google, and the identifier of your Google account. We never get your Google password and never post anything on your behalf\n- What you enter: applications, companies, statuses, notes and custom fields, CV versions and the files you upload, files attached to applications, and the prepared answers you write\n- Your candidate profile, if you fill it in: contact details, address, links, current job, education, experience, salary expectations, notice period, nationality and work authorisation\n- Messages you send through Help and feedback\n- Technical data: a session cookie and server logs with IP address, time and the requested address\n- Usage statistics, only if you accept analytics cookies\n\nPlease do not store special categories of data in Job Tracker, such as health, religion or political views. The service does not need them"
+        "body": "- Account data: your name, email address and profile picture from Google, and the identifier of your Google account. We never get your Google password and never post anything on your behalf\n- What you enter: applications, companies, statuses, notes and custom fields, CV versions and the files you upload, files attached to applications, and the prepared answers you write\n- Your candidate profile, if you fill it in: contact details, address, links, current job, education, experience, salary expectations, notice period, nationality and work authorisation\n- Messages you send through Help and feedback\n- Mail you forward to your Job Tracker address, if you set up forwarding: its sender, subject, date and text, and the application it is about\n- Technical data: a session cookie and server logs with IP address, time and the requested address\n- Usage statistics, only if you accept analytics cookies\n\nPlease do not store special categories of data in Job Tracker, such as health, religion or political views. The service does not need them"
       },
       "purposes": {
         "title": "Why we process it and on what legal basis",
@@ -42,7 +42,7 @@
       },
       "retention": {
         "title": "How long we keep it",
-        "body": "We keep your data while your account exists. When you delete your account, your applications, CV versions, files, profile, answers, feedback and settings are deleted at once.\n\nServer logs are kept only as long as needed for security and troubleshooting. Analytics data is kept by Google for up to 14 months"
+        "body": "We keep your data while your account exists. When you delete your account, your applications, CV versions, files, forwarded mail, profile, answers, feedback and settings are deleted at once.\n\nServer logs are kept only as long as needed for security and troubleshooting. Analytics data is kept by Google for up to 14 months"
       },
       "rights": {
         "title": "Your rights",

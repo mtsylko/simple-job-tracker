@@ -22,7 +22,7 @@
       },
       "data": {
         "title": "Jakie dane przetwarzamy",
-        "body": "- Dane konta: imię i nazwisko, adres e-mail i zdjęcie profilowe z Google oraz identyfikator konta Google. Nigdy nie otrzymujemy Twojego hasła do Google i niczego nie publikujemy w Twoim imieniu\n- To, co wpisujesz: aplikacje, firmy, statusy, notatki i pola własne, wersje CV i przesłane pliki, pliki dołączone do aplikacji oraz przygotowane odpowiedzi\n- Profil kandydata, jeśli go wypełnisz: dane kontaktowe, adres, linki, obecna praca, wykształcenie, doświadczenie, oczekiwania finansowe, okres wypowiedzenia, obywatelstwo i uprawnienia do pracy\n- Wiadomości wysłane przez Pomoc i opinie\n- Dane techniczne: plik cookie sesji oraz logi serwera z adresem IP, czasem i adresem żądania\n- Statystyki korzystania, tylko jeśli zaakceptujesz analityczne pliki cookie\n\nProsimy nie zapisywać w Job Tracker szczególnych kategorii danych, takich jak zdrowie, wyznanie czy poglądy polityczne. Serwis ich nie potrzebuje"
+        "body": "- Dane konta: imię i nazwisko, adres e-mail i zdjęcie profilowe z Google oraz identyfikator konta Google. Nigdy nie otrzymujemy Twojego hasła do Google i niczego nie publikujemy w Twoim imieniu\n- To, co wpisujesz: aplikacje, firmy, statusy, notatki i pola własne, wersje CV i przesłane pliki, pliki dołączone do aplikacji oraz przygotowane odpowiedzi\n- Profil kandydata, jeśli go wypełnisz: dane kontaktowe, adres, linki, obecna praca, wykształcenie, doświadczenie, oczekiwania finansowe, okres wypowiedzenia, obywatelstwo i uprawnienia do pracy\n- Wiadomości wysłane przez Pomoc i opinie\n- Poczta przekazana na Twój adres w Job Tracker, jeśli ustawisz przekazywanie: jej nadawca, temat, data i treść oraz aplikacja, której dotyczy\n- Dane techniczne: plik cookie sesji oraz logi serwera z adresem IP, czasem i adresem żądania\n- Statystyki korzystania, tylko jeśli zaakceptujesz analityczne pliki cookie\n\nProsimy nie zapisywać w Job Tracker szczególnych kategorii danych, takich jak zdrowie, wyznanie czy poglądy polityczne. Serwis ich nie potrzebuje"
       },
       "purposes": {
         "title": "W jakim celu i na jakiej podstawie",
@@ -42,7 +42,7 @@
       },
       "retention": {
         "title": "Jak długo przechowujemy dane",
-        "body": "Przechowujemy Twoje dane, dopóki istnieje Twoje konto. Gdy usuniesz konto, Twoje aplikacje, wersje CV, pliki, profil, odpowiedzi, opinie i ustawienia zostaną od razu usunięte.\n\nLogi serwera przechowujemy tylko tak długo, jak jest to potrzebne do zapewnienia bezpieczeństwa i usuwania błędów. Dane analityczne Google przechowuje do 14 miesięcy"
+        "body": "Przechowujemy Twoje dane, dopóki istnieje Twoje konto. Gdy usuniesz konto, Twoje aplikacje, wersje CV, pliki, przekazana poczta, profil, odpowiedzi, opinie i ustawienia zostaną od razu usunięte.\n\nLogi serwera przechowujemy tylko tak długo, jak jest to potrzebne do zapewnienia bezpieczeństwa i usuwania błędów. Dane analityczne Google przechowuje do 14 miesięcy"
       },
       "rights": {
         "title": "Twoje prawa",
