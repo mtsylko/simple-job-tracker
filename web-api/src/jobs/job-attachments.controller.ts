@@ -32,12 +32,6 @@ const attachmentIdSchema = z
   .string()
   .uuid({ message: 'Invalid attachment id' });
 
-function attachmentNotFound(): NotFoundException {
-  return new NotFoundException(
-    apiError('JOB_ATTACHMENT_NOT_FOUND', 'Attachment not found')
-  );
-}
-
 /** Files kept with an application, such as interview transcripts. */
 @Controller('api/jobs/:jobId/attachments')
 @UseGuards(JwtAuthGuard)
@@ -92,7 +86,10 @@ export class JobAttachmentsController {
       jobId,
       attachmentId
     );
-    if (!stored) throw attachmentNotFound();
+    if (!stored)
+      throw new NotFoundException(
+        apiError('JOB_ATTACHMENT_NOT_FOUND', 'Attachment not found')
+      );
 
     // Always a download, never rendered: the content is whatever the user uploaded.
     res.attachment(stored.fileName);
@@ -107,7 +104,12 @@ export class JobAttachmentsController {
         { cacheControl: false },
         (error?: Error & { status?: number }) => {
           if (!error || res.headersSent) resolve();
-          else if (error.status === 404) reject(attachmentNotFound());
+          else if (error.status === 404)
+            reject(
+              new NotFoundException(
+                apiError('JOB_ATTACHMENT_NOT_FOUND', 'Attachment not found')
+              )
+            );
           else reject(error);
         }
       );
@@ -123,6 +125,9 @@ export class JobAttachmentsController {
     attachmentId: string
   ): Promise<void> {
     const removed = await this.attachments.remove(user.id, jobId, attachmentId);
-    if (!removed) throw attachmentNotFound();
+    if (!removed)
+      throw new NotFoundException(
+        apiError('JOB_ATTACHMENT_NOT_FOUND', 'Attachment not found')
+      );
   }
 }

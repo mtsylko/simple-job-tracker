@@ -6,16 +6,15 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { randomUUID } from 'node:crypto';
-import path from 'node:path';
 import { In, Repository } from 'typeorm';
 import {
   JOB_ATTACHMENT_MAX_PER_JOB,
-  JOB_ATTACHMENT_TYPES,
   type JobAttachment
 } from '@job-tracker/shared';
 import { apiError } from '../common/errors/api-error';
 import { JobAttachmentEntity } from './job-attachment.entity';
 import { JobAttachmentFiles } from './job-attachment-files';
+import { cleanFileName, contentTypeOf } from './job-attachment-name';
 import { JobEntity } from './job.entity';
 
 export type StoredJobAttachment = {
@@ -23,35 +22,6 @@ export type StoredJobAttachment = {
   fileName: string;
   contentType: string;
 };
-
-const MAX_FILE_NAME_LENGTH = 200;
-
-// Control characters and path separators never reach the stored name.
-function cleanFileName(name: string): string {
-  const cleaned = path
-    .basename(name.replace(/\\/g, '/'))
-    .replace(/[\p{Cc}"]/gu, '')
-    .trim();
-  if (!cleaned) return 'attachment';
-
-  // Trim the stem by code point so the extension and surrogate pairs survive.
-  const chars = Array.from(cleaned);
-  if (chars.length <= MAX_FILE_NAME_LENGTH) return cleaned;
-  const ext = Array.from(path.extname(cleaned)).slice(0, 16);
-  const stem = chars
-    .slice(0, MAX_FILE_NAME_LENGTH - ext.length)
-    .join('')
-    .trimEnd();
-  return `${stem}${ext.join('')}`;
-}
-
-function contentTypeOf(fileName: string): string | null {
-  return JOB_ATTACHMENT_TYPES[path.extname(fileName).toLowerCase()] ?? null;
-}
-
-function jobNotFound(): NotFoundException {
-  return new NotFoundException(apiError('JOB_NOT_FOUND', 'Job not found'));
-}
 
 /** Files kept with an application, readable and writable by its owner only. */
 @Injectable()
@@ -102,7 +72,10 @@ export class JobAttachmentsService {
             where: { id: jobId, userId },
             lock: { mode: 'pessimistic_write' }
           });
-          if (!job) throw jobNotFound();
+          if (!job)
+            throw new NotFoundException(
+              apiError('JOB_NOT_FOUND', 'Job not found')
+            );
 
           const attachments = manager.getRepository(JobAttachmentEntity);
           await this.assertBelowLimit(attachments, userId, jobId);
@@ -197,7 +170,8 @@ export class JobAttachmentsService {
 
   private async assertJobOwned(userId: string, jobId: string): Promise<void> {
     const owned = await this.jobs.exists({ where: { id: jobId, userId } });
-    if (!owned) throw jobNotFound();
+    if (!owned)
+      throw new NotFoundException(apiError('JOB_NOT_FOUND', 'Job not found'));
   }
 
   // A file left behind is picked up by the nightly sweep.

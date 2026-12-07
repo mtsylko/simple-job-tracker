@@ -2,7 +2,6 @@ import { BadRequestException, ConflictException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import {
   IsNull,
-  QueryFailedError,
   type EntityManager,
   type FindOptionsOrder,
   type FindOptionsWhere,
@@ -11,10 +10,9 @@ import {
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import type { JobTaxonomyOption } from '@job-tracker/shared';
 import { apiError } from '../common/errors/api-error';
+import { isUniqueViolation } from '../common/errors/unique-violation';
 import { JobEntity } from '../jobs/job.entity';
 import type { TaxonomyOptionEntity } from './taxonomy-option.entity';
-
-const UNIQUE_VIOLATION = '23505';
 
 /** The `JobEntity` column that links a job to an option of the taxonomy. */
 export type TaxonomyJobColumn =
@@ -318,11 +316,7 @@ export abstract class TaxonomyService<
     try {
       return await repository.save(option);
     } catch (error) {
-      if (
-        error instanceof QueryFailedError &&
-        (error as QueryFailedError & { code?: string }).code ===
-          UNIQUE_VIOLATION
-      ) {
+      if (isUniqueViolation(error)) {
         throw this.valueTaken();
       }
       throw error;

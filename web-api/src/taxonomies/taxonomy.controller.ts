@@ -49,13 +49,6 @@ const reorderSchema = z
 /** The routes of a label-only taxonomy; the subclass names the path with `@Controller`. */
 export function taxonomyController(noun: string, service: Type<LabelTaxonomy>) {
   const idSchema = z.string().uuid({ message: `Invalid ${noun} id` });
-  const notFound = () =>
-    new NotFoundException(
-      apiError(
-        'TAXONOMY_OPTION_NOT_FOUND',
-        `${noun[0].toUpperCase()}${noun.slice(1)} not found`
-      )
-    );
 
   // Declared in this order on purpose: `PATCH reorder` has to match before `PATCH :id`.
   @UseGuards(JwtAuthGuard)
@@ -100,7 +93,12 @@ export function taxonomyController(noun: string, service: Type<LabelTaxonomy>) {
       @Param('id', new ZodValidationPipe(idSchema)) id: string
     ): Promise<void> {
       if (!(await this.taxonomy.setDefault(user.id, id))) {
-        throw notFound();
+        throw new NotFoundException(
+          apiError(
+            'TAXONOMY_OPTION_NOT_FOUND',
+            `${noun[0].toUpperCase()}${noun.slice(1)} not found`
+          )
+        );
       }
     }
 
@@ -116,7 +114,12 @@ export function taxonomyController(noun: string, service: Type<LabelTaxonomy>) {
         payload.value
       );
       if (!updated) {
-        throw notFound();
+        throw new NotFoundException(
+          apiError(
+            'TAXONOMY_OPTION_NOT_FOUND',
+            `${noun[0].toUpperCase()}${noun.slice(1)} not found`
+          )
+        );
       }
       return updated;
     }
@@ -128,7 +131,12 @@ export function taxonomyController(noun: string, service: Type<LabelTaxonomy>) {
       @Param('id', new ZodValidationPipe(idSchema)) id: string
     ): Promise<void> {
       if (!(await this.taxonomy.deleteOption(user.id, id))) {
-        throw notFound();
+        throw new NotFoundException(
+          apiError(
+            'TAXONOMY_OPTION_NOT_FOUND',
+            `${noun[0].toUpperCase()}${noun.slice(1)} not found`
+          )
+        );
       }
     }
   }

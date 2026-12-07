@@ -80,9 +80,6 @@ const updateCompanySchema = z
   })
   .strict();
 
-const companyNotFound = () =>
-  new NotFoundException(apiError('COMPANY_NOT_FOUND', 'Company not found'));
-
 @Controller('api/companies')
 @UseGuards(JwtAuthGuard)
 export class CompaniesController {
@@ -109,7 +106,9 @@ export class CompaniesController {
     @Param('id', new ZodValidationPipe(idSchema)) id: string
   ): Promise<void> {
     if (!(await this.service.remove(user.id, id))) {
-      throw companyNotFound();
+      throw new NotFoundException(
+        apiError('COMPANY_NOT_FOUND', 'Company not found')
+      );
     }
   }
 
@@ -120,7 +119,9 @@ export class CompaniesController {
   ): Promise<CompanyDetails> {
     const details = await this.service.details(user.id, name);
     if (!details) {
-      throw companyNotFound();
+      throw new NotFoundException(
+        apiError('COMPANY_NOT_FOUND', 'Company not found')
+      );
     }
     return details;
   }
@@ -133,7 +134,9 @@ export class CompaniesController {
   ): Promise<CompanyDetails> {
     const details = await this.service.update(user.id, payload);
     if (!details) {
-      throw companyNotFound();
+      throw new NotFoundException(
+        apiError('COMPANY_NOT_FOUND', 'Company not found')
+      );
     }
     return details;
   }

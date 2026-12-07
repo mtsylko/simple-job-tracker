@@ -5,7 +5,7 @@ import { Repository } from 'typeorm';
 import { randomUUID } from 'node:crypto';
 import { UserEntity } from './user.entity';
 import type { JwtPayload } from './jwt.strategy';
-import { DEFAULT_USER_ROLE, type UserRole } from '@job-tracker/shared';
+import { resolveRole } from './user-role';
 import { JobStatusesService } from '../job-statuses/job-statuses.service';
 import { JobOutcomesService } from '../job-outcomes/job-outcomes.service';
 import { JobEmploymentTypesService } from '../job-employment-types/job-employment-types.service';
@@ -17,19 +17,6 @@ interface GoogleProfile {
   email: string;
   displayName: string | null;
   avatarUrl: string | null;
-}
-
-function adminEmails(): Set<string> {
-  return new Set(
-    (process.env.ADMIN_EMAILS || '')
-      .split(',')
-      .map((email) => email.trim().toLowerCase())
-      .filter(Boolean)
-  );
-}
-
-function resolveRole(email: string): UserRole {
-  return adminEmails().has(email.toLowerCase()) ? 'admin' : DEFAULT_USER_ROLE;
 }
 
 @Injectable()

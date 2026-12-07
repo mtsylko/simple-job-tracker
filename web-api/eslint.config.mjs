@@ -22,4 +22,23 @@ export default defineConfig([
     plugins: { local },
     rules: { 'local/one-line-comments': 'error' },
   },
+  {
+    files: ['src/**/*.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...[
+          'FunctionDeclaration',
+          'VariableDeclarator > ArrowFunctionExpression',
+          'MethodDefinition[accessibility="private"] > FunctionExpression',
+        ].flatMap((fn) => [
+          `${fn} > BlockStatement[body.length=1] > ReturnStatement > NewExpression[callee.name=/Exception$/]`,
+          `${fn} > NewExpression[callee.name=/Exception$/]`,
+        ]).map((selector) => ({
+          selector,
+          message: 'Throw the exception where it happens, not from a function that only builds it (web-api/CLAUDE.md)',
+        })),
+      ],
+    },
+  },
 ])

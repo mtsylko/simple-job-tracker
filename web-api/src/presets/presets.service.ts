@@ -12,16 +12,11 @@ import { JobTypesService } from '../job-types/job-types.service';
 import { JobFieldsService } from '../job-fields/job-fields.service';
 import { UserEntity } from '../auth/user.entity';
 import { apiError } from '../common/errors/api-error';
+import { kept } from './preset-values';
 
 /** The shared shape of the three taxonomy services, so they seed in one loop. */
 interface TaxonomyValueSeeder {
   saveValue(userId: string, rawValue: string): Promise<void>;
-}
-
-/** Keeps the offered values that the user left ticked, in the catalog's order. */
-function kept(presetValues: string[], picked: string[]): string[] {
-  const pickedSet = new Set(picked);
-  return presetValues.filter((value) => pickedSet.has(value));
 }
 
 @Injectable()

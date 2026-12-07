@@ -1,31 +1,18 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import type {
-  AdminFeedback,
-  CreateFeedbackInput,
-  FeedbackKind
-} from '@job-tracker/shared';
+import type { AdminFeedback, CreateFeedbackInput } from '@job-tracker/shared';
 import { FeedbackEntity } from './feedback.entity';
+import {
+  toAdminFeedback,
+  type AdminFeedbackRow
+} from './admin-feedback-response';
 
 const USER_AGENT_MAX_LENGTH = 512;
 
 const FEEDBACK_DAILY_LIMIT = 10;
 
 export type CreateFeedbackResult = 'created' | 'limit-reached';
-
-type AdminFeedbackRow = {
-  id: string;
-  kind: FeedbackKind;
-  message: string;
-  page_path: string | null;
-  user_agent: string | null;
-  created_at: Date;
-  resolved_at: Date | null;
-  user_id: string;
-  email: string;
-  display_name: string | null;
-};
 
 const ADMIN_FEEDBACK_SQL = `
   SELECT
@@ -42,23 +29,6 @@ const ADMIN_FEEDBACK_SQL = `
   FROM feedback f
   JOIN users u ON u.id = f.user_id
 `;
-
-function toAdminFeedback(row: AdminFeedbackRow): AdminFeedback {
-  return {
-    id: row.id,
-    kind: row.kind,
-    message: row.message,
-    pagePath: row.page_path,
-    userAgent: row.user_agent,
-    createdAt: row.created_at.toISOString(),
-    resolvedAt: row.resolved_at?.toISOString() ?? null,
-    user: {
-      id: row.user_id,
-      email: row.email,
-      displayName: row.display_name
-    }
-  };
-}
 
 @Injectable()
 export class FeedbackService {
