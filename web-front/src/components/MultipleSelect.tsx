@@ -6,6 +6,7 @@ import {
   type KeyboardEvent
 } from 'react';
 
+import { CHIPS_BOX_CLASS } from '@/components/chips-box-class';
 import { RemovableChip } from '@/components/RemovableChip';
 import {
   Combobox,
@@ -176,7 +177,7 @@ export function MultipleSelect({
       }}
       disabled={disabled}
     >
-      <ComboboxChips ref={anchorRef}>
+      <ComboboxChips ref={anchorRef} className={CHIPS_BOX_CLASS}>
         <ComboboxValue>
           {(selected: string[]) => (
             <>
