@@ -9,7 +9,7 @@ import {
   Tags,
   Users
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import { ROUTES, taxonomiesListPath } from '@/app/routes';
@@ -42,6 +42,7 @@ import {
   SidebarMenu,
   SidebarTrigger
 } from '@/components/ui/sidebar';
+import { useListSearch } from '@/hooks/use-list-search';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 export function AppSidebar({
@@ -57,13 +58,19 @@ export function AppSidebar({
   const { t: tTaxonomies } = useTranslation('taxonomies');
   const { user } = useCurrentUser();
   const isMobile = useIsMobile();
+  const location = useLocation();
+  const listSearch = useListSearch();
+  const onJobList =
+    location.pathname === ROUTES.applications ||
+    location.pathname === ROUTES.jobs;
 
   const workspaceItems: (SidebarNavItem | SidebarNavGroupItem)[] = [
     {
       // Carry the filters/tab/sort the user left the list in, so returning from
       // another section keeps the same view rather than resetting to defaults.
       title: t('sidebar.nav.applications'),
-      href: ROUTES.applications + getStoredListSearch(),
+      href:
+        ROUTES.applications + (onJobList ? listSearch : getStoredListSearch()),
       icon: Briefcase,
       matches: (pathname) =>
         pathname === ROUTES.applications ||

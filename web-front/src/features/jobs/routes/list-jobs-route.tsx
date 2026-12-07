@@ -33,7 +33,7 @@ export function ListJobsRoute() {
    * return to the list exactly as it was left.
    */
   function handleEdit(id: string) {
-    navigate({ pathname: jobEditPath(id), search: location.search });
+    navigate({ pathname: jobEditPath(id), search: window.location.search });
   }
 
   if (isLoading) {

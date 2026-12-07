@@ -33,6 +33,28 @@ test('moves an application to the next stage', async ({ page }) => {
   await expect(form.status('HR')).toBeChecked();
 });
 
+test('returns to the status tab the application was opened from', async ({
+  api,
+  page
+}) => {
+  await api.createJob(applicationInput({ company: 'Globex', status: 'HR' }));
+  const form = new JobForm(page);
+  // A query in the address, as the sidebar link adds: on a bare URL the stored tab comes back anyway
+  await page.goto('/applications?tab=Applied');
+
+  await statusTab(page, 'HR', 1).click();
+  await page.getByRole('link', { name: 'Globex', exact: true }).click();
+  await expect(form.company).toHaveValue('Globex');
+  await form.cancel();
+
+  await expect(statusTab(page, 'HR', 1)).toHaveAttribute(
+    'aria-selected',
+    'true'
+  );
+  await expect(applicationRow(page, 'Globex')).toBeVisible();
+  await expect(applicationRow(page, 'Acme')).toBeHidden();
+});
+
 test('archives an application out of the active list', async ({ page }) => {
   await page.goto('/applications');
 

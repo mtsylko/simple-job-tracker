@@ -52,6 +52,10 @@ export class JobForm {
     return this.page.getByRole('button', { name: 'Save changes' }).click();
   }
 
+  cancel(): Promise<void> {
+    return this.page.getByRole('button', { name: 'Cancel' }).click();
+  }
+
   private async select(label: string, value: string): Promise<void> {
     await this.page.getByRole('combobox', { name: label, exact: true }).click();
     await this.option(value).click();

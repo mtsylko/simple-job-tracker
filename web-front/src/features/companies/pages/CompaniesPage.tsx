@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Ban, Building2, Plus, Search, SearchX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { normalizeCompanyName, type CompanySummary } from '@job-tracker/shared';
 
 import { ROUTES } from '@/app/routes';
@@ -50,7 +50,6 @@ export function CompaniesPage({
 }) {
   const { t } = useTranslation('companies');
   const navigate = useNavigate();
-  const location = useLocation();
   const [search, setSearch] = useState('');
   // Kept after the dialog closes so its title survives the exit animation.
   const [pendingRemoval, setPendingRemoval] = useState<CompanySummary | null>(
@@ -124,7 +123,7 @@ export function CompaniesPage({
   // From the Blacklisted tab a new company starts ticked to avoid
   const openNewCompany = () => {
     const state: CompanyPageState = {
-      back: `${location.pathname}${location.search}`,
+      back: `${window.location.pathname}${window.location.search}`,
       avoid: tab === 'blacklisted'
     };
     navigate(ROUTES.companyCreate, { state });

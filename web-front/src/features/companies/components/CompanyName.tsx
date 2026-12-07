@@ -4,6 +4,7 @@ import type { CompanySummary } from '@job-tracker/shared';
 
 import { companyPath } from '@/app/routes';
 import type { CompanyPageState } from '@/features/companies/company-paths';
+import { useListSearch } from '@/hooks/use-list-search';
 import { ROW_OPENER, ROW_OPENER_CLASS } from '@/lib/row-open';
 import { cn } from '@/lib/utils';
 
@@ -15,9 +16,10 @@ export function CompanyName({
   company: CompanySummary;
   children: ReactNode;
 }) {
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const listSearch = useListSearch();
   const state: CompanyPageState = {
-    back: `${location.pathname}${location.search}`
+    back: `${pathname}${listSearch}`
   };
 
   return (

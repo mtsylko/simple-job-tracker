@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { jobEditPath } from '@/app/routes';
+import { useListSearch } from '@/hooks/use-list-search';
 import { ROW_OPENER, ROW_OPENER_CLASS } from '@/lib/row-open';
 import { cn } from '@/lib/utils';
 
@@ -15,7 +16,7 @@ export function JobOpenLink({
   className?: string;
   children: ReactNode;
 }) {
-  const { search } = useLocation();
+  const search = useListSearch();
 
   return (
     <Link
