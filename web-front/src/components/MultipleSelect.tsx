@@ -1,5 +1,3 @@
-import { Combobox as ComboboxPrimitive } from '@base-ui/react';
-import { X } from 'lucide-react';
 import {
   useEffect,
   useRef,
@@ -8,10 +6,9 @@ import {
   type KeyboardEvent
 } from 'react';
 
-import { Button } from '@/components/ui/button';
+import { RemovableChip } from '@/components/RemovableChip';
 import {
   Combobox,
-  ComboboxChip,
   ComboboxChips,
   ComboboxChipsInput,
   ComboboxContent,
@@ -184,18 +181,11 @@ export function MultipleSelect({
           {(selected: string[]) => (
             <>
               {selected.map((value) => (
-                <ComboboxChip key={value} showRemove={false}>
-                  {value}
-                  {/* The vendored chip's own remove button has no name to read out. */}
-                  <ComboboxPrimitive.ChipRemove
-                    render={<Button variant="ghost" size="icon-xs" />}
-                    className="-ml-1 opacity-50 hover:opacity-100"
-                    data-slot="combobox-chip-remove"
-                    aria-label={removeLabel(value)}
-                  >
-                    <X className="pointer-events-none" aria-hidden="true" />
-                  </ComboboxPrimitive.ChipRemove>
-                </ComboboxChip>
+                <RemovableChip
+                  key={value}
+                  label={value}
+                  removeLabel={removeLabel(value)}
+                />
               ))}
               <ComboboxChipsInput
                 id={id}
