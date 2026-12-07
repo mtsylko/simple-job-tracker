@@ -7,9 +7,7 @@ import {
 
 import { listCompanies } from './companies-api';
 
-// Shared source for marking blacklisted companies in the applications list. Kept
-// separate from the companies page's local state, and refreshed by every
-// blacklist mutation so the marks stay in sync.
+// The blacklist marks in the applications list; every blacklist write refreshes them.
 type BlacklistStore = {
   byCompany: Map<string, CompanyBlacklist>;
   isLoaded: boolean;
@@ -57,8 +55,7 @@ export const useBlacklistStore = create<BlacklistStore>((set, get) => ({
           }
         },
         () => {
-          // Best-effort: leave the prior map in place. A failed refresh just means
-          // the marks are stale, never that the list breaks.
+          // A failed refresh keeps the old marks: stale, but the list never breaks.
         }
       )
       .finally(() => {

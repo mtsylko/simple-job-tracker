@@ -19,15 +19,8 @@ export type ReorderJobTaxonomyOptionsInput = {
 };
 
 // --- Status taxonomy ---------------------------------------------------------
-// Status is a per-user taxonomy like role/level/type, but each option also
-// carries display metadata the plain taxonomies don't need (a colour, and
-// whether it appears as a list tab).
 
-/**
- * A status colour is a hex string chosen with the colour picker. It is treated
- * as the badge's accent (dot); the badge's pale fill, border and readable text
- * are derived from it at render time. Must match `HEX_COLOR_PATTERN`.
- */
+/** A `#rrggbb` badge accent (`HEX_COLOR_PATTERN`); the web app derives fill, border and text from it. */
 export type JobStatusColor = string;
 
 /** Validates a `#rrggbb` hex colour (the form the picker emits). */
@@ -59,10 +52,7 @@ export type CreateJobStatusOptionInput = {
 
 export type UpdateJobStatusOptionInput = Partial<CreateJobStatusOptionInput>;
 
-/**
- * The statuses seeded for every user. Editing this list only affects users
- * seeded from then on — the migration holds its own frozen copy for the rest.
- */
+/** Seeded at sign-up; the migration keeps its own copy, so an edit here reaches new users only. */
 export const BUILT_IN_JOB_STATUSES = [
   { value: 'Applied', color: '#4a6088', showAsTab: true },
   { value: 'HR', color: '#2a6fb5', showAsTab: true },
@@ -74,17 +64,9 @@ export const BUILT_IN_JOB_STATUSES = [
   Omit<CreateJobStatusOptionInput, 'showAsTab'> & { showAsTab: boolean }
 >;
 
-// --- Outcome taxonomy --------------------------------------------------------
-// Outcome ("why the application ended") is a plain value-only taxonomy like
-// role/level/type — it reuses JobTaxonomyOption, no extra display metadata.
+// --- Outcome taxonomy: why the application ended -----------------------------
 
-/**
- * The fixed set of outcome labels seeded for every user. This is a closed,
- * compile-time set (unlike the user-authored `JobOutcome` value, which is a
- * free string), so it is an enum. Kept narrow on purpose; users add their own
- * on the Taxonomies page. The migration holds its own frozen copy, so editing
- * this only affects users seeded from then on.
- */
+/** Seeded at sign-up; the migration keeps its own copy, so an edit here reaches new users only. */
 export enum BuiltInJobOutcome {
   Rejected = 'Rejected',
   Withdrawn = 'Withdrawn',
@@ -101,12 +83,9 @@ export const BUILT_IN_JOB_OUTCOMES: BuiltInJobOutcome[] =
 /** The work types (remoteness) seeded for every user, the same for every field. */
 export const BUILT_IN_WORK_TYPES = ['Remote', 'Hybrid', 'On-site'] as const;
 
-// --- Employment-type taxonomy ------------------------------------------------
-// Work-time dimension (full-time/part-time/…). A plain value-only taxonomy like
-// role/level/type/outcome; the migration holds its own frozen copy, so editing
-// this only affects users seeded from then on.
+// --- Employment-type taxonomy: the working time ------------------------------
 
-/** The employment types seeded for every user. */
+/** Seeded at sign-up; the migration keeps its own copy, so an edit here reaches new users only. */
 export const BUILT_IN_EMPLOYMENT_TYPES = [
   'Full-time',
   'Part-time',
@@ -114,12 +93,9 @@ export const BUILT_IN_EMPLOYMENT_TYPES = [
   'Temporary'
 ] as const;
 
-// --- Contract-type taxonomy --------------------------------------------------
-// Legal contract form (Contract of Employment/B2B/…). A plain value-only
-// taxonomy; the migration holds its own frozen copy, so editing this only
-// affects users seeded from then on.
+// --- Contract-type taxonomy: the legal form ----------------------------------
 
-/** The contract types seeded for every user. */
+/** Seeded at sign-up; the migration keeps its own copy, so an edit here reaches new users only. */
 export const BUILT_IN_CONTRACT_TYPES = [
   'Contract of Employment',
   'B2B',

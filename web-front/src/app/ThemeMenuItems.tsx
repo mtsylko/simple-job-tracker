@@ -15,11 +15,7 @@ const THEME_MODE_ICONS: Record<ThemeMode, typeof Sun> = {
   system: Monitor
 };
 
-/**
- * The three theme choices as menu rows, so they can sit inside a larger menu
- * rather than owning a trigger of their own. The vendored dropdown primitive
- * exports no RadioItem, so the active mode is marked with a trailing check.
- */
+/** The vendored dropdown exports no RadioItem, so a trailing check marks the active mode. */
 export function ThemeMenuItems() {
   const { t } = useTranslation('common');
   const mode = useThemeStore((state) => state.mode);

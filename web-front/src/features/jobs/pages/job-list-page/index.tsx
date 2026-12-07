@@ -69,8 +69,7 @@ export function JobListPage({
   // Only the list on screen is mounted, so the hidden one never virtualizes against the visible scroller.
   const isMobile = useIsMobile();
 
-  // Filters and sort live in the URL so they outlive the round trip through the
-  // job form and survive a reload.
+  // Filters, tab and sort live in the URL, so they survive a reload and the round trip through the job form.
   const {
     filterValues,
     setFilter,
@@ -122,8 +121,7 @@ export function JobListPage({
     scopeOptions
   } = useJobFilterOptions(jobs);
 
-  // Tabs are the statuses flagged `showAsTab`, in sort order. A URL tab that is
-  // no longer a tab status (renamed, un-flagged) falls back to `all`.
+  // A URL tab that is no longer a tab status (renamed or un-flagged) falls back to `all`.
   const { statusOptions } = useJobStatusOptions();
   const tabStatuses = statusOptions
     .filter((option) => option.showAsTab)
@@ -133,20 +131,13 @@ export function JobListPage({
       ? activeTab
       : ALL_TAB;
 
-  // Switching tabs re-filters and rebuilds the whole table in one commit, which
-  // otherwise blocks the tab strip from painting its new active state. Deferring
-  // the value the list is built from lets the highlight move immediately while
-  // the heavier table update lands in a follow-up render.
+  // Deferred, so the tab strip paints its new active tab before the table rebuild lands.
   const deferredTab = useDeferredValue(effectiveTab);
 
-  // Same reason for the filter bar: the company search updates its value every
-  // keystroke, and refiltering plus the table rebuild would block the input
-  // (worst on held Backspace). The bar keeps the immediate `filterValues` so the
-  // field stays responsive; only the list is built from the deferred copy.
+  // Only the list reads the deferred copy, so the company search never waits on a table rebuild.
   const deferredFilterValues = useDeferredValue(filterValues);
 
-  // Scope comes first: the tabs and their counts describe the scoped set, not
-  // the whole store.
+  // Scope comes first: the tabs and their counts describe the scoped set, not every job.
   const scopedJobs = useScopedJobs(jobs, filterValues.scope);
   const filteredJobs = useFilteredJobs(
     scopedJobs,
@@ -188,15 +179,12 @@ export function JobListPage({
     getCoreRowModel: getCoreRowModel(),
     getGroupedRowModel: getGroupedRowModel(),
     getExpandedRowModel: getExpandedRowModel(),
-    // Rows arrive already sorted, so the table only tracks which header is
-    // active rather than ordering anything itself.
+    // Rows arrive sorted, so the table only tracks which header is active.
     manualSorting: true,
     enableMultiSort: false,
-    // Keep an active sort always: a header click flips asc<->desc rather than
-    // cycling through a removed state, which read as "the direction won't change".
+    // A header click flips asc and desc, never through an unsorted state.
     enableSortingRemoval: false,
-    // Grouping must not also hide the column it grouped by: the company header
-    // is what labels each group.
+    // Leaves the grouped column in place; TanStack's default moves it in front of the pinned columns.
     groupedColumnMode: false,
     columnResizeMode: 'onChange',
     enableRowSelection: (row) => !row.getIsGrouped(),

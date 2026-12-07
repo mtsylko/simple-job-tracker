@@ -73,8 +73,7 @@ export function JobsTableHeaderCell({
           type="button"
           onClick={column.getToggleSortingHandler()}
           className={cn(
-            // Without an explicit ring the browser's default outline shows up
-            // as a hard box around the label after a click.
+            // The ring replaces the browser's default outline, a hard box around the label.
             'flex w-full cursor-pointer items-center rounded-sm outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-ring/30',
             column.getIsSorted() && 'text-clay-ink'
           )}

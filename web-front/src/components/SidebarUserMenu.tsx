@@ -33,11 +33,7 @@ function userInitials(displayName: string | null, email: string): string {
 // Phone rows, after Material 3's menu items.
 const TOUCH_ITEM_CLASS = 'min-h-12 px-3 text-sm [&_svg]:size-5 [&>span]:gap-3';
 
-/**
- * The whole footer row is the menu trigger, rather than a text block with icon
- * buttons beside it: two competing buttons truncated the email, and anything
- * placed outside the trigger disappears when the sidebar collapses to icons.
- */
+/** The whole footer row is the trigger: anything outside it would vanish when the sidebar collapses. */
 export function SidebarUserMenu({
   size = 'default'
 }: {
@@ -94,8 +90,7 @@ export function SidebarUserMenu({
         sideOffset={8}
         className={cn('w-56', touch && 'w-(--anchor-width)')}
       >
-        {/* `text-popover-foreground` overrides the base-layer anchor colour, so
-            the link row reads the same as the plain menu rows beside it. */}
+        {/* `text-popover-foreground` overrides the base-layer link colour, so this row matches the rest. */}
         <DropdownMenuItem
           render={<Link to={ROUTES.profile} />}
           className={cn('text-popover-foreground', itemClassName)}

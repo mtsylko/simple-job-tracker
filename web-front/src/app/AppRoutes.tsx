@@ -35,8 +35,7 @@ import { AppLayout } from './AppLayout';
 import { AppRoot } from './AppRoot';
 import { ROUTES, taxonomiesListPath } from './routes';
 
-// A data router rather than <BrowserRouter>: it is what lets a form hold a
-// navigation (useBlocker) while it has unsaved changes.
+// A data router, since useBlocker, which holds a form with unsaved changes, works only under one.
 export const router = createBrowserRouter(
   createRoutesFromElements(
     <Route element={<AppRoot />}>

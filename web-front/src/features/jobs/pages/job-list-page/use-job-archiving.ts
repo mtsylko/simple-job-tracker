@@ -3,11 +3,7 @@ import { useCallback, useState } from 'react';
 import { isArchived, type JobRow } from '@/features/jobs/types';
 import { notifyActionError, notifyActionSuccess } from '@/lib/notifications';
 
-/**
- * Flips a job between active and archived, tracks the in-flight request and
- * reports the outcome as a toast with an Undo. No confirmation dialog, unlike
- * deletion: the toast and the same menu both take it back.
- */
+/** Archives or restores a job with no confirmation dialog: the toast's Undo takes it back. */
 export function useJobArchiving(
   onSetArchived: (id: string, archived: boolean) => Promise<void>
 ) {

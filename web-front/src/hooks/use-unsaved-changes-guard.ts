@@ -3,12 +3,7 @@ import { useBeforeUnload, useBlocker } from 'react-router-dom';
 
 const BEFORE_UNLOAD_OPTIONS = { capture: true } as const;
 
-/**
- * Holds every way off an edited form: in-app links, the browser's back button
- * and the tab's close or reload. The page shows its dialog while `isBlocked`
- * and answers it with `keepEditing` or `discard`. `release` lets the one
- * navigation that follows a save through.
- */
+/** Holds links, back, and tab close or reload while dirty; `release` lets the post-save navigation through. */
 export function useUnsavedChangesGuard(isDirty: boolean) {
   const released = useRef(false);
 

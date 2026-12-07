@@ -1,11 +1,6 @@
 import type { CSSProperties } from 'react';
 
-/**
- * The columns that stay put while the rest scroll sideways: the row's
- * checkbox, its title and, beside it, its menu. All pin to the inline start,
- * which is where react-data-grid put them — it sorted every `frozen` column to
- * the front.
- */
+// Pinned at the inline start while the rest scroll sideways: the checkbox, the company, then its menu.
 export const SELECT_COLUMN_ID = 'select';
 export const PINNED_START_COLUMN_ID = 'company';
 export const PINNED_END_COLUMN_ID = 'actions';
@@ -23,13 +18,7 @@ export function isPinnedColumn(columnId: string): boolean {
   return PINNED_COLUMN_IDS.includes(columnId);
 }
 
-/**
- * Sticky placement only — the caller sets the background, which a pinned cell
- * must have (opaque) or the scrolled columns show through it.
- *
- * The menu sits at whatever the company column is currently resized to, so the
- * offset has to be computed rather than named.
- */
+/** Sticky offsets only: the caller gives the cell an opaque background, or scrolled columns show through. */
 export function pinnedCellStyle(
   columnId: string,
   companyWidth: number

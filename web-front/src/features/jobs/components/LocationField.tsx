@@ -17,11 +17,7 @@ type LocationFieldProps = {
   onChange: (value: string) => void;
 };
 
-/**
- * The optional Location form field: a free-text input with "City, Country"
- * suggestions from the geocoding proxy. The typed value is always kept, so an
- * entry that matches no suggestion (or arrives while the service is down) saves.
- */
+/** Free text with "City, Country" suggestions; the typed text saves even when no suggestion matches. */
 export function LocationField({
   id = 'job-location',
   value,

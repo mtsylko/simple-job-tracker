@@ -16,8 +16,7 @@ export function useJobFieldOptions({
   const [isAddingNew, setIsAddingNew] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // The saved value is appended so editing a job whose option was since deleted
-  // still shows what it is set to, instead of rendering as an empty select.
+  // Keeps the job's saved value listed even after its option was deleted.
   const mergedOptions = useMemo(
     () =>
       normalizeUniqueValues([...values, currentValue]).map((value) => ({

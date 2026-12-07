@@ -1,10 +1,4 @@
-/**
- * User-defined extra fields on the application form.
- *
- * A definition is metadata only; the values live in `jobs.custom_fields` (jsonb),
- * keyed by the definition's immutable `key`. `key` is generated from the label on
- * create and never changes, so renaming a field's `label` cannot orphan its data.
- */
+// User-defined fields on the application form; their values live in `jobs.custom_fields`, not on the definition.
 export type JobFieldType =
   | 'text'
   | 'textarea'

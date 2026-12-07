@@ -11,11 +11,7 @@ import { FormSectionLegend } from '@/components/FormSection';
 import { CustomFieldInput } from './CustomFieldInput';
 import type { CustomFieldErrors } from './custom-field-validation';
 
-/**
- * The "Additional fields" section, appended after the built-in ones. It renders
- * one input per active user-defined field; when the user has none, the whole
- * section is omitted so the form is unchanged for them.
- */
+/** The "Additional fields" section: one input per active user-defined field. */
 export function CustomFieldsSection({
   definitions,
   values,

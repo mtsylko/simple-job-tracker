@@ -1,8 +1,4 @@
-/**
- * Stable codes for the API errors the web app shows. The API keeps an English
- * `message` beside each code for logs and for clients that read it as-is (the
- * extension); the web app shows its own copy for the code in the UI language.
- */
+/** Codes the web app translates; the API sends an English `message` beside each for logs and the extension. */
 export const API_ERROR_CODES = [
   'VALIDATION_FAILED',
   'LIST_ORDER_MISMATCH',

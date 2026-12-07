@@ -12,12 +12,7 @@ type FilterDatePickerProps = {
   clearLabel: string;
 };
 
-/**
- * A filter date picker that can be reset without opening the calendar: while a
- * date is set, a clear button sits next to the calendar icon, matching the
- * selects in the same popover. Composes the vendored DatePicker rather than
- * editing it; clearing the value lets the picker resync its own input.
- */
+/** Shows a clear button while a date is set, so the filter resets without opening the calendar. */
 export function FilterDatePicker({
   id,
   value,

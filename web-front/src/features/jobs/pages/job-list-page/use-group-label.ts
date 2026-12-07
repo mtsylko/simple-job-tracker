@@ -1,13 +1,7 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-/**
- * Turns a raw grouping value into the label the group header shows.
- *
- * Every grouped column — outcome, status, role, level, type, cv — is now a
- * user-authored value, so it is already its own label; only company and empty
- * values need special copy.
- */
+/** Grouped values are user-authored labels already; only a blank value needs copy of its own. */
 export function useGroupLabel() {
   const { t } = useTranslation('jobs');
 

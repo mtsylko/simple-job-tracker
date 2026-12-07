@@ -23,11 +23,7 @@ export {
   type SectionField
 } from './form-layout-model';
 
-/**
- * The layout belongs to the signed-in user and only changes through `reorder`, so it
- * is fetched once per session rather than on every mount. Re-fetching per mount made
- * the form paint the declaration order first and reshuffle when the GET landed.
- */
+/** Loaded once per session: the layout only changes through `reorder`, which updates this cache. */
 let cachedOrders: FieldOrders | null = null;
 let pendingLoad: Promise<FieldOrders> | null = null;
 
@@ -50,27 +46,15 @@ function loadOrders(): Promise<FieldOrders> {
   return pendingLoad;
 }
 
-/**
- * Per-section field order, persisted per user.
- *
- * Reordering applies immediately and saves in the background; a failed save is
- * rolled back so what is on screen always matches what is stored.
- *
- * `isReady` is false only while the first load of the session is in flight — the
- * caller should hold the fields back until then rather than render an order that is
- * about to change.
- */
+/** Per-user field order of each section; hold the fields back until `isReady`, or they visibly reshuffle. */
 export function useFormFieldOrder() {
   const [orders, setOrders] = useState<FieldOrders>(
     () => cachedOrders ?? defaultOrders()
   );
   const [isReady, setIsReady] = useState(cachedOrders !== null);
-  // Mirrors `orders` so `reorder` can read the current value without taking it as
-  // a dependency, and so the save stays outside the state updater — updaters run
-  // twice under StrictMode, which would double-fire the request.
+  // Lets `reorder` save outside a state updater, which StrictMode runs twice and would send two requests.
   const ordersRef = useRef(orders);
-  // Guards against a slow GET landing after the user has already dragged
-  // something and overwriting their change with the stored layout.
+  // Keeps a slow first load from overwriting an order the user has already dragged.
   const hasReordered = useRef(false);
 
   const applyOrders = useCallback((next: FieldOrders) => {
@@ -93,8 +77,7 @@ export function useFormFieldOrder() {
         }
       })
       .catch(() => {
-        // A missing or unreachable layout is not worth interrupting the form for —
-        // the defaults it falls back to are a usable order.
+        // The default order is usable, so a failed load does not interrupt the form.
       })
       .finally(() => {
         if (!cancelled) {

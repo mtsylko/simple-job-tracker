@@ -17,9 +17,7 @@ import { getViewAs } from '@/lib/view-as';
 import type { TaxonomyKind, TaxonomyListState } from './use-taxonomy-lists';
 import type { StatusListState } from './use-status-list';
 
-// Persist the last-known lists so a revisit paints real rows (and the right row
-// count) on the first frame instead of a skeleton that then jumps. Survives full
-// reloads and sessions; a stale read is corrected by the background revalidate.
+// Kept in localStorage so a revisit paints real rows, not a skeleton; a background read corrects them.
 const CACHE_PREFIX = 'jt.taxonomy-cache.';
 
 // The account the cache belongs to; null until the session is known and while viewing another account.
@@ -111,9 +109,7 @@ function initStatusState(): StatusListState {
   };
 }
 
-// Dedupes the boot warm-up against a consumer mounting at the same instant.
-// Cleared once the load settles, so a later mount revalidates and a failed load
-// is retried rather than stuck on the error.
+// Shared by the boot warm-up and a consumer mounting at once; cleared on settle, so a later mount reloads.
 let inFlight: Promise<void> | null = null;
 
 type TaxonomyStore = {
@@ -189,8 +185,7 @@ export const useTaxonomyStore = create<TaxonomyStore>((set, get) => ({
             [kind]: {
               options: prev.options,
               isLoading: false,
-              // Keep showing stale rows on a background refresh failure; only
-              // surface the error when there is nothing cached to fall back to.
+              // A failed refresh keeps the stale rows; the error shows only when nothing is cached.
               error:
                 prev.options.length > 0
                   ? null
@@ -230,8 +225,7 @@ export const useTaxonomyStore = create<TaxonomyStore>((set, get) => ({
     }
   },
 
-  // Optimistic reorder: reflected immediately and persisted so a reload keeps
-  // the new order even though the server response is not awaited here.
+  // Optimistic reorder: cached at once, so a reload keeps the new order before the server answers.
   setTaxonomyOptions(kind, options) {
     writeCache(kind, options);
     set((state) => ({

@@ -4,6 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
+import local from '../eslint-rules/one-line-comments.mjs'
 
 const TYPE_TOKEN = 'Size text with text-2xs, text-xs or text-sm (12, 13 and 14px in index.css), not a value of its own.'
 const HEADING_TYPE = 'Only headings go above 14px: a heading takes font-medium or a *Title component; other text takes text-sm or smaller.'
@@ -30,7 +31,9 @@ export default defineConfig([
   {
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/components/ui/**'],
+    plugins: { local },
     rules: {
+      'local/one-line-comments': 'error',
       'no-restricted-syntax': [
         'error',
         { selector: `Literal[value=${ARBITRARY_SIZE}]`, message: TYPE_TOKEN },

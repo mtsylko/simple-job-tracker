@@ -168,8 +168,7 @@ export function CvVersionFormPage({
     if (!validation.success) {
       const errors = collectFieldErrors(validation.error);
       setFieldErrors(errors);
-      // Fall back to a form-level message only for fields with no inline slot,
-      // so a validation failure can never end up invisible
+      // A field with no inline slot shows its error at form level, so no failure goes unseen.
       const unrenderedMessage = Object.entries(errors).find(
         ([field]) =>
           !INLINE_ERROR_FIELDS.has(field as keyof CvVersionFormValues)

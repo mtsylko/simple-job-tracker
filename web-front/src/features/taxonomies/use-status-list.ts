@@ -35,8 +35,7 @@ export function useStatusList() {
     [reloadStatus]
   );
 
-  // Colour and kind are resolved onto each job row, so editing them (like a
-  // rename) must invalidate the applications list cache.
+  // Job rows carry their status's label and colour, so an edit invalidates the applications list.
   const update = useCallback(
     async (id: string, input: UpdateJobStatusOptionInput) => {
       await jobStatusTaxonomy.update(id, input);

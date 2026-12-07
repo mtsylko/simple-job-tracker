@@ -6,11 +6,7 @@ import { useBlacklistStore } from '@/features/companies/blacklist-store';
 import { ApiError } from '@/lib/api-client';
 import { notify } from '@/lib/notifications';
 
-/**
- * Blacklisting a company from a row action. The action only opens a
- * confirmation; the company is blacklisted on confirm. One already on the list
- * (409) is reported as info, not an error — the intent is satisfied either way.
- */
+/** A company already on the list (409) is reported as info: the intent is met either way. */
 export function useCompanyBlacklisting(onBlacklisted?: () => void) {
   const { t } = useTranslation('companies');
   const ensureLoaded = useBlacklistStore((store) => store.ensureLoaded);
@@ -36,9 +32,7 @@ export function useCompanyBlacklisting(onBlacklisted?: () => void) {
     setCompanyPendingBlacklist(null);
   }, []);
 
-  // Reason is passed in rather than held in this hook's state: the hook is used
-  // by JobListPage, and state living there would re-render the whole page (and
-  // its heavy table) on every keystroke in the reason field.
+  // The reason is an argument: state here would re-render JobListPage on every keystroke.
   const confirmBlacklist = useCallback(
     async (reason: string) => {
       if (!companyPendingBlacklist) {

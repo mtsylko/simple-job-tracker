@@ -32,9 +32,7 @@ export const ListToolbar = ({
   // Right-aligned when the row runs out of room and this group wraps under the filters
   return (
     <div className="flex shrink-0 items-center gap-2 @md:ml-auto">
-      {/* Scope belongs with the view controls rather than the filters: it picks
-          which records exist before the tabs count them. A fixed width keeps
-          the buttons beside it still as the label changes. */}
+      {/* Fixed width, so the buttons beside it stay put as the scope label changes */}
       <label htmlFor="job-list-scope" className="sr-only">
         {t('list.filters.scopeLabel')}
       </label>

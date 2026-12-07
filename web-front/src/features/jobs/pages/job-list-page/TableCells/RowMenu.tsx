@@ -18,10 +18,6 @@ import {
 import { isArchived, type JobRow } from '@/features/jobs/types.ts';
 import { cn } from '@/lib/utils';
 
-/**
- * One menu instead of three icon buttons. Each action gets a readable name,
- * and the column stays narrow.
- */
 export function RowMenu({
   row,
   disabled,

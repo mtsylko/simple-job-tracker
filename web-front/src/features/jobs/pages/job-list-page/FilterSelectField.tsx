@@ -15,11 +15,7 @@ type FilterSelectFieldProps = {
   clearLabel: string;
 };
 
-/**
- * A filter select that can be reset without opening the menu: while a value is
- * set, a clear button sits next to the chevron, matching the date pickers in the
- * same popover. Empty is the neutral "All …" state, so the button hides then.
- */
+/** Shows a clear button while a value is set; empty is the "All …" option, so the button hides then. */
 export function FilterSelectField({
   id,
   options,

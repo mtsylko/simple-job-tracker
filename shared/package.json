@@ -5,6 +5,8 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "../node_modules/.bin/tsc"
+    "build": "../node_modules/.bin/tsc",
+    "lint": "node ../node_modules/.bin/eslint src && node ../node_modules/.bin/prettier --check \"src/**/*.ts\"",
+    "lint:fix": "node ../node_modules/.bin/eslint src --fix && node ../node_modules/.bin/prettier --write \"src/**/*.ts\""
   }
 }

@@ -98,9 +98,7 @@ export function StatusRow({
     }
   };
 
-  // Colour/tab/default edits share one busy flag: they refetch the list, so
-  // disabling the row's controls until it settles prevents overlapping writes.
-  // None of them has an inline error slot, so a failure is a toast.
+  // Colour, tab and default share one busy flag: each refetches the list, so writes never overlap.
   const runBusy = async (action: () => Promise<void>) => {
     setIsBusy(true);
     try {

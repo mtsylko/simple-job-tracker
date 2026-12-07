@@ -7,11 +7,9 @@ export type JobType = string;
 export type JobEmploymentType = string;
 export type JobContractType = string;
 export type JobCv = string;
-// Status is now a per-user taxonomy value (see JobStatusOption in shared), shown
-// verbatim like role/level/type. The fixed `kind` carries the lifecycle.
+// A label from the user's own status list, shown as stored.
 export type JobStatus = string;
-// Outcome ("why the application ended") is a per-user taxonomy too, managed on
-// the Taxonomies page and stored verbatim — no fixed value list here.
+// A label from the user's own outcome list; there is no fixed set of values.
 export type JobOutcome = string;
 
 /** Which slice of the lifecycle the list shows. */

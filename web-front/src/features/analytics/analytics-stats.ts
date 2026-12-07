@@ -208,10 +208,7 @@ export function parseIso(iso: string): Date {
   return new Date(y!, m! - 1, d!);
 }
 
-/**
- * Applications sent per week or month, from the window's start (or the first
- * application, when unbounded) to today, with empty periods kept as zeros.
- */
+/** Sent per week or month, from the window's start (or first application) to today, empty periods as 0. */
 export function binSent(
   jobs: JobRow[],
   cutoff: string | null,

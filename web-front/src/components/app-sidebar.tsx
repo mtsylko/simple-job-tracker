@@ -66,8 +66,7 @@ export function AppSidebar({
 
   const workspaceItems: (SidebarNavItem | SidebarNavGroupItem)[] = [
     {
-      // Carry the filters/tab/sort the user left the list in, so returning from
-      // another section keeps the same view rather than resetting to defaults.
+      // Reopens the list with the filters, tab and sort the user left it in.
       title: t('sidebar.nav.applications'),
       href:
         ROUTES.applications + (onJobList ? listSearch : getStoredListSearch()),

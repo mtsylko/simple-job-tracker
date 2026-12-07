@@ -26,8 +26,7 @@ export function AppLayout() {
     (store) => store.ensureLoaded
   );
 
-  // Warm the taxonomy lists once the authenticated shell mounts, so the
-  // Categories page opens straight into real rows instead of skeletons.
+  // Warms the taxonomy lists so the Categories page opens on real rows, not skeletons.
   useEffect(() => {
     ensureTaxonomiesLoaded();
   }, [ensureTaxonomiesLoaded]);

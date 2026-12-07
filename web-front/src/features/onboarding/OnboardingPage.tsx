@@ -44,11 +44,7 @@ function errorDetail(error: unknown): string | undefined {
     : undefined;
 }
 
-/**
- * Shown once, before the app, to a user who has not been through it yet. Picking
- * a preset or skipping it both close it for good, so a preset can never be
- * applied by accident later.
- */
+/** Unreached while sign-up sets `onboardedAt`; picking a preset or skipping closes it for good. */
 export function OnboardingPage({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation(['taxonomies', 'common']);
   const [step, setStep] = useState<Step>('pick');

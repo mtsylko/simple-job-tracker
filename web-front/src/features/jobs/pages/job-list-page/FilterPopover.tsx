@@ -37,10 +37,7 @@ type FilterPopoverProps = {
   outcomeOptions: SelectFieldOption[];
 };
 
-/**
- * Holds every filter that does not earn a permanent slot on the toolbar. The
- * trigger carries the active count so nothing hidden here goes unnoticed.
- */
+/** Holds every filter except the company search and the scope. */
 export function FilterPopover({
   values,
   onChange,

@@ -39,11 +39,7 @@ type JobColumnSpec = {
   labelKey: string;
   minWidth: number;
   width: number;
-  /**
-   * Offered in the "Group by" picker. Off for anything whose values are close
-   * to unique per row — dates, salaries, links, free text — where every group
-   * would hold exactly one application.
-   */
+  /** Offered in "Group by"; off where values are near unique per row (dates, salary, links, free text). */
   groupable?: boolean;
   /** First header click sorts descending, where TanStack would pick ascending for a string. */
   sortDescFirst?: boolean;
@@ -217,11 +213,7 @@ export function useJobListColumns({
         size: atRootSize(280),
         enableHiding: false,
         cell: ({ row }) => {
-          // Under a company group the company is redundant — the header carries
-          // it — so the role stands in as the row's title. Grouped by anything
-          // else the company is still the row's identity and stays put. A
-          // company with a single application is rendered in place of its own
-          // group header (see JobsTable), so it keeps the full cell too.
+          // Inside a company group of two or more the header names the company, so the role titles the row.
           const parentRow = row.getParentRow();
           const insideCompanyGroup =
             parentRow?.groupingColumnId === 'company' &&
@@ -248,8 +240,7 @@ export function useJobListColumns({
           );
         }
       },
-      // Sits second, pinned beside the company name rather than out at the far
-      // right, which is where react-data-grid rendered it.
+      // Must follow the company column: pinnedCellStyle pins the menu at that column's width.
       {
         id: 'actions',
         header: '',
@@ -271,8 +262,6 @@ export function useJobListColumns({
           />
         )
       },
-      // On a group row every one of these is blanked by the renderer, which
-      // draws the header in the first column instead — see JobsTableRow.
       ...dataColumns.map(
         ({
           key,

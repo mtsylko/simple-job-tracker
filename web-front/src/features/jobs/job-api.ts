@@ -75,16 +75,12 @@ function normalizeDate(value: unknown): string {
   return value.slice(0, 10);
 }
 
-/**
- * Role, level, type and CV are free-form per-user values, so an absent one is
- * reported as empty rather than being defaulted to a guess.
- */
+/** Taxonomy and CV labels are the user's own, so a missing one stays empty rather than a guessed default. */
 function normalizeTaxonomyValue(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-// Status is a per-user taxonomy value now, so any label the API returns is valid
-// and shown verbatim (like role/level/type).
+// Statuses are per-user labels, so any string the API returns is valid and shown as is.
 function normalizeStatus(value: unknown): JobRow['status'] {
   return typeof value === 'string' ? value.trim() : '';
 }
@@ -93,8 +89,7 @@ function normalizeStatusColor(value: unknown): JobStatusColor {
   return typeof value === 'string' ? resolveAccentHex(value) : '#4a6088';
 }
 
-// Outcome is a per-user taxonomy label now, so any non-empty string is valid;
-// an absent outcome comes back as the empty-string sentinel.
+// Outcomes are per-user labels, so any string is valid; no outcome is the empty string.
 function normalizeOutcome(value: unknown): JobRow['outcome'] {
   return typeof value === 'string' ? value.trim() : '';
 }
@@ -246,8 +241,7 @@ export const jobOutcomeTaxonomy =
 
 const JOB_STATUSES_ENDPOINT = '/api/job-statuses';
 
-/** Status carries color/kind/tab metadata, so its client is richer than the
- *  value-only taxonomy client above. */
+/** Statuses also carry a colour and a tab flag, so they need more than the label-only client above. */
 export const jobStatusTaxonomy = {
   list: () => request<JobStatusOption[]>(`${JOB_STATUSES_ENDPOINT}/options`),
   create: (input: CreateJobStatusOptionInput) =>
@@ -379,10 +373,7 @@ export async function updateJob(
   return mapApiJob(payload);
 }
 
-/**
- * Separate from `updateJob`, which sends the whole record: folding the archive
- * flag into it would let a form save overwrite it.
- */
+/** Kept out of `updateJob`, which sends the whole record, so a form save never overwrites the archive flag. */
 export async function setJobArchived(
   id: string,
   archived: boolean

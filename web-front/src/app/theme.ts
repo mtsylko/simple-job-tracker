@@ -5,10 +5,7 @@ export type ThemeMode = (typeof THEME_MODES)[number];
 /** Resolved appearance — what the UI actually renders as. */
 export type ResolvedTheme = 'light' | 'dark';
 
-/**
- * Also hardcoded in the no-flash script in `index.html`, which runs before any
- * module is evaluated and therefore cannot import this. Change both together.
- */
+/** Also hardcoded in `index.html`'s no-flash script, which cannot import it: change both together. */
 export const THEME_STORAGE_KEY = 'jt-theme';
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
@@ -26,8 +23,7 @@ export function readStoredMode(): ThemeMode {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
     return isThemeMode(stored) ? stored : 'system';
   } catch {
-    // Private mode and blocked storage both throw here; fall back rather than
-    // taking the whole app down over a preference.
+    // Private mode and blocked storage both throw here.
     return 'system';
   }
 }
@@ -48,10 +44,7 @@ export function resolveTheme(mode: ThemeMode): ResolvedTheme {
   return mode;
 }
 
-/**
- * `color-scheme` is declared on `:root` and `.dark` in `index.css`, so toggling
- * the class is enough — native form controls and scrollbars follow it.
- */
+/** `index.css` sets `color-scheme` on `:root` and `.dark`, so native controls follow the class. */
 export function applyTheme(theme: ResolvedTheme): void {
   document.documentElement.classList.toggle('dark', theme === 'dark');
 }

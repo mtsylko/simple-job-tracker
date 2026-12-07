@@ -1,10 +1,6 @@
 import type { MouseEvent } from 'react';
 
-/**
- * One row-open rule for every list: the row's title (a link or button marked
- * with `ROW_OPENER`) is its one primary action, and a click anywhere else on the
- * row is forwarded to it. Keyboard users reach the title itself with Tab.
- */
+/** Marks the row's title, its one primary action: a click anywhere else on the row is forwarded to it. */
 export const ROW_OPENER = { 'data-row-opener': '' } as const;
 
 /** A column that edits one thing: a click in it goes to the `ROW_OPENER` inside it, not to the row's. */

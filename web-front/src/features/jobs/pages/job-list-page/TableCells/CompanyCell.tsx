@@ -11,10 +11,7 @@ import { useCompanyBlacklist } from '@/features/companies/blacklist-store';
 import { BlacklistedMarker } from '@/features/companies/components/BlacklistedMarker';
 import { JobOpenLink } from './JobOpenLink';
 
-/**
- * `showArchivedMarker` is on only when the list mixes active and archived rows.
- * In the archive view every row would carry the same marker.
- */
+/** `showArchivedMarker` is on only when the list mixes active and archived rows. */
 export function CompanyCell({
   row,
   showArchivedMarker
@@ -34,8 +31,7 @@ export function CompanyCell({
         >
           {row.company}
         </JobOpenLink>
-        {/* The marker leads the line so it lines up across rows. Trailing it,
-            it started wherever the company type happened to end. */}
+        {/* The markers lead the line, so they line up across rows */}
         <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           {blacklist && (
             <>

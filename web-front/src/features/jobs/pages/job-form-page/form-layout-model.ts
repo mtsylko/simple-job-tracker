@@ -1,12 +1,6 @@
 import type { FormLayout } from '@job-tracker/shared';
 
-/**
- * The draggable items in each section, in declaration order — which is also the
- * fallback order before anything has been reordered.
- *
- * These ids are presentation keys, not `JobFormValues` keys: `statusPicker` is the
- * status badge row, which is a control rather than a named form value.
- */
+/** Draggable items per section in default order; ids are layout keys, so `statusPicker` is no form value. */
 export const FORM_SECTION_FIELDS = {
   applicationDetails: [
     'company',
@@ -47,14 +41,7 @@ export function defaultOrders(): FieldOrders {
   };
 }
 
-/**
- * Merges a stored order with the fields the form actually renders today.
- *
- * A layout persisted by an older build can name fields that no longer exist and
- * omit ones that were added since, so stored ids are filtered to what is known and
- * any missing field is appended in declaration order. Without this a renamed field
- * would silently vanish from the form.
- */
+/** A stored layout may come from an older build: unknown ids drop out and new fields go last. */
 export function reconcileSection<S extends FormSection>(
   section: S,
   stored: readonly string[] | undefined

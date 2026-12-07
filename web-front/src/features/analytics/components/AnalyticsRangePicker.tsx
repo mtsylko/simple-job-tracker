@@ -39,11 +39,9 @@ export function AnalyticsRangePicker({
       <SelectTrigger id="analytics-range" className="w-44">
         <SelectValue>{selected?.label ?? ''}</SelectValue>
       </SelectTrigger>
-      {/* Opens below the trigger rather than over it: aligning the selected
-          item with the trigger clips this list against the top of the page. */}
+      {/* Opens below the trigger: aligned with the selected item, the list clips at the top of the page. */}
       <SelectContent align="start" alignItemWithTrigger={false}>
-        {/* `pr-7` keeps the label clear of the tick; no leading spacer, as
-            there is no icon row here for labels to line up with. */}
+        {/* `pr-7` keeps the label clear of the absolutely placed tick. */}
         {options.map((option) => (
           <SelectItem key={option.value} value={option.value} className="pr-7">
             <span>{option.label}</span>

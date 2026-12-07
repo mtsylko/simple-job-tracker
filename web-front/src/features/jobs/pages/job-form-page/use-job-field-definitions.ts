@@ -5,11 +5,7 @@ import { jobFieldsQuery } from '@/features/job-fields/use-job-fields';
 
 const NONE: JobFieldDefinition[] = [];
 
-/**
- * The user's field definitions rarely change, so the form reads them once per session
- * and the Custom fields page refreshes them after a change. The custom fields sit at the
- * end of the form, so a late arrival appends rather than reshuffling.
- */
+/** Never stale while cached; the Custom fields page invalidates it after each change. */
 export function useJobFieldDefinitions() {
   const query = useQuery({ ...jobFieldsQuery, staleTime: Infinity });
 

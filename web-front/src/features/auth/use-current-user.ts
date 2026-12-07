@@ -13,11 +13,7 @@ export type CurrentUser = {
   onboardedAt: string | null;
 };
 
-/**
- * Cap on the session probe. Without it, an unreachable API leaves the whole app
- * gated behind whatever nginx decides to do with a dead upstream — on prod that
- * was a 502 after ~3s, and a hung upstream has no bound at all.
- */
+/** Without a cap, a hung API upstream would hold the whole app at the session gate. */
 const SESSION_REQUEST_TIMEOUT_MS = 5000;
 
 /** The signed-in user, or null for no session, a failed probe or one past its time limit. */

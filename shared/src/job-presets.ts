@@ -1,16 +1,7 @@
 import type { CreateJobFieldInput } from './job-fields';
 import { BUILT_IN_WORK_TYPES } from './job-taxonomy';
 
-/**
- * Starter configurations offered once, on the onboarding screen. A preset is
- * pure data, versioned with the code — no DB catalog, no admin. Applying it creates
- * ordinary user-owned taxonomy values and field definitions; nothing keeps
- * referencing the preset afterwards, so the user edits and deletes freely.
- *
- * The taxonomy values are literal strings (the app is English-only, like every
- * other stored taxonomy). Only the preset's own display label/description are UI
- * copy and resolved through i18n by `key`, so they are not stored here.
- */
+/** Starter values and fields copied to the user on apply; locales hold its label under `presets.options.<key>`. */
 export type JobPreset = {
   key: string;
   /** Roles of a preset without specializations; the others take them from those. */
@@ -244,10 +235,7 @@ export function findJobPreset(key: string): JobPreset | undefined {
   return JOB_PRESETS.find((preset) => preset.key === key);
 }
 
-/**
- * Everything a preset offers for the picked specializations, deduped in catalog
- * order: their roles, and their own levels or else the field's.
- */
+/** What a preset offers for the picked specializations, deduped in catalog order. */
 export function presetOffer(
   preset: JobPreset,
   specializationKeys: string[]

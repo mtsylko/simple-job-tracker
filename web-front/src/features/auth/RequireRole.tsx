@@ -5,11 +5,7 @@ import { ROUTES } from '@/app/routes';
 import { AuthGateLoader } from '@/features/auth/components/AuthGateLoader';
 import { useCurrentUser } from '@/features/auth/use-current-user';
 
-/**
- * Gates a route on the role, inside `RequireAuth` which already has a session.
- * Short of the role it redirects rather than refusing, so a guessed URL says
- * nothing about what is behind it.
- */
+/** Redirects a user short of the role instead of refusing, so a guessed URL reveals nothing. */
 export function RequireRole({ role }: { role: UserRole }) {
   const { user, isLoading } = useCurrentUser();
 

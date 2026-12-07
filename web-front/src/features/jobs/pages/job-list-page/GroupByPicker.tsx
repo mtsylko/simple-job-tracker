@@ -15,14 +15,7 @@ import { cn } from '@/lib/utils';
 /** Sentinel for "no grouping" — an empty grouping state has no option to match. */
 const NO_GROUPING = '__none__';
 
-/**
- * Picks the column the list groups by. The options come from the columns
- * themselves, so a column opts in with `enableGrouping` rather than by being
- * listed again here.
- *
- * A popover rather than a select: it sits beside the column picker and reads as
- * its pair, where a labelled select spelling out "Group by: Nothing" did not.
- */
+/** Picks the column the list groups by: the company, or a data column whose spec sets `groupable`. */
 export function GroupByPicker({ table }: { table: Table<JobRow> }) {
   const { t } = useTranslation('jobs');
   const [isOpen, setIsOpen] = useState(false);
@@ -47,8 +40,7 @@ export function GroupByPicker({ table }: { table: Table<JobRow> }) {
     : undefined;
 
   function selectGrouping(value: string) {
-    // Groups from the previous column mean nothing under the new one, so the
-    // list always reopens collapsed.
+    // Expanded groups of the previous column mean nothing under the new one, so start collapsed.
     table.resetExpanded();
     table.setGrouping(value === NO_GROUPING ? [] : [value]);
     setIsOpen(false);

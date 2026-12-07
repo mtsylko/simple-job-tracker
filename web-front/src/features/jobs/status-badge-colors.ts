@@ -36,14 +36,7 @@ function hexToHsl(hex: string): [number, number, number] {
   return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
 }
 
-/**
- * A status colour is stored as a single accent hex. The badge needs four roles
- * (fill, border, text, dot), so the pale fill, border and dark readable text are
- * derived from the accent's hue/saturation at fixed lightnesses — the accent
- * itself is the dot. Saturation is clamped so a neon pick still reads calmly and
- * the text keeps contrast on the light fill. Applied via inline style because it
- * is computed per row from user data, not a static class.
- */
+/** The accent's hue and capped saturation at fixed lightness, so a loud pick stays calm and its text readable. */
 export function statusBadgeStyle(hex: string): {
   badge: CSSProperties;
   dot: CSSProperties;

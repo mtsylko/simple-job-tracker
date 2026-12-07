@@ -34,8 +34,7 @@ export function StatusSection({
   onOrderChange: (next: SectionField<'status'>[]) => void;
   t: TFunction<'jobs'>;
 }) {
-  // A new job starts with no status; default to the user's default option once
-  // the list loads. An existing job already has one, so this leaves it alone.
+  // A job with no status gets the user's default once the options load.
   useEffect(() => {
     if (values.status || statusOptions.length === 0) {
       return;
@@ -73,12 +72,7 @@ export function StatusSection({
                 )
               }
               style={badge.badge}
-              /*
-                Selection is carried by the ring, not by fading the unselected chips.
-                `opacity-60` dimmed the label along with the badge and composited both
-                down to ~2.5:1 against the card — these are selectable options, so they
-                get no exemption from the 4.5:1 the badge palette is built to clear.
-              */
+              /* The ring marks the selection: fading the other chips drops their text below 4.5:1 contrast */
               className={`status-badge cursor-pointer transition-shadow ${
                 isChecked
                   ? 'ring-2 ring-clay ring-offset-1'
@@ -120,11 +114,7 @@ export function StatusSection({
       <FieldLegend className="mb-2">
         {t('form.sections.applicationStatus')}
       </FieldLegend>
-      {/*
-        gap-8 replaces the old `mt-4` on the outcome field: a margin on one specific
-        item would follow that item around once the order can change, so the spacing
-        moves to the group. 16px gap + 16px margin == the 32px this renders.
-      */}
+      {/* Spacing sits on the group: a margin on one field would move with it when fields are reordered */}
       <SortableFieldGroup
         order={order}
         onOrderChange={onOrderChange}

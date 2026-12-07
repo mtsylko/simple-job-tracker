@@ -92,15 +92,13 @@ export function useTaxonomyLists() {
     async (kind: TaxonomyKind, id: string, value: string) => {
       await CLIENTS[kind].update(id, value);
       await reloadTaxonomy(kind);
-      // The applications list resolves labels from the server, so a rename must
-      // invalidate its cache or it would keep showing the old value until reload.
+      // Job rows carry labels resolved by the server, so a rename invalidates the applications list.
       useJobsStore.getState().invalidateJobs();
     },
     [reloadTaxonomy]
   );
 
-  // Remove and set-default are triggered from rows that have no inline error
-  // slot, so their outcome is reported as a toast and never rethrown.
+  // Remove and set-default run from rows with no error slot, so a failure is a toast, never rethrown.
   const removeValue = useCallback(
     async (kind: TaxonomyKind, id: string) => {
       try {

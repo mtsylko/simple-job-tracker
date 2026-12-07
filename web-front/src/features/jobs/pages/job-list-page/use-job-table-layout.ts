@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ColumnSizingState, VisibilityState } from '@tanstack/react-table';
 
-/**
- * The data columns, in the order the table declares them. `company` and
- * `actions` are deliberately absent: one is the row's title and click target,
- * the other its menu, so neither may be hidden.
- */
+/** The data columns in table order; the checkbox, company and actions columns can never be hidden. */
 export const HIDEABLE_JOB_COLUMN_IDS = [
   'appliedAt',
   'status',
@@ -64,13 +60,7 @@ function asRecord(value: unknown): Record<string, unknown> {
     : {};
 }
 
-/**
- * Keeps only entries naming a column this build still renders.
- *
- * A layout saved by an older build can reference columns that have since been
- * renamed or removed; without this, a stale entry would either resize nothing
- * or, worse, survive a rename and hide a column the picker no longer lists.
- */
+/** Keeps only entries for columns this build renders; a layout saved by an older build may name others. */
 function reconcileLayout(payload: unknown): JobTableLayout {
   const stored = asRecord(payload);
   const storedVisibility = asRecord(stored.columnVisibility);
@@ -100,19 +90,12 @@ function readLayout(): JobTableLayout {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     return raw === null ? DEFAULT_LAYOUT : reconcileLayout(JSON.parse(raw));
   } catch {
-    // Storage can be unavailable or hold hand-edited junk; a default table is
-    // a better outcome than a list page that will not mount.
+    // Storage can be unavailable or hold invalid JSON; a default table beats a page that will not mount.
     return DEFAULT_LAYOUT;
   }
 }
 
-/**
- * Which columns are shown and how wide they are, remembered across reloads.
- *
- * Local to the browser rather than the account: the server-side layout store
- * behind `/api/form-layout` would carry it across devices, and moving it there
- * later only changes the two functions above.
- */
+/** Column visibility and widths, kept in this browser's local storage rather than the account. */
 export function useJobTableLayout() {
   const [layout, setLayout] = useState<JobTableLayout>(readLayout);
 
@@ -122,8 +105,7 @@ export function useJobTableLayout() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(layout));
     } catch {
-      // A table that cannot remember its layout still works; a throw here would
-      // take the whole list down with it.
+      // A failed write only costs the remembered layout, never the list.
     }
   }, [layout]);
 

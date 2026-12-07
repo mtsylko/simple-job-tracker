@@ -28,11 +28,7 @@ function toOptions(options: string[] | null) {
   return (options ?? []).map((option) => ({ value: option, label: option }));
 }
 
-/**
- * Renders one user-defined field as the input matching its type. The control is
- * chosen from the shared `ui` primitives — the same ones the built-in fields use —
- * so custom fields look and behave identically to the rest of the form.
- */
+/** One user-defined field, drawn with the same primitives as the built-in fields so both look alike. */
 export function CustomFieldInput({
   definition,
   value,
@@ -48,8 +44,7 @@ export function CustomFieldInput({
 }) {
   const inputId = `custom-field-${definition.key}`;
 
-  // Boolean renders the checkbox as its own label row, so it skips the shared
-  // label/error frame the other types share below.
+  // The checkbox carries its own label, so a boolean field renders no FieldLabel.
   if (definition.type === 'boolean') {
     return (
       <Field className="gap-1.5">

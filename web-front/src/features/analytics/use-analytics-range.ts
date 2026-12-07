@@ -44,11 +44,7 @@ export function analyticsRangeCutoff(
   return toIsoDate(cutoff);
 }
 
-/**
- * Status changes are not timestamped, so a window selects the applications
- * *sent* in it, at whatever status they have reached since. Undated ones fall
- * outside every bounded window.
- */
+/** Only the latest status change is dated, so a window takes applications by date sent; `all` keeps undated ones. */
 export function useJobsInRange(
   jobs: JobRow[],
   range: AnalyticsRange
@@ -96,14 +92,7 @@ function writeStoredSearch(search: string): void {
   }
 }
 
-/**
- * Kept in the query string, so a reload or a shared link opens the same view.
- *
- * The URL is the source of truth, managed by nuqs. Session storage only seeds it
- * when analytics is entered with a bare URL, which is how the sidebar link back
- * from another page arrives; an address that says something always wins, and the
- * restored value is re-validated by the same parser.
- */
+/** The query string holds the range; session storage only fills in a bare URL, like the sidebar link's. */
 export function useAnalyticsRange(): {
   range: AnalyticsRange;
   setRange: (range: AnalyticsRange) => void;
@@ -118,8 +107,7 @@ export function useAnalyticsRange(): {
     if (!stored) return;
 
     navigate({ search: stored }, { replace: true });
-    // A mount-time decision only: later renders must not undo a bare URL.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount only: a later run would undo a bare URL
   }, []);
 
   const setRange = useCallback(

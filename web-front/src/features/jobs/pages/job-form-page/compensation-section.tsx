@@ -23,9 +23,7 @@ export function CompensationSection({
   onOrderChange: (next: SectionField<'compensation'>[]) => void;
   t: TFunction<'jobs'>;
 }) {
-  // `satisfies Record<…>` makes this exhaustive in both directions: adding a field
-  // to the section without adding it here is a compile error, and so is a key that
-  // is not a field of this section.
+  // `satisfies` makes a missing or an extra section field a compile error.
   const fields = {
     salaryRange: (
       <Field className="gap-1.5">

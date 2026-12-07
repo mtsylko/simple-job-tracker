@@ -1,4 +1,5 @@
 // @ts-check
+
 // Playwright's API web server: a fresh database, a fresh build, then the API in this process.
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, rmSync } from 'node:fs';
@@ -40,10 +41,7 @@ function required(name) {
   return value;
 }
 
-/**
- * @param {string} serverUrl
- * @param {string} database
- */
+/** @param {string} serverUrl @param {string} database */
 async function recreateDatabase(serverUrl, database) {
   const client = new pg.Client({ connectionString: serverUrl });
   try {

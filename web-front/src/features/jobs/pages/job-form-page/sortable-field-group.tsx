@@ -7,12 +7,7 @@ import { cn } from '@/lib/utils';
 
 import { SortableFormField } from './sortable-form-field';
 
-/**
- * Renders one section's fields in a drag-reorderable list.
- *
- * Each section mounts its own provider, so there is no droppable target outside
- * the section — a field physically cannot be dragged into a neighbouring one.
- */
+/** One section's fields as a drag list; its own provider keeps a field from leaving its section. */
 export function SortableFieldGroup<T extends string>({
   order,
   onOrderChange,
@@ -22,12 +17,7 @@ export function SortableFieldGroup<T extends string>({
 }: {
   order: readonly T[];
   onOrderChange: (next: T[]) => void;
-  /**
-   * Returns `ReactElement`, not `ReactNode`, on purpose: `undefined` is a valid
-   * `ReactNode`, so a `switch` that forgot a case would type-check and render an
-   * empty slot with a drag handle. Requiring an element makes the omission a
-   * compile error in the section that owns the switch.
-   */
+  /** `ReactElement`, not `ReactNode`, so a field the renderer misses is a compile error, not an empty slot. */
   renderField: (field: T) => ReactElement;
   reorderLabel: string;
   className?: string;

@@ -1,4 +1,5 @@
 // @ts-check
+
 // Signs test accounts up through the API's own AuthService, as a Google sign-in would, minus Google.
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';

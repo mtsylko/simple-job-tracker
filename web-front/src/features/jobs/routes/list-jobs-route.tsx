@@ -28,10 +28,7 @@ export function ListJobsRoute() {
     return <Navigate to={{ search: restore }} replace />;
   }
 
-  /**
-   * The filter query string travels with the form, so saving or cancelling can
-   * return to the list exactly as it was left.
-   */
+  /** The list's query string goes with the form, so save or cancel returns to the same list. */
   function handleEdit(id: string) {
     navigate({ pathname: jobEditPath(id), search: window.location.search });
   }

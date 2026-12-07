@@ -16,11 +16,7 @@ import { PAGE_TAB_OPTIONS, usePageTab } from '@/hooks/use-page-tab';
 import { DEFAULT_TAB, type TabKey } from './use-job-list-filters';
 import { HIDEABLE_JOB_COLUMN_IDS } from './use-job-table-layout';
 
-/**
- * One parser per filter. The key is both the state field and the URL parameter,
- * and the parser validates on read — a hand-edited `?scope=banana` falls back to
- * the default instead of filtering the table by something the UI cannot show.
- */
+/** Each key is also the URL parameter; an invalid value such as `?scope=banana` reads as the default. */
 const FILTER_PARSERS = {
   company: parseAsString.withDefault(''),
   role: parseAsString.withDefault(''),
@@ -35,8 +31,7 @@ const FILTER_PARSERS = {
   scope: parseAsStringLiteral(JOB_SCOPE_VALUES).withDefault(DEFAULT_JOB_SCOPE)
 };
 
-// The tab set is user-defined (statuses flagged as tabs), so it cannot be a
-// fixed literal here; the list page falls back to `all` for an unknown value.
+// Any string: tabs are user-defined statuses, and the list page maps an unknown one to `all`.
 const TAB_PARSER = parseAsString
   .withDefault(DEFAULT_TAB)
   .withOptions(PAGE_TAB_OPTIONS);
@@ -49,8 +44,7 @@ const SORT_DIRECTIONS = ['asc', 'desc'] as const;
 const DEFAULT_SORT_ID: (typeof SORTABLE_COLUMN_IDS)[number] = 'status';
 const DEFAULT_SORT_DIR: (typeof SORT_DIRECTIONS)[number] = 'desc';
 
-// Sort column and direction ride in the URL like the filters, and revalidate on
-// read: a hand-edited `?sort=banana` falls back to the default.
+// Validated on read like the filters: an unknown `?sort=` value reads as the default.
 const SORT_PARSERS = {
   sort: parseAsStringLiteral(SORTABLE_COLUMN_IDS).withDefault(DEFAULT_SORT_ID),
   dir: parseAsStringLiteral(SORT_DIRECTIONS).withDefault(DEFAULT_SORT_DIR)
@@ -104,10 +98,7 @@ const serializeFilterState = createSerializer({
 /** Typing a company name should not write a URL per keystroke. */
 const TEXT_INPUT_UPDATES = debounce(300);
 
-/**
- * Per tab rather than per browser: two windows keep independent filters, and a
- * list left filtered weeks ago does not come back unexplained.
- */
+/** Session storage, not local: each browser tab keeps its own filters, and none outlive the tab. */
 const STORAGE_KEY = 'job-tracker:job-list-filters';
 
 /** Storage throws when disabled or full; filters are not worth breaking the page over. */
@@ -127,38 +118,18 @@ function writeStoredSearch(search: string): void {
   }
 }
 
-/**
- * The last applications search (filters, tab, sort), e.g. `?tab=Applied&dir=asc`
- * or `''`. Lets a nav link back to the list carry the state the user left it in,
- * so switching sections and returning keeps the same view.
- */
+/** The last list search, such as `?tab=Applied&dir=asc` or `''`, for the sidebar link back to the list. */
 export function getStoredListSearch(): string {
   return readStoredSearch();
 }
 
-/**
- * The stored search to restore when the list is entered with a bare URL, or null
- * when the address already carries one (which always wins). The list route
- * redirects to this *before* it paints, so restored filters and sort never flash
- * in from a second render.
- */
+/** The stored search a bare list URL redirects to before paint, or null when the address has one. */
 export function getPersistedListSearch(): string | null {
   if (typeof window === 'undefined' || window.location.search) return null;
   return readStoredSearch() || null;
 }
 
-/**
- * Keeps the list filters and the active status tab in the query string, so they
- * survive a reload, a shared link, and the round trip through the job form —
- * component state would be dropped when the list unmounts on navigation.
- *
- * The URL is the source of truth, managed by nuqs. Session storage only seeds it
- * when the list is entered with a bare URL, which is how the sidebar links back
- * from Taxonomies or Analytics arrive; that restore is a pre-paint redirect in
- * the list route (see `getPersistedListSearch`), so an address that says
- * something always wins and no stale first render flashes through. Clearing is
- * written through like any other change, so cleared stays cleared.
- */
+/** The URL holds the list state; each change is mirrored to session storage, which only seeds a bare URL. */
 export function useJobListUrlFilters(): {
   filterValues: JobFilterValues;
   setFilter: <K extends keyof JobFilterValues>(
@@ -175,8 +146,7 @@ export function useJobListUrlFilters(): {
   const [activeTab, setActiveTab] = usePageTab(TAB_PARSER);
   const [sortState, setSortState] = useQueryStates(SORT_PARSERS);
 
-  // The table always keeps exactly one active sort, so a single-entry state is
-  // the whole story; `useSortedJobs` reads `desc` from it.
+  // Always one entry: the table turns off multi-sort and sort removal.
   const sorting = useMemo<SortingState>(
     () => [{ id: sortState.sort, desc: sortState.dir === 'desc' }],
     [sortState]
@@ -200,11 +170,7 @@ export function useJobListUrlFilters(): {
     [setFilters]
   );
 
-  /**
-   * One update for every filter at once, leaving the status tab alone — and the
-   * scope, which sits with the view controls rather than in the filter bar this
-   * button belongs to.
-   */
+  /** Resets every filter in one update, keeping the tab and the scope, which are not on the filter bar. */
   const clearFilters = useCallback(() => {
     void setFilters({ ...DEFAULT_FILTER_VALUES, scope: filterValues.scope });
   }, [filterValues.scope, setFilters]);

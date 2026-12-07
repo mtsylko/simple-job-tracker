@@ -20,11 +20,6 @@ import {
 import type { CvVersionRow } from '@/features/cv-versions/types';
 import { cn } from '@/lib/utils';
 
-/**
- * The row's actions: the PDF preview stays a visible button, since reading the
- * CV is what a row is mostly for; the rest sit in one menu, as in the
- * applications table.
- */
 export function CvRowMenu({
   cv,
   disabled,

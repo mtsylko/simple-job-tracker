@@ -4,16 +4,7 @@ import { GripVertical } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
-/**
- * Wraps a single form field so it can be reordered within its section.
- *
- * Dragging is bound to an explicit handle rather than the whole cell: these cells
- * hold text inputs, date pickers and comboboxes, and making the cell itself the
- * drag source would swallow text selection and click-to-open.
- *
- * `group/sortable` is deliberately not `group/field` — the `Field` primitive
- * already claims that name, and reusing it would cross-trigger both.
- */
+/** Drags by its handle only, so inputs keep text selection; `Field` already owns `group/field`. */
 export function SortableFormField({
   id,
   index,

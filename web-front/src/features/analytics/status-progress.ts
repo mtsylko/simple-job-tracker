@@ -2,10 +2,7 @@ import type { JobStatusOption } from '@job-tracker/shared';
 
 import type { JobRow } from '@/features/jobs/types';
 
-/**
- * Statuses are user-defined, so their order is the pipeline: an application
- * starts at the default status, and anything further along counts as progressed.
- */
+/** Statuses are user-defined, so their sort order is the pipeline, starting at the default status. */
 export type StatusProgress = {
   /** Active statuses in sort order — the funnel's stages. */
   stages: JobStatusOption[];

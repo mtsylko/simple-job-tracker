@@ -3,10 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 
-/**
- * Floats over the foot of the table while rows are selected, so showing it
- * never shifts the list. Each action counts only the rows it would change.
- */
+/** Floats over the table's foot, so it never shifts the list; Archive and Restore take only rows they change. */
 export function BulkActionBar({
   selectedCount,
   archivableCount,

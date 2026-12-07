@@ -111,8 +111,7 @@ export function JobFormPage({
   const [fieldErrors, setFieldErrors] = useState<JobFormErrors>({});
   const { statusOptions } = useJobStatusOptions();
   const { outcomeOptions } = useJobOutcomeOptions();
-  // Header badge colour: from the currently selected status, falling back to the
-  // loaded row's colour before the options arrive.
+  // Falls back to the loaded row's colour until the status options arrive.
   const headerStatusColor =
     statusOptions.find((option) => option.value === values.status)?.color ??
     job?.statusColor ??
@@ -183,8 +182,7 @@ export function JobFormPage({
   async function handleSubmit() {
     if (submitLock.current) return;
 
-    // The status picker shows only in edit mode, so a new application inherits
-    // the user's default status here; edit mode already carries the chosen one.
+    // The status picker is edit-only, so a new application takes the user's default status here.
     const defaultStatus =
       statusOptions.find((option) => option.isDefault)?.value ??
       statusOptions[0]?.value ??
@@ -194,15 +192,13 @@ export function JobFormPage({
       status: values.status || defaultStatus
     };
     const validation = buildJobFormSchema(t).safeParse(candidate);
-    // Custom fields validate separately — they are not part of the fixed schema,
-    // so both checks run before submit and their errors surface together.
+    // Runs before the early returns, so custom-field errors show together with the schema's errors.
     const customFieldsValid = custom.validate();
 
     if (!validation.success) {
       const errors = collectFieldErrors(validation.error);
       setFieldErrors(errors);
-      // Fall back to a form-level message only for fields with no inline slot,
-      // so a validation failure can never end up invisible
+      // A field with no inline error slot reports at the form level, so no failure stays invisible
       const unrenderedMessage = Object.entries(errors).find(
         ([field]) => !INLINE_ERROR_FIELDS.has(field as keyof JobFormValues)
       )?.[1];
@@ -309,13 +305,7 @@ export function JobFormPage({
 
       {/* Form card */}
       <FormCard>
-        {/* The stored field order decides where every field sits, so the fields stay
-            invisible until it arrives — painting the declaration order first makes them
-            visibly reshuffle. `invisible` rather than `hidden`: visibility:hidden keeps
-            the form's real height, so the card cannot collapse and snap back open when
-            the order lands. Both take it out of the tab order and hide it from screen
-            readers alike. The order is cached per session, so this is at most a brief
-            blank on the first form open. */}
+        {/* `invisible` until the stored order loads, so nothing reshuffles; `hidden` would collapse the card */}
         <form
           id={formId}
           onSubmit={handleFormSubmit}
@@ -365,7 +355,7 @@ export function JobFormPage({
 
             {mode === 'edit' && (
               <>
-                {/* Status — edit mode only; new applications default to "applied" */}
+                {/* Status: edit mode only; a new application gets the user's default status on submit */}
                 <StatusSection
                   values={values}
                   statusOptions={statusOptions}

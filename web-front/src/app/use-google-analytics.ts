@@ -10,8 +10,7 @@ import {
 
 import { ROUTES } from './routes';
 
-// `/`, `/taxonomies` and the fallback only ever redirect, so counting them would put a page
-// nobody sees at the top of the report.
+// Counting these would put pages nobody sees at the top of the report.
 const REDIRECT_ONLY: string[] = [
   ROUTES.home,
   ROUTES.taxonomies,
@@ -22,9 +21,7 @@ const ROUTE_PATTERNS = Object.values(ROUTES).filter(
   (pattern) => !REDIRECT_ONLY.includes(pattern)
 );
 
-// Reports `/jobs/edit/:id` rather than the resolved UUID, so record identifiers
-// stay out of the analytics property. Unmatched paths redirect to a real route
-// a moment later and are left uncounted.
+// Patterns, never resolved paths, keep record ids out of analytics; unmatched paths go uncounted.
 function toRoutePattern(pathname: string): string | undefined {
   return ROUTE_PATTERNS.find((pattern) => matchPath(pattern, pathname));
 }

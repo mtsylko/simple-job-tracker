@@ -13,11 +13,7 @@ interface PageTabsProps<K extends string> {
   onChange: (key: K) => void;
 }
 
-/**
- * Shared list-page tab bar. Every list page renders the same markup so the tab
- * strip keeps an identical height and the content below never shifts when
- * navigating between pages.
- */
+/** Every tabbed page shares this strip, so the content below never shifts between pages. */
 export function PageTabs<K extends string>({
   tabs,
   value,

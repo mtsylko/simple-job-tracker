@@ -77,10 +77,7 @@ export function buildCompanyFormSchema(t: TFunction<'companies'>) {
   });
 }
 
-/**
- * The save request: the name and the type go out only when changed, since both
- * rewrite every application to the company.
- */
+/** Name and type go out only when changed: either one rewrites every application to the company. */
 export function toUpdateCompanyInput(
   details: CompanyDetails,
   initialValues: CompanyFormValues,

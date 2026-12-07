@@ -53,9 +53,7 @@ export function enableGoogleAnalytics(): void {
   ReactGA.gtag('consent', 'default', DENIED_BY_DEFAULT);
   ReactGA.gtag('consent', 'update', { analytics_storage: 'granted' });
   ReactGA.initialize(measurementId, {
-    // Page views are sent by hand on every route change; without this the
-    // initial load would be counted twice and navigations not at all. It has to
-    // be `gtagOptions` — `gaOptions` runs a UA-name translation that drops it.
+    // Must sit in `gtagOptions` (`gaOptions` drops it), or the hand-sent first page view counts twice.
     gtagOptions: { send_page_view: false }
   });
 }
@@ -84,8 +82,7 @@ function referrerOrigin(): string {
   }
 }
 
-// `path` is expected to be a route pattern (`/jobs/edit/:id`), never a resolved
-// URL — record IDs and filter query strings must not reach Google.
+// `path` is a route pattern, never a resolved URL: record ids and query strings must not reach Google.
 export function trackPageView(path: string): void {
   // Uninitialized calls still reach window.dataLayer, so the guard stays.
   if (!hasConsent) return;

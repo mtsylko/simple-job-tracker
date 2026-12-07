@@ -13,11 +13,7 @@ export function trimToNullable(value: string): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
-/**
- * Whether the browser can parse `value` as a URL at all. Deliberately not a
- * scheme check — `mailto:` and `ftp:` parse fine — so callers that need a web
- * address should say so themselves.
- */
+/** Not a scheme check: `mailto:` parses too, so a caller that needs a web address checks the scheme. */
 export function isParsableUrl(value: string): boolean {
   try {
     new URL(value);

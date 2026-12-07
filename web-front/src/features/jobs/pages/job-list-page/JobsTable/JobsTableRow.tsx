@@ -55,19 +55,13 @@ export const JobsTableRow = memo(function JobsTableRow({
               ...pinnedCellStyle(columnId, companyWidth)
             }}
             className={cn(
-              // Clipped rather than wrapped: a long note must not push the row
-              // taller than its neighbours. Stacked cells (company, salary) use
-              // block children, which `nowrap` leaves alone.
+              // Clipped, not wrapped, so a long note never pushes the row taller than its neighbours.
               'h-14 overflow-hidden border-b border-warm-line bg-inherit px-3.5 align-middle text-ellipsis whitespace-nowrap',
               pinnedCellClass(columnId),
               columnId === SELECT_COLUMN_ID && 'px-0'
             )}
           >
-            {/* The group header always occupies the first column, whichever
-                column was grouped by — reading it off the left edge beats
-                hunting for it in whatever column happens to be grouped. Every
-                other cell on a group row is an aggregate that means nothing
-                here, so it renders empty. */}
+            {/* A group row shows its header in the company column, whatever it groups by */}
             {isGroupHeader ? (
               columnId === PINNED_START_COLUMN_ID ? (
                 <GroupHeaderCell

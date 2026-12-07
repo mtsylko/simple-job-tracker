@@ -9,12 +9,7 @@ import type {
 /** Errors keyed by field `key`; empty when every required field has a value. */
 export type CustomFieldErrors = Record<string, string>;
 
-/**
- * True when a required field of this type has no usable value. Mirrors the server's
- * `buildCustomFieldsSchema` so the inline error matches what a submit would be
- * rejected for — text/date/select need a non-empty string, multiselect a non-empty
- * array, number/boolean a value of the right primitive type.
- */
+/** Mirrors web-api's `buildCustomFieldsSchema`, so the inline error matches what a submit is rejected for. */
 function isMissing(type: JobFieldType, value: JobCustomFieldValue): boolean {
   switch (type) {
     case 'text':
@@ -31,8 +26,7 @@ function isMissing(type: JobFieldType, value: JobCustomFieldValue): boolean {
   }
 }
 
-/** Validates only what the form can get wrong — required-but-empty; the server
- *  still guards option membership and unknown keys. */
+/** Checks required fields only; the server also rejects unknown keys and values outside the options. */
 export function validateCustomFields(
   definitions: JobFieldDefinition[],
   values: JobCustomFields,

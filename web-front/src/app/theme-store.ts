@@ -30,11 +30,7 @@ export const useThemeStore = create<ThemeState>((set) => ({
   }
 }));
 
-/**
- * Kept outside the store so it is registered once per page load rather than per
- * subscriber. Only 'system' follows the OS; an explicit choice must not be
- * overridden when the user flips their OS appearance.
- */
+// At module scope, so the OS listener is registered once per page load, not per subscriber.
 watchSystemTheme((systemTheme) => {
   if (useThemeStore.getState().mode !== 'system') {
     return;

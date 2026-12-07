@@ -28,9 +28,7 @@ export function JobsTable({
   /** The bulk action bar floats over the foot, so the last row needs room to scroll clear of it. */
   hasActionBar?: boolean;
 }) {
-  // A company with a single application is shown as that application rather
-  // than as a group of one — a collapsed header hiding one row is all cost and
-  // no benefit, and most companies here have exactly one application.
+  // A group of one renders as its single row, not as a header hiding it, whatever the grouping column.
   const modelRows = table.getRowModel().rows;
   const rows = useMemo(
     () =>
@@ -39,8 +37,7 @@ export function JobsTable({
       ),
     [modelRows]
   );
-  // The menu pins directly after the company column, so its offset moves with
-  // whatever that column has been resized to.
+  // The menu pins right after the company column, so its offset follows that column's width.
   const companyWidth = table.getColumn('company')?.getSize() ?? 0;
   const columnCount = table.getVisibleLeafColumns().length;
 

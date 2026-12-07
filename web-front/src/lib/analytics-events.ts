@@ -1,12 +1,7 @@
-// Every analytics event the app sends, defined in one place so the payloads
-// stay reviewable. Parameters must be low-cardinality and non-identifying:
-// no company names, job titles, notes, or user-authored taxonomies (role,
-// level, type, status and outcome are all user-authored now), so neither status
-// nor outcome carries an analytics payload.
+// Every event the app sends; no parameter may name a company, title, note or taxonomy value such as a status.
 import { trackEvent } from './google-analytics';
 
-// `login` is a GA4 recommended event name, so it lands in the standard reports.
-// Fired on intent, before the OAuth redirect — abandoned sign-ins count too.
+// GA4's recommended `login` event, fired before the OAuth redirect, so abandoned sign-ins count too.
 export function trackLogin(): void {
   trackEvent('login', { method: 'google' });
 }

@@ -11,12 +11,7 @@ function resolveDateLocale(language: string): string | undefined {
   return language === DEFAULT_LANGUAGE ? undefined : language;
 }
 
-/**
- * Builds a date-fns pattern that matches how a locale orders and separates a
- * numeric date, by inspecting `Intl` parts once. So en-US resolves to
- * `MM/dd/yyyy`, most of Europe to `dd.MM.yyyy` or `dd/MM/yyyy`, ISO locales to
- * `yyyy-MM-dd`. Falls back to `dd/MM/yyyy` if `Intl` is unavailable.
- */
+/** A locale's numeric date as a date-fns pattern, read from `Intl` parts: en-US gives `MM/dd/yyyy`. */
 function deriveLocaleDateFormat(locale: string | undefined): string {
   try {
     const parts = new Intl.DateTimeFormat(locale, {
@@ -42,11 +37,7 @@ function deriveLocaleDateFormat(locale: string | undefined): string {
   }
 }
 
-/**
- * The app-wide display format, driven by the UI language and browser locale.
- * Shared by the read-only date renderers and the date pickers so they never
- * drift apart. A live binding: reassigned when the UI language changes.
- */
+/** Shared by date renderers and pickers; a live binding, reassigned when the UI language changes. */
 export let LOCALE_DATE_DISPLAY_FORMAT = deriveLocaleDateFormat(
   resolveDateLocale(i18n.resolvedLanguage ?? i18n.language ?? DEFAULT_LANGUAGE)
 );
@@ -61,11 +52,7 @@ i18n.on('languageChanged', (language) => {
   LOCALE_DATE_PLACEHOLDER = LOCALE_DATE_DISPLAY_FORMAT.toLowerCase();
 });
 
-/**
- * Renders a stored `yyyy-MM-dd` date in the locale display format. Falls back
- * to the raw value when it is empty or does not parse, so unexpected data
- * shows rather than getting blanked out.
- */
+/** A value that does not parse as `yyyy-MM-dd` shows as it is, rather than blanked out. */
 export function formatDisplayDate(value: string): string {
   const trimmed = value.trim();
   if (!trimmed) {

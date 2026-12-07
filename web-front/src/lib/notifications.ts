@@ -49,10 +49,7 @@ function successToastOptions({ description, undo }: SuccessOptions = {}) {
   };
 }
 
-/**
- * Confirms a successful mutation, e.g. `notifyActionSuccess('deleted', 'job')`
- * renders "Application deleted".
- */
+/** e.g. `notifyActionSuccess('deleted', 'job')` shows "Application deleted". */
 export function notifyActionSuccess(
   action: NotificationAction,
   entity: NotificationEntity,
@@ -67,10 +64,7 @@ export function notifyActionSuccess(
   );
 }
 
-/**
- * Reports a failed mutation. Prefers the API error message and falls back to a
- * generic per-action message so the user is never shown an empty toast.
- */
+/** The title is always the per-action message; the API's error message, if any, is its description. */
 export function notifyActionError(
   action: NotificationAction,
   entity: NotificationEntity,

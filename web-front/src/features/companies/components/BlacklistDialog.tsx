@@ -12,11 +12,7 @@ interface BlacklistDialogProps {
   onCancel: () => void;
 }
 
-/**
- * Reason text is kept as local state rather than lifted to JobListPage: state
- * there would re-render the whole page, including the jobs table, on every
- * keystroke.
- */
+/** Holds the reason itself: as JobListPage state, every keystroke would re-render the jobs table. */
 export function BlacklistDialog({
   company,
   isPending,
@@ -26,9 +22,7 @@ export function BlacklistDialog({
   const { t } = useTranslation('companies');
   const fieldRef = useRef<HTMLTextAreaElement>(null);
   const [reason, setReason] = useState('');
-  // Tracks which company the field currently holds text for. Resetting here
-  // (during render, not an effect) is the React-sanctioned way to clear state
-  // when a prop identifies a new "session" — a new company opening the dialog.
+  // The company the field holds text for; a new one clears it during render, not in an effect.
   const [activeCompany, setActiveCompany] = useState<string | null>(null);
 
   if (company && company !== activeCompany) {

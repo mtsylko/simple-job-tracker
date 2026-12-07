@@ -48,9 +48,7 @@ export function ColorSwatchPicker({
   const { t } = useTranslation('taxonomies');
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(color);
-  // Mirrors `draft` so the commit-on-close reads the latest value even when the
-  // close fires in the same tick as the last change. Only ever touched in event
-  // handlers, never during render.
+  // Read on close, which can fire in the same tick as the last change, before `draft` updates.
   const draftRef = useRef(color);
 
   const updateDraft = (next: string) => {
@@ -58,10 +56,7 @@ export function ColorSwatchPicker({
     setDraft(next);
   };
 
-  // The colour wheel fires continuously; persisting per-frame would hammer the
-  // API, so the draft is previewed live and committed once, when the popover
-  // closes with a changed value. Opening resets the draft to the committed
-  // colour (covers an outside change while the popover was shut).
+  // The wheel fires per frame, so the draft previews live and is saved once, when the popover closes.
   const handleOpenChange = (next: boolean) => {
     if (next) {
       updateDraft(color);

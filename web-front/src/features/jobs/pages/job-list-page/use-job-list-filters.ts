@@ -11,12 +11,9 @@ import {
 } from '@/features/jobs/types';
 import type { JobFilterValues } from '@/features/jobs/pages/job-list-page/use-job-list-url-filters';
 
-/**
- * A tab is either the "all" pseudo-tab or a status value. The set is now
- * user-defined (statuses flagged `showAsTab`), so it is data, not a literal.
- */
 export const ALL_TAB = 'all';
 
+/** `ALL_TAB` or a status value flagged `showAsTab`. */
 export type TabKey = string;
 
 export const DEFAULT_TAB: TabKey = ALL_TAB;
@@ -34,11 +31,7 @@ export function filterByTab(jobs: JobRow[], tab: TabKey): JobRow[] {
   return tab === ALL_TAB ? jobs : jobs.filter((job) => job.status === tab);
 }
 
-/**
- * Counts every tab in a single pass, rather than re-filtering per tab. Only the
- * given `tabStatuses` (plus `all`) get a count; jobs in a non-tab status still
- * count toward `all`.
- */
+/** Only `tabStatuses` and `all` get a count; a job in any other status counts toward `all` alone. */
 export function useTabCounts(
   jobs: JobRow[],
   tabStatuses: string[]
@@ -57,12 +50,7 @@ export function useTabCounts(
   }, [jobs, tabStatuses]);
 }
 
-/**
- * Taxonomy filter options, built from the values the listed jobs actually use.
- * Role, level and type are free-form per-user taxonomies, so there is no fixed
- * list to offer — and deriving them here keeps the dropdowns from listing
- * values that would match nothing.
- */
+/** Built from the values the jobs hold, so a filter never offers a value that no job has. */
 function toFilterOptions(values: string[]): SelectFieldOption[] {
   return Array.from(
     new Set(

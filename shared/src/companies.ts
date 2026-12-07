@@ -86,10 +86,7 @@ export type UpdateCompanyBlacklistInput = {
   reason?: string | null;
 };
 
-/**
- * Canonical key for matching a company name across the app: dedup on the server,
- * marking on the client. Both sides must call this so the two agree on a match.
- */
+/** The key the API and the web app both match company names on, so the two agree. */
 export function normalizeCompanyName(raw: string): string {
   return raw.trim().replace(/\s+/g, ' ').toLowerCase();
 }

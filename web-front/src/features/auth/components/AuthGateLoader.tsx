@@ -2,10 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Spinner } from '@/components/ui/spinner';
 
-/**
- * Shown while `RequireAuth` waits on the session probe. Rendering nothing here
- * turns any API slowness into a blank white page before the sign-in redirect.
- */
+/** Shown while an auth gate waits on the session probe, so a slow API never shows a blank page. */
 export function AuthGateLoader() {
   const { t } = useTranslation(['auth', 'common']);
 

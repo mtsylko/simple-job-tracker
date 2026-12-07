@@ -8,13 +8,7 @@ import {
 } from './custom-field-validation';
 import { useJobFieldDefinitions } from './use-job-field-definitions';
 
-/**
- * Owns the custom-fields slice of the job form: the active definitions, the inline
- * errors, and the change/validate handlers. The values themselves stay in the parent
- * form state, so the caller passes the current `customFields` and a functional setter
- * for that slice; everything else lives here so the page component only wires the
- * built-in fields.
- */
+/** Definitions, inline errors and handlers for the custom fields; their values stay in the form's state. */
 export function useCustomFields({
   customFields,
   setCustomFields,
@@ -42,9 +36,6 @@ export function useCustomFields({
     });
   }
 
-  // Validates required fields, stores the errors inline, and reports whether the
-  // slice is submit-ready. Errors render under each field, so there is no
-  // form-level message to raise.
   function validate(): boolean {
     const nextErrors = validateCustomFields(definitions, customFields, t);
     setErrors(nextErrors);

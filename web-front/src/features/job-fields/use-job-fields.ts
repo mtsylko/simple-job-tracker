@@ -74,8 +74,7 @@ export function useJobFields() {
     [afterMutation]
   );
 
-  // Remove is triggered from a row with no inline error slot, so its outcome is a
-  // toast and it is never rethrown.
+  // Run from a row with no inline error slot, so a failure is a toast and never rethrown.
   const remove = useCallback(
     async (id: string) => {
       try {
