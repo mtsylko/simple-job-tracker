@@ -25,7 +25,7 @@ const SEARCH_DEBOUNCE_MS = 300;
 /** Typed or pasted, these end one value and start the next. */
 const SEPARATORS = /[,;\r\n]/;
 
-type ChipsFieldProps = {
+type MultipleSelectProps = {
   id: string;
   values: string[];
   onChange: (values: string[]) => void;
@@ -43,7 +43,7 @@ type ChipsFieldProps = {
 const byLowercase = (value: string) => value.trim().toLowerCase();
 
 /** A list of short free-text values shown as chips, added with Enter or a comma. */
-export function ChipsField({
+export function MultipleSelect({
   id,
   values,
   onChange,
@@ -53,7 +53,7 @@ export function ChipsField({
   placeholder,
   maxLength,
   disabled = false
-}: ChipsFieldProps) {
+}: MultipleSelectProps) {
   const anchorRef = useRef<HTMLDivElement | null>(null);
   const highlightedRef = useRef<string | undefined>(undefined);
   const [input, setInput] = useState('');
