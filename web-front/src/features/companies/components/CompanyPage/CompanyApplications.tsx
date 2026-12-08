@@ -5,10 +5,7 @@ import type { CompanyApplication } from '@job-tracker/shared';
 
 import { jobEditPath } from '@/app/routes';
 import { companyApplicationsPath } from '@/features/companies/company-paths';
-import {
-  OutcomeBadge,
-  StatusBadge
-} from '@/features/jobs/pages/job-list-page/TableCells/StatusBadge';
+import { StatusBadge } from '@/features/jobs/pages/job-list-page/TableCells/StatusBadge';
 import { formatDisplayDate } from '@/lib/format-date';
 
 /** The company's applications, each opening its own page; the full list is one link away. */
@@ -69,22 +66,18 @@ export function CompanyApplications({
                   </span>
                 )}
                 {application.outcome && (
-                  <span className="text-muted-foreground sm:hidden">
+                  <span className="text-muted-foreground">
                     {' '}
                     · {application.outcome}
                   </span>
                 )}
               </span>
               <span className="hidden sm:block">
-                {application.outcome ? (
-                  <OutcomeBadge outcome={application.outcome} />
-                ) : (
-                  application.status && (
-                    <StatusBadge
-                      status={application.status.value}
-                      color={application.status.color}
-                    />
-                  )
+                {application.status && (
+                  <StatusBadge
+                    status={application.status.value}
+                    color={application.status.color}
+                  />
                 )}
               </span>
               <span className="num text-sm text-ink-2">

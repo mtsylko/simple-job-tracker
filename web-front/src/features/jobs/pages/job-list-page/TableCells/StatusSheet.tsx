@@ -7,9 +7,9 @@ import type { JobRow } from '@/features/jobs/types';
 import { useStatusChoices, useStatusPillLabel } from '../use-status-choices';
 import type { StatusPick } from '../use-status-change';
 import { PickList, PickSheetContent } from './PickSheet';
-import { RowStatusBadge } from './StatusBadge';
+import { StatusBadge } from './StatusBadge';
 
-/** The phone's status menu: the pill, showing a closed row's outcome, opens a bottom sheet of the statuses. */
+/** The phone's status menu: the pill opens a bottom sheet of the statuses. */
 export function StatusSheet({
   row,
   onPick
@@ -18,7 +18,7 @@ export function StatusSheet({
   onPick: (row: JobRow, pick: StatusPick) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const label = useStatusPillLabel(row, true);
+  const label = useStatusPillLabel(row);
   if (!row.status) return null;
 
   return (
@@ -28,7 +28,11 @@ export function StatusSheet({
         className="relative inline-flex max-w-full cursor-pointer rounded-full outline-none after:absolute after:-inset-x-1.5 after:-inset-y-2 focus-visible:ring-2 focus-visible:ring-ring/30"
         aria-label={label}
       >
-        <RowStatusBadge row={row} showOutcome className="min-w-0" />
+        <StatusBadge
+          status={row.status}
+          color={row.statusColor}
+          className="min-w-0"
+        />
       </SheetTrigger>
       <PickSheetContent row={row}>
         <StatusPickList

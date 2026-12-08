@@ -21,15 +21,9 @@ export function useStatusChoices(): StagePick[] {
   );
 }
 
-/** The pill's name, which also names its menu: the company and status, and the outcome when the pill shows it. */
-export function useStatusPillLabel(row: JobRow, showOutcome: boolean): string {
+/** The pill's name, which also names its menu: the company and status. */
+export function useStatusPillLabel(row: JobRow): string {
   const { t } = useTranslation('jobs');
   const company = row.company.trim() || t('list.table.noCompany');
-  return showOutcome && row.outcome
-    ? t('list.statusMenu.triggerClosed', {
-        company,
-        status: row.status,
-        outcome: row.outcome
-      })
-    : t('list.statusMenu.trigger', { company, status: row.status });
+  return t('list.statusMenu.trigger', { company, status: row.status });
 }

@@ -51,6 +51,13 @@ export async function showScope(page: Page, label: string): Promise<void> {
   await page.getByRole('option', { name: label, exact: true }).click();
 }
 
+/** Turns on a hidden column, such as Outcome, from the Columns picker. */
+export async function showColumn(page: Page, label: string): Promise<void> {
+  await page.getByRole('button', { name: 'Columns' }).click();
+  await page.getByRole('checkbox', { name: label, exact: true }).check();
+  await page.keyboard.press('Escape');
+}
+
 /** Closes a row's application as an outcome, from "Close as" in its ⋯ menu. */
 export async function closeRowAs(
   page: Page,
@@ -68,21 +75,19 @@ export async function closeRowAs(
     .click();
 }
 
-/** The name of a row's status pill and of its menu; a closed row's adds the outcome its pill shows. */
-function statusPillName(company: string, status: string, outcome?: string) {
-  const name = `Status of ${company}: ${status}`;
-  return outcome ? `${name}, outcome ${outcome}` : name;
+/** The name of a row's status pill and of its menu. */
+function statusPillName(company: string, status: string) {
+  return `Status of ${company}: ${status}`;
 }
 
 /** A row's status pill, named like "Status of Acme: Applied". */
 export function statusPill(
   page: Page,
   company: string,
-  status: string,
-  outcome?: string
+  status: string
 ): Locator {
   return page.getByRole('button', {
-    name: statusPillName(company, status, outcome),
+    name: statusPillName(company, status),
     exact: true
   });
 }

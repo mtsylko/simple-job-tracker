@@ -22,8 +22,6 @@ export type CompanySummary = {
   isProductCompany: boolean | null;
   /** The most recent application's status; null when there is none. */
   latestStatus: CompanyLatestStatus | null;
-  /** The most recent application's outcome, set once it is closed. */
-  latestOutcome: string | null;
   /** Distinct roles applied for, most recent first. */
   roles: string[];
   blacklist: CompanyBlacklist | null;

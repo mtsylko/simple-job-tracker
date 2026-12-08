@@ -123,7 +123,6 @@
     },
     "statusMenu": {
       "trigger": "Status of {{company}}: {{status}}",
-      "triggerClosed": "Status of {{company}}: {{status}}, outcome {{outcome}}",
       "statusGroup": "Status",
       "moved": "{{company}} moved to {{status}}",
       "undoStale": "{{company}} has changed since, so there is nothing to undo",

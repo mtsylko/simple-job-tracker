@@ -15,7 +15,7 @@ import { ROW_OPENER } from '@/lib/row-open';
 
 import { useStatusChoices, useStatusPillLabel } from '../use-status-choices';
 import type { StatusPick } from '../use-status-change';
-import { RowStatusBadge } from './StatusBadge';
+import { StatusBadge } from './StatusBadge';
 
 type StatusMenuItemsProps = {
   row: JobRow;
@@ -23,15 +23,8 @@ type StatusMenuItemsProps = {
 };
 
 /** The status pill opens a menu of the statuses as radio items. */
-export function StatusMenu({
-  row,
-  showOutcome,
-  onPick
-}: StatusMenuItemsProps & {
-  /** A closed row's pill shows its outcome. */
-  showOutcome: boolean;
-}) {
-  const label = useStatusPillLabel(row, showOutcome);
+export function StatusMenu({ row, onPick }: StatusMenuItemsProps) {
+  const label = useStatusPillLabel(row);
   if (!row.status) return null;
 
   return (
@@ -42,9 +35,9 @@ export function StatusMenu({
         className="relative size-auto max-w-full rounded-full border-0 bg-transparent p-0 font-normal text-muted-foreground hover:bg-transparent active:translate-y-0 aria-expanded:bg-transparent dark:bg-transparent"
         aria-label={label}
       >
-        <RowStatusBadge
-          row={row}
-          showOutcome={showOutcome}
+        <StatusBadge
+          status={row.status}
+          color={row.statusColor}
           className="min-w-0 transition-shadow group-hover/cell:ring-2 group-hover/cell:ring-warm-line-2 group-hover/cell:ring-offset-1 group-aria-expanded/button:ring-2 group-aria-expanded/button:ring-warm-line-2 group-aria-expanded/button:ring-offset-1"
         />
         {/* Beside the pill, not after it in the row, so a long status keeps the column's width; ml-0.5 keeps it inside the cell's px-3.5 */}

@@ -4,6 +4,7 @@ import {
   chooseRowAction,
   chooseRowStatus,
   closeRowAs,
+  showColumn,
   showScope,
   statusMenu,
   statusPill,
@@ -53,7 +54,7 @@ test('changes the status from the list, and Undo takes it back', async ({
   await expect(statusTab(page, 'HR', 0)).toBeVisible();
 });
 
-test('shows a closed application by its outcome in place of its stage', async ({
+test('shows a closed application with its status in the pill and its outcome as text', async ({
   api,
   page
 }) => {
@@ -63,9 +64,15 @@ test('shows a closed application by its outcome in place of its stage', async ({
   await page.goto('/applications');
   await showScope(page, 'Closed');
 
-  await expect(statusPill(page, 'Initech', 'Applied', 'Rejected')).toHaveText(
-    'Rejected'
-  );
+  await expect(statusPill(page, 'Initech', 'Applied')).toHaveText('Applied');
+
+  await showColumn(page, 'Outcome');
+  await expect(
+    applicationRow(page, 'Initech').getByRole('cell', {
+      name: 'Rejected',
+      exact: true
+    })
+  ).toBeVisible();
 });
 
 test('opens the status menu, not the application, on a click beside the pill', async ({
@@ -94,9 +101,7 @@ test('closes an application out of the open list, and Reopen brings it back', as
   await expect(applicationRow(page, 'Acme')).toBeHidden();
 
   await showScope(page, 'Closed');
-  await expect(statusPill(page, 'Acme', 'Applied', 'Rejected')).toHaveText(
-    'Rejected'
-  );
+  await expect(statusPill(page, 'Acme', 'Applied')).toHaveText('Applied');
 
   await chooseRowAction(page, 'Acme', 'Reopen');
 

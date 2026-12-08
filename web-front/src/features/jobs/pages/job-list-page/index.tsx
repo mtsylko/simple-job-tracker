@@ -164,7 +164,6 @@ export function JobListPage({
 
   const columns = useJobListColumns({
     busyJobId: deletingJobId,
-    showOutcomeInStatus: columnVisibility.outcome === false,
     onPickStatus: pickStatus,
     onEditJob: onEdit,
     onBlacklistCompany: requestRowBlacklist,

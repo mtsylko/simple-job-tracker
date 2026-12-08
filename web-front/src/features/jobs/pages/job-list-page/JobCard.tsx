@@ -68,6 +68,7 @@ export const JobCard = memo(function JobCard({
             <span className="num">{formatDisplayDate(job.appliedAt)}</span>
           )}
           {job.role && <span className="truncate">{job.role}</span>}
+          {job.outcome && <span className="truncate">{job.outcome}</span>}
         </div>
       </div>
     </li>

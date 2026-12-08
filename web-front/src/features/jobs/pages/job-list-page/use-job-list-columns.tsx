@@ -27,8 +27,6 @@ import type { StatusPick } from './use-status-change';
 type UseJobListColumnsArgs = {
   /** Row with a delete request in flight; its menu is disabled. */
   busyJobId: string | null;
-  /** A closed row's pill shows its outcome while the outcome's own column is hidden. */
-  showOutcomeInStatus: boolean;
   onPickStatus: (row: JobRow, pick: StatusPick) => void;
   onEditJob: (id: string) => void;
   onBlacklistCompany: (row: JobRow) => void;
@@ -50,7 +48,6 @@ type JobColumnSpec = {
 
 export function useJobListColumns({
   busyJobId,
-  showOutcomeInStatus,
   onPickStatus,
   onEditJob,
   onBlacklistCompany,
@@ -81,13 +78,7 @@ export function useJobListColumns({
         labelKey: 'status',
         minWidth: 130,
         width: 140,
-        renderCell: (row) => (
-          <StatusMenu
-            row={row}
-            showOutcome={showOutcomeInStatus}
-            onPick={onPickStatus}
-          />
-        )
+        renderCell: (row) => <StatusMenu row={row} onPick={onPickStatus} />
       },
       {
         key: 'statusChangedAt',
@@ -291,7 +282,6 @@ export function useJobListColumns({
     onEditJob,
     onPickStatus,
     rootFontSize,
-    showOutcomeInStatus,
     t
   ]);
 }

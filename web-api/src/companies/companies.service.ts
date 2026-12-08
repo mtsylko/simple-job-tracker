@@ -36,14 +36,9 @@ export class CompaniesService {
           isProductCompany: true,
           appliedAt: true,
           roleOption: { id: true, value: true },
-          statusOption: { id: true, value: true, color: true },
-          outcomeOption: { id: true, value: true }
+          statusOption: { id: true, value: true, color: true }
         },
-        relations: {
-          roleOption: true,
-          statusOption: true,
-          outcomeOption: true
-        },
+        relations: { roleOption: true, statusOption: true },
         order: { appliedAt: 'DESC', createdAt: 'DESC' }
       }),
       this.repository.find({ where: { userId } })
@@ -75,7 +70,6 @@ export class CompaniesService {
         latestStatus: job.statusOption
           ? { value: job.statusOption.value, color: job.statusOption.color }
           : null,
-        latestOutcome: job.outcomeOption?.value ?? null,
         roles: role ? [role] : [],
         blacklist: null
       });
@@ -97,7 +91,6 @@ export class CompaniesService {
         lastAppliedAt: null,
         isProductCompany: null,
         latestStatus: null,
-        latestOutcome: null,
         roles: [],
         blacklist: toBlacklist(row)
       });
