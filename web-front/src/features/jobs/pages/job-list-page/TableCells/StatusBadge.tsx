@@ -18,7 +18,7 @@ export function StatusBadge({
   return (
     <span className={cn('status-badge', className)} style={style.badge}>
       <span className="status-badge-dot" style={style.dot} />
-      {status}
+      <span className="truncate">{status}</span>
     </span>
   );
 }
@@ -34,7 +34,7 @@ export function OutcomeBadge({
   return (
     <span className={cn('status-badge status-badge-closed', className)}>
       <span className="status-badge-dot" />
-      {outcome}
+      <span className="truncate">{outcome}</span>
     </span>
   );
 }

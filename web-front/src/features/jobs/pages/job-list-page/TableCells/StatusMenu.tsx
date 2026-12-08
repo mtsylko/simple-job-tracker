@@ -47,9 +47,9 @@ export function StatusMenu({
           showOutcome={showOutcome}
           className="min-w-0 transition-shadow group-hover/cell:ring-2 group-hover/cell:ring-warm-line-2 group-hover/cell:ring-offset-1 group-aria-expanded/button:ring-2 group-aria-expanded/button:ring-warm-line-2 group-aria-expanded/button:ring-offset-1"
         />
-        {/* Beside the pill, not after it in the row, so a long status keeps the column's width */}
+        {/* Beside the pill, not after it in the row, so a long status keeps the column's width; ml-0.5 keeps it inside the cell's px-3.5 */}
         <ChevronDown
-          className="absolute left-full ml-1 size-3.5 opacity-0 transition-opacity group-hover/cell:opacity-100 group-focus-visible/button:opacity-100 group-aria-expanded/button:opacity-100"
+          className="absolute left-full ml-0.5 size-3.5 opacity-0 transition-opacity group-hover/cell:opacity-100 group-focus-visible/button:opacity-100 group-aria-expanded/button:opacity-100"
           aria-hidden="true"
         />
       </DropdownMenuTrigger>

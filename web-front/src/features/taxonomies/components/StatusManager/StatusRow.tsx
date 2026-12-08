@@ -160,7 +160,7 @@ export function StatusRow({
           />
         ) : (
           <div className="flex">
-            <span className="status-badge max-w-full" style={badge.badge}>
+            <span className="status-badge" style={badge.badge}>
               <span className="status-badge-dot flex-none" style={badge.dot} />
               <span className="truncate">{option.value}</span>
             </span>

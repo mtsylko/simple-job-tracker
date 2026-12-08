@@ -80,7 +80,7 @@ export function StatusSection({
               }`}
             >
               <span className="status-badge-dot" style={badge.dot} />
-              {option.value}
+              <span className="truncate">{option.value}</span>
             </button>
           );
         })}
@@ -109,7 +109,7 @@ export function StatusSection({
   } satisfies Record<SectionField<'status'>, ReactElement>;
 
   return (
-    <FieldSet>
+    <FieldSet className="min-w-0">
       {/* Stays on phones: it is the only label the status chips have */}
       <FieldLegend className="mb-2">
         {t('form.sections.applicationStatus')}

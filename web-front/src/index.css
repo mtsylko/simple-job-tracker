@@ -229,6 +229,7 @@ body {
   font-weight: 500;
   border: 1px solid;
   white-space: nowrap;
+  max-width: 100%;
 }
 .status-badge-dot {
   width: 0.375rem;
