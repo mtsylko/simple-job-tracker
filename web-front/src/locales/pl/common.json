@@ -202,7 +202,9 @@
     "clearSearch": "Wyczyść wyszukiwanie",
     "clearFilters": "Wyczyść filtry",
     "showArchived": "Pokaż zarchiwizowane",
-    "showActive": "Pokaż aktywne"
+    "showActive": "Pokaż aktywne",
+    "showClosed": "Pokaż zamknięte",
+    "showOpen": "Pokaż otwarte"
   },
   "list": {
     "matchingCount": "Pasuje <filtered>{{filtered}}</filtered> z <total>{{total}}</total>"

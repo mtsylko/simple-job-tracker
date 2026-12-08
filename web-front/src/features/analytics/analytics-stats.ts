@@ -1,15 +1,10 @@
 import type { CvVersionRow } from '@/features/cv-versions/types';
-import type { JobRow } from '@/features/jobs/types';
+import { isClosed, type JobRow } from '@/features/jobs/types';
 import type { StatusProgress } from '@/features/analytics/status-progress';
 import { toIsoDate } from '@/features/analytics/use-analytics-range';
 
 /** Below this many applications a CV's reply rate is noise, so it is not ranked. */
 export const MIN_SENT_FOR_RATE = 3;
-
-/** An outcome ("why it ended") is set, whatever stage the application reached. */
-export function isClosed(job: JobRow): boolean {
-  return job.outcome !== '';
-}
 
 export function percent(part: number, whole: number): number {
   return whole > 0 ? Math.round((part / whole) * 100) : 0;

@@ -24,7 +24,7 @@ export function StatusBadge({
 }
 
 /** A closed application's badge: its outcome, muted, in the place of the stage. */
-function OutcomeBadge({
+export function OutcomeBadge({
   outcome,
   className
 }: {

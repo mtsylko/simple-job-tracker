@@ -17,8 +17,7 @@ export function ListJobsRoute() {
   const { jobs, isLoading, error, refreshJobs } = useJobsLoadState();
   const deleteJob = useJobsStore((state) => state.deleteJob);
   const updateJobStatus = useJobsStore((state) => state.updateJobStatus);
-  const setJobArchived = useJobsStore((state) => state.setJobArchived);
-  const setJobsArchived = useJobsStore((state) => state.setJobsArchived);
+  const setJobsOutcome = useJobsStore((state) => state.setJobsOutcome);
 
   // Dropped once the redirect lands, so a URL cleared later is never undone.
   const [restore, setRestore] = useState(getPersistedListSearch);
@@ -61,8 +60,7 @@ export function ListJobsRoute() {
       jobs={jobs}
       onEdit={handleEdit}
       onSaveStatus={updateJobStatus}
-      onSetArchived={setJobArchived}
-      onSetManyArchived={setJobsArchived}
+      onSaveManyOutcome={setJobsOutcome}
       onDelete={deleteJob}
     />
   );

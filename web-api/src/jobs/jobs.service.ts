@@ -51,15 +51,11 @@ export type Job = {
   notes: string | null;
   applicationQuestions: string | null;
   customFields: JobCustomFields;
-  archivedAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
   // When the status last changed; distinct from `updatedAt`, which any edit bumps.
   statusChangedAt: Date;
 };
-
-/** Counted from `updatedAt`, so any edit restarts the count. */
-const AUTO_ARCHIVE_AFTER_DAYS = 30;
 
 @Injectable()
 export class JobsService {
@@ -148,7 +144,6 @@ export class JobsService {
       notes: entity.notes,
       applicationQuestions: entity.applicationQuestions,
       customFields: entity.customFields ?? {},
-      archivedAt: entity.archivedAt,
       createdAt: entity.createdAt,
       updatedAt: entity.updatedAt,
       statusChangedAt: entity.statusChangedAt
@@ -238,7 +233,6 @@ export class JobsService {
       notes: input.notes ?? null,
       applicationQuestions: input.applicationQuestions ?? null,
       customFields,
-      archivedAt: null,
       createdAt: now,
       updatedAt: now,
       statusChangedAt: now
@@ -246,23 +240,6 @@ export class JobsService {
 
     const saved = await this.repository.save(entity);
     return this.mapEntityToJob(saved);
-  }
-
-  /** Runs across every user, so only `JobsArchiveScheduler` calls it, never a request. */
-  async runAutoArchive(): Promise<number> {
-    const cutoff = new Date();
-    cutoff.setDate(cutoff.getDate() - AUTO_ARCHIVE_AFTER_DAYS);
-
-    const result = await this.repository
-      .createQueryBuilder()
-      .update(JobEntity)
-      .set({ archivedAt: new Date() })
-      .where('archived_at IS NULL')
-      .andWhere('outcome_option_id IS NOT NULL')
-      .andWhere('updated_at < :cutoff', { cutoff })
-      .execute();
-
-    return result.affected ?? 0;
   }
 
   async findAll(userId: string): Promise<Job[]> {
@@ -448,42 +425,24 @@ export class JobsService {
     return this.mapEntityToJob(saved);
   }
 
-  /** Not part of `update`: the client sends the whole record there, which would overwrite the flag. */
-  async setArchived(
-    userId: string,
-    id: string,
-    archived: boolean
-  ): Promise<Job | null> {
-    const row = await this.repository.findOne({
-      where: { id, userId },
-      relations: JobsService.TAXONOMY_RELATIONS
-    });
-    if (!row) {
-      return null;
-    }
-
-    row.archivedAt = archived ? new Date() : null;
-    // Without a fresh `updatedAt`, the nightly sweep would archive a restored record again.
-    row.updatedAt = new Date();
-
-    const saved = await this.repository.save(row);
-    return this.mapEntityToJob(saved);
-  }
-
-  /** Touches only rows that change state, so an archived row keeps its `archivedAt`. */
-  async setArchivedMany(
+  /** Touches only rows that change state: closing skips closed rows, so each keeps its own outcome. */
+  async setOutcomeMany(
     userId: string,
     ids: string[],
-    archived: boolean
+    outcome: string | null
   ): Promise<Job[]> {
-    const now = new Date();
+    const option = outcome
+      ? await this.jobOutcomesService.resolveOption(userId, outcome)
+      : null;
     const result = await this.repository
       .createQueryBuilder()
       .update(JobEntity)
-      .set({ archivedAt: archived ? now : null, updatedAt: now })
+      .set({ outcomeOptionId: option?.id ?? null, updatedAt: new Date() })
       .where('user_id = :userId', { userId })
       .andWhere('id IN (:...ids)', { ids })
-      .andWhere(archived ? 'archived_at IS NULL' : 'archived_at IS NOT NULL')
+      .andWhere(
+        outcome ? 'outcome_option_id IS NULL' : 'outcome_option_id IS NOT NULL'
+      )
       .returning(['id'])
       .execute();
 

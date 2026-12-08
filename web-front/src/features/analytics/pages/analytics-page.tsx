@@ -10,7 +10,6 @@ import { SentOverTimeCard } from '@/features/analytics/components/SentOverTimeCa
 import {
   binSent,
   countPipeline,
-  isClosed,
   MIN_SENT_FOR_RATE,
   parseIso,
   percent,
@@ -24,7 +23,7 @@ import {
   useJobsInRange
 } from '@/features/analytics/use-analytics-range';
 import type { CvVersionRow } from '@/features/cv-versions/types';
-import type { JobRow } from '@/features/jobs/types';
+import { isClosed, type JobRow } from '@/features/jobs/types';
 import { useJobStatusOptions } from '@/features/jobs/use-job-status-options';
 
 const DAY_MS = 86_400_000;

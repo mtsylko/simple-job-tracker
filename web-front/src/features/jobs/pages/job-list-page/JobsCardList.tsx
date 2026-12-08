@@ -17,21 +17,17 @@ const OVERSCAN = 6;
 /** The phone view of the applications list: one stacked card per application, only those near the viewport rendered. */
 export function JobsCardList({
   jobs,
-  showArchivedMarker,
   busyJobId,
   onPickStatus,
   onEdit,
-  onToggleArchive,
   onBlacklistCompany,
   onDelete,
   emptyAction
 }: {
   jobs: JobRow[];
-  showArchivedMarker: boolean;
   busyJobId: string | null;
   onPickStatus: (row: JobRow, pick: StatusPick) => void;
   onEdit: (id: string) => void;
-  onToggleArchive: (row: JobRow) => void;
   onBlacklistCompany: (row: JobRow) => void;
   onDelete: (row: JobRow) => void;
   /** Undoes what emptied the list. */
@@ -81,11 +77,9 @@ export function JobsCardList({
             index={item.index}
             total={jobs.length}
             cardRef={measureRow}
-            showArchivedMarker={showArchivedMarker}
             busy={busyJobId === job.id}
             onPickStatus={onPickStatus}
             onEdit={onEdit}
-            onToggleArchive={onToggleArchive}
             onBlacklistCompany={onBlacklistCompany}
             onDelete={onDelete}
           />

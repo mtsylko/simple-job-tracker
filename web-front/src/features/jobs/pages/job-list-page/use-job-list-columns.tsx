@@ -25,14 +25,12 @@ import type { HideableJobColumnId } from './use-job-table-layout';
 import type { StatusPick } from './use-status-change';
 
 type UseJobListColumnsArgs = {
-  /** Row with a delete or archive request in flight; its menu is disabled. */
+  /** Row with a delete request in flight; its menu is disabled. */
   busyJobId: string | null;
-  showArchivedMarker: boolean;
   /** A closed row's pill shows its outcome while the outcome's own column is hidden. */
   showOutcomeInStatus: boolean;
   onPickStatus: (row: JobRow, pick: StatusPick) => void;
   onEditJob: (id: string) => void;
-  onToggleArchiveJob: (row: JobRow) => void;
   onBlacklistCompany: (row: JobRow) => void;
   onDeleteJob: (row: JobRow) => void;
 };
@@ -52,11 +50,9 @@ type JobColumnSpec = {
 
 export function useJobListColumns({
   busyJobId,
-  showArchivedMarker,
   showOutcomeInStatus,
   onPickStatus,
   onEditJob,
-  onToggleArchiveJob,
   onBlacklistCompany,
   onDeleteJob
 }: UseJobListColumnsArgs) {
@@ -242,12 +238,7 @@ export function useJobListColumns({
             );
           }
 
-          return (
-            <CompanyCell
-              row={row.original}
-              showArchivedMarker={showArchivedMarker}
-            />
-          );
+          return <CompanyCell row={row.original} />;
         }
       },
       // Must follow the company column: pinnedCellStyle pins the menu at that column's width.
@@ -266,8 +257,8 @@ export function useJobListColumns({
             row={row.original}
             disabled={busyJobId === row.original.id}
             isCellOpener
+            onPickOutcome={onPickStatus}
             onEdit={onEditJob}
-            onToggleArchive={onToggleArchiveJob}
             onBlacklistCompany={onBlacklistCompany}
             onDelete={onDeleteJob}
           />
@@ -295,13 +286,11 @@ export function useJobListColumns({
     ] satisfies ColumnDef<JobRow>[];
   }, [
     busyJobId,
-    onToggleArchiveJob,
     onBlacklistCompany,
     onDeleteJob,
     onEditJob,
     onPickStatus,
     rootFontSize,
-    showArchivedMarker,
     showOutcomeInStatus,
     t
   ]);

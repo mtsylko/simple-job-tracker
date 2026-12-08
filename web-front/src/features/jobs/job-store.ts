@@ -4,8 +4,7 @@ import {
   createJob as createJobRequest,
   deleteJob as deleteJobRequest,
   listJobs,
-  setJobArchived as setJobArchivedRequest,
-  setJobsArchived as setJobsArchivedRequest,
+  setJobsOutcome as setJobsOutcomeRequest,
   updateJob as updateJobRequest,
   updateJobStatus as updateJobStatusRequest,
   type JobStatusUpdate
@@ -14,8 +13,8 @@ import { type JobFormValues, type JobRow } from '@/features/jobs/types';
 import { readErrorMessage } from '@/features/utils';
 import i18n from '@/i18n';
 import {
-  trackJobArchived,
-  trackJobsBulkArchived,
+  trackJobClosed,
+  trackJobsBulkClosed,
   trackJobCreated,
   trackJobDeleted,
   trackJobUpdated
@@ -37,16 +36,19 @@ type JobsState = {
   invalidateJobs: () => void;
   createJob: (values: JobFormValues) => Promise<JobRow>;
   updateJob: (id: string, values: JobFormValues) => Promise<void>;
-  /** Runs after the row's earlier status save and resolves to the row as it was; sends nothing, resolving to `undefined`, when the row is gone or no longer shows `from`. */
+  /** Runs after the row's earlier status save and resolves to the row as it was; sends nothing, resolving to `undefined`, when the row is gone or no longer shows the values in `from`. */
   updateJobStatus: (
     id: string,
     update: JobStatusUpdate,
     preview: Partial<JobRow>,
-    from?: string
+    from?: Partial<JobRow>
   ) => Promise<JobRow | undefined>;
-  setJobArchived: (id: string, archived: boolean) => Promise<void>;
-  /** Resolves to how many rows changed; ones already in that state are skipped. */
-  setJobsArchived: (ids: string[], archived: boolean) => Promise<number>;
+  /** Closes the open ones as `outcome`, or reopens the closed ones with null; resolves to the rows that changed, as they were before. With `from`, sends only the rows still showing that outcome ('' for open). */
+  setJobsOutcome: (
+    ids: string[],
+    outcome: string | null,
+    from?: string
+  ) => Promise<JobRow[]>;
   deleteJob: (id: string) => Promise<void>;
 };
 
@@ -113,7 +115,12 @@ export const useJobsStore = create<JobsState>((set, get) => ({
       .catch(() => undefined)
       .then(async () => {
         const before = get().jobs.find((job) => job.id === id);
-        if (!before || (from !== undefined && before.status !== from)) {
+        const moved =
+          from &&
+          (Object.keys(from) as (keyof JobRow)[]).some(
+            (key) => before?.[key] !== from[key]
+          );
+        if (!before || moved) {
           return undefined;
         }
         set((state) => ({
@@ -126,7 +133,8 @@ export const useJobsStore = create<JobsState>((set, get) => ({
           set((state) => ({
             jobs: state.jobs.map((job) => (job.id === id ? updated : job))
           }));
-          trackJobUpdated();
+          if (update.outcome === undefined) trackJobUpdated();
+          else trackJobClosed(update.outcome !== null);
           return before;
         } catch (caughtError) {
           // Only the preview's own fields, and only while nothing since has replaced them
@@ -152,26 +160,21 @@ export const useJobsStore = create<JobsState>((set, get) => ({
       });
     return save;
   },
-  async setJobArchived(id, archived) {
+  async setJobsOutcome(ids, outcome, from) {
+    const before = new Map(get().jobs.map((job) => [job.id, job]));
+    const sent =
+      from === undefined
+        ? ids
+        : ids.filter((id) => before.get(id)?.outcome === from);
+    if (sent.length === 0) return [];
     try {
-      const updated = await setJobArchivedRequest(id, archived);
-      set((state) => ({
-        jobs: state.jobs.map((job) => (job.id === id ? updated : job))
-      }));
-      trackJobArchived(archived);
-    } catch (caughtError) {
-      throw new Error(readErrorMessage(caughtError));
-    }
-  },
-  async setJobsArchived(ids, archived) {
-    try {
-      const changed = await setJobsArchivedRequest(ids, archived);
+      const changed = await setJobsOutcomeRequest(sent, outcome);
       const byId = new Map(changed.map((job) => [job.id, job]));
       set((state) => ({
         jobs: state.jobs.map((job) => byId.get(job.id) ?? job)
       }));
-      trackJobsBulkArchived(archived, changed.length);
-      return changed.length;
+      trackJobsBulkClosed(outcome !== null, changed.length);
+      return changed.flatMap((job) => before.get(job.id) ?? []);
     } catch (caughtError) {
       // Earlier batches may have landed, so the rows on screen can be out of date
       void get().refreshJobs();

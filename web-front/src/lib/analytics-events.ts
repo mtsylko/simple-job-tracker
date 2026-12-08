@@ -14,12 +14,13 @@ export function trackJobUpdated(): void {
   trackEvent('job_updated');
 }
 
-export function trackJobArchived(archived: boolean): void {
-  trackEvent('job_archived', { archived });
+/** `closed` is false for a reopen; the outcome itself is the user's own label, so it stays out. */
+export function trackJobClosed(closed: boolean): void {
+  trackEvent('job_closed', { closed });
 }
 
-export function trackJobsBulkArchived(archived: boolean, count: number): void {
-  trackEvent('jobs_bulk_archived', { archived, count });
+export function trackJobsBulkClosed(closed: boolean, count: number): void {
+  trackEvent('jobs_bulk_closed', { closed, count });
 }
 
 export function trackJobDeleted(): void {

@@ -202,7 +202,9 @@
     "clearSearch": "Скінуць пошук",
     "clearFilters": "Скінуць фільтры",
     "showArchived": "Паказаць архіў",
-    "showActive": "Паказаць актыўныя"
+    "showActive": "Паказаць актыўныя",
+    "showClosed": "Паказаць закрытыя",
+    "showOpen": "Паказаць адкрытыя"
   },
   "list": {
     "matchingCount": "Падыходзіць <filtered>{{filtered}}</filtered> з <total>{{total}}</total>"

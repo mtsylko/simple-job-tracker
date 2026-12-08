@@ -16,11 +16,9 @@ export const JobCard = memo(function JobCard({
   index,
   total,
   cardRef,
-  showArchivedMarker,
   busy,
   onPickStatus,
   onEdit,
-  onToggleArchive,
   onBlacklistCompany,
   onDelete
 }: {
@@ -29,11 +27,9 @@ export const JobCard = memo(function JobCard({
   index: number;
   total: number;
   cardRef: Ref<HTMLLIElement>;
-  showArchivedMarker: boolean;
   busy: boolean;
   onPickStatus: (row: JobRow, pick: StatusPick) => void;
   onEdit: (id: string) => void;
-  onToggleArchive: (row: JobRow) => void;
   onBlacklistCompany: (row: JobRow) => void;
   onDelete: (row: JobRow) => void;
 }) {
@@ -49,7 +45,7 @@ export const JobCard = memo(function JobCard({
       <div {...rowOpenHandlers} className={cn('p-3.5', ROW_OPEN_CLASS)}>
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <CompanyCell row={job} showArchivedMarker={showArchivedMarker} />
+            <CompanyCell row={job} />
           </div>
           <div className="-mt-2.5 -mr-3 shrink-0">
             <RowMenu
@@ -57,8 +53,9 @@ export const JobCard = memo(function JobCard({
               disabled={busy}
               // A thumb-sized target; the margins keep the dots where they were
               triggerClassName="size-9"
+              closeInSheet
+              onPickOutcome={onPickStatus}
               onEdit={onEdit}
-              onToggleArchive={onToggleArchive}
               onBlacklistCompany={onBlacklistCompany}
               onDelete={onDelete}
             />

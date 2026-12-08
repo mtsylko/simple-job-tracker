@@ -1,24 +1,11 @@
 import { useTranslation } from 'react-i18next';
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger
-} from '@/components/ui/tooltip';
-import { formatDisplayDate } from '@/lib/format-date';
-import { isArchived, type JobRow } from '@/features/jobs/types.ts';
+import type { JobRow } from '@/features/jobs/types.ts';
 import { useCompanyBlacklist } from '@/features/companies/blacklist-store';
 import { BlacklistedMarker } from '@/features/companies/components/BlacklistedMarker';
 import { JobOpenLink } from './JobOpenLink';
 
-/** `showArchivedMarker` is on only when the list mixes active and archived rows. */
-export function CompanyCell({
-  row,
-  showArchivedMarker
-}: {
-  row: JobRow;
-  showArchivedMarker: boolean;
-}) {
+export function CompanyCell({ row }: { row: JobRow }) {
   const { t } = useTranslation('jobs');
   const blacklist = useCompanyBlacklist(row.company);
 
@@ -36,21 +23,6 @@ export function CompanyCell({
           {blacklist && (
             <>
               <BlacklistedMarker blacklist={blacklist} />
-              <span aria-hidden="true">·</span>
-            </>
-          )}
-          {showArchivedMarker && isArchived(row) && (
-            <>
-              <Tooltip>
-                <TooltipTrigger className="shrink-0 font-medium text-muted-foreground">
-                  {t('list.table.archivedMarker')}
-                </TooltipTrigger>
-                <TooltipContent>
-                  {t('list.table.archivedAt', {
-                    date: formatDisplayDate(row.archivedAt)
-                  })}
-                </TooltipContent>
-              </Tooltip>
               <span aria-hidden="true">·</span>
             </>
           )}

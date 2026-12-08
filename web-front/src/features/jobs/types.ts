@@ -13,24 +13,25 @@ export type JobStatus = string;
 export type JobOutcome = string;
 
 /** Which slice of the lifecycle the list shows. */
-export const JOB_SCOPE_VALUES = ['active', 'archived', 'all'] as const;
+export const JOB_SCOPE_VALUES = ['open', 'closed', 'all'] as const;
 
 export type JobScope = (typeof JOB_SCOPE_VALUES)[number];
 
-export const DEFAULT_JOB_SCOPE: JobScope = 'active';
+export const DEFAULT_JOB_SCOPE: JobScope = 'open';
 
 export function getJobScopeOptions(
   t: TFunction<'jobs'>
 ): { value: JobScope; label: string }[] {
   return [
-    { value: 'active', label: t('list.filters.scopeActive') },
-    { value: 'archived', label: t('list.filters.scopeArchived') },
+    { value: 'open', label: t('list.filters.scopeOpen') },
+    { value: 'closed', label: t('list.filters.scopeClosed') },
     { value: 'all', label: t('list.filters.scopeAll') }
   ];
 }
 
-export function isArchived(row: JobRow): boolean {
-  return row.archivedAt !== '';
+/** An outcome ("why it ended") is set, whatever stage the application reached. */
+export function isClosed(row: JobRow): boolean {
+  return row.outcome !== '';
 }
 
 export type JobRow = {
@@ -56,8 +57,6 @@ export type JobRow = {
   applicationQuestions: string;
   /** Values for user-defined fields, keyed by `JobFieldDefinition.key`. */
   customFields: JobCustomFields;
-  /** Empty when the application is active. */
-  archivedAt: string;
   /** Date the status last changed (YYYY-MM-DD); distinct from any edit. */
   statusChangedAt: string;
   /** The same moment as the API sent it, so an Undo puts back the time and not only the day. */

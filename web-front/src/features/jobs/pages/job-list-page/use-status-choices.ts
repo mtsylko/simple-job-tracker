@@ -5,10 +5,10 @@ import { resolveAccentHex } from '@/features/jobs/status-badge-colors';
 import type { JobRow } from '@/features/jobs/types';
 import { useJobStatusOptions } from '@/features/jobs/use-job-status-options';
 
-import type { StatusPick } from './use-status-change';
+import type { StagePick } from './use-status-change';
 
 /** The statuses the status menu and the phone sheet offer, each with its badge colour. */
-export function useStatusChoices(): StatusPick[] {
+export function useStatusChoices(): StagePick[] {
   const { statusOptions } = useJobStatusOptions();
 
   return useMemo(

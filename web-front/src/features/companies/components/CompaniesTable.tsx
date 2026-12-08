@@ -14,7 +14,10 @@ import { BlacklistedMarker } from '@/features/companies/components/BlacklistedMa
 import { CompanyName } from '@/features/companies/components/CompanyName';
 import { CompanyRowMenu } from '@/features/companies/components/CompanyRowMenu';
 import { companyTypeKey } from '@/features/companies/company-type';
-import { StatusBadge } from '@/features/jobs/pages/job-list-page/TableCells/StatusBadge';
+import {
+  OutcomeBadge,
+  StatusBadge
+} from '@/features/jobs/pages/job-list-page/TableCells/StatusBadge';
 import { formatDisplayDate } from '@/lib/format-date';
 import { ROW_OPEN_CLASS, rowOpenHandlers } from '@/lib/row-open';
 import { cn } from '@/lib/utils';
@@ -83,7 +86,9 @@ export function CompaniesTable({
               </CompanyName>
             </TableCell>
             <TableCell className="hidden sm:table-cell">
-              {company.latestStatus ? (
+              {company.latestOutcome ? (
+                <OutcomeBadge outcome={company.latestOutcome} />
+              ) : company.latestStatus ? (
                 <StatusBadge
                   status={company.latestStatus.value}
                   color={company.latestStatus.color}

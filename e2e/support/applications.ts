@@ -45,6 +45,29 @@ export async function chooseRowAction(
     .click();
 }
 
+/** Picks what the list shows from the Show select: Open, Closed or All applications. */
+export async function showScope(page: Page, label: string): Promise<void> {
+  await page.getByRole('combobox', { name: 'Show' }).click();
+  await page.getByRole('option', { name: label, exact: true }).click();
+}
+
+/** Closes a row's application as an outcome, from "Close as" in its ⋯ menu. */
+export async function closeRowAs(
+  page: Page,
+  company: string,
+  outcome: string
+): Promise<void> {
+  await page.getByRole('button', { name: `Actions for ${company}` }).click();
+  await page
+    .getByRole('menu', { name: `Actions for ${company}` })
+    .getByRole('menuitem', { name: 'Close as' })
+    .click();
+  await page
+    .getByRole('menu', { name: 'Close as' })
+    .getByRole('menuitem', { name: outcome, exact: true })
+    .click();
+}
+
 /** The name of a row's status pill and of its menu; a closed row's adds the outcome its pill shows. */
 function statusPillName(company: string, status: string, outcome?: string) {
   const name = `Status of ${company}: ${status}`;

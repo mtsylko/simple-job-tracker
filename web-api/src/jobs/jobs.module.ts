@@ -7,7 +7,6 @@ import { JobAttachmentFiles } from './job-attachment-files';
 import { JobAttachmentsController } from './job-attachments.controller';
 import { JobAttachmentsService } from './job-attachments.service';
 import { JobAttachmentsSweepScheduler } from './job-attachments-sweep.scheduler';
-import { JobsArchiveScheduler } from './jobs-archive.scheduler';
 import { JobsService } from './jobs.service';
 import { JobFieldsModule } from '../job-fields/job-fields.module';
 import { JobRolesModule } from '../job-roles/job-roles.module';
@@ -33,7 +32,6 @@ import { JobOutcomesModule } from '../job-outcomes/job-outcomes.module';
   controllers: [JobsController, JobAttachmentsController],
   providers: [
     JobsService,
-    JobsArchiveScheduler,
     JobAttachmentFiles,
     JobAttachmentsService,
     JobAttachmentsSweepScheduler

@@ -26,11 +26,13 @@ import type { JobAttachmentsService } from '../src/jobs/job-attachments.service'
 import { JobEntity } from '../src/jobs/job.entity';
 import { updateJobSchema } from '../src/jobs/jobs.controller';
 import { JobsService } from '../src/jobs/jobs.service';
+import { CloseArchivedApplications1787276500000 } from '../src/migrations/1787276500000-CloseArchivedApplications';
 import { createTestDatabase, type TestDatabase } from './support/database';
 
 let db: TestDatabase;
 let roles: JobRolesService;
 let statuses: JobStatusesService;
+let outcomes: JobOutcomesService;
 let jobs: JobsService;
 
 beforeAll(async () => {
@@ -41,6 +43,10 @@ beforeAll(async () => {
   roles = new JobRolesService(repository(JobRoleOptionEntity), jobRepository);
   statuses = new JobStatusesService(
     repository(JobStatusOptionEntity),
+    jobRepository
+  );
+  outcomes = new JobOutcomesService(
+    repository(JobOutcomeOptionEntity),
     jobRepository
   );
   jobs = new JobsService(
@@ -57,7 +63,7 @@ beforeAll(async () => {
       jobRepository
     ),
     statuses,
-    new JobOutcomesService(repository(JobOutcomeOptionEntity), jobRepository),
+    outcomes,
     new JobFieldsService(repository(JobFieldDefinitionEntity), jobRepository),
     // Only deleting a job reaches its attachments.
     {} as JobAttachmentsService
@@ -330,43 +336,103 @@ describe('statuses', () => {
   });
 });
 
-describe('archiving many jobs', () => {
-  it('archives only the caller’s active rows and restores them', async () => {
+describe('closing many jobs', () => {
+  it('closes only the caller’s open rows and reopens them', async () => {
     const userId = await newUser();
     const otherId = await newUser();
-    const [first, second, alreadyArchived] = await Promise.all([
+    const [first, second, alreadyClosed] = await Promise.all([
       jobs.create(userId, jobInput({ company: 'First' })),
       jobs.create(userId, jobInput({ company: 'Second' })),
-      jobs.create(userId, jobInput({ company: 'Third' }))
+      jobs.create(userId, jobInput({ company: 'Third', outcome: 'Withdrawn' }))
     ]);
-    const archivedEarlier = await jobs.setArchived(
-      userId,
-      alreadyArchived._id,
-      true
-    );
     const foreign = await jobs.create(otherId, jobInput());
 
-    const archived = await jobs.setArchivedMany(
+    const closed = await jobs.setOutcomeMany(
       userId,
-      [first._id, second._id, alreadyArchived._id, foreign._id],
-      true
+      [first._id, second._id, alreadyClosed._id, foreign._id],
+      'Ghosted'
     );
 
-    expect(archived.map((job) => job._id).sort()).toEqual(
+    expect(closed.map((job) => job._id).sort()).toEqual(
       [first._id, second._id].sort()
     );
-    expect(archived.every((job) => job.archivedAt !== null)).toBe(true);
-    expect(
-      (await jobs.findById(userId, alreadyArchived._id))?.archivedAt
-    ).toEqual(archivedEarlier?.archivedAt);
-    expect((await jobs.findById(otherId, foreign._id))?.archivedAt).toBeNull();
-
-    const restored = await jobs.setArchivedMany(
-      userId,
-      [first._id, second._id],
-      false
+    expect(closed.map((job) => job.outcome)).toEqual(['Ghosted', 'Ghosted']);
+    expect((await jobs.findById(userId, alreadyClosed._id))?.outcome).toBe(
+      'Withdrawn'
     );
-    expect(restored.map((job) => job.archivedAt)).toEqual([null, null]);
+    expect((await jobs.findById(otherId, foreign._id))?.outcome).toBeNull();
+
+    const reopened = await jobs.setOutcomeMany(
+      userId,
+      [first._id, second._id, alreadyClosed._id],
+      null
+    );
+    expect(reopened.map((job) => job.outcome)).toEqual([null, null, null]);
+  });
+});
+
+describe('closing the applications archived before the upgrade', () => {
+  const migration = new CloseArchivedApplications1787276500000();
+
+  /** Puts the archive flag back, archives the given jobs, and runs the migration again. */
+  async function upgradeWithArchived(ids: string[]): Promise<void> {
+    const runner = db.dataSource.createQueryRunner();
+    try {
+      await migration.down(runner);
+      await runner.query(
+        `UPDATE "jobs" SET "archived_at" = now() WHERE "id" = ANY($1)`,
+        [ids]
+      );
+      await migration.up(runner);
+    } finally {
+      await runner.release();
+    }
+  }
+
+  async function archivedOptions(userId: string) {
+    return db.dataSource
+      .getRepository(JobOutcomeOptionEntity)
+      .find({ where: { userId, value: 'Archived' } });
+  }
+
+  it('closes an archived open application as "Archived" and leaves the rest', async () => {
+    const userId = await newUser();
+    const bystanderId = await newUser();
+    const [archivedOpen, archivedClosed, open] = await Promise.all([
+      jobs.create(userId, jobInput({ company: 'Archived open' })),
+      jobs.create(
+        userId,
+        jobInput({ company: 'Archived closed', outcome: 'Rejected' })
+      ),
+      jobs.create(userId, jobInput({ company: 'Open' }))
+    ]);
+    await jobs.create(bystanderId, jobInput());
+
+    await upgradeWithArchived([archivedOpen._id, archivedClosed._id]);
+
+    expect((await jobs.findById(userId, archivedOpen._id))?.outcome).toBe(
+      'Archived'
+    );
+    expect((await jobs.findById(userId, archivedClosed._id))?.outcome).toBe(
+      'Rejected'
+    );
+    expect((await jobs.findById(userId, open._id))?.outcome).toBeNull();
+    expect(await archivedOptions(bystanderId)).toEqual([]);
+  });
+
+  it('reuses an "Archived" outcome the user made, bringing it back if archived', async () => {
+    const userId = await newUser();
+    const job = await jobs.create(userId, jobInput());
+    await outcomes.saveValue(userId, 'Archived');
+    await db.dataSource
+      .getRepository(JobOutcomeOptionEntity)
+      .update({ userId, value: 'Archived' }, { archivedAt: new Date() });
+
+    await upgradeWithArchived([job._id]);
+
+    const options = await archivedOptions(userId);
+    expect(options.map((option) => option.archivedAt)).toEqual([null]);
+    expect((await jobs.findById(userId, job._id))?.outcome).toBe('Archived');
   });
 });
 

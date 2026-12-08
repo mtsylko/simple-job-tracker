@@ -36,7 +36,7 @@ export function toDetails(
         ? { value: job.statusOption.value, color: job.statusOption.color }
         : null,
       appliedAt: job.appliedAt.toISOString(),
-      archived: job.archivedAt !== null
+      outcome: job.outcomeOption?.value ?? null
     }))
   };
 }

@@ -5,7 +5,7 @@ import { normalizeCompanyName } from '@job-tracker/shared';
 import type { SelectFieldOption } from '@/components/ui/select-field';
 import {
   getJobScopeOptions,
-  isArchived,
+  isClosed,
   type JobRow,
   type JobScope
 } from '@/features/jobs/types';
@@ -22,8 +22,8 @@ export const DEFAULT_TAB: TabKey = ALL_TAB;
 export function useScopedJobs(jobs: JobRow[], scope: JobScope): JobRow[] {
   return useMemo(() => {
     if (scope === 'all') return jobs;
-    const wantArchived = scope === 'archived';
-    return jobs.filter((job) => isArchived(job) === wantArchived);
+    const wantClosed = scope === 'closed';
+    return jobs.filter((job) => isClosed(job) === wantClosed);
   }, [jobs, scope]);
 }
 

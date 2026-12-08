@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import {
-  Archive,
-  ArchiveRestore,
   Ban,
+  CircleCheck,
   MoreHorizontal,
   Pencil,
+  RotateCcw,
   Trash2
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -15,33 +16,40 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { isArchived, type JobRow } from '@/features/jobs/types.ts';
+import { isClosed, type JobRow } from '@/features/jobs/types.ts';
 import { ROW_OPENER } from '@/lib/row-open';
 import { cn } from '@/lib/utils';
+
+import type { OutcomePick } from '../use-status-change';
+import { CloseAsSheet, CloseAsSubmenu } from './CloseAs';
 
 export function RowMenu({
   row,
   disabled,
   onEdit,
-  onToggleArchive,
   onBlacklistCompany,
   onDelete,
+  onPickOutcome,
   isCellOpener = false,
+  closeInSheet = false,
   triggerClassName
 }: {
   row: JobRow;
   disabled: boolean;
   onEdit: (id: string) => void;
-  onToggleArchive: (row: JobRow) => void;
   onBlacklistCompany: (row: JobRow) => void;
   onDelete: (row: JobRow) => void;
+  /** "Close as" an outcome, or "Reopen" with ''. */
+  onPickOutcome: (row: JobRow, pick: OutcomePick) => void;
   /** Opens on a click anywhere in its table cell (`ROW_CELL`). */
   isCellOpener?: boolean;
+  /** On a phone, "Close as" opens a bottom sheet in place of a submenu. */
+  closeInSheet?: boolean;
   triggerClassName?: string;
 }) {
   const { t } = useTranslation('jobs');
-  const archived = isArchived(row);
   const canBlacklist = row.company.trim().length > 0;
+  const [closeSheetOpen, setCloseSheetOpen] = useState(false);
 
   return (
     <div className="flex h-full items-center justify-end">
@@ -67,19 +75,25 @@ export function RowMenu({
             <Pencil className="size-3.5" aria-hidden="true" />
             {t('list.table.menuEdit')}
           </DropdownMenuItem>
-          <DropdownMenuItem
-            className="gap-2"
-            onClick={() => onToggleArchive(row)}
-          >
-            {archived ? (
-              <ArchiveRestore className="size-3.5" aria-hidden="true" />
-            ) : (
-              <Archive className="size-3.5" aria-hidden="true" />
-            )}
-            {t(
-              archived ? 'list.table.menuUnarchive' : 'list.table.menuArchive'
-            )}
-          </DropdownMenuItem>
+          {isClosed(row) ? (
+            <DropdownMenuItem
+              className="gap-2"
+              onClick={() => onPickOutcome(row, { outcome: '' })}
+            >
+              <RotateCcw className="size-3.5" aria-hidden="true" />
+              {t('list.table.menuReopen')}
+            </DropdownMenuItem>
+          ) : closeInSheet ? (
+            <DropdownMenuItem
+              className="gap-2"
+              onClick={() => setCloseSheetOpen(true)}
+            >
+              <CircleCheck className="size-3.5" aria-hidden="true" />
+              {t('list.table.menuCloseAs')}
+            </DropdownMenuItem>
+          ) : (
+            <CloseAsSubmenu row={row} onPick={onPickOutcome} />
+          )}
           {canBlacklist && (
             <DropdownMenuItem
               className="gap-2"
@@ -99,6 +113,14 @@ export function RowMenu({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      {closeInSheet && (
+        <CloseAsSheet
+          row={row}
+          open={closeSheetOpen}
+          onOpenChange={setCloseSheetOpen}
+          onPick={onPickOutcome}
+        />
+      )}
     </div>
   );
 }

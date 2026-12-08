@@ -37,11 +37,11 @@ export type UpdateJobInput = Partial<CreateJobInput> & {
   statusChangedAt?: string;
 };
 
-/** Most ids one `POST /api/jobs/bulk-archive` accepts; the client sends larger selections in batches. */
-export const BULK_ARCHIVE_MAX_IDS = 500;
+/** Most ids one `POST /api/jobs/bulk-outcome` accepts; the client sends larger selections in batches. */
+export const BULK_OUTCOME_MAX_IDS = 500;
 
-/** `POST /api/jobs/bulk-archive`: archives (or restores) the caller's listed applications. */
-export type BulkArchiveJobsInput = {
+/** `POST /api/jobs/bulk-outcome`: closes the caller's open applications as `outcome`, or reopens the closed ones with null. */
+export type BulkOutcomeJobsInput = {
   ids: string[];
-  archived: boolean;
+  outcome: string | null;
 };

@@ -1,6 +1,6 @@
 import {
-  BULK_ARCHIVE_MAX_IDS,
-  type BulkArchiveJobsInput,
+  BULK_OUTCOME_MAX_IDS,
+  type BulkOutcomeJobsInput,
   type CreateJobFieldInput,
   type CreateJobInput,
   type CreateJobStatusOptionInput,
@@ -39,7 +39,6 @@ type ApiJob = {
   notes?: unknown;
   applicationQuestions?: unknown;
   customFields?: unknown;
-  archivedAt?: unknown;
   statusChangedAt?: unknown;
 };
 
@@ -139,7 +138,6 @@ function mapApiJob(job: ApiJob): JobRow {
         ? job.applicationQuestions
         : '',
     customFields: normalizeCustomFields(job.customFields),
-    archivedAt: normalizeDate(job.archivedAt),
     statusChangedAt: normalizeDate(job.statusChangedAt),
     statusChangedAtTimestamp:
       typeof job.statusChangedAt === 'string' ? job.statusChangedAt : ''
@@ -375,10 +373,10 @@ export async function updateJob(
   return mapApiJob(payload);
 }
 
-/** A change from the list's status menu; `statusChangedAt` only comes with an Undo. */
+/** A status or outcome picked in the list; `statusChangedAt` only comes with an Undo. */
 export type JobStatusUpdate = Pick<
   UpdateJobInput,
-  'status' | 'statusChangedAt'
+  'status' | 'outcome' | 'statusChangedAt'
 >;
 
 /** Sends only the fields that changed, so a pick in the list never rewrites the rest of the record. */
@@ -397,31 +395,18 @@ export async function updateJobStatus(
   return mapApiJob(payload);
 }
 
-/** Kept out of `updateJob`, which sends the whole record, so a form save never overwrites the archive flag. */
-export async function setJobArchived(
-  id: string,
-  archived: boolean
-): Promise<JobRow> {
-  const payload = await request<ApiJob>(
-    `${JOBS_ENDPOINT}/${encodeURIComponent(id)}/${archived ? 'archive' : 'unarchive'}`,
-    { method: 'POST' }
-  );
-
-  return mapApiJob(payload);
-}
-
 /** Sends large selections in batches the API accepts; returns only the rows that changed. */
-export async function setJobsArchived(
+export async function setJobsOutcome(
   ids: string[],
-  archived: boolean
+  outcome: string | null
 ): Promise<JobRow[]> {
   const changed: JobRow[] = [];
-  for (let start = 0; start < ids.length; start += BULK_ARCHIVE_MAX_IDS) {
-    const body: BulkArchiveJobsInput = {
-      ids: ids.slice(start, start + BULK_ARCHIVE_MAX_IDS),
-      archived
+  for (let start = 0; start < ids.length; start += BULK_OUTCOME_MAX_IDS) {
+    const body: BulkOutcomeJobsInput = {
+      ids: ids.slice(start, start + BULK_OUTCOME_MAX_IDS),
+      outcome
     };
-    const payload = await request<ApiJob[]>(`${JOBS_ENDPOINT}/bulk-archive`, {
+    const payload = await request<ApiJob[]>(`${JOBS_ENDPOINT}/bulk-outcome`, {
       method: 'POST',
       body: JSON.stringify(body)
     });

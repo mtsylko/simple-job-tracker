@@ -2,12 +2,7 @@ import { useMemo } from 'react';
 import type { SortingState } from '@tanstack/react-table';
 import type { JobStatusOption } from '@job-tracker/shared';
 
-import type { JobRow } from '@/features/jobs/types';
-
-/** Closed (an outcome is set) or archived: no longer moving through the pipeline. */
-function isClosed(row: JobRow): boolean {
-  return row.outcome !== '' || row.archivedAt !== '';
-}
+import { isClosed, type JobRow } from '@/features/jobs/types';
 
 /** Sorts outside the table (`manualSorting`) because grouping runs on the sorted result. */
 export function useSortedJobs(

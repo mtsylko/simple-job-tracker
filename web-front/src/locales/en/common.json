@@ -200,7 +200,9 @@
     "clearSearch": "Clear search",
     "clearFilters": "Clear filters",
     "showArchived": "Show archived",
-    "showActive": "Show active"
+    "showActive": "Show active",
+    "showClosed": "Show closed",
+    "showOpen": "Show open"
   },
   "list": {
     "matchingCount": "<filtered>{{filtered}}</filtered> of <total>{{total}}</total> matching"

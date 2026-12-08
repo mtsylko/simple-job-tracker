@@ -13,8 +13,8 @@ import {
 } from '@nestjs/common';
 import { z } from 'zod';
 import {
-  BULK_ARCHIVE_MAX_IDS,
-  type BulkArchiveJobsInput,
+  BULK_OUTCOME_MAX_IDS,
+  type BulkOutcomeJobsInput,
   type CreateJobInput,
   type UpdateJobInput
 } from '@job-tracker/shared';
@@ -89,10 +89,10 @@ export const updateJobSchema = createJobSchema
 
 const idSchema = z.string().uuid({ message: 'Invalid job id' });
 
-const bulkArchiveSchema = z
+const bulkOutcomeSchema = z
   .object({
-    ids: z.array(idSchema).min(1).max(BULK_ARCHIVE_MAX_IDS),
-    archived: z.boolean()
+    ids: z.array(idSchema).min(1).max(BULK_OUTCOME_MAX_IDS),
+    outcome: z.string().trim().min(1).nullable()
   })
   .strict();
 
@@ -115,17 +115,17 @@ export class JobsController {
   }
 
   /** Returns only the rows that changed; ids already in that state or not the caller's are skipped. */
-  @Post('bulk-archive')
+  @Post('bulk-outcome')
   @HttpCode(HttpStatus.OK)
-  async bulkArchive(
+  async bulkOutcome(
     @CurrentUser() user: UserEntity,
-    @Body(new ZodValidationPipe(bulkArchiveSchema))
-    payload: BulkArchiveJobsInput
+    @Body(new ZodValidationPipe(bulkOutcomeSchema))
+    payload: BulkOutcomeJobsInput
   ): Promise<Job[]> {
-    return this.jobsService.setArchivedMany(
+    return this.jobsService.setOutcomeMany(
       user.id,
       [...new Set(payload.ids)],
-      payload.archived
+      payload.outcome
     );
   }
 
@@ -149,32 +149,6 @@ export class JobsController {
     @Body(new ZodValidationPipe(updateJobSchema)) payload: UpdateJobInput
   ): Promise<Job> {
     const job = await this.jobsService.update(user.id, id, payload);
-    if (!job) {
-      throw new NotFoundException(apiError('JOB_NOT_FOUND', 'Job not found'));
-    }
-
-    return job;
-  }
-
-  @Post(':id/archive')
-  async archive(
-    @CurrentUser() user: UserEntity,
-    @Param('id', new ZodValidationPipe(idSchema)) id: string
-  ): Promise<Job> {
-    const job = await this.jobsService.setArchived(user.id, id, true);
-    if (!job) {
-      throw new NotFoundException(apiError('JOB_NOT_FOUND', 'Job not found'));
-    }
-
-    return job;
-  }
-
-  @Post(':id/unarchive')
-  async unarchive(
-    @CurrentUser() user: UserEntity,
-    @Param('id', new ZodValidationPipe(idSchema)) id: string
-  ): Promise<Job> {
-    const job = await this.jobsService.setArchived(user.id, id, false);
     if (!job) {
       throw new NotFoundException(apiError('JOB_NOT_FOUND', 'Job not found'));
     }

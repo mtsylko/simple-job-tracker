@@ -135,10 +135,6 @@ export class JobEntity {
   })
   customFields!: JobCustomFields;
 
-  /** Drops the job out of the default list; set from the row menu or by the nightly sweep. */
-  @Column({ name: 'archived_at', type: 'timestamptz', nullable: true })
-  archivedAt!: Date | null;
-
   @Column({ name: 'created_at', type: 'timestamptz' })
   createdAt!: Date;
 

@@ -3,6 +3,8 @@ import {
   applicationRow,
   chooseRowAction,
   chooseRowStatus,
+  closeRowAs,
+  showScope,
   statusMenu,
   statusPill,
   statusTab
@@ -59,6 +61,7 @@ test('shows a closed application by its outcome in place of its stage', async ({
     applicationInput({ company: 'Initech', outcome: 'Rejected' })
   );
   await page.goto('/applications');
+  await showScope(page, 'Closed');
 
   await expect(statusPill(page, 'Initech', 'Applied', 'Rejected')).toHaveText(
     'Rejected'
@@ -78,6 +81,31 @@ test('opens the status menu, not the application, on a click beside the pill', a
 
   await expect(statusMenu(page, 'Acme', 'Applied')).toBeVisible();
   await expect(form.company).toBeHidden();
+});
+
+test('closes an application out of the open list, and Reopen brings it back', async ({
+  page
+}) => {
+  await page.goto('/applications');
+
+  await closeRowAs(page, 'Acme', 'Rejected');
+
+  await expect(page.getByText('Acme closed as Rejected')).toBeVisible();
+  await expect(applicationRow(page, 'Acme')).toBeHidden();
+
+  await showScope(page, 'Closed');
+  await expect(statusPill(page, 'Acme', 'Applied', 'Rejected')).toHaveText(
+    'Rejected'
+  );
+
+  await chooseRowAction(page, 'Acme', 'Reopen');
+
+  await expect(page.getByText('Acme reopened')).toBeVisible();
+  await expect(applicationRow(page, 'Acme')).toBeHidden();
+  await showScope(page, 'Open');
+  await expect(statusPill(page, 'Acme', 'Applied')).toHaveText('Applied');
+  await page.reload();
+  await expect(statusPill(page, 'Acme', 'Applied')).toHaveText('Applied');
 });
 
 test('returns to the status tab the application was opened from', async ({
@@ -102,20 +130,7 @@ test('returns to the status tab the application was opened from', async ({
   await expect(applicationRow(page, 'Acme')).toBeHidden();
 });
 
-test('archives an application out of the active list', async ({ page }) => {
-  await page.goto('/applications');
-
-  await chooseRowAction(page, 'Acme', 'Archive');
-
-  await expect(page.getByText('Application archived')).toBeVisible();
-  await expect(applicationRow(page, 'Acme')).toBeHidden();
-
-  await page.getByRole('combobox', { name: 'Show' }).click();
-  await page.getByRole('option', { name: 'Archived only' }).click();
-  await expect(applicationRow(page, 'Acme')).toBeVisible();
-});
-
-test('archives the selected applications at once', async ({ api, page }) => {
+test('closes the selected applications at once', async ({ api, page }) => {
   await api.createJob(applicationInput({ company: 'Globex' }));
   await api.createJob(applicationInput({ company: 'Initech' }));
   await page.goto('/applications');
@@ -124,10 +139,13 @@ test('archives the selected applications at once', async ({ api, page }) => {
   await page.getByRole('checkbox', { name: 'Select Globex' }).check();
   await page
     .getByRole('toolbar', { name: 'Selected applications' })
-    .getByRole('button', { name: 'Archive' })
+    .getByRole('button', { name: 'Close as' })
     .click();
+  await page.getByRole('menuitem', { name: 'Ghosted', exact: true }).click();
 
-  await expect(page.getByText('2 applications archived')).toBeVisible();
+  await expect(
+    page.getByText('2 applications closed as Ghosted')
+  ).toBeVisible();
   await expect(applicationRow(page, 'Acme')).toBeHidden();
   await expect(applicationRow(page, 'Globex')).toBeHidden();
   await expect(applicationRow(page, 'Initech')).toBeVisible();

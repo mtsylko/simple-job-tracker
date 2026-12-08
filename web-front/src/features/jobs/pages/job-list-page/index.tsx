@@ -13,7 +13,7 @@ import { Briefcase, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '@/app/routes';
-import { isArchived, type JobRow } from '@/features/jobs/types';
+import { isClosed, type JobRow } from '@/features/jobs/types';
 import { exportApplicationsCSV } from '@/features/jobs/export-applications-csv';
 import { trackApplicationsExported } from '@/lib/analytics-events';
 
@@ -31,8 +31,7 @@ import { JobsTable } from './JobsTable';
 import { JobsCardList } from './JobsCardList';
 import { ListToolbar } from './ListToolbar';
 import { StatusTabs } from './StatusTabs';
-import { useBulkArchiving } from './use-bulk-archiving';
-import { useJobArchiving } from './use-job-archiving';
+import { useBulkOutcome, type SaveJobsOutcome } from './use-bulk-outcome';
 import { useStatusChange, type SaveJobStatus } from './use-status-change';
 import { useJobTableLayout } from './use-job-table-layout';
 import { useJobDeletion } from './use-job-deletion';
@@ -56,15 +55,13 @@ export function JobListPage({
   jobs,
   onEdit,
   onSaveStatus,
-  onSetArchived,
-  onSetManyArchived,
+  onSaveManyOutcome,
   onDelete
 }: {
   jobs: JobRow[];
   onEdit: (id: string) => void;
   onSaveStatus: SaveJobStatus;
-  onSetArchived: (id: string, archived: boolean) => Promise<void>;
-  onSetManyArchived: (ids: string[], archived: boolean) => Promise<number>;
+  onSaveManyOutcome: SaveJobsOutcome;
   onDelete: (id: string) => Promise<void>;
 }) {
   const navigate = useNavigate();
@@ -99,10 +96,8 @@ export function JobListPage({
     cancelDelete,
     confirmDelete
   } = useJobDeletion(onDelete);
-  const { archivingJobId, toggleArchive } = useJobArchiving(onSetArchived);
   const pickStatus = useStatusChange(onSaveStatus);
-  const { isBulkArchiving, setManyArchived } =
-    useBulkArchiving(onSetManyArchived);
+  const { isBulkPending, setManyOutcome } = useBulkOutcome(onSaveManyOutcome);
   const {
     companyPendingBlacklist,
     isBlacklisting,
@@ -168,12 +163,10 @@ export function JobListPage({
   useCvVersionsLoadState();
 
   const columns = useJobListColumns({
-    busyJobId: deletingJobId ?? archivingJobId,
-    showArchivedMarker: filterValues.scope === 'all',
+    busyJobId: deletingJobId,
     showOutcomeInStatus: columnVisibility.outcome === false,
     onPickStatus: pickStatus,
     onEditJob: onEdit,
-    onToggleArchiveJob: toggleArchive,
     onBlacklistCompany: requestRowBlacklist,
     onDeleteJob: requestDelete
   });
@@ -211,35 +204,37 @@ export function JobListPage({
   });
 
   const hasJobs = jobs.length > 0;
-  // Undo what hid every row: the filters first, then a scope that holds none of them
-  const emptyAction: EmptyStateAction | undefined = hasActiveFilters(
-    filterValues
-  )
-    ? {
-        label: t('emptyState.clearFilters', { ns: 'common' }),
-        onClick: clearFilters
-      }
-    : scopedJobs.length === 0 && filterValues.scope !== 'all'
-      ? filterValues.scope === 'active'
+  const showClosed: EmptyStateAction = {
+    label: t('emptyState.showClosed', { ns: 'common' }),
+    onClick: () => setFilter('scope', 'closed')
+  };
+  // Undo what hid every row: an outcome only closed rows have, the filters, then a scope that holds none of them
+  const emptyAction: EmptyStateAction | undefined =
+    filterValues.outcome && filterValues.scope === 'open'
+      ? showClosed
+      : hasActiveFilters(filterValues)
         ? {
-            label: t('emptyState.showArchived', { ns: 'common' }),
-            onClick: () => setFilter('scope', 'archived')
+            label: t('emptyState.clearFilters', { ns: 'common' }),
+            onClick: clearFilters
           }
-        : {
-            label: t('emptyState.showActive', { ns: 'common' }),
-            onClick: () => setFilter('scope', 'active')
-          }
-      : undefined;
+        : scopedJobs.length === 0 && filterValues.scope !== 'all'
+          ? filterValues.scope === 'open'
+            ? showClosed
+            : {
+                label: t('emptyState.showOpen', { ns: 'common' }),
+                onClick: () => setFilter('scope', 'open')
+              }
+          : undefined;
 
-  // Built from the rows in the table, so ids left over from an archived row drop out
+  // Built from the rows in the table, so ids left over from a row that left the scope drop out
   const selectedJobs = table
     .getSelectedRowModel()
     .flatRows.map((row) => row.original);
-  const archivableIds = selectedJobs
-    .filter((job) => !isArchived(job))
+  const closableIds = selectedJobs
+    .filter((job) => !isClosed(job))
     .map((job) => job.id);
-  const restorableIds = selectedJobs
-    .filter((job) => isArchived(job))
+  const reopenableIds = selectedJobs
+    .filter((job) => isClosed(job))
     .map((job) => job.id);
 
   const handleExport = () => {
@@ -247,8 +242,8 @@ export function JobListPage({
     trackApplicationsExported(selectedJobs.length);
   };
 
-  const handleBulkArchive = (ids: string[], archived: boolean) => {
-    void setManyArchived(ids, archived).then((done) => {
+  const handleBulkOutcome = (ids: string[], outcome: string | null) => {
+    void setManyOutcome(ids, outcome).then((done) => {
       if (done) setRowSelection({});
     });
   };
@@ -329,11 +324,13 @@ export function JobListPage({
                 {selectedJobs.length > 0 && (
                   <BulkActionBar
                     selectedCount={selectedJobs.length}
-                    archivableCount={archivableIds.length}
-                    restorableCount={restorableIds.length}
-                    isPending={isBulkArchiving}
-                    onArchive={() => handleBulkArchive(archivableIds, true)}
-                    onRestore={() => handleBulkArchive(restorableIds, false)}
+                    closableCount={closableIds.length}
+                    reopenableCount={reopenableIds.length}
+                    isPending={isBulkPending}
+                    onCloseAs={(outcome) =>
+                      handleBulkOutcome(closableIds, outcome)
+                    }
+                    onReopen={() => handleBulkOutcome(reopenableIds, null)}
                     onExport={handleExport}
                     onClear={() => setRowSelection({})}
                   />
@@ -352,11 +349,9 @@ export function JobListPage({
               <div>
                 <JobsCardList
                   jobs={sortedJobs}
-                  showArchivedMarker={filterValues.scope === 'all'}
-                  busyJobId={deletingJobId ?? archivingJobId}
+                  busyJobId={deletingJobId}
                   onPickStatus={pickStatus}
                   onEdit={onEdit}
-                  onToggleArchive={toggleArchive}
                   onBlacklistCompany={requestRowBlacklist}
                   onDelete={requestDelete}
                   emptyAction={emptyAction}
