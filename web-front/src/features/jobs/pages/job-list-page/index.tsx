@@ -33,6 +33,7 @@ import { ListToolbar } from './ListToolbar';
 import { StatusTabs } from './StatusTabs';
 import { useBulkArchiving } from './use-bulk-archiving';
 import { useJobArchiving } from './use-job-archiving';
+import { useStatusChange, type SaveJobStatus } from './use-status-change';
 import { useJobTableLayout } from './use-job-table-layout';
 import { useJobDeletion } from './use-job-deletion';
 import { useJobStatusOptions } from '@/features/jobs/use-job-status-options';
@@ -54,12 +55,14 @@ import { Filters } from './Filters.tsx';
 export function JobListPage({
   jobs,
   onEdit,
+  onSaveStatus,
   onSetArchived,
   onSetManyArchived,
   onDelete
 }: {
   jobs: JobRow[];
   onEdit: (id: string) => void;
+  onSaveStatus: SaveJobStatus;
   onSetArchived: (id: string, archived: boolean) => Promise<void>;
   onSetManyArchived: (ids: string[], archived: boolean) => Promise<number>;
   onDelete: (id: string) => Promise<void>;
@@ -97,6 +100,7 @@ export function JobListPage({
     confirmDelete
   } = useJobDeletion(onDelete);
   const { archivingJobId, toggleArchive } = useJobArchiving(onSetArchived);
+  const pickStatus = useStatusChange(onSaveStatus);
   const { isBulkArchiving, setManyArchived } =
     useBulkArchiving(onSetManyArchived);
   const {
@@ -166,6 +170,8 @@ export function JobListPage({
   const columns = useJobListColumns({
     busyJobId: deletingJobId ?? archivingJobId,
     showArchivedMarker: filterValues.scope === 'all',
+    showOutcomeInStatus: columnVisibility.outcome === false,
+    onPickStatus: pickStatus,
     onEditJob: onEdit,
     onToggleArchiveJob: toggleArchive,
     onBlacklistCompany: requestRowBlacklist,
@@ -348,6 +354,7 @@ export function JobListPage({
                   jobs={sortedJobs}
                   showArchivedMarker={filterValues.scope === 'all'}
                   busyJobId={deletingJobId ?? archivingJobId}
+                  onPickStatus={pickStatus}
                   onEdit={onEdit}
                   onToggleArchive={toggleArchive}
                   onBlacklistCompany={requestRowBlacklist}

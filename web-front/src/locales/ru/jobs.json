@@ -127,6 +127,13 @@
       "restoredToast_few": "Восстановлено {{count}} отклика",
       "restoredToast_many": "Восстановлено {{count}} откликов",
       "restoredToast_other": "Восстановлено {{count}} отклика"
+    },
+    "statusMenu": {
+      "trigger": "Статус в {{company}}: {{status}}",
+      "triggerClosed": "Статус в {{company}}: {{status}}, результат {{outcome}}",
+      "statusGroup": "Статус",
+      "moved": "{{company}}: статус изменён на {{status}}",
+      "undoStale": "{{company}}: статус уже изменился, отменять нечего"
     }
   },
   "empty": {

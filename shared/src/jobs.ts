@@ -32,7 +32,10 @@ export type CreateJobInput = {
   customFields?: JobCustomFields;
 };
 
-export type UpdateJobInput = Partial<CreateJobInput>;
+export type UpdateJobInput = Partial<CreateJobInput> & {
+  /** Overrides the date a status change sets; Undo sends the one it replaced. */
+  statusChangedAt?: string;
+};
 
 /** Most ids one `POST /api/jobs/bulk-archive` accepts; the client sends larger selections in batches. */
 export const BULK_ARCHIVE_MAX_IDS = 500;

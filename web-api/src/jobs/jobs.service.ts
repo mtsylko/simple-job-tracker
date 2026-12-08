@@ -392,7 +392,9 @@ export class JobsService {
         input.status
       );
       if (option.id !== row.statusOptionId) {
-        row.statusChangedAt = new Date();
+        row.statusChangedAt = input.statusChangedAt
+          ? new Date(input.statusChangedAt)
+          : new Date();
       }
       row.statusOption = option;
       row.statusOptionId = option.id;

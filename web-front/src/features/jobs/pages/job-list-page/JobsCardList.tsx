@@ -7,6 +7,7 @@ import { useListScroller, useVirtualRows } from '@/hooks/use-virtual-rows';
 
 import { EmptyResult } from './EmptyResult';
 import { JobCard } from './JobCard';
+import type { StatusPick } from './use-status-change';
 
 // A card with one line of company and one of details; measuring corrects the rest.
 const ESTIMATED_CARD_PX = 96;
@@ -18,6 +19,7 @@ export function JobsCardList({
   jobs,
   showArchivedMarker,
   busyJobId,
+  onPickStatus,
   onEdit,
   onToggleArchive,
   onBlacklistCompany,
@@ -27,6 +29,7 @@ export function JobsCardList({
   jobs: JobRow[];
   showArchivedMarker: boolean;
   busyJobId: string | null;
+  onPickStatus: (row: JobRow, pick: StatusPick) => void;
   onEdit: (id: string) => void;
   onToggleArchive: (row: JobRow) => void;
   onBlacklistCompany: (row: JobRow) => void;
@@ -80,6 +83,7 @@ export function JobsCardList({
             cardRef={measureRow}
             showArchivedMarker={showArchivedMarker}
             busy={busyJobId === job.id}
+            onPickStatus={onPickStatus}
             onEdit={onEdit}
             onToggleArchive={onToggleArchive}
             onBlacklistCompany={onBlacklistCompany}

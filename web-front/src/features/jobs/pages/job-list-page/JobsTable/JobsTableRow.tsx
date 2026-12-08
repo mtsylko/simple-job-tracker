@@ -2,16 +2,20 @@ import { memo, type Ref } from 'react';
 import { flexRender, type Row, type TableState } from '@tanstack/react-table';
 
 import type { JobRow } from '@/features/jobs/types';
-import { rowOpenHandlers, ROW_OPEN_CLASS } from '@/lib/row-open';
+import { ROW_CELL, rowOpenHandlers, ROW_OPEN_CLASS } from '@/lib/row-open';
 import { cn } from '@/lib/utils';
 import { GroupHeaderCell } from '../TableCells/GroupHeaderCell.tsx';
 import { useGroupLabel } from '../use-group-label';
 import {
+  PINNED_END_COLUMN_ID,
   PINNED_START_COLUMN_ID,
   SELECT_COLUMN_ID,
   pinnedCellClass,
   pinnedCellStyle
 } from './column-pinning';
+
+/** Columns whose cell is one control: a click anywhere in the cell goes to it (`ROW_CELL`), not to the row. */
+const CONTROL_COLUMN_IDS: readonly string[] = ['status', PINNED_END_COLUMN_ID];
 
 /** Memoized, so rows already on screen skip the render each time the table scrolls. */
 export const JobsTableRow = memo(function JobsTableRow({
@@ -46,10 +50,13 @@ export const JobsTableRow = memo(function JobsTableRow({
     >
       {row.getVisibleCells().map((cell) => {
         const columnId = cell.column.id;
+        const isControlCell =
+          !isGroupHeader && CONTROL_COLUMN_IDS.includes(columnId);
 
         return (
           <td
             key={cell.id}
+            {...(isControlCell ? ROW_CELL : {})}
             style={{
               width: cell.column.getSize(),
               ...pinnedCellStyle(columnId, companyWidth)
@@ -58,7 +65,8 @@ export const JobsTableRow = memo(function JobsTableRow({
               // Clipped, not wrapped, so a long note never pushes the row taller than its neighbours.
               'h-14 overflow-hidden border-b border-warm-line bg-inherit px-3.5 align-middle text-ellipsis whitespace-nowrap',
               pinnedCellClass(columnId),
-              columnId === SELECT_COLUMN_ID && 'px-0'
+              columnId === SELECT_COLUMN_ID && 'px-0',
+              isControlCell && 'group/cell'
             )}
           >
             {/* A group row shows its header in the company column, whatever it groups by */}

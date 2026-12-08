@@ -127,6 +127,13 @@
       "restoredToast_few": "Przywrócono {{count}} aplikacje",
       "restoredToast_many": "Przywrócono {{count}} aplikacji",
       "restoredToast_other": "Przywrócono {{count}} aplikacji"
+    },
+    "statusMenu": {
+      "trigger": "Status w {{company}}: {{status}}",
+      "triggerClosed": "Status w {{company}}: {{status}}, wynik {{outcome}}",
+      "statusGroup": "Status",
+      "moved": "{{company}}: status zmieniony na {{status}}",
+      "undoStale": "{{company}}: status już się zmienił, nie ma czego cofać"
     }
   },
   "empty": {

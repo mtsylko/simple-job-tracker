@@ -140,7 +140,9 @@ function mapApiJob(job: ApiJob): JobRow {
         : '',
     customFields: normalizeCustomFields(job.customFields),
     archivedAt: normalizeDate(job.archivedAt),
-    statusChangedAt: normalizeDate(job.statusChangedAt)
+    statusChangedAt: normalizeDate(job.statusChangedAt),
+    statusChangedAtTimestamp:
+      typeof job.statusChangedAt === 'string' ? job.statusChangedAt : ''
   };
 }
 
@@ -367,6 +369,28 @@ export async function updateJob(
     {
       method: 'PATCH',
       body: JSON.stringify(requestBody)
+    }
+  );
+
+  return mapApiJob(payload);
+}
+
+/** A change from the list's status menu; `statusChangedAt` only comes with an Undo. */
+export type JobStatusUpdate = Pick<
+  UpdateJobInput,
+  'status' | 'statusChangedAt'
+>;
+
+/** Sends only the fields that changed, so a pick in the list never rewrites the rest of the record. */
+export async function updateJobStatus(
+  id: string,
+  update: JobStatusUpdate
+): Promise<JobRow> {
+  const payload = await request<ApiJob>(
+    `${JOBS_ENDPOINT}/${encodeURIComponent(id)}`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify(update)
     }
   );
 

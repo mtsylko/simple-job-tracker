@@ -24,6 +24,7 @@ import { JobTypeOptionEntity } from '../src/job-types/job-type-option.entity';
 import { JobTypesService } from '../src/job-types/job-types.service';
 import type { JobAttachmentsService } from '../src/jobs/job-attachments.service';
 import { JobEntity } from '../src/jobs/job.entity';
+import { updateJobSchema } from '../src/jobs/jobs.controller';
 import { JobsService } from '../src/jobs/jobs.service';
 import { createTestDatabase, type TestDatabase } from './support/database';
 
@@ -366,5 +367,77 @@ describe('archiving many jobs', () => {
       false
     );
     expect(restored.map((job) => job.archivedAt)).toEqual([null, null]);
+  });
+});
+
+describe('changing a job status', () => {
+  it('dates the change, and puts the replaced date back when asked', async () => {
+    const userId = await newUser();
+    const job = await jobs.create(userId, jobInput({ status: 'Applied' }));
+    const appliedSince = new Date('2026-10-02T09:30:00.000Z');
+    await db.dataSource
+      .getRepository(JobEntity)
+      .update({ id: job._id }, { statusChangedAt: appliedSince });
+
+    const moved = await jobs.update(userId, job._id, { status: 'HR' });
+    expect(moved?.statusChangedAt.getTime()).toBeGreaterThan(
+      appliedSince.getTime()
+    );
+
+    const undone = await jobs.update(userId, job._id, {
+      status: 'Applied',
+      statusChangedAt: appliedSince.toISOString()
+    });
+    expect(undone?.status).toBe('Applied');
+    expect(undone?.statusChangedAt.toISOString()).toBe(
+      appliedSince.toISOString()
+    );
+  });
+
+  it('takes a status date only as a past timestamp beside its status', () => {
+    const past = '2026-10-02T09:30:00.000Z';
+    expect(
+      updateJobSchema.safeParse({ status: 'Applied', statusChangedAt: past })
+        .success
+    ).toBe(true);
+    expect(updateJobSchema.safeParse({ statusChangedAt: past }).success).toBe(
+      false
+    );
+    for (const statusChangedAt of [
+      '2999-01-01T00:00:00.000Z',
+      'March 7',
+      '1'
+    ]) {
+      expect(
+        updateJobSchema.safeParse({ status: 'Applied', statusChangedAt })
+          .success
+      ).toBe(false);
+    }
+  });
+
+  it('keeps the date when a status date comes with the same status', async () => {
+    const userId = await newUser();
+    const job = await jobs.create(userId, jobInput({ status: 'HR' }));
+
+    const same = await jobs.update(userId, job._id, {
+      status: 'HR',
+      statusChangedAt: '1970-01-01T00:00:00.000Z'
+    });
+
+    expect(same?.statusChangedAt.toISOString()).toBe(
+      job.statusChangedAt.toISOString()
+    );
+  });
+
+  it('keeps the date when only the outcome changes', async () => {
+    const userId = await newUser();
+    const job = await jobs.create(userId, jobInput({ status: 'HR' }));
+
+    const closed = await jobs.update(userId, job._id, { outcome: 'Rejected' });
+
+    expect(closed?.outcome).toBe('Rejected');
+    expect(closed?.statusChangedAt.toISOString()).toBe(
+      job.statusChangedAt.toISOString()
+    );
   });
 });

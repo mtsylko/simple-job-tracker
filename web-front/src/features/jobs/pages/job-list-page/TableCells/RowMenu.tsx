@@ -16,6 +16,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
 import { isArchived, type JobRow } from '@/features/jobs/types.ts';
+import { ROW_OPENER } from '@/lib/row-open';
 import { cn } from '@/lib/utils';
 
 export function RowMenu({
@@ -25,6 +26,7 @@ export function RowMenu({
   onToggleArchive,
   onBlacklistCompany,
   onDelete,
+  isCellOpener = false,
   triggerClassName
 }: {
   row: JobRow;
@@ -33,6 +35,8 @@ export function RowMenu({
   onToggleArchive: (row: JobRow) => void;
   onBlacklistCompany: (row: JobRow) => void;
   onDelete: (row: JobRow) => void;
+  /** Opens on a click anywhere in its table cell (`ROW_CELL`). */
+  isCellOpener?: boolean;
   triggerClassName?: string;
 }) {
   const { t } = useTranslation('jobs');
@@ -43,9 +47,12 @@ export function RowMenu({
     <div className="flex h-full items-center justify-end">
       <DropdownMenu>
         <DropdownMenuTrigger
+          {...(isCellOpener ? ROW_OPENER : {})}
           // Borderless at rest: an outlined box on every row was the loudest mark in the list.
           className={cn(
             'size-8 border-transparent text-muted-foreground hover:text-foreground dark:bg-transparent',
+            isCellOpener &&
+              'group-hover/cell:bg-input/50 group-hover/cell:text-foreground',
             triggerClassName
           )}
           aria-label={t('list.table.rowMenu', { company: row.company })}

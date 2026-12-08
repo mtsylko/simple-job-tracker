@@ -1,4 +1,4 @@
-import { applicationRow, statusTab } from '../support/applications';
+import { applicationRow, statusPill, statusTab } from '../support/applications';
 import { expect, SEED, test } from '../support/fixtures';
 import { JobForm } from '../support/job-form';
 
@@ -27,9 +27,7 @@ test('files a new application through the form', async ({ page }) => {
   await expect(page.getByText('Application created')).toBeVisible();
   const row = applicationRow(page, 'Globex');
   await expect(row).toBeVisible();
-  await expect(
-    row.getByRole('cell', { name: 'Applied', exact: true })
-  ).toBeVisible();
+  await expect(statusPill(page, 'Globex', 'Applied')).toBeVisible();
   await expect(row.getByRole('cell', { name: SEED.cv })).toBeVisible();
   await expect(statusTab(page, 'Applied', 1)).toBeVisible();
 });

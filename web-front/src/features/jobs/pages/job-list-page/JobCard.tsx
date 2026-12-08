@@ -7,7 +7,8 @@ import { cn } from '@/lib/utils';
 
 import { CompanyCell } from './TableCells/CompanyCell';
 import { RowMenu } from './TableCells/RowMenu';
-import { StatusBadge } from './TableCells/StatusBadge';
+import { StatusSheet } from './TableCells/StatusSheet';
+import type { StatusPick } from './use-status-change';
 
 /** One application in the phone list; memoized, so cards already on screen skip the render each time the page scrolls. */
 export const JobCard = memo(function JobCard({
@@ -17,6 +18,7 @@ export const JobCard = memo(function JobCard({
   cardRef,
   showArchivedMarker,
   busy,
+  onPickStatus,
   onEdit,
   onToggleArchive,
   onBlacklistCompany,
@@ -29,6 +31,7 @@ export const JobCard = memo(function JobCard({
   cardRef: Ref<HTMLLIElement>;
   showArchivedMarker: boolean;
   busy: boolean;
+  onPickStatus: (row: JobRow, pick: StatusPick) => void;
   onEdit: (id: string) => void;
   onToggleArchive: (row: JobRow) => void;
   onBlacklistCompany: (row: JobRow) => void;
@@ -63,9 +66,7 @@ export const JobCard = memo(function JobCard({
         </div>
 
         <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
-          {job.status && (
-            <StatusBadge status={job.status} color={job.statusColor} />
-          )}
+          {job.status && <StatusSheet row={job} onPick={onPickStatus} />}
           {job.appliedAt && (
             <span className="num">{formatDisplayDate(job.appliedAt)}</span>
           )}

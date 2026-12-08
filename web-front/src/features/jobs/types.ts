@@ -60,6 +60,8 @@ export type JobRow = {
   archivedAt: string;
   /** Date the status last changed (YYYY-MM-DD); distinct from any edit. */
   statusChangedAt: string;
+  /** The same moment as the API sent it, so an Undo puts back the time and not only the day. */
+  statusChangedAtTimestamp: string;
 };
 
 export type JobFormValues = {

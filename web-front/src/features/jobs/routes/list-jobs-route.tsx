@@ -16,6 +16,7 @@ export function ListJobsRoute() {
   const { t } = useTranslation('jobs');
   const { jobs, isLoading, error, refreshJobs } = useJobsLoadState();
   const deleteJob = useJobsStore((state) => state.deleteJob);
+  const updateJobStatus = useJobsStore((state) => state.updateJobStatus);
   const setJobArchived = useJobsStore((state) => state.setJobArchived);
   const setJobsArchived = useJobsStore((state) => state.setJobsArchived);
 
@@ -59,6 +60,7 @@ export function ListJobsRoute() {
     <JobListPage
       jobs={jobs}
       onEdit={handleEdit}
+      onSaveStatus={updateJobStatus}
       onSetArchived={setJobArchived}
       onSetManyArchived={setJobsArchived}
       onDelete={deleteJob}

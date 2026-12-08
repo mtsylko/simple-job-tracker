@@ -6,7 +6,7 @@ import { useRootFontSize } from '@/hooks/use-root-font-size';
 import { formatDisplayDate } from '@/lib/format-date';
 import type { JobRow } from '@/features/jobs/types';
 import { DateCell } from './TableCells/DateCell.tsx';
-import { StatusBadge } from './TableCells/StatusBadge.tsx';
+import { StatusMenu } from './TableCells/StatusMenu.tsx';
 import { OutcomeCell } from './TableCells/OutcomeCell.tsx';
 import { JobPostLinkCell } from './TableCells/JobPostLinkCell.tsx';
 import { TypeBadge } from './TableCells/TypeBadge.tsx';
@@ -22,11 +22,15 @@ import {
   SELECT_COLUMN_WIDTH
 } from './JobsTable/column-pinning';
 import type { HideableJobColumnId } from './use-job-table-layout';
+import type { StatusPick } from './use-status-change';
 
 type UseJobListColumnsArgs = {
   /** Row with a delete or archive request in flight; its menu is disabled. */
   busyJobId: string | null;
   showArchivedMarker: boolean;
+  /** A closed row's pill shows its outcome while the outcome's own column is hidden. */
+  showOutcomeInStatus: boolean;
+  onPickStatus: (row: JobRow, pick: StatusPick) => void;
   onEditJob: (id: string) => void;
   onToggleArchiveJob: (row: JobRow) => void;
   onBlacklistCompany: (row: JobRow) => void;
@@ -49,6 +53,8 @@ type JobColumnSpec = {
 export function useJobListColumns({
   busyJobId,
   showArchivedMarker,
+  showOutcomeInStatus,
+  onPickStatus,
   onEditJob,
   onToggleArchiveJob,
   onBlacklistCompany,
@@ -80,7 +86,11 @@ export function useJobListColumns({
         minWidth: 130,
         width: 140,
         renderCell: (row) => (
-          <StatusBadge status={row.status} color={row.statusColor} />
+          <StatusMenu
+            row={row}
+            showOutcome={showOutcomeInStatus}
+            onPick={onPickStatus}
+          />
         )
       },
       {
@@ -255,6 +265,7 @@ export function useJobListColumns({
           <RowMenu
             row={row.original}
             disabled={busyJobId === row.original.id}
+            isCellOpener
             onEdit={onEditJob}
             onToggleArchive={onToggleArchiveJob}
             onBlacklistCompany={onBlacklistCompany}
@@ -288,8 +299,10 @@ export function useJobListColumns({
     onBlacklistCompany,
     onDeleteJob,
     onEditJob,
+    onPickStatus,
     rootFontSize,
     showArchivedMarker,
+    showOutcomeInStatus,
     t
   ]);
 }

@@ -2,6 +2,9 @@ import {
   applicationInput,
   applicationRow,
   chooseRowAction,
+  chooseRowStatus,
+  statusMenu,
+  statusPill,
   statusTab
 } from '../support/applications';
 import { expect, test } from '../support/fixtures';
@@ -21,16 +24,60 @@ test('moves an application to the next stage', async ({ page }) => {
   await form.save();
 
   await expect(page.getByText('Application updated')).toBeVisible();
-  const row = applicationRow(page, 'Acme');
-  await expect(
-    row.getByRole('cell', { name: 'HR', exact: true })
-  ).toBeVisible();
+  await expect(statusPill(page, 'Acme', 'HR')).toBeVisible();
   await expect(statusTab(page, 'HR', 1)).toBeVisible();
   await expect(statusTab(page, 'Applied', 0)).toBeVisible();
 
   await page.reload();
   await page.getByRole('link', { name: 'Acme', exact: true }).click();
   await expect(form.status('HR')).toBeChecked();
+});
+
+test('changes the status from the list, and Undo takes it back', async ({
+  page
+}) => {
+  await page.goto('/applications');
+
+  await chooseRowStatus(page, 'Acme', 'Applied', 'HR');
+
+  await expect(page.getByText('Acme moved to HR')).toBeVisible();
+  await expect(statusTab(page, 'HR', 1)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Undo' }).click();
+
+  await expect(page.getByText('Acme moved to Applied')).toBeVisible();
+  await page.reload();
+  await expect(statusPill(page, 'Acme', 'Applied')).toBeVisible();
+  await expect(statusTab(page, 'HR', 0)).toBeVisible();
+});
+
+test('shows a closed application by its outcome in place of its stage', async ({
+  api,
+  page
+}) => {
+  await api.createJob(
+    applicationInput({ company: 'Initech', outcome: 'Rejected' })
+  );
+  await page.goto('/applications');
+
+  await expect(statusPill(page, 'Initech', 'Applied', 'Rejected')).toHaveText(
+    'Rejected'
+  );
+});
+
+test('opens the status menu, not the application, on a click beside the pill', async ({
+  page
+}) => {
+  const form = new JobForm(page);
+  await page.goto('/applications');
+  const cell = applicationRow(page, 'Acme')
+    .getByRole('cell')
+    .filter({ has: statusPill(page, 'Acme', 'Applied') });
+
+  await cell.click({ position: { x: 4, y: 4 } });
+
+  await expect(statusMenu(page, 'Acme', 'Applied')).toBeVisible();
+  await expect(form.company).toBeHidden();
 });
 
 test('returns to the status tab the application was opened from', async ({

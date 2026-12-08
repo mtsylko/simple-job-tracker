@@ -6,7 +6,9 @@ import {
   listJobs,
   setJobArchived as setJobArchivedRequest,
   setJobsArchived as setJobsArchivedRequest,
-  updateJob as updateJobRequest
+  updateJob as updateJobRequest,
+  updateJobStatus as updateJobStatusRequest,
+  type JobStatusUpdate
 } from '@/features/jobs/job-api';
 import { type JobFormValues, type JobRow } from '@/features/jobs/types';
 import { readErrorMessage } from '@/features/utils';
@@ -35,11 +37,21 @@ type JobsState = {
   invalidateJobs: () => void;
   createJob: (values: JobFormValues) => Promise<JobRow>;
   updateJob: (id: string, values: JobFormValues) => Promise<void>;
+  /** Runs after the row's earlier status save and resolves to the row as it was; sends nothing, resolving to `undefined`, when the row is gone or no longer shows `from`. */
+  updateJobStatus: (
+    id: string,
+    update: JobStatusUpdate,
+    preview: Partial<JobRow>,
+    from?: string
+  ) => Promise<JobRow | undefined>;
   setJobArchived: (id: string, archived: boolean) => Promise<void>;
   /** Resolves to how many rows changed; ones already in that state are skipped. */
   setJobsArchived: (ids: string[], archived: boolean) => Promise<number>;
   deleteJob: (id: string) => Promise<void>;
 };
+
+// One status save per row at a time, so quick picks reach the server, and the row, in the order they were made
+const statusSaves = new Map<string, Promise<JobRow | undefined>>();
 
 export const useJobsStore = create<JobsState>((set, get) => ({
   jobs: [],
@@ -94,6 +106,51 @@ export const useJobsStore = create<JobsState>((set, get) => ({
     } catch (caughtError) {
       throw new Error(readErrorMessage(caughtError));
     }
+  },
+  updateJobStatus(id, update, preview, from) {
+    const earlier = statusSaves.get(id) ?? Promise.resolve();
+    const save = earlier
+      .catch(() => undefined)
+      .then(async () => {
+        const before = get().jobs.find((job) => job.id === id);
+        if (!before || (from !== undefined && before.status !== from)) {
+          return undefined;
+        }
+        set((state) => ({
+          jobs: state.jobs.map((job) =>
+            job.id === id ? { ...job, ...preview } : job
+          )
+        }));
+        try {
+          const updated = await updateJobStatusRequest(id, update);
+          set((state) => ({
+            jobs: state.jobs.map((job) => (job.id === id ? updated : job))
+          }));
+          trackJobUpdated();
+          return before;
+        } catch (caughtError) {
+          // Only the preview's own fields, and only while nothing since has replaced them
+          const keys = Object.keys(preview) as (keyof JobRow)[];
+          set((state) => ({
+            jobs: state.jobs.map((job) =>
+              job.id !== id || keys.some((key) => job[key] !== preview[key])
+                ? job
+                : {
+                    ...job,
+                    ...Object.fromEntries(keys.map((key) => [key, before[key]]))
+                  }
+            )
+          }));
+          throw new Error(readErrorMessage(caughtError));
+        }
+      });
+    statusSaves.set(id, save);
+    void save
+      .catch(() => undefined)
+      .then(() => {
+        if (statusSaves.get(id) === save) statusSaves.delete(id);
+      });
+    return save;
   },
   async setJobArchived(id, archived) {
     try {

@@ -119,6 +119,13 @@
       "archivedToast_other": "{{count}} applications archived",
       "restoredToast_one": "{{count}} application restored",
       "restoredToast_other": "{{count}} applications restored"
+    },
+    "statusMenu": {
+      "trigger": "Status of {{company}}: {{status}}",
+      "triggerClosed": "Status of {{company}}: {{status}}, outcome {{outcome}}",
+      "statusGroup": "Status",
+      "moved": "{{company}} moved to {{status}}",
+      "undoStale": "{{company}} has changed since, so there is nothing to undo"
     }
   },
   "empty": {

@@ -65,11 +65,27 @@ const createJobSchema = z
   })
   .strict();
 
-const updateJobSchema = createJobSchema
+export const updateJobSchema = createJobSchema
+  .extend({
+    // When the status it comes with was set; applied only if that status is a change
+    statusChangedAt: z.iso
+      .datetime()
+      .refine((value) => new Date(value).getTime() <= Date.now(), {
+        message: 'statusChangedAt cannot be in the future'
+      })
+  })
   .partial()
   .refine((value) => Object.keys(value).length > 0, {
     message: 'At least one field is required for update'
-  });
+  })
+  .refine(
+    (value) =>
+      value.statusChangedAt === undefined || value.status !== undefined,
+    {
+      message: 'statusChangedAt comes only with the status it dates',
+      path: ['statusChangedAt']
+    }
+  );
 
 const idSchema = z.string().uuid({ message: 'Invalid job id' });
 

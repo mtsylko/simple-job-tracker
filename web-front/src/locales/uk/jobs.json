@@ -127,6 +127,13 @@
       "restoredToast_few": "Відновлено {{count}} відгуки",
       "restoredToast_many": "Відновлено {{count}} відгуків",
       "restoredToast_other": "Відновлено {{count}} відгуку"
+    },
+    "statusMenu": {
+      "trigger": "Статус у {{company}}: {{status}}",
+      "triggerClosed": "Статус у {{company}}: {{status}}, результат {{outcome}}",
+      "statusGroup": "Статус",
+      "moved": "{{company}}: статус змінено на {{status}}",
+      "undoStale": "{{company}}: статус уже змінився, скасовувати нічого"
     }
   },
   "empty": {

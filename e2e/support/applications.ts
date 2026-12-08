@@ -44,3 +44,44 @@ export async function chooseRowAction(
     .getByRole('menuitem', { name: action, exact: true })
     .click();
 }
+
+/** The name of a row's status pill and of its menu; a closed row's adds the outcome its pill shows. */
+function statusPillName(company: string, status: string, outcome?: string) {
+  const name = `Status of ${company}: ${status}`;
+  return outcome ? `${name}, outcome ${outcome}` : name;
+}
+
+/** A row's status pill, named like "Status of Acme: Applied". */
+export function statusPill(
+  page: Page,
+  company: string,
+  status: string,
+  outcome?: string
+): Locator {
+  return page.getByRole('button', {
+    name: statusPillName(company, status, outcome),
+    exact: true
+  });
+}
+
+/** The menu behind a row's status pill, named after it. */
+export function statusMenu(
+  page: Page,
+  company: string,
+  status: string
+): Locator {
+  return page.getByRole('menu', { name: statusPillName(company, status) });
+}
+
+/** Picks a status from the menu behind a row's status pill. */
+export async function chooseRowStatus(
+  page: Page,
+  company: string,
+  current: string,
+  choice: string
+): Promise<void> {
+  await statusPill(page, company, current).click();
+  await statusMenu(page, company, current)
+    .getByRole('menuitemradio', { name: choice, exact: true })
+    .click();
+}
