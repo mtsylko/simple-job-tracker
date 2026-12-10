@@ -42,7 +42,7 @@
       },
       "retention": {
         "title": "How long we keep it",
-        "body": "We keep your data while your account exists. When you delete your account, your applications, CV versions, files, forwarded mail, profile, answers, feedback and settings are deleted at once.\n\nServer logs are kept only as long as needed for security and troubleshooting. Analytics data is kept by Google for up to 14 months"
+        "body": "We keep your data while your account exists. When you delete your account, your applications, CV versions, files, forwarded mail, profile, answers, feedback and settings are deleted at once. The cost of your AI requests this month is kept until the month ends, under a one-way code made from your Google account identifier, without your email address or account. If you sign up again with the same Google account that month, the new account starts from that cost, so deleting an account does not renew the free AI limit.\n\nServer logs are kept only as long as needed for security and troubleshooting. Analytics data is kept by Google for up to 14 months"
       },
       "rights": {
         "title": "Your rights",

@@ -5,7 +5,11 @@ import { AccountController } from './account.controller';
 import { AccountService } from './account.service';
 
 @Module({
-  imports: [CvVersionsModule, JobsModule],
+  imports: [
+    // A deleted account's stored files are removed through these two.
+    CvVersionsModule,
+    JobsModule
+  ],
   controllers: [AccountController],
   providers: [AccountService]
 })

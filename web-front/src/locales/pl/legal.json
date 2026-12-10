@@ -42,7 +42,7 @@
       },
       "retention": {
         "title": "Jak długo przechowujemy dane",
-        "body": "Przechowujemy Twoje dane, dopóki istnieje Twoje konto. Gdy usuniesz konto, Twoje aplikacje, wersje CV, pliki, przekazana poczta, profil, odpowiedzi, opinie i ustawienia zostaną od razu usunięte.\n\nLogi serwera przechowujemy tylko tak długo, jak jest to potrzebne do zapewnienia bezpieczeństwa i usuwania błędów. Dane analityczne Google przechowuje do 14 miesięcy"
+        "body": "Przechowujemy Twoje dane, dopóki istnieje Twoje konto. Gdy usuniesz konto, Twoje aplikacje, wersje CV, pliki, przekazana poczta, profil, odpowiedzi, opinie i ustawienia zostaną od razu usunięte. Koszt Twoich zapytań do AI w bieżącym miesiącu przechowujemy do końca miesiąca pod jednokierunkowym kodem utworzonym z identyfikatora Twojego konta Google, bez adresu e-mail i bez konta. Jeśli w tym miesiącu zarejestrujesz się ponownie tym samym kontem Google, nowe konto zacznie od tego kosztu, więc usunięcie konta nie odnawia darmowego limitu AI.\n\nLogi serwera przechowujemy tylko tak długo, jak jest to potrzebne do zapewnienia bezpieczeństwa i usuwania błędów. Dane analityczne Google przechowuje do 14 miesięcy"
       },
       "rights": {
         "title": "Twoje prawa",
