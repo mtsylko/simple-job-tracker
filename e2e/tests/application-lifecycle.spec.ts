@@ -1,3 +1,5 @@
+import path from 'node:path';
+
 import {
   applicationInput,
   applicationRow,
@@ -12,6 +14,8 @@ import {
 } from '../support/applications';
 import { expect, test } from '../support/fixtures';
 import { JobForm } from '../support/job-form';
+
+const ATTACHMENT_FILE = path.join(__dirname, '..', 'fixtures', 'cv.pdf');
 
 test.beforeEach(async ({ api }) => {
   await api.createJob(applicationInput({ company: 'Acme' }));
@@ -154,6 +158,24 @@ test('closes the selected applications at once', async ({ api, page }) => {
   await expect(applicationRow(page, 'Acme')).toBeHidden();
   await expect(applicationRow(page, 'Globex')).toBeHidden();
   await expect(applicationRow(page, 'Initech')).toBeVisible();
+});
+
+test('stores a file picked on a saved application without saving the form', async ({
+  page
+}) => {
+  await page.goto('/applications');
+  await page.getByRole('link', { name: 'Acme', exact: true }).click();
+
+  const fileChooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Add a file' }).click();
+  await (await fileChooser).setFiles(ATTACHMENT_FILE);
+  const download = page
+    .getByRole('list', { name: 'Attached files' })
+    .getByRole('button', { name: 'Download cv.pdf' });
+  await expect(download).toBeVisible();
+
+  await page.reload();
+  await expect(download).toBeVisible();
 });
 
 test('deletes an application once confirmed', async ({ page }) => {

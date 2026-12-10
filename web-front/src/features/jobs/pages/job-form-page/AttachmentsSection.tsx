@@ -90,11 +90,10 @@ export function AttachmentsSection({
 }) {
   const fileUploadLabels = useFileUploadLabels();
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
-  const { saved, staged, removedIds, keptCount, isLoading, loadError } =
+  const { saved, staged, removedIds, fileCount, isLoading, loadError } =
     attachments;
-  const isFull = keptCount >= JOB_ATTACHMENT_MAX_PER_JOB;
-  // Staged files show even while the saved list is still loading.
-  const showList = staged.length > 0 || (!isLoading && saved.length > 0);
+  const isFull = fileCount >= JOB_ATTACHMENT_MAX_PER_JOB;
+  const showList = !isLoading && fileCount > 0;
 
   async function handleDownload(attachment: JobAttachment) {
     if (!jobId) return;
@@ -120,11 +119,11 @@ export function AttachmentsSection({
             id="job-attachment-file"
             value=""
             onValueChange={() => undefined}
-            onFileSelect={attachments.stage}
+            onFileSelect={attachments.add}
             accept={ACCEPT}
             acceptedFormatsLabel={ACCEPTED_FORMATS_LABEL}
             maxSizeMb={JOB_ATTACHMENT_MAX_SIZE_MB}
-            disabled={disabled || isFull}
+            disabled={disabled || isLoading || isFull}
             uploadLabel={t('form.attachments.add')}
             labels={fileUploadLabels}
           />

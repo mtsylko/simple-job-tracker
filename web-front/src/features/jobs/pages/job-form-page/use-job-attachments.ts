@@ -12,7 +12,7 @@ export type StagedAttachment = { key: string; file: File };
 
 export type AttachmentSaveFailure = { fileName: string; message: string };
 
-/** The application's files, with additions and removals held until the form saves. */
+/** The application's files: a pick on a saved job uploads at once, removals and a new job's picks wait for the form's save. */
 export function useJobAttachments(jobId: string | undefined) {
   const [saved, setSaved] = useState<JobAttachment[]>([]);
   const [isLoading, setIsLoading] = useState(Boolean(jobId));
@@ -21,6 +21,9 @@ export function useJobAttachments(jobId: string | undefined) {
   const [removedIds, setRemovedIds] = useState<ReadonlySet<string>>(
     () => new Set()
   );
+  // The drop zone takes one file at a time, so at most one upload runs.
+  const [upload, setUpload] =
+    useState<Promise<AttachmentSaveFailure | null> | null>(null);
 
   useEffect(() => {
     if (!jobId) return;
@@ -41,9 +44,33 @@ export function useJobAttachments(jobId: string | undefined) {
     };
   }, [jobId]);
 
-  const stage = useCallback((file: File) => {
-    setStaged((prev) => [...prev, { key: crypto.randomUUID(), file }]);
-  }, []);
+  /** Rejects when the upload fails, so the drop zone shows why. */
+  const add = useCallback(
+    async (file: File) => {
+      if (!jobId) {
+        setStaged((prev) => [...prev, { key: crypto.randomUUID(), file }]);
+        return;
+      }
+
+      const request = uploadJobAttachment(jobId, file);
+      setUpload(
+        request.then(
+          () => null,
+          (error: unknown) => ({
+            fileName: file.name,
+            message: readErrorMessage(error)
+          })
+        )
+      );
+      try {
+        const attachment = await request;
+        setSaved((prev) => [...prev, attachment]);
+      } finally {
+        setUpload(null);
+      }
+    },
+    [jobId]
+  );
 
   const unstage = useCallback((key: string) => {
     setStaged((prev) => prev.filter((item) => item.key !== key));
@@ -58,9 +85,12 @@ export function useJobAttachments(jobId: string | undefined) {
     });
   }, []);
 
-  /** Applies the held changes to the saved job; reports the files that failed. */
+  /** Applies the held changes to the saved job and waits for an upload running at Save; reports the files that failed. */
   async function commit(targetJobId: string): Promise<AttachmentSaveFailure[]> {
     const failures: AttachmentSaveFailure[] = [];
+
+    const uploadFailure = await upload;
+    if (uploadFailure) failures.push(uploadFailure);
 
     for (const attachment of saved) {
       if (!removedIds.has(attachment.id)) continue;
@@ -94,9 +124,10 @@ export function useJobAttachments(jobId: string | undefined) {
     removedIds,
     isLoading,
     loadError,
-    keptCount: saved.length - removedIds.size + staged.length,
-    hasChanges: staged.length > 0 || removedIds.size > 0,
-    stage,
+    // A file marked for removal holds its slot until the save deletes it.
+    fileCount: saved.length + staged.length,
+    hasChanges: staged.length > 0 || removedIds.size > 0 || upload !== null,
+    add,
     unstage,
     toggleRemoved,
     commit
