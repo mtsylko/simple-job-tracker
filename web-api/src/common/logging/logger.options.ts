@@ -23,7 +23,12 @@ const MAX_LOGGED_VALUE_LENGTH = 64;
 
 /** Field names are schema, not user data, so all are logged; a value only when allow-listed. */
 function summarizeBody(body: unknown): Record<string, unknown> | undefined {
-  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    Array.isArray(body) ||
+    Buffer.isBuffer(body)
+  ) {
     return undefined;
   }
 
