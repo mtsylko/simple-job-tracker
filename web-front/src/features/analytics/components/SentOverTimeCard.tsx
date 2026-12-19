@@ -13,11 +13,15 @@ import { cn } from '@/lib/utils';
 
 /** Bars carry their count on top only while there is room to read it; past that the axis shows. */
 const MAX_LABELLED_BINS = 12;
-/** At most this many date labels, however wide the card; a narrower one shows fewer. */
-const MAX_X_LABELS = { week: 6, month: 7 } as const;
+/** A week's label is a long date range, so at most this many show however wide the card; every month is named where it fits. */
+const MAX_WEEK_LABELS = 6;
 
 /** The bar's own box, so a label can line up with the bar rather than the column. */
 const BAR_BOX = 'mx-auto w-full max-w-14';
+
+/** Dates on the axis put the day first ("7–13 Dec"), so English takes the international order. */
+const axisLocale = (language: string) =>
+  language === 'en' ? 'en-001' : language;
 
 export function SentOverTimeCard({
   series,
@@ -30,7 +34,8 @@ export function SentOverTimeCard({
   const { unit, from, bins } = series;
 
   const binLabel = useMemo(() => {
-    const days = new Intl.DateTimeFormat(i18n.language, {
+    const locale = axisLocale(i18n.language);
+    const days = new Intl.DateTimeFormat(locale, {
       day: 'numeric',
       month: 'short'
     });
@@ -52,11 +57,11 @@ export function SentOverTimeCard({
       bins.length > 0 &&
       bins[0]!.start.slice(0, 4) !== bins[bins.length - 1]!.start.slice(0, 4);
     const year = spansYears ? ({ year: '2-digit' } as const) : {};
-    const months = new Intl.DateTimeFormat(i18n.language, {
+    const months = new Intl.DateTimeFormat(locale, {
       month: 'short',
       ...year
     });
-    const cutMonth = new Intl.DateTimeFormat(i18n.language, {
+    const cutMonth = new Intl.DateTimeFormat(locale, {
       day: 'numeric',
       month: 'short',
       ...year
@@ -72,7 +77,10 @@ export function SentOverTimeCard({
   }, [bins, unit, from, i18n.language]);
 
   const dayFormat = useMemo(
-    () => new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' }),
+    () =>
+      new Intl.DateTimeFormat(axisLocale(i18n.language), {
+        dateStyle: 'medium'
+      }),
     [i18n.language]
   );
 
@@ -92,7 +100,7 @@ export function SentOverTimeCard({
   const top = ticks[ticks.length - 1]!;
   const labelled = bins.length <= MAX_LABELLED_BINS;
   // Counted back from the current bin, so the period in progress is always named.
-  const xStep = Math.ceil(bins.length / MAX_X_LABELS[unit]);
+  const xStep = unit === 'week' ? Math.ceil(bins.length / MAX_WEEK_LABELS) : 1;
 
   const label = (index: number) =>
     index === bins.length - 1
