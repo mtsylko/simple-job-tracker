@@ -15,7 +15,8 @@ import { cn } from '@/lib/utils';
 
 const EDGE_CELL = 'first:pl-5 last:pr-5';
 const HEAD = cn('h-9 text-xs font-normal text-ink-3', EDGE_CELL);
-const NUM = cn('num text-right', EDGE_CELL);
+const NUM = cn('num text-center', EDGE_CELL);
+const FIGURE_COLUMN = 'w-px text-center @lg:w-1/5';
 
 export function ClosedOutcomesCard({
   summary,
@@ -49,13 +50,13 @@ export function ClosedOutcomesCard({
                   <TableHead className={HEAD}>
                     {t('closed.columns.outcome')}
                   </TableHead>
-                  <TableHead className={cn(HEAD, 'w-px text-right')}>
+                  <TableHead className={cn(HEAD, FIGURE_COLUMN)}>
                     {t('closed.columns.atEntry', { status: entryLabel })}
                   </TableHead>
-                  <TableHead className={cn(HEAD, 'w-px text-right')}>
+                  <TableHead className={cn(HEAD, FIGURE_COLUMN)}>
                     {t('closed.columns.past', { status: entryLabel })}
                   </TableHead>
-                  <TableHead className={cn(HEAD, 'w-px text-right')}>
+                  <TableHead className={cn(HEAD, FIGURE_COLUMN)}>
                     {t('closed.columns.total')}
                   </TableHead>
                 </TableRow>

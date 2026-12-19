@@ -33,7 +33,14 @@ const COLLAPSED_ROW_COUNT = 5;
 // The table runs to the card's edges so a row's hover fill does too.
 const EDGE_CELL = 'first:pl-5 last:pr-5';
 const HEAD = cn('h-9 text-xs font-normal text-ink-3', EDGE_CELL);
-const NUM = 'num text-right';
+const NUM = 'num text-center';
+const FIGURE_COLUMN = 'w-px text-center @lg:w-1/5';
+const RATE_COLUMN = 'w-px text-center @lg:w-1/4';
+
+// The total's rate keeps the rows' shape, so its figure lines up under theirs.
+const RATE_GROUP = 'flex items-center justify-center gap-2.5';
+const RATE_TRACK = 'relative hidden h-0.5 w-16 @lg:block';
+const RATE_FIGURE = 'num min-w-9 text-right';
 
 function RateCell({ row, isBest }: { row: CvStat; isBest: boolean }) {
   const { t } = useTranslation('analytics');
@@ -43,8 +50,8 @@ function RateCell({ row, isBest }: { row: CvStat; isBest: boolean }) {
   }
 
   return (
-    <span className="inline-flex items-center justify-end gap-2.5">
-      <span className="relative hidden h-0.5 w-16 bg-warm-surface-2 @lg:block">
+    <span className={RATE_GROUP}>
+      <span className={cn(RATE_TRACK, 'bg-warm-surface-2')}>
         <span
           className={cn(
             'absolute inset-y-0 left-0',
@@ -55,7 +62,7 @@ function RateCell({ row, isBest }: { row: CvStat; isBest: boolean }) {
       </span>
       <span
         className={cn(
-          'num min-w-9 text-right',
+          RATE_FIGURE,
           isBest ? 'font-medium text-foreground' : 'text-ink-2'
         )}
       >
@@ -103,13 +110,13 @@ export function CvVersionsCard({
               <TableHeader className="bg-transparent [&_tr]:border-b-0">
                 <TableRow className="border-b-0 hover:bg-transparent">
                   <TableHead className={HEAD}>{t('cvs.columns.cv')}</TableHead>
-                  <TableHead className={cn(HEAD, 'w-px text-right')}>
+                  <TableHead className={cn(HEAD, FIGURE_COLUMN)}>
                     {t('cvs.columns.sent')}
                   </TableHead>
-                  <TableHead className={cn(HEAD, 'w-px text-right')}>
+                  <TableHead className={cn(HEAD, FIGURE_COLUMN)}>
                     {t('cvs.columns.heard')}
                   </TableHead>
-                  <TableHead className={cn(HEAD, 'w-px text-right @lg:w-36')}>
+                  <TableHead className={cn(HEAD, RATE_COLUMN)}>
                     {t('cvs.columns.rate')}
                   </TableHead>
                 </TableRow>
@@ -157,7 +164,7 @@ export function CvVersionsCard({
                       <TableCell className={cn(NUM, EDGE_CELL)}>
                         {row.heard}
                       </TableCell>
-                      <TableCell className={cn('text-right', EDGE_CELL)}>
+                      <TableCell className={cn('text-center', EDGE_CELL)}>
                         <RateCell row={row} isBest={row === best} />
                       </TableCell>
                     </TableRow>
@@ -173,8 +180,13 @@ export function CvVersionsCard({
                   <TableCell className={cn(NUM, EDGE_CELL)}>
                     {summary.heardWithCv}
                   </TableCell>
-                  <TableCell className={cn(NUM, EDGE_CELL)}>
-                    {percent(summary.heardWithCv, summary.sentWithCv)}%
+                  <TableCell className={cn('text-center', EDGE_CELL)}>
+                    <span className={RATE_GROUP}>
+                      <span aria-hidden className={RATE_TRACK} />
+                      <span className={RATE_FIGURE}>
+                        {percent(summary.heardWithCv, summary.sentWithCv)}%
+                      </span>
+                    </span>
                   </TableCell>
                 </TableRow>
               </TableFooter>
