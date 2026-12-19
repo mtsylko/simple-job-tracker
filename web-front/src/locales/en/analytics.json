@@ -49,8 +49,12 @@
   "sent": {
     "titleWeek": "Sent per week",
     "titleMonth": "Sent per month",
-    "metaWeek": "This week {{current}} · {{average}} a week on average",
-    "metaMonth": "This month {{current}} · {{average}} a month on average",
+    "metaWeek": "{{current}} this week",
+    "metaMonth": "{{current}} this month",
+    "averageWeek": "{{average}} a week on average",
+    "averageMonth": "{{average}} a month on average",
+    "currentWeek": "This week",
+    "currentMonth": "This month",
     "chartLabel_one": "{{count}} application sent between {{from}} and {{to}}",
     "chartLabel_other": "{{count}} applications sent between {{from}} and {{to}}"
   },

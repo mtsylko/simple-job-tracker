@@ -172,6 +172,8 @@ export type SentBin = {
 
 export type SentSeries = {
   unit: 'week' | 'month';
+  /** First day counted, as `YYYY-MM-DD`; later than the first bin's start when the window cuts it. */
+  from: string;
   /** Oldest first; the last bin is the current, unfinished one. */
   bins: SentBin[];
 };
@@ -227,7 +229,7 @@ export function binSent(
       const index = Math.floor((dayNumber(iso) - firstWeek) / 7);
       if (index >= 0 && index < bins.length) bins[index]!.count++;
     }
-    return { unit: 'week', bins };
+    return { unit: 'week', from: cutoff ?? bins[0]!.start, bins };
   }
 
   const [y0, m0] = first.split('-').map(Number);
@@ -244,7 +246,16 @@ export function binSent(
     const index = monthIndex(iso);
     if (index >= 0 && index < bins.length) bins[index]!.count++;
   }
-  return { unit: 'month', bins };
+  return { unit: 'month', from: cutoff ?? bins[0]!.start, bins };
+}
+
+/** Mean count of the bins the window holds whole: the cut first bin and the current one are left out. */
+export function averageOfWholeBins(series: SentSeries): number | null {
+  const whole = series.bins
+    .slice(0, -1)
+    .filter((bin) => bin.start >= series.from);
+  if (whole.length === 0) return null;
+  return whole.reduce((sum, bin) => sum + bin.count, 0) / whole.length;
 }
 
 /** Round, even steps whose top sits above the maximum; integers only, as these are counts. */
