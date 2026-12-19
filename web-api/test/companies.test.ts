@@ -255,3 +255,155 @@ describe('a company added by hand', () => {
     );
   });
 });
+
+describe('merging companies', () => {
+  it('gives every application the kept name and lists one company', async () => {
+    const userId = await newUser();
+    await apply(userId, 'Northwind');
+    await apply(userId, 'Northwind Poland');
+    await apply(userId, 'northwind poland ');
+
+    const merged = await companies.merge(userId, {
+      companies: ['Northwind', 'Northwind Poland'],
+      into: 'Northwind'
+    });
+
+    expect(merged?.name).toBe('Northwind');
+    expect(merged?.applications).toHaveLength(3);
+    const list = await companies.list(userId);
+    expect(list.map((company) => company.name)).toEqual(['Northwind']);
+    const rows = await db.dataSource
+      .getRepository(JobEntity)
+      .find({ where: { userId } });
+    expect(rows.every((job) => job.company === 'Northwind')).toBe(true);
+  });
+
+  it("takes the kept company's type for every application", async () => {
+    const userId = await newUser();
+    await apply(userId, 'Northwind Poland', {
+      isProductCompany: true,
+      appliedAt: '2026-12-01T10:00:00.000Z'
+    });
+    await apply(userId, 'Northwind', {
+      isProductCompany: false,
+      appliedAt: '2026-10-01T10:00:00.000Z'
+    });
+
+    const merged = await companies.merge(userId, {
+      companies: ['Northwind', 'Northwind Poland'],
+      into: 'Northwind'
+    });
+
+    expect(merged?.isProductCompany).toBe(false);
+    const rows = await db.dataSource
+      .getRepository(JobEntity)
+      .find({ where: { userId } });
+    expect(rows.every((job) => job.isProductCompany === false)).toBe(true);
+  });
+
+  it('keeps one row with the kept website, every note and the blacklist', async () => {
+    const userId = await newUser();
+    await apply(userId, 'Northwind');
+    await apply(userId, 'Northwind Poland');
+    await companies.update(userId, {
+      company: 'Northwind',
+      website: 'https://northwind.example',
+      notes: 'Product teams in Gdańsk'
+    });
+    await companies.update(userId, {
+      company: 'Northwind Poland',
+      website: 'https://northwind.example/pl',
+      notes: 'Outsourcing arm',
+      blacklisted: true,
+      blacklistReason: 'Ghosted after the final round'
+    });
+
+    const merged = await companies.merge(userId, {
+      companies: ['Northwind Poland', 'Northwind'],
+      into: 'Northwind'
+    });
+
+    expect(merged?.website).toBe('https://northwind.example');
+    expect(merged?.notes).toBe('Product teams in Gdańsk\n\nOutsourcing arm');
+    expect(merged?.blacklist?.reason).toBe('Ghosted after the final round');
+    const stored = await db.dataSource
+      .getRepository(CompanyEntity)
+      .find({ where: { userId } });
+    expect(stored.map((row) => row.name)).toEqual(['Northwind']);
+  });
+
+  it('moves a company added by hand onto the kept name', async () => {
+    const userId = await newUser();
+    await apply(userId, 'Northwind');
+    await companies.create(userId, {
+      name: 'Northwind Poland',
+      blacklisted: true,
+      blacklistReason: 'Unpaid test task'
+    });
+
+    await companies.merge(userId, {
+      companies: ['Northwind', 'Northwind Poland'],
+      into: 'Northwind'
+    });
+
+    const list = await companies.list(userId);
+    expect(list).toHaveLength(1);
+    expect(list[0].name).toBe('Northwind');
+    expect(list[0].applicationCount).toBe(1);
+    expect(list[0].blacklist?.reason).toBe('Unpaid test task');
+  });
+
+  it('keeps a company added by hand as the name every application takes', async () => {
+    const userId = await newUser();
+    await companies.create(userId, {
+      name: 'Northwind',
+      website: 'https://northwind.example'
+    });
+    await apply(userId, 'Northwind Poland', { isProductCompany: false });
+    await apply(userId, 'Northwind Poland', { isProductCompany: false });
+
+    const merged = await companies.merge(userId, {
+      companies: ['Northwind', 'Northwind Poland'],
+      into: 'Northwind'
+    });
+
+    expect(merged?.name).toBe('Northwind');
+    expect(merged?.website).toBe('https://northwind.example');
+    expect(merged?.isProductCompany).toBe(false);
+    const list = await companies.list(userId);
+    expect(list.map((company) => company.name)).toEqual(['Northwind']);
+    expect(list[0].applicationCount).toBe(2);
+  });
+
+  it('merges nothing when a company is not in the list', async () => {
+    const userId = await newUser();
+    await apply(userId, 'Northwind');
+
+    expect(
+      await companies.merge(userId, {
+        companies: ['Northwind', 'Nobody'],
+        into: 'Northwind'
+      })
+    ).toBeNull();
+    const rows = await db.dataSource
+      .getRepository(JobEntity)
+      .find({ where: { userId } });
+    expect(rows.map((job) => job.company)).toEqual(['Northwind']);
+  });
+
+  it("leaves another user's applications alone", async () => {
+    const userId = await newUser();
+    const otherId = await newUser();
+    await apply(userId, 'Northwind');
+    await apply(userId, 'Northwind Poland');
+    await apply(otherId, 'Northwind Poland');
+
+    await companies.merge(userId, {
+      companies: ['Northwind', 'Northwind Poland'],
+      into: 'Northwind'
+    });
+
+    const list = await companies.list(otherId);
+    expect(list.map((company) => company.name)).toEqual(['Northwind Poland']);
+  });
+});

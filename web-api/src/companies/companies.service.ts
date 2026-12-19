@@ -8,11 +8,13 @@ import {
   type CompanyDetails,
   type CompanySummary,
   type CreateCompanyInput,
+  type MergeCompaniesInput,
   type UpdateCompanyInput
 } from '@job-tracker/shared';
 import { JobEntity } from '../jobs/job.entity';
 import { CompanyEntity } from './company.entity';
 import { normalizeText } from './company-input';
+import { mergedFields } from './company-merge';
 import { toBlacklist, toDetails, toResponse } from './company-response';
 import { apiError } from '../common/errors/api-error';
 
@@ -200,6 +202,101 @@ export class CompaniesService {
       return toDetails(
         row,
         await this.jobsFor(jobRepository, userId, nameNormalized),
+        name
+      );
+    });
+  }
+
+  /** Gives every application of the companies the kept one's name and type, and makes their rows one. */
+  async merge(
+    userId: string,
+    input: MergeCompaniesInput
+  ): Promise<CompanyDetails | null> {
+    const intoKey = normalizeCompanyName(input.into);
+    const keys = [
+      intoKey,
+      ...new Set(
+        input.companies
+          .map(normalizeCompanyName)
+          .filter((key) => key !== intoKey)
+      )
+    ];
+
+    return this.repository.manager.transaction(async (manager) => {
+      await manager.query(
+        `SELECT pg_advisory_xact_lock(hashtext('companies:' || $1))`,
+        [userId]
+      );
+      const jobRepository = manager.getRepository(JobEntity);
+      const repository = manager.getRepository(CompanyEntity);
+
+      const jobs = (
+        await jobRepository.find({
+          where: { userId },
+          select: { id: true, company: true, isProductCompany: true },
+          order: { appliedAt: 'DESC', createdAt: 'DESC' }
+        })
+      ).filter((job) => keys.includes(normalizeCompanyName(job.company)));
+      const stored = await repository.find({
+        where: { userId, nameNormalized: In(keys) }
+      });
+      const rows = keys.flatMap((key) =>
+        stored.filter((row) => row.nameNormalized === key)
+      );
+      const known = new Set([
+        ...jobs.map((job) => normalizeCompanyName(job.company)),
+        ...rows.map((row) => row.nameNormalized)
+      ]);
+      if (keys.some((key) => !known.has(key))) {
+        return null;
+      }
+
+      const keptJobs = jobs.filter(
+        (job) => normalizeCompanyName(job.company) === intoKey
+      );
+      const kept = rows.find((row) => row.nameNormalized === intoKey);
+      const name = kept?.name ?? keptJobs[0].company.trim();
+      const now = new Date();
+
+      const newest = keptJobs[0] ?? jobs[0];
+      if (newest) {
+        const changed = jobs.filter(
+          (job) =>
+            job.company !== name ||
+            job.isProductCompany !== newest.isProductCompany
+        );
+        if (changed.length > 0) {
+          await jobRepository.update(
+            { userId, id: In(changed.map((job) => job.id)) },
+            {
+              company: name,
+              isProductCompany: newest.isProductCompany,
+              updatedAt: now
+            }
+          );
+        }
+      }
+
+      let row: CompanyEntity | null = null;
+      const [target, ...absorbed] = rows;
+      if (target) {
+        if (absorbed.length > 0) {
+          await repository.delete({
+            userId,
+            id: In(absorbed.map((other) => other.id))
+          });
+        }
+        Object.assign(target, mergedFields(rows), {
+          name,
+          nameNormalized: intoKey,
+          updatedAt: now
+        });
+        row = await repository.save(target);
+      }
+
+      return toDetails(
+        row,
+        await this.jobsFor(jobRepository, userId, intoKey),
         name
       );
     });

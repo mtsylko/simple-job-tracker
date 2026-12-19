@@ -78,6 +78,15 @@ export type UpdateCompanyInput = {
   blacklistReason?: string | null;
 };
 
+/** Most companies one `POST /api/companies/merge` takes; the Companies page offers Merge only up to it. */
+export const MERGE_COMPANIES_MAX = 100;
+
+/** Merges companies into one, named as they are now; `into` is the one whose name they all take. */
+export type MergeCompaniesInput = {
+  companies: string[];
+  into: string;
+};
+
 export type BlacklistCompanyInput = {
   company: string;
   reason?: string | null;

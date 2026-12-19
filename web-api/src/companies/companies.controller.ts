@@ -13,14 +13,17 @@ import {
   UseGuards
 } from '@nestjs/common';
 import { z } from 'zod';
-import type {
-  BlacklistCompanyInput,
-  Company,
-  CompanyDetails,
-  CompanySummary,
-  CreateCompanyInput,
-  UpdateCompanyBlacklistInput,
-  UpdateCompanyInput
+import {
+  MERGE_COMPANIES_MAX,
+  normalizeCompanyName,
+  type BlacklistCompanyInput,
+  type Company,
+  type CompanyDetails,
+  type CompanySummary,
+  type CreateCompanyInput,
+  type MergeCompaniesInput,
+  type UpdateCompanyBlacklistInput,
+  type UpdateCompanyInput
 } from '@job-tracker/shared';
 import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe';
 import { CompaniesService } from './companies.service';
@@ -80,6 +83,25 @@ const updateCompanySchema = z
   })
   .strict();
 
+const mergeCompaniesSchema = z
+  .object({
+    companies: z.array(companyNameSchema).max(MERGE_COMPANIES_MAX),
+    into: companyNameSchema
+  })
+  .strict()
+  .refine(
+    ({ companies }) => new Set(companies.map(normalizeCompanyName)).size >= 2,
+    { message: 'Pick at least two different companies', path: ['companies'] }
+  )
+  .refine(
+    ({ companies, into }) =>
+      companies.some(
+        (company) =>
+          normalizeCompanyName(company) === normalizeCompanyName(into)
+      ),
+    { message: 'Merge into one of the picked companies', path: ['into'] }
+  );
+
 @Controller('api/companies')
 @UseGuards(JwtAuthGuard)
 export class CompaniesController {
@@ -110,6 +132,22 @@ export class CompaniesController {
         apiError('COMPANY_NOT_FOUND', 'Company not found')
       );
     }
+  }
+
+  @Post('merge')
+  @HttpCode(HttpStatus.OK)
+  async merge(
+    @CurrentUser() user: UserEntity,
+    @Body(new ZodValidationPipe(mergeCompaniesSchema))
+    payload: MergeCompaniesInput
+  ): Promise<CompanyDetails> {
+    const merged = await this.service.merge(user.id, payload);
+    if (!merged) {
+      throw new NotFoundException(
+        apiError('COMPANY_NOT_FOUND', 'Company not found')
+      );
+    }
+    return merged;
   }
 
   @Get('details')
