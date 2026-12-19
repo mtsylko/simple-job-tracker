@@ -57,7 +57,16 @@ export function toCreateCompanyInput(
   };
 }
 
-export function buildCompanyFormSchema(t: TFunction<'companies'>) {
+export function buildCompanyFormSchema(
+  t: TFunction<'companies'>,
+  initialValues: CompanyFormValues
+) {
+  // Text left as stored passes, so notes joined by a merge never block saving another field
+  const upTo = (max: number, stored: string) =>
+    z.string().refine((value) => value === stored || value.length <= max, {
+      message: t('details.tooLong', { max })
+    });
+
   return z.object({
     name: z.string().trim().min(1, t('details.nameRequired')).max(200),
     website: z
@@ -70,14 +79,14 @@ export function buildCompanyFormSchema(t: TFunction<'companies'>) {
           (/^https?:\/\//i.test(value) && isParsableUrl(value)),
         { message: t('details.websiteInvalid') }
       ),
-    notes: z.string().max(5000),
+    notes: upTo(5000, initialValues.notes),
     isProductCompany: z.boolean(),
     blacklisted: z.boolean(),
-    blacklistReason: z.string().max(500)
+    blacklistReason: upTo(500, initialValues.blacklistReason)
   });
 }
 
-/** Name and type go out only when changed: either one rewrites every application to the company. */
+/** Name, type, notes and reason go out only when changed: name and type rewrite every application, and stored text over its limit stays. */
 export function toUpdateCompanyInput(
   details: CompanyDetails,
   initialValues: CompanyFormValues,
@@ -86,12 +95,16 @@ export function toUpdateCompanyInput(
   const input: UpdateCompanyInput = {
     company: details.name,
     website: values.website.trim() || null,
-    notes: values.notes.trim() || null,
-    blacklisted: values.blacklisted,
-    blacklistReason: values.blacklisted
-      ? values.blacklistReason.trim() || null
-      : null
+    blacklisted: values.blacklisted
   };
+  const notes = values.notes.trim();
+  if (notes !== initialValues.notes.trim()) {
+    input.notes = notes || null;
+  }
+  const reason = values.blacklistReason.trim();
+  if (reason !== initialValues.blacklistReason.trim()) {
+    input.blacklistReason = reason || null;
+  }
   const name = values.name.trim();
   if (name !== initialValues.name) {
     input.name = name;

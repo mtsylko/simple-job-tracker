@@ -6,8 +6,14 @@ import { pageTabParser, usePageTab } from '@/hooks/use-page-tab';
 const TAB_PARSER = pageTabParser(COMPANIES_TABS, 'all');
 
 export function CompaniesRoute() {
-  const { state, removeCompany, updateReason, removeFromBlacklist, reload } =
-    useCompanies();
+  const {
+    state,
+    merge,
+    removeCompany,
+    updateReason,
+    removeFromBlacklist,
+    reload
+  } = useCompanies();
   const [tab, setTab] = usePageTab(TAB_PARSER);
 
   return (
@@ -15,6 +21,7 @@ export function CompaniesRoute() {
       state={state}
       tab={tab}
       onTabChange={setTab}
+      onMerge={merge}
       onDelete={removeCompany}
       onUpdateReason={updateReason}
       onRemoveFromBlacklist={removeFromBlacklist}

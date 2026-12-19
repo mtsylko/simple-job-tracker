@@ -28,7 +28,15 @@
     "menu": {
       "actions": "Akcje dla {{name}}"
     },
-    "deleteAction": "Usuń"
+    "deleteAction": "Usuń",
+    "selectAll": "Zaznacz wszystkie firmy",
+    "selectRow": "Zaznacz {{company}}",
+    "selection": {
+      "toolbar": "Zaznaczone firmy",
+      "selected": "Zaznaczono: {{count}}",
+      "clear": "Wyczyść zaznaczenie",
+      "merge": "Połącz"
+    }
   },
   "marker": {
     "label": "Na czarnej liście",
@@ -104,6 +112,7 @@
     "saveFailed": "Nie udało się zapisać firmy",
     "nameRequired": "Wpisz nazwę firmy",
     "websiteInvalid": "Wpisz pełny link, zaczynający się od https://",
+    "tooLong": "Maksymalnie {{max}} znaków",
     "newTitle": "Nowa firma",
     "create": "Utwórz firmę",
     "openExisting": "Otwórz {{name}}"
@@ -112,5 +121,20 @@
     "title": "Usunąć {{company}}?",
     "body": "Nie ma do niej aplikacji. Jej strona, notatki i wpis na czarnej liście zostaną usunięte razem z nią. Tego nie można cofnąć",
     "confirm": "Usuń"
+  },
+  "merge": {
+    "title_one": "Połącz {{count}} firmę",
+    "title_few": "Połącz {{count}} firmy",
+    "title_many": "Połącz {{count}} firm",
+    "title_other": "Połącz {{count}} firmy",
+    "body_zero": "Notatki i czarna lista przejdą do wybranej nazwy, a strona internetowa zostanie jedna. Tego nie można cofnąć",
+    "body_one": "{{count}} aplikacja dostanie wybraną nazwę i jej typ firmy. Notatki i czarna lista przejdą do niej, a strona internetowa zostanie jedna. Tego nie można cofnąć",
+    "body_few": "{{count}} aplikacje dostaną wybraną nazwę i jej typ firmy. Notatki i czarna lista przejdą do niej, a strona internetowa zostanie jedna. Tego nie można cofnąć",
+    "body_many": "{{count}} aplikacji dostanie wybraną nazwę i jej typ firmy. Notatki i czarna lista przejdą do niej, a strona internetowa zostanie jedna. Tego nie można cofnąć",
+    "body_other": "{{count}} aplikacji dostanie wybraną nazwę i jej typ firmy. Notatki i czarna lista przejdą do niej, a strona internetowa zostanie jedna. Tego nie można cofnąć",
+    "nameLabel": "Nazwa po połączeniu",
+    "confirm": "Połącz",
+    "done": "Połączono w {{company}}",
+    "failed": "Nie udało się połączyć firm"
   }
 }

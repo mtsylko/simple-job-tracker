@@ -1,8 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Ban, Building2, Plus, Search, SearchX } from 'lucide-react';
+import { Ban, Building2, Merge, Plus, Search, SearchX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { normalizeCompanyName, type CompanySummary } from '@job-tracker/shared';
+import {
+  MERGE_COMPANIES_MAX,
+  normalizeCompanyName,
+  type CompanySummary
+} from '@job-tracker/shared';
 
 import { ROUTES } from '@/app/routes';
 
@@ -10,6 +14,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { MatchingCount } from '@/components/MatchingCount';
 import { Modal } from '@/components/Modal';
 import { PageTabs } from '@/components/PageTabs';
+import { SelectionBar } from '@/components/SelectionBar';
 import { Button } from '@/components/ui/button';
 import {
   InputGroup,
@@ -19,6 +24,7 @@ import {
 import { BlacklistDialog } from '@/features/companies/components/BlacklistDialog';
 import { BlacklistPanel } from '@/features/companies/components/BlacklistPanel';
 import { CompaniesTable } from '@/features/companies/components/CompaniesTable';
+import { MergeCompaniesDialog } from '@/features/companies/components/MergeCompaniesDialog';
 import { ReasonDialog } from '@/features/companies/components/ReasonDialog';
 import {
   canDelete,
@@ -27,6 +33,7 @@ import {
 import type { CompaniesTab } from '@/features/companies/types';
 import type { CompaniesState } from '@/features/companies/use-companies';
 import { useCompanyBlacklisting } from '@/features/companies/use-company-blacklisting';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { notify } from '@/lib/notifications';
 import { SCROLLING_FRAME_CLASS } from '@/lib/scrolling-table';
 import { cn } from '@/lib/utils';
@@ -35,6 +42,7 @@ export function CompaniesPage({
   state,
   tab,
   onTabChange,
+  onMerge,
   onDelete,
   onUpdateReason,
   onRemoveFromBlacklist,
@@ -43,6 +51,7 @@ export function CompaniesPage({
   state: CompaniesState;
   tab: CompaniesTab;
   onTabChange: (tab: CompaniesTab) => void;
+  onMerge: (companies: CompanySummary[], into: CompanySummary) => Promise<void>;
   onDelete: (company: CompanySummary & { id: string }) => Promise<void>;
   onUpdateReason: (id: string, reason: string | null) => Promise<void>;
   onRemoveFromBlacklist: (company: CompanySummary) => Promise<void>;
@@ -50,6 +59,7 @@ export function CompaniesPage({
 }) {
   const { t } = useTranslation('companies');
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [search, setSearch] = useState('');
   // Kept after the dialog closes so its title survives the exit animation.
   const [pendingRemoval, setPendingRemoval] = useState<CompanySummary | null>(
@@ -134,6 +144,60 @@ export function CompaniesPage({
   const visible = listed.filter(
     (company) => !query || normalizeCompanyName(company.name).includes(query)
   );
+
+  // Normalized names, so a row keeps its tick through a reload of the list
+  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
+  // A new tab or search starts a new selection, so a merge never takes rows out of view
+  const viewKey = `${tab}|${query}`;
+  const [selectionViewKey, setSelectionViewKey] = useState(viewKey);
+  if (selectionViewKey !== viewKey) {
+    setSelectionViewKey(viewKey);
+    setSelected(new Set());
+  }
+  const selectedCompanies = visible.filter((company) =>
+    selected.has(normalizeCompanyName(company.name))
+  );
+  const canMerge =
+    selectedCompanies.length >= 2 &&
+    selectedCompanies.length <= MERGE_COMPANIES_MAX;
+
+  const selectCompany = (company: CompanySummary, checked: boolean) => {
+    setSelected((current) => {
+      const next = new Set(current);
+      const key = normalizeCompanyName(company.name);
+      if (checked) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+  };
+
+  const selectAll = (checked: boolean) => {
+    setSelected(
+      checked
+        ? new Set(visible.map((company) => normalizeCompanyName(company.name)))
+        : new Set()
+    );
+  };
+
+  // The dialog keeps the companies it opened with while the list reloads under it
+  const [mergeTargets, setMergeTargets] = useState<CompanySummary[] | null>(
+    null
+  );
+  const [isMerging, setIsMerging] = useState(false);
+
+  const confirmMerge = async (into: CompanySummary) => {
+    if (!mergeTargets) return;
+    setIsMerging(true);
+    try {
+      await onMerge(mergeTargets, into);
+      setSelected(new Set());
+    } catch {
+      // The toast says why, and the ticks stay to reopen it on the reloaded list
+    } finally {
+      setMergeTargets(null);
+      setIsMerging(false);
+    }
+  };
   // On phones the frame fills the page only when nothing is listed; on desktop it always does
   const fillsPage = !state.error && !state.isLoading && visible.length === 0;
   // No company at all: nothing to switch between or search, so tabs and search wait
@@ -275,39 +339,73 @@ export function CompaniesPage({
                 fillsPage && 'flex flex-1 flex-col'
               )}
             >
+              {/* The frame alone, as in the applications list, so the bar floats at the same height over its foot */}
               <div
                 className={cn(
-                  'overflow-hidden rounded-xl border border-warm-line bg-card',
-                  SCROLLING_FRAME_CLASS,
+                  'relative md:flex md:min-h-0 md:flex-1 md:flex-col',
                   fillsPage && 'flex flex-1 flex-col'
                 )}
               >
-                {state.error ? (
-                  <p className="px-5 py-4 text-sm text-destructive">
-                    {state.error}
-                  </p>
-                ) : tab === 'blacklisted' ? (
-                  <BlacklistPanel
-                    companies={visible}
-                    empty={empty}
-                    onEditReason={requestReasonEdit}
-                    onRemove={requestRemoval}
-                    onDelete={requestDelete}
-                  />
-                ) : (
-                  <CompaniesTable
-                    companies={visible}
-                    empty={empty}
-                    onBlacklist={(company) => requestBlacklist(company.name)}
-                    onUnblacklist={requestRemoval}
-                    onDelete={requestDelete}
-                  />
+                <div
+                  className={cn(
+                    'overflow-hidden rounded-xl border border-warm-line bg-card',
+                    SCROLLING_FRAME_CLASS,
+                    // The bar floats over the foot, so the last row needs room to scroll clear of it
+                    selectedCompanies.length > 0 && 'md:pb-24',
+                    fillsPage && 'flex flex-1 flex-col'
+                  )}
+                >
+                  {state.error ? (
+                    <p className="px-5 py-4 text-sm text-destructive">
+                      {state.error}
+                    </p>
+                  ) : tab === 'blacklisted' ? (
+                    <BlacklistPanel
+                      companies={visible}
+                      empty={empty}
+                      onEditReason={requestReasonEdit}
+                      onRemove={requestRemoval}
+                      onDelete={requestDelete}
+                    />
+                  ) : (
+                    <CompaniesTable
+                      companies={visible}
+                      empty={empty}
+                      selected={selected}
+                      onSelect={selectCompany}
+                      onSelectAll={selectAll}
+                      onBlacklist={(company) => requestBlacklist(company.name)}
+                      onUnblacklist={requestRemoval}
+                      onDelete={requestDelete}
+                    />
+                  )}
+                </div>
+                {!isMobile && selectedCompanies.length > 0 && (
+                  <SelectionBar
+                    label={t('list.selection.toolbar')}
+                    count={t('list.selection.selected', {
+                      count: selectedCompanies.length
+                    })}
+                    clearLabel={t('list.selection.clear')}
+                    isPending={isMerging}
+                    onClear={() => setSelected(new Set())}
+                  >
+                    <Button
+                      type="button"
+                      className="gap-1.5"
+                      disabled={!canMerge || isMerging}
+                      onClick={() => setMergeTargets(selectedCompanies)}
+                    >
+                      <Merge className="size-3.5" aria-hidden="true" />
+                      {t('list.selection.merge')}
+                    </Button>
+                  </SelectionBar>
                 )}
               </div>
               {!state.error && (
                 <MatchingCount
                   placement="footer"
-                  columnInset="pl-5"
+                  columnInset={tab === 'all' ? 'px-3.5' : 'pl-5'}
                   filteredCount={visible.length}
                   totalCount={listed.length}
                 />
@@ -322,6 +420,13 @@ export function CompaniesPage({
         isPending={isBlacklisting}
         onConfirm={(reason) => void confirmBlacklist(reason)}
         onCancel={cancelBlacklist}
+      />
+
+      <MergeCompaniesDialog
+        companies={mergeTargets}
+        isPending={isMerging}
+        onConfirm={(into) => void confirmMerge(into)}
+        onCancel={() => setMergeTargets(null)}
       />
 
       <ReasonDialog

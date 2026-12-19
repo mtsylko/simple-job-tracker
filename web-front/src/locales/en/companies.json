@@ -28,7 +28,15 @@
     "menu": {
       "actions": "Actions for {{name}}"
     },
-    "deleteAction": "Delete"
+    "deleteAction": "Delete",
+    "selectAll": "Select all companies",
+    "selectRow": "Select {{company}}",
+    "selection": {
+      "toolbar": "Selected companies",
+      "selected": "{{count}} selected",
+      "clear": "Clear selection",
+      "merge": "Merge"
+    }
   },
   "marker": {
     "label": "Blacklisted",
@@ -102,6 +110,7 @@
     "saveFailed": "Couldn't save the company",
     "nameRequired": "Enter the company's name",
     "websiteInvalid": "Enter a full link, starting with https://",
+    "tooLong": "Keep this to {{max}} characters or fewer",
     "newTitle": "New company",
     "create": "Create company",
     "openExisting": "Open {{name}}"
@@ -110,5 +119,16 @@
     "title": "Delete {{company}}?",
     "body": "It has no applications. Its website, notes and blacklist entry go with it. This can't be undone",
     "confirm": "Delete"
+  },
+  "merge": {
+    "title_one": "Merge {{count}} company",
+    "title_other": "Merge {{count}} companies",
+    "body_zero": "Notes and the blacklist move to the name you keep, and one website stays. This can't be undone",
+    "body_one": "{{count}} application will take the name you keep and its company type. Notes and the blacklist move to it, and one website stays. This can't be undone",
+    "body_other": "{{count}} applications will take the name you keep and its company type. Notes and the blacklist move to it, and one website stays. This can't be undone",
+    "nameLabel": "Name to keep",
+    "confirm": "Merge",
+    "done": "Merged into {{company}}",
+    "failed": "Couldn't merge the companies"
   }
 }

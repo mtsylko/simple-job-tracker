@@ -105,7 +105,9 @@ export function CompanyPage({
   async function handleSubmit() {
     if (submitLock.current || typedTakenName) return;
 
-    const validation = buildCompanyFormSchema(t).safeParse(values);
+    const validation = buildCompanyFormSchema(t, initialValues).safeParse(
+      values
+    );
     if (!validation.success) {
       const next: CompanyFormErrors = {};
       for (const issue of validation.error.issues) {

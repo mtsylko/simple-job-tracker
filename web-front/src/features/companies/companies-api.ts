@@ -4,6 +4,7 @@ import type {
   CompanyDetails,
   CompanySummary,
   CreateCompanyInput,
+  MergeCompaniesInput,
   UpdateCompanyInput
 } from '@job-tracker/shared';
 import { request } from '@/lib/api-client';
@@ -64,6 +65,17 @@ export async function createCompany(
 ): Promise<CompanyDetails> {
   return withResolvedColors(
     await request<CompanyDetails>(ENDPOINT, {
+      method: 'POST',
+      body: JSON.stringify(input)
+    })
+  );
+}
+
+export async function mergeCompanies(
+  input: MergeCompaniesInput
+): Promise<CompanyDetails> {
+  return withResolvedColors(
+    await request<CompanyDetails>(`${ENDPOINT}/merge`, {
       method: 'POST',
       body: JSON.stringify(input)
     })

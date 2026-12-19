@@ -10,10 +10,12 @@ import {
   notifyActionSuccess
 } from '@/lib/notifications';
 import { queryErrorMessage } from '@/lib/query-client';
+import { useJobsStore } from '@/features/jobs/job-store';
 
 import {
   deleteCompany,
   listCompanies,
+  mergeCompanies,
   unblacklistCompany,
   updateBlacklistReason
 } from './companies-api';
@@ -110,8 +112,34 @@ export function useCompanies() {
     [afterMutation]
   );
 
+  // Confirmed in a dialog, which stays open on failure so the toast is read beside it.
+  const merge = useCallback(
+    async (companies: CompanySummary[], into: CompanySummary) => {
+      try {
+        await mergeCompanies({
+          companies: companies.map((company) => company.name),
+          into: into.name
+        });
+      } catch (error) {
+        notify.error(
+          t('merge.failed'),
+          error instanceof Error ? error.message : undefined
+        );
+        // A company merged or renamed elsewhere leaves the list stale, and every retry would fail
+        void reload();
+        throw error;
+      }
+      notify.success(t('merge.done', { company: into.name }));
+      // Every merged application shows the new name in the applications list
+      useJobsStore.getState().invalidateJobs();
+      await afterMutation();
+    },
+    [afterMutation, reload, t]
+  );
+
   return {
     state,
+    merge,
     removeCompany,
     updateReason,
     removeFromBlacklist,

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { CompanySummary } from '@job-tracker/shared';
+import { normalizeCompanyName, type CompanySummary } from '@job-tracker/shared';
 
 import {
   Table,
@@ -14,6 +14,7 @@ import { BlacklistedMarker } from '@/features/companies/components/BlacklistedMa
 import { CompanyName } from '@/features/companies/components/CompanyName';
 import { CompanyRowMenu } from '@/features/companies/components/CompanyRowMenu';
 import { companyTypeKey } from '@/features/companies/company-type';
+import { SelectCheckbox } from '@/features/jobs/pages/job-list-page/TableCells/SelectCheckbox';
 import { StatusBadge } from '@/features/jobs/pages/job-list-page/TableCells/StatusBadge';
 import { formatDisplayDate } from '@/lib/format-date';
 import { ROW_OPEN_CLASS, rowOpenHandlers } from '@/lib/row-open';
@@ -22,6 +23,9 @@ import { cn } from '@/lib/utils';
 export function CompaniesTable({
   companies,
   empty,
+  selected,
+  onSelect,
+  onSelectAll,
   onBlacklist,
   onUnblacklist,
   onDelete
@@ -29,6 +33,10 @@ export function CompaniesTable({
   companies: CompanySummary[];
   /** Shown in place of the table when no company is listed. */
   empty: ReactNode;
+  /** Normalized names of the ticked companies. */
+  selected: ReadonlySet<string>;
+  onSelect: (company: CompanySummary, checked: boolean) => void;
+  onSelectAll: (checked: boolean) => void;
   onBlacklist: (company: CompanySummary) => void;
   onUnblacklist: (company: CompanySummary) => void;
   onDelete: (company: CompanySummary) => void;
@@ -39,12 +47,29 @@ export function CompaniesTable({
     return empty;
   }
 
+  const selectedCount = companies.filter((company) =>
+    selected.has(normalizeCompanyName(company.name))
+  ).length;
+
   return (
     // Fixed layout: the one column without a width (company, or roles on xl) takes the rest.
     <Table className="table-fixed">
       <TableHeader className="bg-transparent">
         <TableRow className="border-warm-line hover:bg-transparent">
-          <TableHead className="pl-5 xl:w-[280px]">
+          {/* Merging needs the floating bar and the dialog, which are desktop only */}
+          <TableHead className="relative hidden w-11 px-0 md:table-cell">
+            <div className="absolute inset-0">
+              <SelectCheckbox
+                checked={selectedCount === companies.length}
+                indeterminate={
+                  selectedCount > 0 && selectedCount < companies.length
+                }
+                label={t('list.selectAll')}
+                onCheckedChange={onSelectAll}
+              />
+            </div>
+          </TableHead>
+          <TableHead className="pl-5 md:pl-3.5 xl:w-[280px]">
             {t('list.company')}
           </TableHead>
           <TableHead className="hidden w-36 sm:table-cell">
@@ -71,7 +96,17 @@ export function CompaniesTable({
             {...rowOpenHandlers}
             className={cn('border-warm-line', ROW_OPEN_CLASS)}
           >
-            <TableCell className="pl-5">
+            {/* The box fills the cell, so a near miss ticks the row instead of opening it */}
+            <TableCell className="relative hidden p-0 md:table-cell">
+              <div className="absolute inset-0">
+                <SelectCheckbox
+                  checked={selected.has(normalizeCompanyName(company.name))}
+                  label={t('list.selectRow', { company: company.name })}
+                  onCheckedChange={(checked) => onSelect(company, checked)}
+                />
+              </div>
+            </TableCell>
+            <TableCell className="pl-5 md:pl-3.5">
               <CompanyName company={company}>
                 {company.blacklist && (
                   <>
