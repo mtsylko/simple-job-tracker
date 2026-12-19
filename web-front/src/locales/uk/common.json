@@ -211,7 +211,8 @@
   },
   "selectField": {
     "accept": "Застосувати",
-    "cancel": "Скасувати"
+    "cancel": "Скасувати",
+    "clearField": "Очистити поле {{field}}"
   },
   "cookieConsent": {
     "title": "Аналітичні cookie",

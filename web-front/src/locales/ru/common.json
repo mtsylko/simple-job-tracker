@@ -211,7 +211,8 @@
   },
   "selectField": {
     "accept": "Применить",
-    "cancel": "Отмена"
+    "cancel": "Отмена",
+    "clearField": "Очистить поле {{field}}"
   },
   "cookieConsent": {
     "title": "Аналитические cookie",

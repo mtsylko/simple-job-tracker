@@ -211,7 +211,8 @@
   },
   "selectField": {
     "accept": "Zatwierdź",
-    "cancel": "Anuluj"
+    "cancel": "Anuluj",
+    "clearField": "Wyczyść pole {{field}}"
   },
   "cookieConsent": {
     "title": "Analityczne pliki cookie",

@@ -40,6 +40,31 @@ test('moves an application to the next stage', async ({ page }) => {
   await expect(form.status('HR')).toBeChecked();
 });
 
+test('clears an optional select, and it stays empty after saving', async ({
+  page
+}) => {
+  const form = new JobForm(page);
+  await page.goto('/applications');
+  await page.getByRole('link', { name: 'Acme', exact: true }).click();
+
+  await expect(form.selectField('Level')).toContainText('Senior');
+  await expect(form.clearButton('Role')).toBeHidden();
+  await form.clearButton('Level').click();
+
+  await expect(form.selectField('Level')).toContainText('Select level');
+  await expect(form.selectField('Level')).toBeFocused();
+  await expect(form.clearButton('Level')).toBeHidden();
+  await form.clearButton('CV used').click();
+  await form.save();
+  await expect(page.getByText('Application updated')).toBeVisible();
+
+  await page.reload();
+  await page.getByRole('link', { name: 'Acme', exact: true }).click();
+  await expect(form.company).toHaveValue('Acme');
+  await expect(form.selectField('Level')).toContainText('Select level');
+  await expect(form.selectField('CV used')).toContainText('Select CV');
+});
+
 test('changes the status from the list, and Undo takes it back', async ({
   page
 }) => {

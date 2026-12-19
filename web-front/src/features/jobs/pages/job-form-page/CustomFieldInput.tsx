@@ -4,12 +4,12 @@ import type {
   JobFieldDefinition
 } from '@job-tracker/shared';
 
+import { ClearableSelectField } from '@/components/ClearableSelectField';
 import { CheckboxField } from '@/components/ui/checkbox-field';
 import { LocalizedDatePicker } from '@/components/LocalizedDatePicker';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { MultiSelectField } from '@/components/ui/multi-select-field';
-import { SelectField } from '@/components/ui/select-field';
 import { Textarea } from '@/components/ui/textarea';
 import {
   LOCALE_DATE_DISPLAY_FORMAT,
@@ -111,12 +111,21 @@ export function CustomFieldInput({
         );
       case 'select':
         return (
-          <SelectField
+          <ClearableSelectField
             id={inputId}
             options={toOptions(definition.options)}
             value={asString(value)}
-            onChange={(next) => onChange(next)}
+            // The API takes null for no value; an empty string is not one of the options.
+            onChange={(next) => onChange(next || null)}
             placeholder={t('form.placeholders.selectType')}
+            clearLabel={
+              definition.required
+                ? undefined
+                : t('selectField.clearField', {
+                    ns: 'common',
+                    field: definition.label
+                  })
+            }
           />
         );
       case 'multiselect':

@@ -1,6 +1,7 @@
 import { SlidersHorizontal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { ClearableSelectField } from '@/components/ClearableSelectField';
 import { buttonVariants } from '@/components/ui/button-variants';
 import { CheckboxField } from '@/components/ui/checkbox-field';
 import { Field, FieldLabel } from '@/components/ui/field';
@@ -17,7 +18,6 @@ import {
 import { cn } from '@/lib/utils';
 
 import { FilterDatePicker } from './FilterDatePicker';
-import { FilterSelectField } from './FilterSelectField';
 import {
   countHiddenFilters,
   type JobFilterValues
@@ -76,7 +76,7 @@ export function FilterPopover({
             <FieldLabel htmlFor="job-list-filter-role">
               {t('list.filters.roleLabel')}
             </FieldLabel>
-            <FilterSelectField
+            <ClearableSelectField
               id="job-list-filter-role"
               options={roleOptions}
               value={values.role}
@@ -89,7 +89,7 @@ export function FilterPopover({
             <FieldLabel htmlFor="job-list-filter-level">
               {t('list.filters.levelLabel')}
             </FieldLabel>
-            <FilterSelectField
+            <ClearableSelectField
               id="job-list-filter-level"
               options={levelOptions}
               value={values.level}
@@ -102,7 +102,7 @@ export function FilterPopover({
             <FieldLabel htmlFor="job-list-filter-type">
               {t('list.filters.typeLabel')}
             </FieldLabel>
-            <FilterSelectField
+            <ClearableSelectField
               id="job-list-filter-type"
               options={typeOptions}
               value={values.type}
@@ -115,7 +115,7 @@ export function FilterPopover({
             <FieldLabel htmlFor="job-list-filter-employment-type">
               {t('list.filters.employmentTypeLabel')}
             </FieldLabel>
-            <FilterSelectField
+            <ClearableSelectField
               id="job-list-filter-employment-type"
               options={employmentTypeOptions}
               value={values.employmentType}
@@ -128,7 +128,7 @@ export function FilterPopover({
             <FieldLabel htmlFor="job-list-filter-contract-type">
               {t('list.filters.contractTypeLabel')}
             </FieldLabel>
-            <FilterSelectField
+            <ClearableSelectField
               id="job-list-filter-contract-type"
               options={contractTypeOptions}
               value={values.contractType}
@@ -141,7 +141,7 @@ export function FilterPopover({
             <FieldLabel htmlFor="job-list-filter-outcome">
               {t('list.filters.outcomeLabel')}
             </FieldLabel>
-            <FilterSelectField
+            <ClearableSelectField
               id="job-list-filter-outcome"
               options={outcomeOptions}
               value={values.outcome}

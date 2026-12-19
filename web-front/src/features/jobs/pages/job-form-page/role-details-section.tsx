@@ -3,8 +3,8 @@ import { useMemo, useState } from 'react';
 import type { TFunction } from 'i18next';
 
 import { Field, FieldError, FieldLabel, FieldSet } from '@/components/ui/field';
+import { ClearableSelectField } from '@/components/ClearableSelectField';
 import { FormSectionLegend } from '@/components/FormSection';
-import { SelectField } from '@/components/ui/select-field';
 import { AddCvVersionDialog } from '@/features/cv-versions/components/AddCvVersionDialog';
 import {
   createJobContractTypeOption,
@@ -64,6 +64,9 @@ export function RoleDetailsSection({
       await reloadTaxonomy(kind);
     };
 
+  const clearLabelFor = (field: string) =>
+    t('selectField.clearField', { ns: 'common', field });
+
   const [isAddingCv, setIsAddingCv] = useState(false);
   // A new key per open gives the dialog a blank form, and keeps the old one through the fade-out
   const [addCvKey, setAddCvKey] = useState(0);
@@ -105,6 +108,7 @@ export function RoleDetailsSection({
           addNewOptionLabel={t('form.addNew.level')}
           newOptionPlaceholder={t('form.placeholders.typeNewLevel')}
           placeholder={t('form.placeholders.selectLevel')}
+          clearLabel={clearLabelFor(t('form.fields.level'))}
         />
         <FieldError>{errors.level}</FieldError>
       </Field>
@@ -130,6 +134,7 @@ export function RoleDetailsSection({
           addNewOptionLabel={t('form.addNew.type')}
           newOptionPlaceholder={t('form.placeholders.typeNewType')}
           placeholder={t('form.placeholders.selectType')}
+          clearLabel={clearLabelFor(t('form.fields.workType'))}
         />
         <FieldError>{errors.type}</FieldError>
       </Field>
@@ -152,6 +157,7 @@ export function RoleDetailsSection({
           addNewOptionLabel={t('form.addNew.employmentType')}
           newOptionPlaceholder={t('form.placeholders.typeNewEmploymentType')}
           placeholder={t('form.placeholders.selectEmploymentType')}
+          clearLabel={clearLabelFor(t('form.fields.employmentType'))}
         />
         <FieldError>{errors.employmentType}</FieldError>
       </Field>
@@ -171,6 +177,7 @@ export function RoleDetailsSection({
           addNewOptionLabel={t('form.addNew.contractType')}
           newOptionPlaceholder={t('form.placeholders.typeNewContractType')}
           placeholder={t('form.placeholders.selectContractType')}
+          clearLabel={clearLabelFor(t('form.fields.contractType'))}
         />
         <FieldError>{errors.contractType}</FieldError>
       </Field>
@@ -179,7 +186,7 @@ export function RoleDetailsSection({
     cv: (
       <Field className="gap-1.5">
         <FieldLabel htmlFor="job-cv">{t('form.fields.cvUsed')}</FieldLabel>
-        <SelectField
+        <ClearableSelectField
           id="job-cv"
           options={mergedCvOptions}
           value={values.cv}
@@ -190,6 +197,7 @@ export function RoleDetailsSection({
           }}
           addNewOptionLabel={t('form.addNew.cv')}
           placeholder={t('form.placeholders.selectCv')}
+          clearLabel={clearLabelFor(t('form.fields.cvUsed'))}
         />
         <FieldError>{errors.cv}</FieldError>
         <AddCvVersionDialog

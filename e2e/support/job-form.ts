@@ -35,6 +35,19 @@ export class JobForm {
     await this.select('CV used', fields.cv);
   }
 
+  /** A select by its label, such as `Level` or `Role *`. */
+  selectField(label: string): Locator {
+    return this.page.getByRole('combobox', { name: label, exact: true });
+  }
+
+  /** The clear button inside a select, named by its field, shown while it has a value. */
+  clearButton(field: string): Locator {
+    return this.page.getByRole('button', {
+      name: `Clear ${field}`,
+      exact: true
+    });
+  }
+
   /** One stage of the status radio group, shown when editing. */
   status(status: string): Locator {
     return this.page
@@ -57,7 +70,7 @@ export class JobForm {
   }
 
   private async select(label: string, value: string): Promise<void> {
-    await this.page.getByRole('combobox', { name: label, exact: true }).click();
+    await this.selectField(label).click();
     await this.option(value).click();
   }
 

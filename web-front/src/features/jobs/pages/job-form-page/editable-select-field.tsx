@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { SelectField } from '@/components/ui/select-field';
+import { ClearableSelectField } from '@/components/ClearableSelectField';
 
 import { useJobFieldOptions } from './use-job-field-options';
 
@@ -13,7 +13,8 @@ export function EditableSelectField({
   onPersist,
   addNewOptionLabel,
   newOptionPlaceholder,
-  placeholder
+  placeholder,
+  clearLabel
 }: {
   id: string;
   value: string;
@@ -23,6 +24,8 @@ export function EditableSelectField({
   addNewOptionLabel: string;
   newOptionPlaceholder: string;
   placeholder: string;
+  /** Without it the field cannot be emptied, as Role cannot. */
+  clearLabel?: string;
 }) {
   const { t } = useTranslation('common');
   const fieldState = useJobFieldOptions({
@@ -37,7 +40,7 @@ export function EditableSelectField({
 
   return (
     <>
-      <SelectField
+      <ClearableSelectField
         id={id}
         options={fieldState.mergedOptions}
         value={selectedValue}
@@ -63,6 +66,7 @@ export function EditableSelectField({
         acceptAddNewOptionLabel={t('selectField.accept')}
         cancelAddNewOptionLabel={t('selectField.cancel')}
         placeholder={placeholder}
+        clearLabel={clearLabel}
       />
       {fieldState.error && (
         <p className="mt-1 text-xs text-destructive">{fieldState.error}</p>

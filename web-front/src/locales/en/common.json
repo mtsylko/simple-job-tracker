@@ -209,7 +209,8 @@
   },
   "selectField": {
     "accept": "Accept",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "clearField": "Clear {{field}}"
   },
   "cookieConsent": {
     "title": "Analytics cookies",

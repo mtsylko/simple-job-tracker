@@ -8,7 +8,7 @@ import {
   FieldLegend,
   FieldSet
 } from '@/components/ui/field';
-import { SelectField } from '@/components/ui/select-field';
+import { ClearableSelectField } from '@/components/ClearableSelectField';
 import { type JobFormValues } from '@/features/jobs/types';
 import { statusBadgeStyle } from '@/features/jobs/status-badge-colors';
 import { handleRadioGroupKeyDown, radioTabIndex } from '@/lib/radio-group-keys';
@@ -92,17 +92,18 @@ export function StatusSection({
         <FieldLabel htmlFor="job-outcome">
           {t('form.fields.outcomeOptional')}
         </FieldLabel>
-        <SelectField
+        <ClearableSelectField
           id="job-outcome"
-          options={[
-            { value: '', label: t('form.placeholders.noOutcomeYet') },
-            ...outcomeOptions.map((value) => ({ value, label: value }))
-          ]}
+          options={outcomeOptions.map((value) => ({ value, label: value }))}
           value={values.outcome}
           onChange={(value) =>
             onFieldChange('outcome', value as JobFormValues['outcome'])
           }
-          placeholder={t('form.placeholders.selectOutcome')}
+          placeholder={t('form.placeholders.noOutcomeYet')}
+          clearLabel={t('selectField.clearField', {
+            ns: 'common',
+            field: t('form.fields.outcome')
+          })}
         />
       </Field>
     )

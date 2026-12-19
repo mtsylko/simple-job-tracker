@@ -10,6 +10,8 @@ import {
   type JobScope
 } from '@/features/jobs/types';
 import type { JobFilterValues } from '@/features/jobs/pages/job-list-page/use-job-list-url-filters';
+import { useJobOutcomeOptions } from '@/features/jobs/use-job-outcome-options';
+import { useJobTaxonomyOptions } from '@/features/jobs/use-job-taxonomy-options';
 
 export const ALL_TAB = 'all';
 
@@ -50,7 +52,7 @@ export function useTabCounts(
   }, [jobs, tabStatuses]);
 }
 
-/** Built from the values the jobs hold, so a filter never offers a value that no job has. */
+/** The values the jobs hold, trimmed, without repeats, in alphabetical order. */
 function toFilterOptions(values: string[]): SelectFieldOption[] {
   return Array.from(
     new Set(
@@ -61,38 +63,59 @@ function toFilterOptions(values: string[]): SelectFieldOption[] {
     .map((value) => ({ value, label: value }));
 }
 
+/** The user's whole list in their order, then any value a job holds that the list no longer has. */
+function listFilterOptions(
+  allLabel: string,
+  list: string[],
+  held: string[]
+): SelectFieldOption[] {
+  return [
+    { value: '', label: allLabel },
+    ...list.map((value) => ({ value, label: value })),
+    ...toFilterOptions(held).filter((option) => !list.includes(option.value))
+  ];
+}
+
 export function useJobFilterOptions(jobs: JobRow[]) {
   const { t } = useTranslation('jobs');
+  const taxonomy = useJobTaxonomyOptions();
+  const { outcomeOptions: outcomeList } = useJobOutcomeOptions();
 
   return useMemo(
     () => ({
-      roleOptions: [
-        { value: '', label: t('list.filters.allRoles') },
-        ...toFilterOptions(jobs.map((job) => job.role))
-      ],
-      typeOptions: [
-        { value: '', label: t('list.filters.allTypes') },
-        ...toFilterOptions(jobs.map((job) => job.type))
-      ],
-      employmentTypeOptions: [
-        { value: '', label: t('list.filters.allEmploymentTypes') },
-        ...toFilterOptions(jobs.map((job) => job.employmentType))
-      ],
-      contractTypeOptions: [
-        { value: '', label: t('list.filters.allContractTypes') },
-        ...toFilterOptions(jobs.map((job) => job.contractType))
-      ],
-      levelOptions: [
-        { value: '', label: t('list.filters.allLevels') },
-        ...toFilterOptions(jobs.map((job) => job.level))
-      ],
-      outcomeOptions: [
-        { value: '', label: t('list.filters.allOutcomes') },
-        ...toFilterOptions(jobs.map((job) => job.outcome))
-      ],
+      roleOptions: listFilterOptions(
+        t('list.filters.allRoles'),
+        taxonomy.roleOptions,
+        jobs.map((job) => job.role)
+      ),
+      typeOptions: listFilterOptions(
+        t('list.filters.allTypes'),
+        taxonomy.typeOptions,
+        jobs.map((job) => job.type)
+      ),
+      employmentTypeOptions: listFilterOptions(
+        t('list.filters.allEmploymentTypes'),
+        taxonomy.employmentTypeOptions,
+        jobs.map((job) => job.employmentType)
+      ),
+      contractTypeOptions: listFilterOptions(
+        t('list.filters.allContractTypes'),
+        taxonomy.contractTypeOptions,
+        jobs.map((job) => job.contractType)
+      ),
+      levelOptions: listFilterOptions(
+        t('list.filters.allLevels'),
+        taxonomy.levelOptions,
+        jobs.map((job) => job.level)
+      ),
+      outcomeOptions: listFilterOptions(
+        t('list.filters.allOutcomes'),
+        outcomeList,
+        jobs.map((job) => job.outcome)
+      ),
       scopeOptions: getJobScopeOptions(t)
     }),
-    [jobs, t]
+    [jobs, taxonomy, outcomeList, t]
   );
 }
 
