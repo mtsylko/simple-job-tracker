@@ -18,11 +18,9 @@ import {
 } from '@/components/DataTable/use-table-layout';
 import { NoValue } from '@/components/NoValue';
 import { StatusBadge } from '@/components/StatusBadge';
-import { BlacklistedMarker } from '@/features/companies/components/BlacklistedMarker';
-import { CompanyName } from '@/features/companies/components/CompanyName';
+import { CompanyListName } from '@/features/companies/components/CompanyListName';
 import { CompanyRowMenu } from '@/features/companies/components/CompanyRowMenu';
-import { companyTypeKey } from '@/features/companies/company-type';
-import { useRootFontSize } from '@/hooks/use-root-font-size';
+import { useAtRootSize } from '@/hooks/use-root-font-size';
 import { formatDisplayDate } from '@/lib/format-date';
 
 const PINNED_COLUMN_IDS = [SELECT_COLUMN_ID, 'name'];
@@ -64,14 +62,10 @@ export function CompaniesDataTable({
   onDelete: (company: CompanySummary) => void;
 }) {
   const { t } = useTranslation('companies');
-  const rootFontSize = useRootFontSize();
+  const atRootSize = useAtRootSize();
   const layout = useTableLayout(COMPANY_TABLE_LAYOUT);
 
   const columns = useMemo((): ColumnDef<CompanySummary>[] => {
-    // Widths are px at a 16px root, as in the applications list.
-    const atRootSize = (width: number) =>
-      Math.round((width * rootFontSize) / 16);
-
     return [
       selectColumn<CompanySummary>({
         selectAllLabel: t('list.selectAll'),
@@ -83,15 +77,7 @@ export function CompaniesDataTable({
         minSize: atRootSize(200),
         size: atRootSize(280),
         cell: ({ row: { original: company } }) => (
-          <CompanyName company={company}>
-            {company.blacklist && (
-              <>
-                <BlacklistedMarker blacklist={company.blacklist} />
-                <span aria-hidden="true">·</span>
-              </>
-            )}
-            <span className="truncate">{t(companyTypeKey(company))}</span>
-          </CompanyName>
+          <CompanyListName company={company} />
         )
       },
       {
@@ -176,7 +162,7 @@ export function CompaniesDataTable({
         )
       }
     ];
-  }, [onBlacklist, onDelete, onUnblacklist, rootFontSize, t]);
+  }, [atRootSize, onBlacklist, onDelete, onUnblacklist, t]);
 
   // Only listed rows: a deleted company's key would leave select-all half ticked
   const rowSelection = useMemo(

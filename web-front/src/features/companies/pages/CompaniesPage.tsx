@@ -25,7 +25,7 @@ import {
 import { BlacklistDialog } from '@/features/companies/components/BlacklistDialog';
 import { BlacklistPanel } from '@/features/companies/components/BlacklistPanel';
 import { CompaniesDataTable } from '@/features/companies/components/CompaniesDataTable';
-import { CompaniesTable } from '@/features/companies/components/CompaniesTable';
+import { CompaniesPhoneTable } from '@/features/companies/components/CompaniesPhoneTable';
 import { MergeCompaniesDialog } from '@/features/companies/components/MergeCompaniesDialog';
 import { ReasonDialog } from '@/features/companies/components/ReasonDialog';
 import {
@@ -175,24 +175,6 @@ export function CompaniesPage({
   const canMerge =
     selectedCompanies.length >= 2 &&
     selectedCompanies.length <= MERGE_COMPANIES_MAX;
-
-  const selectCompany = (company: CompanySummary, checked: boolean) => {
-    setSelected((current) => {
-      const next = new Set(current);
-      const key = normalizeCompanyName(company.name);
-      if (checked) next.add(key);
-      else next.delete(key);
-      return next;
-    });
-  };
-
-  const selectAll = (checked: boolean) => {
-    setSelected(
-      checked
-        ? new Set(visible.map((company) => normalizeCompanyName(company.name)))
-        : new Set()
-    );
-  };
 
   // The dialog keeps the companies it opened with while the list reloads under it
   const [mergeTargets, setMergeTargets] = useState<CompanySummary[] | null>(
@@ -394,12 +376,9 @@ export function CompaniesPage({
                         onDelete={requestDelete}
                       />
                     ) : (
-                      <CompaniesTable
+                      <CompaniesPhoneTable
                         companies={visible}
                         empty={empty}
-                        selected={selected}
-                        onSelect={selectCompany}
-                        onSelectAll={selectAll}
                         onBlacklist={blacklistCompany}
                         onUnblacklist={requestRemoval}
                         onDelete={requestDelete}

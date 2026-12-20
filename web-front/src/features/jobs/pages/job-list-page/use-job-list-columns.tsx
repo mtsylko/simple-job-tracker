@@ -3,7 +3,7 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { useTranslation } from 'react-i18next';
 
 import { selectColumn } from '@/components/DataTable/select-column';
-import { useRootFontSize } from '@/hooks/use-root-font-size';
+import { useAtRootSize } from '@/hooks/use-root-font-size';
 import { formatDisplayDate } from '@/lib/format-date';
 import type { JobRow } from '@/features/jobs/types';
 import { DateCell } from './TableCells/DateCell.tsx';
@@ -52,13 +52,9 @@ export function useJobListColumns({
   onDeleteJob
 }: UseJobListColumnsArgs) {
   const { t } = useTranslation('jobs');
-  const rootFontSize = useRootFontSize();
+  const atRootSize = useAtRootSize();
 
   return useMemo(() => {
-    // Widths below are px at a 16px root, as Tailwind's figures are, so columns grow with the root as their padding does.
-    const atRootSize = (width: number) =>
-      Math.round((width * rootFontSize) / 16);
-
     const dataColumns: JobColumnSpec[] = [
       {
         key: 'appliedAt',
@@ -262,7 +258,7 @@ export function useJobListColumns({
     onDeleteJob,
     onEditJob,
     onPickStatus,
-    rootFontSize,
+    atRootSize,
     t
   ]);
 }
