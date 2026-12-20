@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ColumnSizingState, VisibilityState } from '@tanstack/react-table';
 
+import { SELECT_COLUMN_ID } from '@/components/DataTable/column-pinning';
+
+/** The checkbox, the company, then its menu. */
+export const JOB_PINNED_COLUMN_IDS = [SELECT_COLUMN_ID, 'company', 'actions'];
+
 /** The data columns in table order; the checkbox, company and actions columns can never be hidden. */
 export const HIDEABLE_JOB_COLUMN_IDS = [
   'appliedAt',

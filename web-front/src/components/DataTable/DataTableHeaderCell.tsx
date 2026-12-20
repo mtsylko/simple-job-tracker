@@ -2,27 +2,24 @@ import { useId, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { flexRender, type Header } from '@tanstack/react-table';
 
-import {
-  COLUMN_RESIZE_SHIFT_STEPS,
-  COLUMN_RESIZE_STEP,
-  resizeColumnBy
-} from '@/components/DataTable/column-sizing';
-import { SortIndicator } from '@/components/DataTable/SortIndicator';
 import { FrameTableHead } from '@/components/ui/frame-table';
-import type { JobRow } from '@/features/jobs/types';
 import { cn } from '@/lib/utils';
+import { SortIndicator } from './SortIndicator';
 import {
   SELECT_COLUMN_ID,
   pinnedCellClass,
   pinnedCellStyle
 } from './column-pinning';
+import {
+  COLUMN_RESIZE_SHIFT_STEPS,
+  COLUMN_RESIZE_STEP,
+  resizeColumnBy
+} from './column-sizing';
 
-export function JobsTableHeaderCell({
-  header,
-  companyWidth
+export function DataTableHeaderCell<T>({
+  header
 }: {
-  header: Header<JobRow, unknown>;
-  companyWidth: number;
+  header: Header<T, unknown>;
 }) {
   const { t } = useTranslation('common');
   const { column } = header;
@@ -56,12 +53,9 @@ export function JobsTableHeaderCell({
             ? 'descending'
             : undefined
       }
-      style={{
-        width,
-        ...pinnedCellStyle(column.id, companyWidth)
-      }}
+      style={{ width, ...pinnedCellStyle(column) }}
       className={cn(
-        pinnedCellClass(column.id, true),
+        pinnedCellClass(column, true),
         column.id === SELECT_COLUMN_ID && 'px-0'
       )}
       // Named by its label alone; the resize handle's width would join it otherwise.

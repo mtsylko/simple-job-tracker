@@ -1,7 +1,6 @@
-import { useCallback, useMemo } from 'react';
-import type { Table } from '@tanstack/react-table';
+import { useCallback, useMemo, type ReactNode } from 'react';
+import type { Row, Table } from '@tanstack/react-table';
 
-import type { EmptyStateAction } from '@/components/EmptyState';
 import {
   FrameTable,
   FrameTableBody,
@@ -9,30 +8,31 @@ import {
   FrameTableRow
 } from '@/components/ui/frame-table';
 import { VirtualSpacerRow } from '@/components/VirtualSpacerRow';
-import type { JobRow } from '@/features/jobs/types';
 import { useRootFontSize } from '@/hooks/use-root-font-size';
 import { useListScroller, useVirtualRows } from '@/hooks/use-virtual-rows';
 import { cn } from '@/lib/utils';
-import { EmptyResult } from '../EmptyResult.tsx';
-import { JobsTableHeaderCell } from './JobsTableHeaderCell.tsx';
-import { JobsTableRow } from './JobsTableRow.tsx';
+import { DataTableHeaderCell } from './DataTableHeaderCell';
+import { DataTableRow } from './DataTableRow';
 
 // A row is h-14; an exact estimate leaves measuring nothing to correct.
 const ROW_HEIGHT_REM = 3.5;
 
 const OVERSCAN = 8;
 
-/** The jobs list's table, driven by the page's TanStack instance; the model keeps every matching row for counts and export, and only the rows near the viewport render. */
-export function JobsTable({
+/** A list's table, driven by the page's `useReactTable`; the model keeps every matching row for counts and export, and only the rows near the viewport render. */
+export function DataTable<T>({
   table,
+  empty,
   hasActionBar = false,
-  emptyAction
+  renderGroupHeader
 }: {
-  table: Table<JobRow>;
-  /** Undoes what emptied the table. */
-  emptyAction?: EmptyStateAction;
+  table: Table<T>;
+  /** Shown under the head when no row is left. */
+  empty: ReactNode;
   /** The bulk action bar floats over the foot, so the last row needs room to scroll clear of it. */
   hasActionBar?: boolean;
+  /** The header row of a group of two or more. */
+  renderGroupHeader?: (row: Row<T>) => ReactNode;
 }) {
   // A group of one renders as its single row, not as a header hiding it, whatever the grouping column.
   const modelRows = table.getRowModel().rows;
@@ -43,8 +43,6 @@ export function JobsTable({
       ),
     [modelRows]
   );
-  // The menu pins right after the company column, so its offset follows that column's width.
-  const companyWidth = table.getColumn('company')?.getSize() ?? 0;
   const columnCount = table.getVisibleLeafColumns().length;
 
   const { cardRef, getScrollElement } = useListScroller();
@@ -80,11 +78,7 @@ export function JobsTable({
           {table.getHeaderGroups().map((headerGroup) => (
             <FrameTableRow key={headerGroup.id} aria-rowindex={1}>
               {headerGroup.headers.map((header) => (
-                <JobsTableHeaderCell
-                  key={header.id}
-                  header={header}
-                  companyWidth={companyWidth}
-                />
+                <DataTableHeaderCell key={header.id} header={header} />
               ))}
             </FrameTableRow>
           ))}
@@ -92,12 +86,12 @@ export function JobsTable({
         <FrameTableBody ref={bodyRef}>
           <VirtualSpacerRow height={paddingTop} colSpan={columnCount} />
           {items.map((item) => (
-            <JobsTableRow
+            <DataTableRow
               key={item.key}
               index={item.index}
               row={rows[item.index]}
-              companyWidth={companyWidth}
               rowRef={measureRow}
+              renderGroupHeader={renderGroupHeader}
               tableState={table.getState()}
             />
           ))}
@@ -105,7 +99,7 @@ export function JobsTable({
         </FrameTableBody>
       </FrameTable>
 
-      {isEmpty && <EmptyResult className="flex-1" action={emptyAction} />}
+      {isEmpty && empty}
     </div>
   );
 }

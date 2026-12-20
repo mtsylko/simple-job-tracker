@@ -2,6 +2,10 @@ import { useMemo, type ReactNode } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import { useTranslation } from 'react-i18next';
 
+import {
+  SELECT_COLUMN_ID,
+  SELECT_COLUMN_WIDTH
+} from '@/components/DataTable/column-pinning';
 import { SelectCheckbox } from '@/components/SelectCheckbox';
 import { useRootFontSize } from '@/hooks/use-root-font-size';
 import { formatDisplayDate } from '@/lib/format-date';
@@ -17,10 +21,6 @@ import { CompanyCell } from './TableCells/CompanyCell.tsx';
 import { CvCell } from './TableCells/CvCell.tsx';
 import { JobOpenLink } from './TableCells/JobOpenLink.tsx';
 import { RowMenu } from './TableCells/RowMenu.tsx';
-import {
-  SELECT_COLUMN_ID,
-  SELECT_COLUMN_WIDTH
-} from './JobsTable/column-pinning';
 import type { HideableJobColumnId } from './use-job-table-layout';
 import type { StatusPick } from './use-status-change';
 
@@ -43,6 +43,8 @@ type JobColumnSpec = {
   groupable?: boolean;
   /** First header click sorts descending, where TanStack would pick ascending for a string. */
   sortDescFirst?: boolean;
+  /** The cell is one control, as the status pill is. */
+  ownsCell?: boolean;
   renderCell: (row: JobRow) => ReactNode;
 };
 
@@ -75,6 +77,7 @@ export function useJobListColumns({
         key: 'status',
         groupable: true,
         sortDescFirst: true,
+        ownsCell: true,
         labelKey: 'status',
         minWidth: 130,
         width: 140,
@@ -232,7 +235,6 @@ export function useJobListColumns({
           return <CompanyCell row={row.original} />;
         }
       },
-      // Must follow the company column: pinnedCellStyle pins the menu at that column's width.
       {
         id: 'actions',
         header: '',
@@ -243,6 +245,7 @@ export function useJobListColumns({
         enableResizing: false,
         enableHiding: false,
         enableGrouping: false,
+        meta: { ownsCell: true },
         cell: ({ row }) => (
           <RowMenu
             row={row.original}
@@ -263,6 +266,7 @@ export function useJobListColumns({
           width,
           groupable,
           sortDescFirst,
+          ownsCell,
           renderCell
         }): ColumnDef<JobRow> => ({
           accessorKey: key,
@@ -271,6 +275,7 @@ export function useJobListColumns({
           size: atRootSize(width),
           enableGrouping: groupable === true,
           sortDescFirst,
+          meta: { ownsCell },
           cell: ({ row }) => renderCell(row.original)
         })
       )

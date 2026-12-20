@@ -7,6 +7,7 @@ import {
   useReactTable,
   type ExpandedState,
   type GroupingState,
+  type Row,
   type RowSelectionState
 } from '@tanstack/react-table';
 import { Briefcase, Plus } from 'lucide-react';
@@ -17,6 +18,7 @@ import { isClosed, type JobRow } from '@/features/jobs/types';
 import { exportApplicationsCSV } from '@/features/jobs/export-applications-csv';
 import { trackApplicationsExported } from '@/lib/analytics-events';
 
+import { DataTable } from '@/components/DataTable/DataTable';
 import { MatchingCount } from '@/components/MatchingCount';
 import { Modal } from '@/components/Modal';
 import { EmptyState, type EmptyStateAction } from '@/components/EmptyState';
@@ -26,14 +28,17 @@ import { useCvVersionsLoadState } from '@/features/cv-versions/use-cv-versions-l
 import { useIsMobile } from '@/hooks/use-mobile';
 
 import { BulkActionBar } from './BulkActionBar';
+import { EmptyResult } from './EmptyResult';
 import { Header } from './Header';
-import { JobsTable } from './JobsTable';
 import { JobsCardList } from './JobsCardList';
 import { ListToolbar } from './ListToolbar';
 import { StatusTabs } from './StatusTabs';
 import { useBulkOutcome, type SaveJobsOutcome } from './use-bulk-outcome';
 import { useStatusChange, type SaveJobStatus } from './use-status-change';
-import { useJobTableLayout } from './use-job-table-layout';
+import {
+  JOB_PINNED_COLUMN_IDS,
+  useJobTableLayout
+} from './use-job-table-layout';
 import { useJobDeletion } from './use-job-deletion';
 import { useJobStatusOptions } from '@/features/jobs/use-job-status-options';
 import { useJobListColumns } from './use-job-list-columns';
@@ -50,6 +55,8 @@ import {
 import { useSortedJobs } from './use-sorted-jobs';
 import { ALL_TAB } from './use-job-list-filters';
 import { Filters } from './Filters.tsx';
+import { GroupHeaderCell } from './TableCells/GroupHeaderCell';
+import { useGroupLabel } from './use-group-label';
 
 export function JobListPage({
   jobs,
@@ -182,11 +189,12 @@ export function JobListPage({
     enableMultiSort: false,
     // A header click flips asc and desc, never through an unsorted state.
     enableSortingRemoval: false,
-    // Leaves the grouped column in place; TanStack's default moves it in front of the pinned columns.
+    // Leaves the grouped column in place; TanStack's default moves it to the front of the scrolling columns.
     groupedColumnMode: false,
     columnResizeMode: 'onChange',
     enableRowSelection: (row) => !row.getIsGrouped(),
     state: {
+      columnPinning: { left: JOB_PINNED_COLUMN_IDS },
       sorting,
       columnVisibility,
       columnSizing,
@@ -201,6 +209,19 @@ export function JobListPage({
     onGroupingChange: setGrouping,
     onExpandedChange: setExpanded
   });
+
+  const groupLabel = useGroupLabel();
+  const renderGroupHeader = useCallback(
+    (row: Row<JobRow>) => (
+      <GroupHeaderCell
+        label={groupLabel(row.groupingColumnId ?? '', row.groupingValue)}
+        count={row.subRows.length}
+        isExpanded={row.getIsExpanded()}
+        onToggle={() => row.toggleExpanded()}
+      />
+    ),
+    [groupLabel]
+  );
 
   const hasJobs = jobs.length > 0;
   const showClosed: EmptyStateAction = {
@@ -314,10 +335,13 @@ export function JobListPage({
 
             {!isMobile && (
               <div className="relative flex min-h-0 flex-1 flex-col">
-                <JobsTable
+                <DataTable
                   table={table}
                   hasActionBar={selectedJobs.length > 0}
-                  emptyAction={emptyAction}
+                  empty={
+                    <EmptyResult className="flex-1" action={emptyAction} />
+                  }
+                  renderGroupHeader={renderGroupHeader}
                 />
 
                 {selectedJobs.length > 0 && (

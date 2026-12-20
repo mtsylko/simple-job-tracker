@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect } from 'react';
 import type { OnChangeFn, SortingState } from '@tanstack/react-table';
 import {
   createSerializer,
@@ -12,6 +12,7 @@ import {
 
 import { DEFAULT_JOB_SCOPE, JOB_SCOPE_VALUES } from '@/features/jobs/types';
 import { PAGE_TAB_OPTIONS, usePageTab } from '@/hooks/use-page-tab';
+import { sortParsers, useSortParams } from '@/hooks/use-sort-params';
 
 import { DEFAULT_TAB, type TabKey } from './use-job-list-filters';
 import { HIDEABLE_JOB_COLUMN_IDS } from './use-job-table-layout';
@@ -38,19 +39,12 @@ const TAB_PARSER = parseAsString
 
 /** Every column the table can sort by: the pinned company plus the data columns. */
 const SORTABLE_COLUMN_IDS = ['company', ...HIDEABLE_JOB_COLUMN_IDS] as const;
-const SORT_DIRECTIONS = ['asc', 'desc'] as const;
 
 // Furthest stage first, newest first within a stage (see `useSortedJobs`).
-const DEFAULT_SORT_ID: (typeof SORTABLE_COLUMN_IDS)[number] = 'status';
-const DEFAULT_SORT_DIR: (typeof SORT_DIRECTIONS)[number] = 'desc';
-
-// Validated on read like the filters: an unknown `?sort=` value reads as the default.
-const SORT_PARSERS = {
-  sort: parseAsStringLiteral(SORTABLE_COLUMN_IDS).withDefault(DEFAULT_SORT_ID),
-  dir: parseAsStringLiteral(SORT_DIRECTIONS).withDefault(DEFAULT_SORT_DIR)
-};
-
-type SortValues = inferParserType<typeof SORT_PARSERS>;
+const SORT_PARSERS = sortParsers(SORTABLE_COLUMN_IDS, {
+  id: 'status',
+  desc: true
+});
 
 export type JobFilterValues = inferParserType<typeof FILTER_PARSERS>;
 
@@ -144,13 +138,11 @@ export function useJobListUrlFilters(): {
 } {
   const [filterValues, setFilters] = useQueryStates(FILTER_PARSERS);
   const [activeTab, setActiveTab] = usePageTab(TAB_PARSER);
-  const [sortState, setSortState] = useQueryStates(SORT_PARSERS);
-
-  // Always one entry: the table turns off multi-sort and sort removal.
-  const sorting = useMemo<SortingState>(
-    () => [{ id: sortState.sort, desc: sortState.dir === 'desc' }],
-    [sortState]
-  );
+  const {
+    params: sortState,
+    sorting,
+    setSorting
+  } = useSortParams(SORT_PARSERS);
 
   // Back and Forward move the tab without a setter, so storage follows the URL.
   const search = serializeFilterState({
@@ -174,20 +166,6 @@ export function useJobListUrlFilters(): {
   const clearFilters = useCallback(() => {
     void setFilters({ ...DEFAULT_FILTER_VALUES, scope: filterValues.scope });
   }, [filterValues.scope, setFilters]);
-
-  const setSorting = useCallback<OnChangeFn<SortingState>>(
-    (updater) => {
-      const next = typeof updater === 'function' ? updater(sorting) : updater;
-      // Removal is disabled, so there is always an entry; default defensively.
-      const entry = next[0] ?? { id: DEFAULT_SORT_ID, desc: true };
-      const nextSort: SortValues = {
-        sort: (entry.id as SortValues['sort']) ?? DEFAULT_SORT_ID,
-        dir: entry.desc ? 'desc' : 'asc'
-      };
-      void setSortState(nextSort);
-    },
-    [setSortState, sorting]
-  );
 
   return {
     filterValues,
