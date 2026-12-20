@@ -40,7 +40,7 @@ export function CompanyRowMenu({
           {...(isCellOpener ? ROW_OPENER : {})}
           // Borderless at rest, as in the applications table
           className={cn(
-            'border-transparent text-muted-foreground hover:text-foreground dark:bg-transparent',
+            'size-8 border-transparent text-muted-foreground hover:text-foreground dark:bg-transparent',
             isCellOpener &&
               'group-hover/cell:bg-input/50 group-hover/cell:text-foreground'
           )}
