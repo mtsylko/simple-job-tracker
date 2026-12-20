@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { AdminUserSummary } from '@job-tracker/shared';
 
 import { EmptyState } from '@/components/EmptyState';
+import { NoValue } from '@/components/NoValue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -20,17 +21,13 @@ import { formatDisplayDate } from '@/lib/format-date';
 
 const SKELETON_ROWS = 4;
 
-function Dash() {
-  return <span className="text-muted-foreground">—</span>;
-}
-
 function LastActiveCell({ value }: { value: string | null }) {
   const { t } = useTranslation('adminUsers');
   const locale = useDateLocale();
   const recency = describeRecency(value, locale);
 
   if (!value || !recency) {
-    return <Dash />;
+    return <NoValue />;
   }
 
   return (

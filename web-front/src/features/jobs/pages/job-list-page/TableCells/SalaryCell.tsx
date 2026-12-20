@@ -1,3 +1,4 @@
+import { NoValue } from '@/components/NoValue';
 import type { JobRow } from '@/features/jobs/types.ts';
 import { useTranslation } from 'react-i18next';
 
@@ -8,11 +9,7 @@ export function SalaryCell({ row }: { row: JobRow }) {
   return (
     <div className="leading-tight">
       <div className="text-foreground">
-        {range.length > 0 ? (
-          range
-        ) : (
-          <span className="text-muted-foreground">—</span>
-        )}
+        {range.length > 0 ? range : <NoValue />}
       </div>
       {ask.length > 0 ? (
         <div className="num mt-0.5 text-xs text-muted-foreground">

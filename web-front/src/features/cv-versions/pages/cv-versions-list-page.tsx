@@ -7,6 +7,7 @@ import { cvVersionEditPath, ROUTES } from '@/app/routes';
 import { EmptyState } from '@/components/EmptyState';
 import { MatchingCount } from '@/components/MatchingCount';
 import { Modal } from '@/components/Modal';
+import { NoValue } from '@/components/NoValue';
 import { Button } from '@/components/ui/button';
 import { SelectField } from '@/components/ui/select-field';
 import {
@@ -353,7 +354,7 @@ export function CvVersionsListPage({
                           {cv.description.trim().length > 0 ? (
                             <span className="text-ink-2">{cv.description}</span>
                           ) : (
-                            <span className="text-muted-foreground">—</span>
+                            <NoValue />
                           )}
                         </TableCell>
 
@@ -374,7 +375,7 @@ export function CvVersionsListPage({
                               />
                             </a>
                           ) : (
-                            <span className="text-muted-foreground">—</span>
+                            <NoValue />
                           )}
                         </TableCell>
 

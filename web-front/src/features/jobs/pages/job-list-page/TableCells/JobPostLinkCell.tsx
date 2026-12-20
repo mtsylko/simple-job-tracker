@@ -1,9 +1,11 @@
 import { ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { NoValue } from '@/components/NoValue';
+
 export function JobPostLinkCell({ href }: { href: string }) {
   const { t } = useTranslation('jobs');
-  if (!href) return <span className="text-muted-foreground">—</span>;
+  if (!href) return <NoValue />;
   return (
     // Quiet until hovered: a column of accent links on every row outshouted the data.
     <a
