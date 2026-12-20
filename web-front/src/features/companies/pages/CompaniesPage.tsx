@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Ban, Building2, Merge, Plus, Search, SearchX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import type { OnChangeFn, SortingState } from '@tanstack/react-table';
 import {
   MERGE_COMPANIES_MAX,
   normalizeCompanyName,
@@ -23,6 +24,7 @@ import {
 } from '@/components/ui/input-group';
 import { BlacklistDialog } from '@/features/companies/components/BlacklistDialog';
 import { BlacklistPanel } from '@/features/companies/components/BlacklistPanel';
+import { CompaniesDataTable } from '@/features/companies/components/CompaniesDataTable';
 import { CompaniesTable } from '@/features/companies/components/CompaniesTable';
 import { MergeCompaniesDialog } from '@/features/companies/components/MergeCompaniesDialog';
 import { ReasonDialog } from '@/features/companies/components/ReasonDialog';
@@ -30,6 +32,7 @@ import {
   canDelete,
   type CompanyPageState
 } from '@/features/companies/company-paths';
+import { sortCompanies } from '@/features/companies/sort-companies';
 import type { CompaniesTab } from '@/features/companies/types';
 import type { CompaniesState } from '@/features/companies/use-companies';
 import { useCompanyBlacklisting } from '@/features/companies/use-company-blacklisting';
@@ -42,6 +45,8 @@ export function CompaniesPage({
   state,
   tab,
   onTabChange,
+  sorting,
+  onSortingChange,
   onMerge,
   onDelete,
   onUpdateReason,
@@ -51,6 +56,9 @@ export function CompaniesPage({
   state: CompaniesState;
   tab: CompaniesTab;
   onTabChange: (tab: CompaniesTab) => void;
+  /** The All tab's sort; the Blacklisted tab lists the newest first. */
+  sorting: SortingState;
+  onSortingChange: OnChangeFn<SortingState>;
   onMerge: (companies: CompanySummary[], into: CompanySummary) => Promise<void>;
   onDelete: (company: CompanySummary & { id: string }) => Promise<void>;
   onUpdateReason: (id: string, reason: string | null) => Promise<void>;
@@ -68,10 +76,10 @@ export function CompaniesPage({
   const [isRemoveOpen, setIsRemoveOpen] = useState(false);
   const [isRemoving, setIsRemoving] = useState(false);
 
-  const requestRemoval = (company: CompanySummary) => {
+  const requestRemoval = useCallback((company: CompanySummary) => {
     setPendingRemoval(company);
     setIsRemoveOpen(true);
-  };
+  }, []);
   // Kept after closing for the same reason as the removal above.
   const [reasonCompany, setReasonCompany] = useState<CompanySummary | null>(
     null
@@ -90,6 +98,10 @@ export function CompaniesPage({
     cancelBlacklist,
     confirmBlacklist
   } = useCompanyBlacklisting(onBlacklisted);
+  const blacklistCompany = useCallback(
+    (company: CompanySummary) => requestBlacklist(company.name),
+    [requestBlacklist]
+  );
 
   // Most recently blacklisted first, as the standalone page listed them.
   const blacklisted = useMemo(
@@ -111,11 +123,11 @@ export function CompaniesPage({
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const requestDelete = (company: CompanySummary) => {
+  const requestDelete = useCallback((company: CompanySummary) => {
     if (!canDelete(company)) return;
     setPendingDelete(company);
     setIsDeleteOpen(true);
-  };
+  }, []);
 
   const confirmDelete = async () => {
     if (!pendingDelete) return;
@@ -141,9 +153,12 @@ export function CompaniesPage({
 
   const query = normalizeCompanyName(search);
   const listed = tab === 'blacklisted' ? blacklisted : state.companies;
-  const visible = listed.filter(
-    (company) => !query || normalizeCompanyName(company.name).includes(query)
-  );
+  const visible = useMemo(() => {
+    const matching = listed.filter(
+      (company) => !query || normalizeCompanyName(company.name).includes(query)
+    );
+    return tab === 'all' ? sortCompanies(matching, sorting) : matching;
+  }, [listed, query, sorting, tab]);
 
   // Normalized names, so a row keeps its tick through a reload of the list
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
@@ -346,40 +361,52 @@ export function CompaniesPage({
                   fillsPage && 'flex flex-1 flex-col'
                 )}
               >
-                <div
-                  className={cn(
-                    'overflow-hidden rounded-xl border border-warm-line bg-card',
-                    SCROLLING_FRAME_CLASS,
-                    // The bar floats over the foot, so the last row needs room to scroll clear of it
-                    selectedCompanies.length > 0 && 'md:pb-24',
-                    fillsPage && 'flex flex-1 flex-col'
-                  )}
-                >
-                  {state.error ? (
-                    <p className="px-5 py-4 text-sm text-destructive">
-                      {state.error}
-                    </p>
-                  ) : tab === 'blacklisted' ? (
-                    <BlacklistPanel
-                      companies={visible}
-                      empty={empty}
-                      onEditReason={requestReasonEdit}
-                      onRemove={requestRemoval}
-                      onDelete={requestDelete}
-                    />
-                  ) : (
-                    <CompaniesTable
-                      companies={visible}
-                      empty={empty}
-                      selected={selected}
-                      onSelect={selectCompany}
-                      onSelectAll={selectAll}
-                      onBlacklist={(company) => requestBlacklist(company.name)}
-                      onUnblacklist={requestRemoval}
-                      onDelete={requestDelete}
-                    />
-                  )}
-                </div>
+                {tab === 'all' && !state.error && !isMobile && !isFirstRun ? (
+                  <CompaniesDataTable
+                    companies={visible}
+                    empty={empty}
+                    selected={selected}
+                    onSelectedChange={setSelected}
+                    sorting={sorting}
+                    onSortingChange={onSortingChange}
+                    onBlacklist={blacklistCompany}
+                    onUnblacklist={requestRemoval}
+                    onDelete={requestDelete}
+                  />
+                ) : (
+                  <div
+                    className={cn(
+                      'overflow-hidden rounded-xl border border-warm-line bg-card',
+                      SCROLLING_FRAME_CLASS,
+                      fillsPage && 'flex flex-1 flex-col'
+                    )}
+                  >
+                    {state.error ? (
+                      <p className="px-5 py-4 text-sm text-destructive">
+                        {state.error}
+                      </p>
+                    ) : tab === 'blacklisted' ? (
+                      <BlacklistPanel
+                        companies={visible}
+                        empty={empty}
+                        onEditReason={requestReasonEdit}
+                        onRemove={requestRemoval}
+                        onDelete={requestDelete}
+                      />
+                    ) : (
+                      <CompaniesTable
+                        companies={visible}
+                        empty={empty}
+                        selected={selected}
+                        onSelect={selectCompany}
+                        onSelectAll={selectAll}
+                        onBlacklist={blacklistCompany}
+                        onUnblacklist={requestRemoval}
+                        onDelete={requestDelete}
+                      />
+                    )}
+                  </div>
+                )}
                 {!isMobile && selectedCompanies.length > 0 && (
                   <SelectionBar
                     label={t('list.selection.toolbar')}

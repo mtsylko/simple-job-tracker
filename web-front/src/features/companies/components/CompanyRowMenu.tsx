@@ -10,13 +10,16 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
 import { canDelete } from '@/features/companies/company-paths';
+import { ROW_OPENER } from '@/lib/row-open';
+import { cn } from '@/lib/utils';
 
 /** One menu per row, as in the applications table; the items follow the company's blacklist state. */
 export function CompanyRowMenu({
   company,
   onToggleBlacklist,
   onEditReason,
-  onDelete
+  onDelete,
+  isCellOpener = false
 }: {
   company: CompanySummary;
   onToggleBlacklist: (company: CompanySummary) => void;
@@ -24,6 +27,8 @@ export function CompanyRowMenu({
   onDelete: (company: CompanySummary) => void;
   /** Shown for a blacklisted company when given, on the Blacklisted tab. */
   onEditReason?: (company: CompanySummary) => void;
+  /** Opens on a click anywhere in its table cell (`ROW_CELL`). */
+  isCellOpener?: boolean;
 }) {
   const { t } = useTranslation('companies');
   const blacklisted = company.blacklist !== null;
@@ -32,8 +37,13 @@ export function CompanyRowMenu({
     <div className="flex h-full items-center justify-end">
       <DropdownMenu>
         <DropdownMenuTrigger
+          {...(isCellOpener ? ROW_OPENER : {})}
           // Borderless at rest, as in the applications table
-          className="border-transparent text-muted-foreground hover:text-foreground dark:bg-transparent"
+          className={cn(
+            'border-transparent text-muted-foreground hover:text-foreground dark:bg-transparent',
+            isCellOpener &&
+              'group-hover/cell:bg-input/50 group-hover/cell:text-foreground'
+          )}
           aria-label={t('list.menu.actions', { name: company.name })}
           onClick={(e) => e.stopPropagation()}
         >
