@@ -31,8 +31,10 @@ export function SelectionBar({
         {count}
       </span>
 
-      {/* Equal columns, so every action button takes the widest one's width */}
-      <div className="grid auto-cols-fr grid-flow-col gap-1.5">{children}</div>
+      {/* Equal columns, each at least as wide as the Applications bar's Close as in English */}
+      <div className="grid auto-cols-fr grid-flow-col gap-1.5 *:min-w-27">
+        {children}
+      </div>
 
       <Button
         type="button"
