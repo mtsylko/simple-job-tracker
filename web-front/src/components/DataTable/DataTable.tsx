@@ -19,7 +19,7 @@ const ROW_HEIGHT_REM = 3.5;
 
 const OVERSCAN = 8;
 
-/** A list's table, driven by the page's `useReactTable`; the model keeps every matching row for counts and export, and only the rows near the viewport render. */
+/** A list's table, driven by the page's `useDataTable`; the model keeps every matching row for counts and export, and only the rows near the viewport render. */
 export function DataTable<T>({
   table,
   empty,

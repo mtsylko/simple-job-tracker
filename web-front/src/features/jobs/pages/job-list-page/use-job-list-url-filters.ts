@@ -15,7 +15,7 @@ import { PAGE_TAB_OPTIONS, usePageTab } from '@/hooks/use-page-tab';
 import { sortParsers, useSortParams } from '@/hooks/use-sort-params';
 
 import { DEFAULT_TAB, type TabKey } from './use-job-list-filters';
-import { HIDEABLE_JOB_COLUMN_IDS } from './use-job-table-layout';
+import { HIDEABLE_JOB_COLUMN_IDS } from './job-table-layout';
 
 /** Each key is also the URL parameter; an invalid value such as `?scope=banana` reads as the default. */
 const FILTER_PARSERS = {

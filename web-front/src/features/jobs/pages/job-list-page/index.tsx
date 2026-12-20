@@ -1,15 +1,6 @@
 import { useCallback, useDeferredValue, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  getCoreRowModel,
-  getExpandedRowModel,
-  getGroupedRowModel,
-  useReactTable,
-  type ExpandedState,
-  type GroupingState,
-  type Row,
-  type RowSelectionState
-} from '@tanstack/react-table';
+import type { Row, RowSelectionState } from '@tanstack/react-table';
 import { Briefcase, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -19,6 +10,8 @@ import { exportApplicationsCSV } from '@/features/jobs/export-applications-csv';
 import { trackApplicationsExported } from '@/lib/analytics-events';
 
 import { DataTable } from '@/components/DataTable/DataTable';
+import { useDataTable } from '@/components/DataTable/use-data-table';
+import { useTableLayout } from '@/components/DataTable/use-table-layout';
 import { MatchingCount } from '@/components/MatchingCount';
 import { Modal } from '@/components/Modal';
 import { EmptyState, type EmptyStateAction } from '@/components/EmptyState';
@@ -35,10 +28,7 @@ import { ListToolbar } from './ListToolbar';
 import { StatusTabs } from './StatusTabs';
 import { useBulkOutcome, type SaveJobsOutcome } from './use-bulk-outcome';
 import { useStatusChange, type SaveJobStatus } from './use-status-change';
-import {
-  JOB_PINNED_COLUMN_IDS,
-  useJobTableLayout
-} from './use-job-table-layout';
+import { JOB_PINNED_COLUMN_IDS, JOB_TABLE_LAYOUT } from './job-table-layout';
 import { useJobDeletion } from './use-job-deletion';
 import { useJobStatusOptions } from '@/features/jobs/use-job-status-options';
 import { useJobListColumns } from './use-job-list-columns';
@@ -87,14 +77,7 @@ export function JobListPage({
     setSorting
   } = useJobListUrlFilters();
 
-  const {
-    columnVisibility,
-    setColumnVisibility,
-    columnSizing,
-    setColumnSizing,
-    resetLayout,
-    hiddenColumnCount
-  } = useJobTableLayout();
+  const layout = useTableLayout(JOB_TABLE_LAYOUT);
 
   const {
     deletingJobId,
@@ -154,8 +137,6 @@ export function JobListPage({
 
   const sortedJobs = useSortedJobs(filteredJobs, sorting, statusOptions);
 
-  const [grouping, setGrouping] = useState<GroupingState>([]);
-  const [expanded, setExpanded] = useState<ExpandedState>({});
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
   // A new tab or filter starts a new selection, so an action never reaches rows out of view
@@ -177,37 +158,15 @@ export function JobListPage({
     onDeleteJob: requestDelete
   });
 
-  const table = useReactTable({
+  const table = useDataTable({
     data: sortedJobs,
     columns,
+    pinnedColumnIds: JOB_PINNED_COLUMN_IDS,
+    layout,
     getRowId: (row) => row.id,
-    getCoreRowModel: getCoreRowModel(),
-    getGroupedRowModel: getGroupedRowModel(),
-    getExpandedRowModel: getExpandedRowModel(),
-    // Rows arrive sorted, so the table only tracks which header is active.
-    manualSorting: true,
-    enableMultiSort: false,
-    // A header click flips asc and desc, never through an unsorted state.
-    enableSortingRemoval: false,
-    // Leaves the grouped column in place; TanStack's default moves it to the front of the scrolling columns.
-    groupedColumnMode: false,
-    columnResizeMode: 'onChange',
-    enableRowSelection: (row) => !row.getIsGrouped(),
-    state: {
-      columnPinning: { left: JOB_PINNED_COLUMN_IDS },
-      sorting,
-      columnVisibility,
-      columnSizing,
-      grouping,
-      expanded,
-      rowSelection
-    },
+    state: { sorting, rowSelection },
     onRowSelectionChange: setRowSelection,
-    onSortingChange: setSorting,
-    onColumnVisibilityChange: setColumnVisibility,
-    onColumnSizingChange: setColumnSizing,
-    onGroupingChange: setGrouping,
-    onExpandedChange: setExpanded
+    onSortingChange: setSorting
   });
 
   const groupLabel = useGroupLabel();
@@ -319,8 +278,8 @@ export function JobListPage({
 
               <ListToolbar
                 table={table}
-                hiddenColumnCount={hiddenColumnCount}
-                onResetColumns={resetLayout}
+                hiddenColumnCount={layout.hiddenColumnCount}
+                onResetColumns={layout.resetLayout}
                 scope={filterValues.scope}
                 scopeOptions={scopeOptions}
                 onScopeChange={(scope) => setFilter('scope', scope)}

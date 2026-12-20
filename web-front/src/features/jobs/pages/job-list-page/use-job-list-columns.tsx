@@ -2,11 +2,7 @@ import { useMemo, type ReactNode } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import { useTranslation } from 'react-i18next';
 
-import {
-  SELECT_COLUMN_ID,
-  SELECT_COLUMN_WIDTH
-} from '@/components/DataTable/column-pinning';
-import { SelectCheckbox } from '@/components/SelectCheckbox';
+import { selectColumn } from '@/components/DataTable/select-column';
 import { useRootFontSize } from '@/hooks/use-root-font-size';
 import { formatDisplayDate } from '@/lib/format-date';
 import type { JobRow } from '@/features/jobs/types';
@@ -21,7 +17,7 @@ import { CompanyCell } from './TableCells/CompanyCell.tsx';
 import { CvCell } from './TableCells/CvCell.tsx';
 import { JobOpenLink } from './TableCells/JobOpenLink.tsx';
 import { RowMenu } from './TableCells/RowMenu.tsx';
-import type { HideableJobColumnId } from './use-job-table-layout';
+import type { HideableJobColumnId } from './job-table-layout';
 import type { StatusPick } from './use-status-change';
 
 type UseJobListColumnsArgs = {
@@ -179,33 +175,13 @@ export function useJobListColumns({
     ];
 
     return [
-      {
-        id: SELECT_COLUMN_ID,
-        header: ({ table }) => (
-          <SelectCheckbox
-            checked={table.getIsAllRowsSelected()}
-            indeterminate={table.getIsSomeRowsSelected()}
-            label={t('list.bulk.selectAll')}
-            onCheckedChange={(checked) => table.toggleAllRowsSelected(checked)}
-          />
-        ),
-        minSize: SELECT_COLUMN_WIDTH,
-        size: SELECT_COLUMN_WIDTH,
-        maxSize: SELECT_COLUMN_WIDTH,
-        enableSorting: false,
-        enableResizing: false,
-        enableHiding: false,
-        enableGrouping: false,
-        cell: ({ row }) => (
-          <SelectCheckbox
-            checked={row.getIsSelected()}
-            label={t('list.bulk.selectRow', {
-              company: row.original.company.trim() || t('list.table.noCompany')
-            })}
-            onCheckedChange={(checked) => row.toggleSelected(checked)}
-          />
-        )
-      },
+      selectColumn<JobRow>({
+        selectAllLabel: t('list.bulk.selectAll'),
+        rowLabel: (row) =>
+          t('list.bulk.selectRow', {
+            company: row.company.trim() || t('list.table.noCompany')
+          })
+      }),
       {
         accessorKey: 'company',
         header: t('list.table.columns.company'),

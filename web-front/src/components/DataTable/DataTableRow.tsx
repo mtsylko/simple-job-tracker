@@ -48,21 +48,22 @@ export const DataTableRow = memo(function DataTableRow<T>({
     >
       {cells.map((cell) => {
         const columnId = cell.column.id;
-        const isControlCell =
-          !isGroupHeader && cell.column.columnDef.meta?.ownsCell === true;
+        const { ownsCell, align, fill } = cell.column.columnDef.meta ?? {};
+        const isControlCell = !isGroupHeader && ownsCell === true;
 
         return (
           <FrameTableCell
             key={cell.id}
             {...(isControlCell ? ROW_CELL : {})}
             style={{
-              width: cell.column.getSize(),
+              width: fill ? undefined : cell.column.getSize(),
               ...pinnedCellStyle(cell.column)
             }}
             className={cn(
               pinnedCellClass(cell.column),
               columnId === SELECT_COLUMN_ID && 'px-0',
-              isControlCell && 'group/cell'
+              isControlCell && 'group/cell',
+              align === 'center' && 'text-center'
             )}
           >
             {/* A group row shows its header in the first column after the checkbox, whatever it groups by */}

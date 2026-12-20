@@ -26,6 +26,7 @@ export function DataTableHeaderCell<T>({
   const label = flexRender(column.columnDef.header, header.getContext());
   const width = header.getSize();
   const labelId = useId();
+  const { align, fill } = column.columnDef.meta ?? {};
 
   const handleResizeKey = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = event.shiftKey
@@ -53,10 +54,11 @@ export function DataTableHeaderCell<T>({
             ? 'descending'
             : undefined
       }
-      style={{ width, ...pinnedCellStyle(column) }}
+      style={{ width: fill ? undefined : width, ...pinnedCellStyle(column) }}
       className={cn(
         pinnedCellClass(column, true),
-        column.id === SELECT_COLUMN_ID && 'px-0'
+        column.id === SELECT_COLUMN_ID && 'px-0',
+        align === 'center' && 'text-center'
       )}
       // Named by its label alone; the resize handle's width would join it otherwise.
       aria-labelledby={labelId}
@@ -68,20 +70,30 @@ export function DataTableHeaderCell<T>({
           className={cn(
             // The ring replaces the browser's default outline, a hard box around the label.
             'flex w-full cursor-pointer items-center rounded-sm outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-ring/30',
+            align === 'center' && 'justify-center',
             column.getIsSorted() && 'text-clay-ink'
           )}
         >
           <span id={labelId} className="truncate">
             {label}
           </span>
-          <SortIndicator direction={column.getIsSorted()} />
+          {align === 'center' ? (
+            // Out of the flow, so the label stays centred over the figures
+            <span className="relative">
+              <span className="absolute top-1/2 left-0 flex -translate-y-1/2">
+                <SortIndicator direction={column.getIsSorted()} />
+              </span>
+            </span>
+          ) : (
+            <SortIndicator direction={column.getIsSorted()} />
+          )}
         </button>
       ) : (
         <span id={labelId}>{label}</span>
       )}
 
       {column.getCanResize() && (
-        // Arrows resize it; the Columns menu does the same without a drag.
+        // Arrows resize it without a drag.
         <div
           role="separator"
           tabIndex={0}
