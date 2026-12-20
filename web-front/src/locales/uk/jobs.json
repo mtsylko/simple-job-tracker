@@ -48,21 +48,6 @@
       "clearFilter": "Скинути фільтр",
       "clearAll": "Скинути все"
     },
-    "columns": {
-      "button": "Стовпці",
-      "title": "Видимі стовпці",
-      "narrower": "Звузити стовпець «{{column}}»",
-      "wider": "Розширити стовпець «{{column}}»",
-      "reset": "Скинути",
-      "hiddenCount_one": "приховано: {{count}}",
-      "hiddenCount_few": "приховано: {{count}}",
-      "hiddenCount_many": "приховано: {{count}}",
-      "hiddenCount_other": "приховано: {{count}}"
-    },
-    "grouping": {
-      "label": "Групувати за",
-      "none": "Без групування"
-    },
     "table": {
       "columns": {
         "company": "Компанія",
@@ -83,8 +68,6 @@
       },
       "open": "Відкрити",
       "previewCv": "Переглянути резюме",
-      "resizeColumn": "Змінити ширину стовпця «{{column}}»",
-      "columnWidth": "{{width}} пікселів",
       "rowMenu": "Дії для {{company}}",
       "menuEdit": "Змінити",
       "menuCloseAs": "Закрити як",

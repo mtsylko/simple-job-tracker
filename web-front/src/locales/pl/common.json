@@ -209,6 +209,25 @@
   "list": {
     "matchingCount": "Pasuje <filtered>{{filtered}}</filtered> z <total>{{total}}</total>"
   },
+  "dataTable": {
+    "resizeColumn": "Zmień szerokość kolumny {{column}}",
+    "columnWidth": "{{width}} pikseli",
+    "columns": {
+      "button": "Kolumny",
+      "title": "Widoczne kolumny",
+      "narrower": "Zwęż kolumnę {{column}}",
+      "wider": "Poszerz kolumnę {{column}}",
+      "reset": "Przywróć",
+      "hiddenCount_one": "ukryte: {{count}}",
+      "hiddenCount_few": "ukryte: {{count}}",
+      "hiddenCount_many": "ukryte: {{count}}",
+      "hiddenCount_other": "ukryte: {{count}}"
+    },
+    "grouping": {
+      "label": "Grupuj według",
+      "none": "Bez grupowania"
+    }
+  },
   "selectField": {
     "accept": "Zatwierdź",
     "cancel": "Anuluj",

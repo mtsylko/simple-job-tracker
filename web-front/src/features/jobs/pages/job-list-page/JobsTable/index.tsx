@@ -2,6 +2,12 @@ import { useCallback, useMemo } from 'react';
 import type { Table } from '@tanstack/react-table';
 
 import type { EmptyStateAction } from '@/components/EmptyState';
+import {
+  FrameTable,
+  FrameTableBody,
+  FrameTableHeader,
+  FrameTableRow
+} from '@/components/ui/frame-table';
 import { VirtualSpacerRow } from '@/components/VirtualSpacerRow';
 import type { JobRow } from '@/features/jobs/types';
 import { useRootFontSize } from '@/hooks/use-root-font-size';
@@ -65,16 +71,14 @@ export function JobsTable({
         isEmpty && 'flex flex-col'
       )}
     >
-      <table
-        // `border-separate` keeps the head's bottom border painted while it is stuck; `border-collapse` drops it on scroll.
-        className="table-fixed border-separate border-spacing-0 text-sm"
+      <FrameTable
         style={{ width: table.getTotalSize(), minWidth: '100%' }}
         // The head is row 1, and the count tells assistive tech about the rows not in the DOM.
         aria-rowcount={rows.length + 1}
       >
-        <thead>
+        <FrameTableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id} aria-rowindex={1}>
+            <FrameTableRow key={headerGroup.id} aria-rowindex={1}>
               {headerGroup.headers.map((header) => (
                 <JobsTableHeaderCell
                   key={header.id}
@@ -82,10 +86,10 @@ export function JobsTable({
                   companyWidth={companyWidth}
                 />
               ))}
-            </tr>
+            </FrameTableRow>
           ))}
-        </thead>
-        <tbody ref={bodyRef}>
+        </FrameTableHeader>
+        <FrameTableBody ref={bodyRef}>
           <VirtualSpacerRow height={paddingTop} colSpan={columnCount} />
           {items.map((item) => (
             <JobsTableRow
@@ -98,8 +102,8 @@ export function JobsTable({
             />
           ))}
           <VirtualSpacerRow height={paddingBottom} colSpan={columnCount} />
-        </tbody>
-      </table>
+        </FrameTableBody>
+      </FrameTable>
 
       {isEmpty && <EmptyResult className="flex-1" action={emptyAction} />}
     </div>

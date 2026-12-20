@@ -9,15 +9,14 @@ import {
   PopoverContent,
   PopoverTrigger
 } from '@/components/ui/popover';
-import type { JobRow } from '@/features/jobs/types';
 import { cn } from '@/lib/utils';
 
 /** Sentinel for "no grouping" — an empty grouping state has no option to match. */
 const NO_GROUPING = '__none__';
 
-/** Picks the column the list groups by: the company, or a data column whose spec sets `groupable`. */
-export function GroupByPicker({ table }: { table: Table<JobRow> }) {
-  const { t } = useTranslation('jobs');
+/** Picks the column the list groups by, among those that allow grouping. */
+export function GroupByPicker<T>({ table }: { table: Table<T> }) {
+  const { t } = useTranslation('common');
   const [isOpen, setIsOpen] = useState(false);
 
   const groupableColumns = table
@@ -27,7 +26,7 @@ export function GroupByPicker({ table }: { table: Table<JobRow> }) {
   const [groupedColumnId] = table.getState().grouping;
 
   const options = [
-    { value: NO_GROUPING, label: t('list.grouping.none') },
+    { value: NO_GROUPING, label: t('dataTable.grouping.none') },
     ...groupableColumns.map((column) => ({
       value: column.id,
       label: String(column.columnDef.header)
@@ -55,7 +54,7 @@ export function GroupByPicker({ table }: { table: Table<JobRow> }) {
         <ListTree className="size-3.5" aria-hidden="true" />
         {/* Icon only in a narrow toolbar, as shadcn's data table hides its view button */}
         <span className="sr-only @3xl:not-sr-only">
-          {t('list.grouping.label')}
+          {t('dataTable.grouping.label')}
         </span>
         {activeLabel && (
           <span className="rounded-full bg-primary/10 px-1.5 text-2xs text-primary">

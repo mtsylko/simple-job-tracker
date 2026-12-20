@@ -48,21 +48,6 @@
       "clearFilter": "Скінуць фільтр",
       "clearAll": "Скінуць усё"
     },
-    "columns": {
-      "button": "Слупкі",
-      "title": "Бачныя слупкі",
-      "narrower": "Звузіць слупок «{{column}}»",
-      "wider": "Пашырыць слупок «{{column}}»",
-      "reset": "Скінуць",
-      "hiddenCount_one": "схавана: {{count}}",
-      "hiddenCount_few": "схавана: {{count}}",
-      "hiddenCount_many": "схавана: {{count}}",
-      "hiddenCount_other": "схавана: {{count}}"
-    },
-    "grouping": {
-      "label": "Групаваць па",
-      "none": "Без групавання"
-    },
     "table": {
       "columns": {
         "company": "Кампанія",
@@ -83,8 +68,6 @@
       },
       "open": "Адкрыць",
       "previewCv": "Праглядзець рэзюмэ",
-      "resizeColumn": "Змяніць шырыню слупка «{{column}}»",
-      "columnWidth": "{{width}} пікселяў",
       "rowMenu": "Дзеянні для {{company}}",
       "menuEdit": "Змяніць",
       "menuCloseAs": "Закрыць як",

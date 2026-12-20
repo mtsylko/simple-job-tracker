@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { normalizeCompanyName, type CompanySummary } from '@job-tracker/shared';
 
+import { SelectCheckbox } from '@/components/SelectCheckbox';
+import { StatusBadge } from '@/components/StatusBadge';
 import {
   Table,
   TableBody,
@@ -14,8 +16,6 @@ import { BlacklistedMarker } from '@/features/companies/components/BlacklistedMa
 import { CompanyName } from '@/features/companies/components/CompanyName';
 import { CompanyRowMenu } from '@/features/companies/components/CompanyRowMenu';
 import { companyTypeKey } from '@/features/companies/company-type';
-import { SelectCheckbox } from '@/features/jobs/pages/job-list-page/TableCells/SelectCheckbox';
-import { StatusBadge } from '@/features/jobs/pages/job-list-page/TableCells/StatusBadge';
 import { formatDisplayDate } from '@/lib/format-date';
 import { ROW_OPEN_CLASS, rowOpenHandlers } from '@/lib/row-open';
 import { cn } from '@/lib/utils';

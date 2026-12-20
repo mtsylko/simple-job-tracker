@@ -5,7 +5,7 @@ import type { CompanyApplication } from '@job-tracker/shared';
 
 import { jobEditPath } from '@/app/routes';
 import { companyApplicationsPath } from '@/features/companies/company-paths';
-import { StatusBadge } from '@/features/jobs/pages/job-list-page/TableCells/StatusBadge';
+import { StatusBadge } from '@/components/StatusBadge';
 import { formatDisplayDate } from '@/lib/format-date';
 
 /** The company's applications, each opening its own page; the full list is one link away. */

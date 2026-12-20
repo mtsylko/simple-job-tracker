@@ -16,7 +16,7 @@ import { FormCard } from '@/components/FormCard';
 import { FormPageHead } from '@/components/FormPageHead';
 import { FormSectionDivider } from '@/components/FormSection';
 import { UnsavedChangesDialog } from '@/components/UnsavedChangesDialog';
-import { StatusBadge } from '../job-list-page/TableCells/StatusBadge.tsx';
+import { StatusBadge } from '@/components/StatusBadge';
 import { normalizeCompanyName } from '@/features/jobs/components/company-combobox-utils';
 
 import { useExtractFromLink } from '@/features/jobs/use-extract-from-link';

@@ -209,6 +209,25 @@
   "list": {
     "matchingCount": "Подходит <filtered>{{filtered}}</filtered> из <total>{{total}}</total>"
   },
+  "dataTable": {
+    "resizeColumn": "Изменить ширину столбца «{{column}}»",
+    "columnWidth": "{{width}} пикселей",
+    "columns": {
+      "button": "Столбцы",
+      "title": "Видимые столбцы",
+      "narrower": "Сузить столбец «{{column}}»",
+      "wider": "Расширить столбец «{{column}}»",
+      "reset": "Сбросить",
+      "hiddenCount_one": "скрыто: {{count}}",
+      "hiddenCount_few": "скрыто: {{count}}",
+      "hiddenCount_many": "скрыто: {{count}}",
+      "hiddenCount_other": "скрыто: {{count}}"
+    },
+    "grouping": {
+      "label": "Группировать по",
+      "none": "Без группировки"
+    }
+  },
   "selectField": {
     "accept": "Применить",
     "cancel": "Отмена",

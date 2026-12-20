@@ -15,7 +15,7 @@ import { ROW_OPENER } from '@/lib/row-open';
 
 import { useStatusChoices, useStatusPillLabel } from '../use-status-choices';
 import type { StatusPick } from '../use-status-change';
-import { StatusBadge } from './StatusBadge';
+import { StatusBadge } from '@/components/StatusBadge';
 
 type StatusMenuItemsProps = {
   row: JobRow;

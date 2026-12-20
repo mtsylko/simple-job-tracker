@@ -207,6 +207,23 @@
   "list": {
     "matchingCount": "<filtered>{{filtered}}</filtered> of <total>{{total}}</total> matching"
   },
+  "dataTable": {
+    "resizeColumn": "Resize {{column}}",
+    "columnWidth": "{{width}} pixels",
+    "columns": {
+      "button": "Columns",
+      "title": "Visible columns",
+      "narrower": "Make {{column}} narrower",
+      "wider": "Make {{column}} wider",
+      "reset": "Reset",
+      "hiddenCount_one": "{{count}} hidden",
+      "hiddenCount_other": "{{count}} hidden"
+    },
+    "grouping": {
+      "label": "Group by",
+      "none": "Nothing"
+    }
+  },
   "selectField": {
     "accept": "Accept",
     "cancel": "Cancel",

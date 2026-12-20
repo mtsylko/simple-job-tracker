@@ -7,7 +7,7 @@ import type { JobRow } from '@/features/jobs/types';
 import { useStatusChoices, useStatusPillLabel } from '../use-status-choices';
 import type { StatusPick } from '../use-status-change';
 import { PickList, PickSheetContent } from './PickSheet';
-import { StatusBadge } from './StatusBadge';
+import { StatusBadge } from '@/components/StatusBadge';
 
 /** The phone's status menu: the pill opens a bottom sheet of the statuses. */
 export function StatusSheet({

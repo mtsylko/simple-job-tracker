@@ -209,6 +209,25 @@
   "list": {
     "matchingCount": "Підходить <filtered>{{filtered}}</filtered> з <total>{{total}}</total>"
   },
+  "dataTable": {
+    "resizeColumn": "Змінити ширину стовпця «{{column}}»",
+    "columnWidth": "{{width}} пікселів",
+    "columns": {
+      "button": "Стовпці",
+      "title": "Видимі стовпці",
+      "narrower": "Звузити стовпець «{{column}}»",
+      "wider": "Розширити стовпець «{{column}}»",
+      "reset": "Скинути",
+      "hiddenCount_one": "приховано: {{count}}",
+      "hiddenCount_few": "приховано: {{count}}",
+      "hiddenCount_many": "приховано: {{count}}",
+      "hiddenCount_other": "приховано: {{count}}"
+    },
+    "grouping": {
+      "label": "Групувати за",
+      "none": "Без групування"
+    }
+  },
   "selectField": {
     "accept": "Застосувати",
     "cancel": "Скасувати",

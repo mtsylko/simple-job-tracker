@@ -48,19 +48,6 @@
       "clearFilter": "Clear filter",
       "clearAll": "Clear all"
     },
-    "columns": {
-      "button": "Columns",
-      "title": "Visible columns",
-      "narrower": "Make {{column}} narrower",
-      "wider": "Make {{column}} wider",
-      "reset": "Reset",
-      "hiddenCount_one": "{{count}} hidden",
-      "hiddenCount_other": "{{count}} hidden"
-    },
-    "grouping": {
-      "label": "Group by",
-      "none": "Nothing"
-    },
     "table": {
       "columns": {
         "company": "Company",
@@ -81,8 +68,6 @@
       },
       "open": "Open",
       "previewCv": "Preview CV",
-      "resizeColumn": "Resize {{column}}",
-      "columnWidth": "{{width}} pixels",
       "rowMenu": "Actions for {{company}}",
       "menuEdit": "Edit",
       "menuCloseAs": "Close as",

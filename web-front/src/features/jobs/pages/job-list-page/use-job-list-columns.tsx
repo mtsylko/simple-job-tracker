@@ -2,6 +2,7 @@ import { useMemo, type ReactNode } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import { useTranslation } from 'react-i18next';
 
+import { SelectCheckbox } from '@/components/SelectCheckbox';
 import { useRootFontSize } from '@/hooks/use-root-font-size';
 import { formatDisplayDate } from '@/lib/format-date';
 import type { JobRow } from '@/features/jobs/types';
@@ -16,7 +17,6 @@ import { CompanyCell } from './TableCells/CompanyCell.tsx';
 import { CvCell } from './TableCells/CvCell.tsx';
 import { JobOpenLink } from './TableCells/JobOpenLink.tsx';
 import { RowMenu } from './TableCells/RowMenu.tsx';
-import { SelectCheckbox } from './TableCells/SelectCheckbox.tsx';
 import {
   SELECT_COLUMN_ID,
   SELECT_COLUMN_WIDTH

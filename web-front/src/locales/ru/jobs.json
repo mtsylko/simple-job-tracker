@@ -48,21 +48,6 @@
       "clearFilter": "Сбросить фильтр",
       "clearAll": "Сбросить всё"
     },
-    "columns": {
-      "button": "Столбцы",
-      "title": "Видимые столбцы",
-      "narrower": "Сузить столбец «{{column}}»",
-      "wider": "Расширить столбец «{{column}}»",
-      "reset": "Сбросить",
-      "hiddenCount_one": "скрыто: {{count}}",
-      "hiddenCount_few": "скрыто: {{count}}",
-      "hiddenCount_many": "скрыто: {{count}}",
-      "hiddenCount_other": "скрыто: {{count}}"
-    },
-    "grouping": {
-      "label": "Группировать по",
-      "none": "Без группировки"
-    },
     "table": {
       "columns": {
         "company": "Компания",
@@ -83,8 +68,6 @@
       },
       "open": "Открыть",
       "previewCv": "Просмотреть резюме",
-      "resizeColumn": "Изменить ширину столбца «{{column}}»",
-      "columnWidth": "{{width}} пикселей",
       "rowMenu": "Действия для {{company}}",
       "menuEdit": "Изменить",
       "menuCloseAs": "Закрыть как",

@@ -1,14 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import type { Table } from '@tanstack/react-table';
 
+import { ColumnPicker } from '@/components/DataTable/ColumnPicker';
+import { GroupByPicker } from '@/components/DataTable/GroupByPicker';
 import {
   SelectField,
   type SelectFieldOption
 } from '@/components/ui/select-field';
 import type { JobRow, JobScope } from '@/features/jobs/types';
-
-import { ColumnPicker } from './ColumnPicker';
-import { GroupByPicker } from './GroupByPicker';
 
 interface ListToolbarProps {
   table: Table<JobRow>;

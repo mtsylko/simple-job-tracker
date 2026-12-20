@@ -1,6 +1,7 @@
 import { memo, type Ref } from 'react';
 import { flexRender, type Row, type TableState } from '@tanstack/react-table';
 
+import { FrameTableCell, FrameTableRow } from '@/components/ui/frame-table';
 import type { JobRow } from '@/features/jobs/types';
 import { ROW_CELL, rowOpenHandlers, ROW_OPEN_CLASS } from '@/lib/row-open';
 import { cn } from '@/lib/utils';
@@ -36,7 +37,7 @@ export const JobsTableRow = memo(function JobsTableRow({
   const isGroupHeader = row.getIsGrouped();
 
   return (
-    <tr
+    <FrameTableRow
       ref={rowRef}
       // The virtualizer reads data-index to measure the row; the head is aria row 1.
       data-index={index}
@@ -44,7 +45,7 @@ export const JobsTableRow = memo(function JobsTableRow({
       // A group header only folds; every other row opens through its title link
       {...(isGroupHeader ? {} : rowOpenHandlers)}
       className={cn(
-        'h-14 bg-warm-surface hover:bg-row-hover',
+        'h-14 hover:bg-row-hover',
         !isGroupHeader && ROW_OPEN_CLASS
       )}
     >
@@ -54,7 +55,7 @@ export const JobsTableRow = memo(function JobsTableRow({
           !isGroupHeader && CONTROL_COLUMN_IDS.includes(columnId);
 
         return (
-          <td
+          <FrameTableCell
             key={cell.id}
             {...(isControlCell ? ROW_CELL : {})}
             style={{
@@ -62,8 +63,6 @@ export const JobsTableRow = memo(function JobsTableRow({
               ...pinnedCellStyle(columnId, companyWidth)
             }}
             className={cn(
-              // Clipped, not wrapped, so a long note never pushes the row taller than its neighbours.
-              'h-14 overflow-hidden border-b border-warm-line bg-inherit px-3.5 align-middle text-ellipsis whitespace-nowrap',
               pinnedCellClass(columnId),
               columnId === SELECT_COLUMN_ID && 'px-0',
               isControlCell && 'group/cell'
@@ -85,9 +84,9 @@ export const JobsTableRow = memo(function JobsTableRow({
             ) : (
               flexRender(cell.column.columnDef.cell, cell.getContext())
             )}
-          </td>
+          </FrameTableCell>
         );
       })}
-    </tr>
+    </FrameTableRow>
   );
 });

@@ -2,19 +2,20 @@ import { useId, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { flexRender, type Header } from '@tanstack/react-table';
 
+import {
+  COLUMN_RESIZE_SHIFT_STEPS,
+  COLUMN_RESIZE_STEP,
+  resizeColumnBy
+} from '@/components/DataTable/column-sizing';
+import { SortIndicator } from '@/components/DataTable/SortIndicator';
+import { FrameTableHead } from '@/components/ui/frame-table';
 import type { JobRow } from '@/features/jobs/types';
 import { cn } from '@/lib/utils';
-import { SortIndicator } from '../SortIndicator.tsx';
 import {
   SELECT_COLUMN_ID,
   pinnedCellClass,
   pinnedCellStyle
 } from './column-pinning';
-import {
-  COLUMN_RESIZE_SHIFT_STEPS,
-  COLUMN_RESIZE_STEP,
-  resizeColumnBy
-} from './column-sizing';
 
 export function JobsTableHeaderCell({
   header,
@@ -23,7 +24,7 @@ export function JobsTableHeaderCell({
   header: Header<JobRow, unknown>;
   companyWidth: number;
 }) {
-  const { t } = useTranslation('jobs');
+  const { t } = useTranslation('common');
   const { column } = header;
   const label = flexRender(column.columnDef.header, header.getContext());
   const width = header.getSize();
@@ -45,7 +46,7 @@ export function JobsTableHeaderCell({
   };
 
   return (
-    <th
+    <FrameTableHead
       scope="col"
       // Only the sorted column carries it; the arrow icon is aria-hidden.
       aria-sort={
@@ -60,8 +61,6 @@ export function JobsTableHeaderCell({
         ...pinnedCellStyle(column.id, companyWidth)
       }}
       className={cn(
-        // Sentence case: tracked capitals read louder than the data under them.
-        'sticky top-0 z-20 h-10 border-b border-warm-line bg-warm-surface px-3.5 text-left text-xs font-medium text-ink-3',
         pinnedCellClass(column.id, true),
         column.id === SELECT_COLUMN_ID && 'px-0'
       )}
@@ -93,13 +92,13 @@ export function JobsTableHeaderCell({
           role="separator"
           tabIndex={0}
           aria-orientation="vertical"
-          aria-label={t('list.table.resizeColumn', {
+          aria-label={t('dataTable.resizeColumn', {
             column: String(column.columnDef.header)
           })}
           aria-valuenow={width}
           aria-valuemin={column.columnDef.minSize}
           aria-valuemax={column.columnDef.maxSize}
-          aria-valuetext={t('list.table.columnWidth', { width })}
+          aria-valuetext={t('dataTable.columnWidth', { width })}
           onMouseDown={header.getResizeHandler()}
           onTouchStart={header.getResizeHandler()}
           onDoubleClick={() => column.resetSize()}
@@ -110,6 +109,6 @@ export function JobsTableHeaderCell({
           )}
         />
       )}
-    </th>
+    </FrameTableHead>
   );
 }
