@@ -5,6 +5,8 @@ import { cn } from '@/lib/utils';
 
 type Kpi = {
   label: string;
+  /** A control beside the label, such as the button that explains the figure. */
+  labelAside?: ReactNode;
   value: number;
   /** A smaller grey figure after the value, such as its share. */
   suffix?: string;
@@ -35,7 +37,10 @@ export function AnalyticsKpis({ items }: { items: Kpi[] }) {
             CELL_BORDERS[index]
           )}
         >
-          <span className="truncate text-sm text-ink-2">{item.label}</span>
+          <span className="flex min-w-0 items-center gap-1 text-sm text-ink-2">
+            <span className="truncate">{item.label}</span>
+            {item.labelAside}
+          </span>
           {/* eslint-disable-next-line no-restricted-syntax -- a KPI figure is display type, like a heading */}
           <span className="num flex items-baseline gap-1.5 text-3xl leading-tight text-foreground">
             {item.value}

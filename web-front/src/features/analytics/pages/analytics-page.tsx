@@ -5,12 +5,14 @@ import { AnalyticsKpis } from '@/features/analytics/components/AnalyticsKpis';
 import { AnalyticsRangePicker } from '@/features/analytics/components/AnalyticsRangePicker';
 import { ClosedOutcomesCard } from '@/features/analytics/components/ClosedOutcomesCard';
 import { CvVersionsCard } from '@/features/analytics/components/CvVersionsCard';
+import { HeardBackSum } from '@/features/analytics/components/HeardBackSum';
 import { PipelineCard } from '@/features/analytics/components/PipelineCard';
 import { SentOverTimeCard } from '@/features/analytics/components/SentOverTimeCard';
 import {
   binSent,
+  countCompanies,
   countPipeline,
-  MIN_SENT_FOR_RATE,
+  MIN_COMPANIES_FOR_RATE,
   parseIso,
   percent,
   summarizeClosed,
@@ -43,7 +45,7 @@ export function AnalyticsPage({
   jobs: JobRow[];
   cvVersions?: CvVersionRow[];
 }) {
-  const { t, i18n } = useTranslation('analytics');
+  const { t } = useTranslation('analytics');
   const { range, setRange } = useAnalyticsRange();
 
   // Every block below reads this, so the range applies from one place.
@@ -69,6 +71,10 @@ export function AnalyticsPage({
     () => summarizeCvs(scopedJobs, cvVersions, progress.hasProgressed),
     [scopedJobs, cvVersions, progress]
   );
+  const { companies, heard } = useMemo(
+    () => countCompanies(scopedJobs, progress.hasProgressed),
+    [scopedJobs, progress]
+  );
   const closedSummary = useMemo(
     () => summarizeClosed(scopedJobs, progress.hasProgressed),
     [scopedJobs, progress]
@@ -76,24 +82,9 @@ export function AnalyticsPage({
 
   const now = new Date();
   const sent = scopedJobs.length;
-  const heard = scopedJobs.filter(progress.hasProgressed).length;
   const openJobs = scopedJobs.filter((job) => !isClosed(job));
   const interviewing = openJobs.filter(progress.isInterviewing);
   const atFinal = openJobs.filter(progress.isFinal);
-
-  const formatDate = (iso: string) =>
-    new Intl.DateTimeFormat(i18n.language, {
-      day: 'numeric',
-      month: 'short',
-      ...(iso.slice(0, 4) !== String(now.getFullYear())
-        ? { year: 'numeric' }
-        : {})
-    }).format(parseIso(iso));
-
-  const firstSent = scopedJobs
-    .map((job) => job.appliedAt)
-    .filter(Boolean)
-    .sort()[0];
 
   const interviewingBreakdown = pipeline.stages
     .filter((stage) => interviewing.some((job) => job.status === stage.label))
@@ -136,10 +127,15 @@ export function AnalyticsPage({
     if (sent === 0) return t('finding.none');
     const { best } = cvSummary;
     const top = cvSummary.rows[0];
-    if (best && top && best !== top && top.sent >= MIN_SENT_FOR_RATE) {
+    if (
+      best &&
+      top &&
+      best !== top &&
+      top.companies >= MIN_COMPANIES_FOR_RATE
+    ) {
       return t('finding.compare', {
         heard,
-        sent,
+        count: companies,
         best: best.cv,
         bestPct: best.rate,
         topPct: top.rate
@@ -148,13 +144,13 @@ export function AnalyticsPage({
     if (best) {
       return t('finding.best', {
         heard,
-        sent,
+        count: companies,
         best: best.cv,
         bestHeard: best.heard,
-        bestSent: best.sent
+        bestCompanies: best.companies
       });
     }
-    return t('finding.plain', { heard, sent });
+    return t('finding.plain', { heard, count: companies });
   })();
 
   return (
@@ -180,15 +176,24 @@ export function AnalyticsPage({
                 {
                   label: t('kpi.sent.label'),
                   value: sent,
-                  detail: firstSent
-                    ? t('kpi.sent.since', { date: formatDate(firstSent) })
-                    : '—'
+                  detail: t('kpi.sent.companies', { count: companies })
                 },
                 {
                   label: t('kpi.heard.label'),
+                  labelAside: (
+                    <HeardBackSum
+                      sent={sent}
+                      companies={companies}
+                      heard={heard}
+                      entryLabel={entryLabel}
+                    />
+                  ),
                   value: heard,
-                  suffix: `${percent(heard, sent)}%`,
-                  detail: t('kpi.heard.detail', { status: entryLabel })
+                  suffix: `${percent(heard, companies)}%`,
+                  detail: t('kpi.heard.detail', {
+                    count: heard,
+                    status: entryLabel
+                  })
                 },
                 {
                   label: t('kpi.interviewing.label'),

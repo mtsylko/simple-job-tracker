@@ -9,9 +9,12 @@
   },
   "finding": {
     "none": "Nothing sent in this period",
-    "plain": "{{heard}} of {{sent}} heard back",
-    "best": "{{heard}} of {{sent}} heard back — {{best}} does best, {{bestHeard}} of {{bestSent}}",
-    "compare": "{{heard}} of {{sent}} heard back — {{best}} does best at {{bestPct}}%, your most sent CV at {{topPct}}%"
+    "plain_one": "Heard back from {{heard}} of {{count}} company",
+    "plain_other": "Heard back from {{heard}} of {{count}} companies",
+    "best_one": "Heard back from {{heard}} of {{count}} company. {{best}} does best: {{bestHeard}} of {{bestCompanies}}",
+    "best_other": "Heard back from {{heard}} of {{count}} companies. {{best}} does best: {{bestHeard}} of {{bestCompanies}}",
+    "compare_one": "Heard back from {{heard}} of {{count}} company. {{best}} does best at {{bestPct}}%, your most sent CV at {{topPct}}%",
+    "compare_other": "Heard back from {{heard}} of {{count}} companies. {{best}} does best at {{bestPct}}%, your most sent CV at {{topPct}}%"
   },
   "range": {
     "options": {
@@ -26,11 +29,23 @@
     "label": "Totals",
     "sent": {
       "label": "Sent",
-      "since": "since {{date}}"
+      "companies_one": "to {{count}} company",
+      "companies_other": "to {{count}} companies"
     },
     "heard": {
       "label": "Heard back",
-      "detail": "moved past {{status}}"
+      "detail_one": "company moved past {{status}}",
+      "detail_other": "companies moved past {{status}}",
+      "sum": {
+        "title": "How heard back is counted",
+        "sent": "Applications sent",
+        "sameCompany_one": "Same company within {{count}} day",
+        "sameCompany_other": "Same company within {{count}} days",
+        "companies": "Companies",
+        "past": "Moved past {{status}}",
+        "note_one": "A company usually decides once, so its applications within {{count}} day of the first count as one. It counts as heard back when any of them moves past {{status}}",
+        "note_other": "A company usually decides once, so its applications within {{count}} days of the first count as one. It counts as heard back when any of them moves past {{status}}"
+      }
     },
     "interviewing": {
       "label": "Interviewing now",
@@ -73,7 +88,7 @@
     "empty": "No CV recorded on these applications",
     "columns": {
       "cv": "CV",
-      "sent": "Sent",
+      "companies": "Companies",
       "heard": "Heard back",
       "rate": "Reply rate"
     },

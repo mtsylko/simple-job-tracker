@@ -15,7 +15,7 @@ import {
 } from '@/components/ui/table';
 import { AnalyticsCard } from '@/features/analytics/components/AnalyticsCard';
 import {
-  MIN_SENT_FOR_RATE,
+  MIN_COMPANIES_FOR_RATE,
   percent,
   type CvStat,
   type CvSummary
@@ -45,7 +45,7 @@ const RATE_FIGURE = 'num min-w-9 text-right';
 function RateCell({ row, isBest }: { row: CvStat; isBest: boolean }) {
   const { t } = useTranslation('analytics');
 
-  if (row.sent < MIN_SENT_FOR_RATE) {
+  if (row.companies < MIN_COMPANIES_FOR_RATE) {
     return <span className="text-xs text-ink-3">{t('cvs.tooFew')}</span>;
   }
 
@@ -84,7 +84,7 @@ export function CvVersionsCard({
   const { rows, best } = summary;
 
   const disabledCount = rows.filter((row) => row.isDisabled).length;
-  // Collapsed keeps the most sent plus the best one, which the page's finding names.
+  // Collapsed keeps the rows with most companies plus the best one, which the page's finding names.
   const collapsedRows = rows.filter(
     (row, index) => index < COLLAPSED_ROW_COUNT || row === best
   );
@@ -111,7 +111,7 @@ export function CvVersionsCard({
                 <TableRow className="border-b-0 hover:bg-transparent">
                   <TableHead className={HEAD}>{t('cvs.columns.cv')}</TableHead>
                   <TableHead className={cn(HEAD, FIGURE_COLUMN)}>
-                    {t('cvs.columns.sent')}
+                    {t('cvs.columns.companies')}
                   </TableHead>
                   <TableHead className={cn(HEAD, FIGURE_COLUMN)}>
                     {t('cvs.columns.heard')}
@@ -159,7 +159,7 @@ export function CvVersionsCard({
                         )}
                       </TableCell>
                       <TableCell className={cn(NUM, EDGE_CELL)}>
-                        {row.sent}
+                        {row.companies}
                       </TableCell>
                       <TableCell className={cn(NUM, EDGE_CELL)}>
                         {row.heard}
@@ -175,7 +175,7 @@ export function CvVersionsCard({
                 <TableRow className="h-11 border-b-0 hover:bg-transparent">
                   <TableCell className={EDGE_CELL}>{t('cvs.total')}</TableCell>
                   <TableCell className={cn(NUM, EDGE_CELL)}>
-                    {summary.sentWithCv}
+                    {summary.companiesWithCv}
                   </TableCell>
                   <TableCell className={cn(NUM, EDGE_CELL)}>
                     {summary.heardWithCv}
@@ -184,7 +184,7 @@ export function CvVersionsCard({
                     <span className={RATE_GROUP}>
                       <span aria-hidden className={RATE_TRACK} />
                       <span className={RATE_FIGURE}>
-                        {percent(summary.heardWithCv, summary.sentWithCv)}%
+                        {percent(summary.heardWithCv, summary.companiesWithCv)}%
                       </span>
                     </span>
                   </TableCell>

@@ -9,9 +9,18 @@
   },
   "finding": {
     "none": "W tym okresie nic nie wysłano",
-    "plain": "Odpowiedź na {{heard}} z {{sent}}",
-    "best": "Odpowiedź na {{heard}} z {{sent}} — najlepiej radzi sobie {{best}}: {{bestHeard}} z {{bestSent}}",
-    "compare": "Odpowiedź na {{heard}} z {{sent}} — najlepiej radzi sobie {{best}} ({{bestPct}}%), najczęściej wysyłane CV ma {{topPct}}%"
+    "plain_one": "Odpowiedź od {{heard}} z {{count}} firmy",
+    "plain_few": "Odpowiedź od {{heard}} z {{count}} firm",
+    "plain_many": "Odpowiedź od {{heard}} z {{count}} firm",
+    "plain_other": "Odpowiedź od {{heard}} z {{count}} firmy",
+    "best_one": "Odpowiedź od {{heard}} z {{count}} firmy. Najlepiej radzi sobie {{best}}: {{bestHeard}} z {{bestCompanies}}",
+    "best_few": "Odpowiedź od {{heard}} z {{count}} firm. Najlepiej radzi sobie {{best}}: {{bestHeard}} z {{bestCompanies}}",
+    "best_many": "Odpowiedź od {{heard}} z {{count}} firm. Najlepiej radzi sobie {{best}}: {{bestHeard}} z {{bestCompanies}}",
+    "best_other": "Odpowiedź od {{heard}} z {{count}} firmy. Najlepiej radzi sobie {{best}}: {{bestHeard}} z {{bestCompanies}}",
+    "compare_one": "Odpowiedź od {{heard}} z {{count}} firmy. Najlepiej radzi sobie {{best}} ({{bestPct}}%), najczęściej wysyłane CV ma {{topPct}}%",
+    "compare_few": "Odpowiedź od {{heard}} z {{count}} firm. Najlepiej radzi sobie {{best}} ({{bestPct}}%), najczęściej wysyłane CV ma {{topPct}}%",
+    "compare_many": "Odpowiedź od {{heard}} z {{count}} firm. Najlepiej radzi sobie {{best}} ({{bestPct}}%), najczęściej wysyłane CV ma {{topPct}}%",
+    "compare_other": "Odpowiedź od {{heard}} z {{count}} firmy. Najlepiej radzi sobie {{best}} ({{bestPct}}%), najczęściej wysyłane CV ma {{topPct}}%"
   },
   "range": {
     "options": {
@@ -26,11 +35,31 @@
     "label": "Podsumowanie",
     "sent": {
       "label": "Wysłane",
-      "since": "od {{date}}"
+      "companies_one": "do {{count}} firmy",
+      "companies_few": "do {{count}} firm",
+      "companies_many": "do {{count}} firm",
+      "companies_other": "do {{count}} firmy"
     },
     "heard": {
       "label": "Z odpowiedzią",
-      "detail": "dalej niż {{status}}"
+      "detail_one": "firma dalej niż {{status}}",
+      "detail_few": "firmy dalej niż {{status}}",
+      "detail_many": "firm dalej niż {{status}}",
+      "detail_other": "firmy dalej niż {{status}}",
+      "sum": {
+        "title": "Jak liczymy odpowiedzi",
+        "sent": "Wysłane aplikacje",
+        "sameCompany_one": "Ta sama firma w ciągu {{count}} dnia",
+        "sameCompany_few": "Ta sama firma w ciągu {{count}} dni",
+        "sameCompany_many": "Ta sama firma w ciągu {{count}} dni",
+        "sameCompany_other": "Ta sama firma w ciągu {{count}} dnia",
+        "companies": "Firmy",
+        "past": "Dalej niż {{status}}",
+        "note_one": "Firma zwykle decyduje raz, więc jej aplikacje wysłane w ciągu {{count}} dnia od pierwszej liczą się jako jedna. Firma odpowiedziała, jeśli którakolwiek z nich przeszła dalej niż {{status}}",
+        "note_few": "Firma zwykle decyduje raz, więc jej aplikacje wysłane w ciągu {{count}} dni od pierwszej liczą się jako jedna. Firma odpowiedziała, jeśli którakolwiek z nich przeszła dalej niż {{status}}",
+        "note_many": "Firma zwykle decyduje raz, więc jej aplikacje wysłane w ciągu {{count}} dni od pierwszej liczą się jako jedna. Firma odpowiedziała, jeśli którakolwiek z nich przeszła dalej niż {{status}}",
+        "note_other": "Firma zwykle decyduje raz, więc jej aplikacje wysłane w ciągu {{count}} dnia od pierwszej liczą się jako jedna. Firma odpowiedziała, jeśli którakolwiek z nich przeszła dalej niż {{status}}"
+      }
     },
     "interviewing": {
       "label": "Trwające rozmowy",
@@ -83,7 +112,7 @@
     "empty": "Te aplikacje nie mają przypisanego CV",
     "columns": {
       "cv": "CV",
-      "sent": "Wysłane",
+      "companies": "Firmy",
       "heard": "Z odpowiedzią",
       "rate": "Odsetek odpowiedzi"
     },

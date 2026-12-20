@@ -1,10 +1,15 @@
+import { normalizeCompanyName } from '@job-tracker/shared';
+
 import type { CvVersionRow } from '@/features/cv-versions/types';
 import { isClosed, type JobRow } from '@/features/jobs/types';
 import type { StatusProgress } from '@/features/analytics/status-progress';
 import { toIsoDate } from '@/features/analytics/use-analytics-range';
 
-/** Below this many applications a CV's reply rate is noise, so it is not ranked. */
-export const MIN_SENT_FOR_RATE = 3;
+/** Below this many companies a CV's reply rate is noise, so it is not ranked. */
+export const MIN_COMPANIES_FOR_RATE = 3;
+
+/** Applications to one company within this many days of the first are one decision. */
+export const SAME_COMPANY_DAYS = 30;
 
 export function percent(part: number, whole: number): number {
   return whole > 0 ? Math.round((part / whole) * 100) : 0;
@@ -41,9 +46,57 @@ export function countPipeline(
   };
 }
 
+export type CompanyCount = {
+  companies: number;
+  /** Companies where any of the applications moved past the entry stage. */
+  heard: number;
+};
+
+/** Rates count companies: applications to one company within SAME_COMPANY_DAYS of the first count once. */
+export function countCompanies(
+  jobs: JobRow[],
+  hasProgressed: (job: JobRow) => boolean
+): CompanyCount {
+  const byCompany = new Map<string, JobRow[]>();
+  let companies = 0;
+  let heard = 0;
+
+  for (const job of jobs) {
+    const key = normalizeCompanyName(job.company);
+    if (!key || Number.isNaN(dayNumber(job.appliedAt))) {
+      companies++;
+      if (hasProgressed(job)) heard++;
+      continue;
+    }
+    const group = byCompany.get(key);
+    if (group) group.push(job);
+    else byCompany.set(key, [job]);
+  }
+
+  for (const group of byCompany.values()) {
+    group.sort((a, b) => a.appliedAt.localeCompare(b.appliedAt));
+    let firstDay = -Infinity;
+    let counted = false;
+    for (const job of group) {
+      const day = dayNumber(job.appliedAt);
+      if (day - firstDay > SAME_COMPANY_DAYS) {
+        companies++;
+        firstDay = day;
+        counted = false;
+      }
+      if (!counted && hasProgressed(job)) {
+        heard++;
+        counted = true;
+      }
+    }
+  }
+
+  return { companies, heard };
+}
+
 export type CvStat = {
   cv: string;
-  sent: number;
+  companies: number;
   heard: number;
   rate: number;
   isDisabled: boolean;
@@ -52,12 +105,12 @@ export type CvStat = {
 };
 
 export type CvSummary = {
-  /** Most sent first. */
+  /** Most companies first. */
   rows: CvStat[];
-  sentWithCv: number;
+  companiesWithCv: number;
   heardWithCv: number;
   withoutCv: number;
-  /** Highest reply rate among versions sent often enough to rank. */
+  /** Highest reply rate among versions sent to enough companies to rank. */
   best: CvStat | null;
 };
 
@@ -66,7 +119,8 @@ export function summarizeCvs(
   cvVersions: CvVersionRow[],
   hasProgressed: (job: JobRow) => boolean
 ): CvSummary {
-  const map = new Map<string, { sent: number; heard: number }>();
+  const byCv = new Map<string, JobRow[]>();
+  const withCv: JobRow[] = [];
   let withoutCv = 0;
 
   for (const job of jobs) {
@@ -75,42 +129,45 @@ export function summarizeCvs(
       withoutCv++;
       continue;
     }
-    const entry = map.get(cv) ?? { sent: 0, heard: 0 };
-    entry.sent++;
-    if (hasProgressed(job)) entry.heard++;
-    map.set(cv, entry);
+    const group = byCv.get(cv);
+    if (group) group.push(job);
+    else byCv.set(cv, [job]);
+    withCv.push(job);
   }
 
-  const rows = Array.from(map.entries())
-    .map(([cv, entry]) => {
+  const rows = Array.from(byCv.entries())
+    .map(([cv, cvJobs]) => {
       const version = cvVersions.find((v) => v.name.trim() === cv);
+      const { companies, heard } = countCompanies(cvJobs, hasProgressed);
       return {
         cv,
-        sent: entry.sent,
-        heard: entry.heard,
-        rate: percent(entry.heard, entry.sent),
+        companies,
+        heard,
+        rate: percent(heard, companies),
         isDisabled: version ? !version.enabled : false,
         versionId: version?.id ?? null
       };
     })
-    .sort((a, b) => b.sent - a.sent || a.cv.localeCompare(b.cv));
+    .sort((a, b) => b.companies - a.companies || a.cv.localeCompare(b.cv));
 
   const best = rows
-    .filter((row) => row.sent >= MIN_SENT_FOR_RATE && row.heard > 0)
+    .filter((row) => row.companies >= MIN_COMPANIES_FOR_RATE && row.heard > 0)
     .reduce<CvStat | null>(
       (top, row) =>
         !top ||
         row.rate > top.rate ||
-        (row.rate === top.rate && row.sent > top.sent)
+        (row.rate === top.rate && row.companies > top.companies)
           ? row
           : top,
       null
     );
 
+  const total = countCompanies(withCv, hasProgressed);
+
   return {
     rows,
-    sentWithCv: rows.reduce((sum, row) => sum + row.sent, 0),
-    heardWithCv: rows.reduce((sum, row) => sum + row.heard, 0),
+    companiesWithCv: total.companies,
+    heardWithCv: total.heard,
     withoutCv,
     best
   };
