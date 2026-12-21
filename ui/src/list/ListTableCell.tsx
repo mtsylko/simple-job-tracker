@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
-import { ROW_CELL } from '@/lib/row-open';
 import { cn } from '@job-tracker/ui/lib/utils';
 
+import { ROW_CELL } from './row-open';
 import { LIST_TABLE_CELL_CLASS } from './list-table-classes';
 
 /** A column that takes its own clicks: a click anywhere in it goes to the `ROW_OPENER` inside, not to the row's. */

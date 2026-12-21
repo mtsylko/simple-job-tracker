@@ -10,7 +10,7 @@ import {
 import { useVirtualizer } from '@tanstack/react-virtual';
 
 import { useIsMobile } from '@job-tracker/ui/hooks/use-mobile';
-import { findNearestScrollContainer } from '@/lib/scrolling-table';
+import { findNearestScrollContainer } from './scrolling-table';
 
 /** The element that scrolls a list card's rows: the card on desktop, the page on phones, where the card only scrolls sideways. */
 export function useListScroller() {

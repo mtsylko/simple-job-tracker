@@ -205,7 +205,8 @@
     "showOpen": "Show open"
   },
   "list": {
-    "matchingCount": "<filtered>{{filtered}}</filtered> of <total>{{total}}</total> matching"
+    "matchingCount": "<filtered>{{filtered}}</filtered> of <total>{{total}}</total> matching",
+    "clearSelection": "Clear selection"
   },
   "dataTable": {
     "resizeColumn": "Resize {{column}}",

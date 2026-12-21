@@ -34,7 +34,6 @@
     "selection": {
       "toolbar": "Zaznaczone firmy",
       "selected": "Zaznaczono: {{count}}",
-      "clear": "Wyczyść zaznaczenie",
       "merge": "Połącz"
     }
   },

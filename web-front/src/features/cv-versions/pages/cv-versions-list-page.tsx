@@ -5,9 +5,16 @@ import { ExternalLink, FileText, Plus, Search, SearchX } from 'lucide-react';
 
 import { cvVersionEditPath, ROUTES } from '@/app/routes';
 import { EmptyState } from '@/components/EmptyState';
-import { MatchingCount } from '@/components/MatchingCount';
+import {
+  MatchingCount,
+  NoValue,
+  ROW_OPEN_CLASS,
+  ROW_OPENER,
+  ROW_OPENER_CLASS,
+  rowOpenHandlers,
+  SCROLLING_FRAME_CLASS
+} from '@job-tracker/ui/list';
 import { Modal } from '@/components/Modal';
-import { NoValue } from '@/components/NoValue';
 import { Button } from '@job-tracker/ui/components/button';
 import { SelectField } from '@job-tracker/ui/components/select-field';
 import {
@@ -31,13 +38,6 @@ import {
   notifyActionError,
   notifyActionSuccess
 } from '@/lib/notifications';
-import {
-  ROW_OPEN_CLASS,
-  ROW_OPENER,
-  ROW_OPENER_CLASS,
-  rowOpenHandlers
-} from '@/lib/row-open';
-import { SCROLLING_FRAME_CLASS } from '@/lib/scrolling-table';
 import { cn } from '@job-tracker/ui/lib/utils';
 
 /** Which versions the list shows, as the applications list scopes its rows. */

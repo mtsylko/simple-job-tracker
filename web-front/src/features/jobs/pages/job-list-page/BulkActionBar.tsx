@@ -1,7 +1,7 @@
 import { ChevronDown, CircleCheck, Download, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { SelectionBar } from '@/components/SelectionBar';
+import { SelectionBar } from '@job-tracker/ui/list';
 import { Button } from '@job-tracker/ui/components/button';
 import { buttonVariants } from '@job-tracker/ui/components/button-variants';
 import {
@@ -39,7 +39,6 @@ export function BulkActionBar({
     <SelectionBar
       label={t('list.bulk.toolbar')}
       count={t('list.bulk.selected', { count: selectedCount })}
-      clearLabel={t('list.bulk.clear')}
       isPending={isPending}
       onClear={onClear}
     >

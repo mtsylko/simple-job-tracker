@@ -2,8 +2,10 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { JobTaxonomyOption } from '@job-tracker/shared';
 
-import { LIST_TABLE_SECOND_LINE_CLASS } from '@/components/ListTable/list-table-classes';
-import { ListTableRow } from '@/components/ListTable/ListTableRow';
+import {
+  LIST_TABLE_SECOND_LINE_CLASS,
+  ListTableRow
+} from '@job-tracker/ui/list';
 import { Input } from '@job-tracker/ui/components/input';
 import { cn } from '@job-tracker/ui/lib/utils';
 

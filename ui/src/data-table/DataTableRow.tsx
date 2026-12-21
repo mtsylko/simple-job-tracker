@@ -5,7 +5,11 @@ import {
   FrameTableCell,
   FrameTableRow
 } from '@job-tracker/ui/components/frame-table';
-import { ROW_CELL, rowOpenHandlers, ROW_OPEN_CLASS } from '@/lib/row-open';
+import {
+  ROW_CELL,
+  rowOpenHandlers,
+  ROW_OPEN_CLASS
+} from '@job-tracker/ui/list';
 import { cn } from '@job-tracker/ui/lib/utils';
 import {
   SELECT_COLUMN_ID,

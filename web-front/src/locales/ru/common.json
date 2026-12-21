@@ -207,7 +207,8 @@
     "showOpen": "Показать открытые"
   },
   "list": {
-    "matchingCount": "Подходит <filtered>{{filtered}}</filtered> из <total>{{total}}</total>"
+    "matchingCount": "Подходит <filtered>{{filtered}}</filtered> из <total>{{total}}</total>",
+    "clearSelection": "Снять выделение"
   },
   "dataTable": {
     "resizeColumn": "Изменить ширину столбца «{{column}}»",

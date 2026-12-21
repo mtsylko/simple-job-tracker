@@ -1,4 +1,9 @@
-import { applicationRow, statusPill, statusTab } from '../support/applications';
+import {
+  applicationInput,
+  applicationRow,
+  statusPill,
+  statusTab
+} from '../support/applications';
 import { expect, SEED, test } from '../support/fixtures';
 import { JobForm } from '../support/job-form';
 
@@ -44,4 +49,21 @@ test('files an application with only the company and role', async ({
   await expect(page.getByText('Application created')).toBeVisible();
   await expect(applicationRow(page, 'Initech')).toBeVisible();
   await expect(statusTab(page, 'Applied', 1)).toBeVisible();
+});
+
+test('shows the list table in the language the user picked', async ({
+  api,
+  page
+}) => {
+  await api.createJob(applicationInput({ company: 'Acme' }));
+  await page.addInitScript(() => localStorage.setItem('jt-language', 'ru'));
+  await page.goto('/applications');
+
+  await expect(page.getByRole('button', { name: 'Столбцы' })).toBeVisible();
+  await expect(
+    page.getByRole('separator', { name: 'Изменить ширину столбца «Компания»' })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Подходит 1 из 1' })
+  ).toBeVisible();
 });

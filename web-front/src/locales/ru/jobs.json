@@ -99,7 +99,6 @@
       "closeAs": "Закрыть как",
       "reopen": "Открыть снова",
       "export": "Экспорт в CSV",
-      "clear": "Снять выделение",
       "closedToast_one": "Закрыт {{count}} отклик: {{outcome}}",
       "closedToast_few": "Закрыто {{count}} отклика: {{outcome}}",
       "closedToast_many": "Закрыто {{count}} откликов: {{outcome}}",

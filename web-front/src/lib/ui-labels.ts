@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
+import { createElement, useMemo } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 
 import type { FileUploadFieldLabels } from '@job-tracker/ui/components/file-upload-field';
 import type { SearchComboboxFieldLabels } from '@job-tracker/ui/components/search-combobox-field';
+import type { UiLabels } from '@job-tracker/ui/labels';
 
 /** The vendored file upload's built-in copy, in the UI language. */
 export function useFileUploadLabels(): FileUploadFieldLabels {
@@ -37,6 +38,45 @@ export function useSearchComboboxLabels(): SearchComboboxFieldLabels {
       searchFailed: t('search.failed'),
       minLetters: (count) => t('search.minLetters', { count }),
       noResults: t('search.noResults')
+    }),
+    [t]
+  );
+}
+
+/** The words of `@job-tracker/ui`'s own components, in the UI language, for `UiLabelsProvider`. */
+export function useTranslatedUiLabels(): UiLabels {
+  const { t } = useTranslation('common');
+
+  return useMemo(
+    () => ({
+      dataTable: {
+        resizeColumn: (column) => t('dataTable.resizeColumn', { column }),
+        columnWidth: (width) => t('dataTable.columnWidth', { width })
+      },
+      columnPicker: {
+        button: t('dataTable.columns.button'),
+        title: t('dataTable.columns.title'),
+        reset: t('dataTable.columns.reset'),
+        hiddenCount: (count) => t('dataTable.columns.hiddenCount', { count }),
+        narrower: (column) => t('dataTable.columns.narrower', { column }),
+        wider: (column) => t('dataTable.columns.wider', { column })
+      },
+      groupByPicker: {
+        button: t('dataTable.grouping.label'),
+        none: t('dataTable.grouping.none')
+      },
+      matchingCount: {
+        matching: (figures, counts) =>
+          createElement(Trans, {
+            t,
+            i18nKey: 'list.matchingCount',
+            values: counts,
+            components: figures
+          })
+      },
+      selectionBar: {
+        clear: t('list.clearSelection')
+      }
     }),
     [t]
   );

@@ -1,6 +1,6 @@
 import type { ColumnDef } from '@tanstack/react-table';
 
-import { SelectCheckbox } from '@/components/SelectCheckbox';
+import { SelectCheckbox } from '@job-tracker/ui/list';
 import { SELECT_COLUMN_ID, SELECT_COLUMN_WIDTH } from './column-pinning';
 
 /** The checkbox column: select-all in the head, one box per row. */

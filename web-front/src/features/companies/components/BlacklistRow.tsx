@@ -6,7 +6,7 @@ import { CompanyName } from '@/features/companies/components/CompanyName';
 import { CompanyRowMenu } from '@/features/companies/components/CompanyRowMenu';
 import { companyTypeKey } from '@/features/companies/company-type';
 import { formatDisplayDate } from '@/lib/format-date';
-import { ROW_OPEN_CLASS, rowOpenHandlers } from '@/lib/row-open';
+import { ROW_OPEN_CLASS, rowOpenHandlers } from '@job-tracker/ui/list';
 import { cn } from '@job-tracker/ui/lib/utils';
 
 export function BlacklistRow({

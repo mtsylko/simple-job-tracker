@@ -12,10 +12,13 @@ import {
 import { ROUTES } from '@/app/routes';
 
 import { EmptyState } from '@/components/EmptyState';
-import { MatchingCount } from '@/components/MatchingCount';
+import {
+  MatchingCount,
+  SelectionBar,
+  SCROLLING_FRAME_CLASS
+} from '@job-tracker/ui/list';
 import { Modal } from '@/components/Modal';
 import { PageTabs } from '@/components/PageTabs';
-import { SelectionBar } from '@/components/SelectionBar';
 import { Button } from '@job-tracker/ui/components/button';
 import {
   InputGroup,
@@ -38,7 +41,6 @@ import type { CompaniesState } from '@/features/companies/use-companies';
 import { useCompanyBlacklisting } from '@/features/companies/use-company-blacklisting';
 import { useIsMobile } from '@job-tracker/ui/hooks/use-mobile';
 import { notify } from '@/lib/notifications';
-import { SCROLLING_FRAME_CLASS } from '@/lib/scrolling-table';
 import { cn } from '@job-tracker/ui/lib/utils';
 
 export function CompaniesPage({
@@ -392,7 +394,6 @@ export function CompaniesPage({
                     count={t('list.selection.selected', {
                       count: selectedCompanies.length
                     })}
-                    clearLabel={t('list.selection.clear')}
                     isPending={isMerging}
                     onClear={() => setSelected(new Set())}
                   >

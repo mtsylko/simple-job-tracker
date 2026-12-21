@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from '@job-tracker/ui/components/dropdown-menu';
-import { ROW_OPENER } from '@/lib/row-open';
+import { ROW_OPENER } from '@job-tracker/ui/list';
 
 /** The field's type as text that opens the list of types, as its options open their dialog. */
 export function FieldTypeMenu({

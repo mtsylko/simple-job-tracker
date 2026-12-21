@@ -7,8 +7,7 @@ import {
   type JobFieldType
 } from '@job-tracker/shared';
 
-import { ListTableCell } from '@/components/ListTable/ListTableCell';
-import { ListTableRow } from '@/components/ListTable/ListTableRow';
+import { ListTableCell, ListTableRow, ROW_OPENER } from '@job-tracker/ui/list';
 import { Modal } from '@/components/Modal';
 import { Button } from '@job-tracker/ui/components/button';
 import { Checkbox } from '@job-tracker/ui/components/checkbox';
@@ -19,7 +18,6 @@ import {
   type FieldTypeChange
 } from '@/features/job-fields/use-field-type-change';
 import { notifyActionError } from '@/lib/notifications';
-import { ROW_OPENER } from '@/lib/row-open';
 
 import { FieldTypeMenu } from './FieldTypeMenu';
 import { OptionsDialog } from './OptionsDialog';

@@ -1,5 +1,7 @@
-import { SELECT_COLUMN_ID } from '@/components/DataTable/column-pinning';
-import type { TableLayoutConfig } from '@/components/DataTable/use-table-layout';
+import {
+  SELECT_COLUMN_ID,
+  type TableLayoutConfig
+} from '@job-tracker/ui/data-table';
 
 /** The checkbox, the company, then its menu. */
 export const JOB_PINNED_COLUMN_IDS = [SELECT_COLUMN_ID, 'company', 'actions'];

@@ -11,7 +11,7 @@ import {
   DropdownMenuRadioItem
 } from '@job-tracker/ui/components/dropdown-menu-radio';
 import type { JobRow } from '@/features/jobs/types';
-import { ROW_OPENER } from '@/lib/row-open';
+import { ROW_OPENER } from '@job-tracker/ui/list';
 
 import { useStatusChoices, useStatusPillLabel } from '../use-status-choices';
 import type { StatusPick } from '../use-status-change';

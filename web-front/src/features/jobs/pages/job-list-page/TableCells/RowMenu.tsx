@@ -17,7 +17,7 @@ import {
   DropdownMenuTrigger
 } from '@job-tracker/ui/components/dropdown-menu';
 import { isClosed, type JobRow } from '@/features/jobs/types.ts';
-import { ROW_OPENER } from '@/lib/row-open';
+import { ROW_OPENER } from '@job-tracker/ui/list';
 import { cn } from '@job-tracker/ui/lib/utils';
 
 import type { OutcomePick } from '../use-status-change';

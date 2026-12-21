@@ -3,7 +3,7 @@ import { Search, SearchX, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { AdminUserSummary } from '@job-tracker/shared';
 
-import { MatchingCount } from '@/components/MatchingCount';
+import { MatchingCount, SCROLLING_FRAME_CLASS } from '@job-tracker/ui/list';
 import {
   InputGroup,
   InputGroupAddon,
@@ -19,7 +19,6 @@ import {
   sortByActivity,
   summarizeActivity
 } from '@/features/admin-users/user-activity';
-import { SCROLLING_FRAME_CLASS } from '@/lib/scrolling-table';
 import { cn } from '@job-tracker/ui/lib/utils';
 
 export function AdminUsersPage({

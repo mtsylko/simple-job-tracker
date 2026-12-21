@@ -1,8 +1,8 @@
 import { useId, type KeyboardEvent } from 'react';
-import { useTranslation } from 'react-i18next';
 import { flexRender, type Header } from '@tanstack/react-table';
 
 import { FrameTableHead } from '@job-tracker/ui/components/frame-table';
+import { useUiLabels } from '@job-tracker/ui/labels';
 import { cn } from '@job-tracker/ui/lib/utils';
 import { SortIndicator } from './SortIndicator';
 import {
@@ -21,7 +21,7 @@ export function DataTableHeaderCell<T>({
 }: {
   header: Header<T, unknown>;
 }) {
-  const { t } = useTranslation('common');
+  const text = useUiLabels().dataTable;
   const { column } = header;
   const label = flexRender(column.columnDef.header, header.getContext());
   const width = header.getSize();
@@ -98,13 +98,11 @@ export function DataTableHeaderCell<T>({
           role="separator"
           tabIndex={0}
           aria-orientation="vertical"
-          aria-label={t('dataTable.resizeColumn', {
-            column: String(column.columnDef.header)
-          })}
+          aria-label={text.resizeColumn(String(column.columnDef.header))}
           aria-valuenow={width}
           aria-valuemin={column.columnDef.minSize}
           aria-valuemax={column.columnDef.maxSize}
-          aria-valuetext={t('dataTable.columnWidth', { width })}
+          aria-valuetext={text.columnWidth(width)}
           onMouseDown={header.getResizeHandler()}
           onTouchStart={header.getResizeHandler()}
           onDoubleClick={() => column.resetSize()}

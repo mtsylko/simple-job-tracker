@@ -2,13 +2,14 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from 'react-router-dom';
 
 import { router } from '@/app/AppRoutes';
+import { AppUiLabelsProvider } from '@/app/app-ui-labels-provider';
 import { CookieConsentBanner } from '@/components/CookieConsentBanner';
 import { Toaster } from '@job-tracker/ui/components/sonner';
 import { queryClient } from '@/lib/query-client';
 
 function App() {
   return (
-    <>
+    <AppUiLabelsProvider>
       <QueryClientProvider client={queryClient}>
         <RouterProvider router={router} />
       </QueryClientProvider>
@@ -29,7 +30,7 @@ function App() {
         richColors
         closeButton
       />
-    </>
+    </AppUiLabelsProvider>
   );
 }
 

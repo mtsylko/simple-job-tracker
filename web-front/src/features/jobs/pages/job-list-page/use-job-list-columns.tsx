@@ -2,8 +2,8 @@ import { useMemo, type ReactNode } from 'react';
 import type { ColumnDef } from '@tanstack/react-table';
 import { useTranslation } from 'react-i18next';
 
-import { selectColumn } from '@/components/DataTable/select-column';
-import { useAtRootSize } from '@/hooks/use-root-font-size';
+import { selectColumn } from '@job-tracker/ui/data-table';
+import { useAtRootSize } from '@job-tracker/ui/hooks/use-root-font-size';
 import { formatDisplayDate } from '@/lib/format-date';
 import type { JobRow } from '@/features/jobs/types';
 import { DateCell } from './TableCells/DateCell.tsx';

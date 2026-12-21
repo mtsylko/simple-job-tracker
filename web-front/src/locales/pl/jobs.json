@@ -99,7 +99,6 @@
       "closeAs": "Zamknij jako",
       "reopen": "Otwórz ponownie",
       "export": "Eksportuj do CSV",
-      "clear": "Wyczyść zaznaczenie",
       "closedToast_one": "Zamknięto {{count}} aplikację: {{outcome}}",
       "closedToast_few": "Zamknięto {{count}} aplikacje: {{outcome}}",
       "closedToast_many": "Zamknięto {{count}} aplikacji: {{outcome}}",

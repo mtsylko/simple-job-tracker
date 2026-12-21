@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Check, ListTree } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
 import type { Table } from '@tanstack/react-table';
 
 import { buttonVariants } from '@job-tracker/ui/components/button-variants';
@@ -9,6 +8,7 @@ import {
   PopoverContent,
   PopoverTrigger
 } from '@job-tracker/ui/components/popover';
+import { useUiLabels } from '@job-tracker/ui/labels';
 import { cn } from '@job-tracker/ui/lib/utils';
 
 /** Sentinel for "no grouping" — an empty grouping state has no option to match. */
@@ -16,7 +16,7 @@ const NO_GROUPING = '__none__';
 
 /** Picks the column the list groups by, among those that allow grouping. */
 export function GroupByPicker<T>({ table }: { table: Table<T> }) {
-  const { t } = useTranslation('common');
+  const text = useUiLabels().groupByPicker;
   const [isOpen, setIsOpen] = useState(false);
 
   const groupableColumns = table
@@ -26,7 +26,7 @@ export function GroupByPicker<T>({ table }: { table: Table<T> }) {
   const [groupedColumnId] = table.getState().grouping;
 
   const options = [
-    { value: NO_GROUPING, label: t('dataTable.grouping.none') },
+    { value: NO_GROUPING, label: text.none },
     ...groupableColumns.map((column) => ({
       value: column.id,
       label: String(column.columnDef.header)
@@ -53,9 +53,7 @@ export function GroupByPicker<T>({ table }: { table: Table<T> }) {
       >
         <ListTree className="size-3.5" aria-hidden="true" />
         {/* Icon only in a narrow toolbar, as shadcn's data table hides its view button */}
-        <span className="sr-only @3xl:not-sr-only">
-          {t('dataTable.grouping.label')}
-        </span>
+        <span className="sr-only @3xl:not-sr-only">{text.button}</span>
         {activeLabel && (
           <span className="rounded-full bg-primary/10 px-1.5 text-2xs text-primary">
             {activeLabel}

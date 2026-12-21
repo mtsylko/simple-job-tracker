@@ -1,8 +1,8 @@
 import type { ComponentProps } from 'react';
 
-import { ROW_OPEN_CLASS, rowOpenHandlers } from '@/lib/row-open';
 import { cn } from '@job-tracker/ui/lib/utils';
 
+import { ROW_OPEN_CLASS, rowOpenHandlers } from './row-open';
 import { LIST_TABLE_ROW_CLASS } from './list-table-classes';
 
 /** One row of a list table; give it the grid template its labels use. */

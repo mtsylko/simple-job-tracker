@@ -207,7 +207,8 @@
     "showOpen": "Паказаць адкрытыя"
   },
   "list": {
-    "matchingCount": "Падыходзіць <filtered>{{filtered}}</filtered> з <total>{{total}}</total>"
+    "matchingCount": "Падыходзіць <filtered>{{filtered}}</filtered> з <total>{{total}}</total>",
+    "clearSelection": "Зняць вылучэнне"
   },
   "dataTable": {
     "resizeColumn": "Змяніць шырыню слупка «{{column}}»",

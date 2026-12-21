@@ -207,7 +207,8 @@
     "showOpen": "Pokaż otwarte"
   },
   "list": {
-    "matchingCount": "Pasuje <filtered>{{filtered}}</filtered> z <total>{{total}}</total>"
+    "matchingCount": "Pasuje <filtered>{{filtered}}</filtered> z <total>{{total}}</total>",
+    "clearSelection": "Wyczyść zaznaczenie"
   },
   "dataTable": {
     "resizeColumn": "Zmień szerokość kolumny {{column}}",

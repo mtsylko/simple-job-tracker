@@ -7,8 +7,7 @@ import type {
 } from '@job-tracker/shared';
 
 import { EmptyState } from '@/components/EmptyState';
-import { ListTable } from '@/components/ListTable/ListTable';
-import { ListTableLabels } from '@/components/ListTable/ListTableLabels';
+import { ListTable, ListTableLabels } from '@job-tracker/ui/list';
 import { Button } from '@job-tracker/ui/components/button';
 import { AddJobFieldDialog } from '@/features/job-fields/components/AddJobFieldDialog';
 import { JobFieldRow } from '@/features/job-fields/components/JobFieldRow';

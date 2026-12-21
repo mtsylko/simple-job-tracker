@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { NoValue } from '@/components/NoValue';
+import { NoValue } from '@job-tracker/ui/list';
 import { CvAttachmentViewer } from '@/features/cv-versions/components/CvAttachmentViewer';
 import { useCvAttachment } from '../use-cv-attachment';
 

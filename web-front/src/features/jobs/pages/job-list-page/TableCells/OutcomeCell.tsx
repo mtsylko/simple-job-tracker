@@ -1,4 +1,4 @@
-import { NoValue } from '@/components/NoValue';
+import { NoValue } from '@job-tracker/ui/list';
 import type { JobRow } from '@/features/jobs/types.ts';
 
 export function OutcomeCell({ outcome }: { outcome: JobRow['outcome'] }) {

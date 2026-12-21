@@ -7,9 +7,12 @@ import {
   FrameTableHeader,
   FrameTableRow
 } from '@job-tracker/ui/components/frame-table';
-import { VirtualSpacerRow } from '@/components/VirtualSpacerRow';
-import { useRootFontSize } from '@/hooks/use-root-font-size';
-import { useListScroller, useVirtualRows } from '@/hooks/use-virtual-rows';
+import { useRootFontSize } from '@job-tracker/ui/hooks/use-root-font-size';
+import {
+  useListScroller,
+  useVirtualRows,
+  VirtualSpacerRow
+} from '@job-tracker/ui/list';
 import { cn } from '@job-tracker/ui/lib/utils';
 import { DataTableHeaderCell } from './DataTableHeaderCell';
 import { DataTableRow } from './DataTableRow';

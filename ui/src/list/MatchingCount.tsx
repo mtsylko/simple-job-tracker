@@ -1,5 +1,4 @@
-import { Trans, useTranslation } from 'react-i18next';
-
+import { useUiLabels } from '@job-tracker/ui/labels';
 import { cn } from '@job-tracker/ui/lib/utils';
 
 /** Where every list shows it: under the table as in shadcn's data table, or in the toolbar on phones, where the foot of the list is a long scroll away. */
@@ -30,7 +29,7 @@ export function MatchingCount({
   columnInset?: keyof typeof COLUMN_INSET_CLASS;
   className?: string;
 }) {
-  const { t } = useTranslation('common');
+  const text = useUiLabels().matchingCount;
 
   // "0 of 0" says nothing the empty state does not, but the footer keeps its row so the frame ends on one line across tabs
   if (totalCount === 0) {
@@ -52,15 +51,17 @@ export function MatchingCount({
         className
       )}
     >
-      <Trans
-        t={t}
-        i18nKey="list.matchingCount"
-        values={{ filtered: filteredCount, total: totalCount }}
-        components={{
-          filtered: <span className="num font-medium text-foreground" />,
-          total: <span className="num" />
-        }}
-      />
+      {text.matching(
+        {
+          filtered: (
+            <span className="num font-medium text-foreground">
+              {filteredCount}
+            </span>
+          ),
+          total: <span className="num">{totalCount}</span>
+        },
+        { filtered: filteredCount, total: totalCount }
+      )}
     </p>
   );
 }

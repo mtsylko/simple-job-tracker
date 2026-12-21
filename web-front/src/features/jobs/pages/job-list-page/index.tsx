@@ -9,10 +9,12 @@ import { isClosed, type JobRow } from '@/features/jobs/types';
 import { exportApplicationsCSV } from '@/features/jobs/export-applications-csv';
 import { trackApplicationsExported } from '@/lib/analytics-events';
 
-import { DataTable } from '@/components/DataTable/DataTable';
-import { useDataTable } from '@/components/DataTable/use-data-table';
-import { useTableLayout } from '@/components/DataTable/use-table-layout';
-import { MatchingCount } from '@/components/MatchingCount';
+import {
+  DataTable,
+  useDataTable,
+  useTableLayout
+} from '@job-tracker/ui/data-table';
+import { MatchingCount } from '@job-tracker/ui/list';
 import { Modal } from '@/components/Modal';
 import { EmptyState, type EmptyStateAction } from '@/components/EmptyState';
 import { BlacklistDialog } from '@/features/companies/components/BlacklistDialog';

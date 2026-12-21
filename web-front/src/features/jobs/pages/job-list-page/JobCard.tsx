@@ -2,7 +2,7 @@ import { memo, type Ref } from 'react';
 
 import { formatDisplayDate } from '@/lib/format-date';
 import type { JobRow } from '@/features/jobs/types';
-import { rowOpenHandlers, ROW_OPEN_CLASS } from '@/lib/row-open';
+import { rowOpenHandlers, ROW_OPEN_CLASS } from '@job-tracker/ui/list';
 import { cn } from '@job-tracker/ui/lib/utils';
 
 import { CompanyCell } from './TableCells/CompanyCell';

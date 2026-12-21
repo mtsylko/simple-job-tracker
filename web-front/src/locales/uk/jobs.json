@@ -99,7 +99,6 @@
       "closeAs": "Закрити як",
       "reopen": "Відкрити знову",
       "export": "Експорт у CSV",
-      "clear": "Зняти виділення",
       "closedToast_one": "Закрито {{count}} відгук: {{outcome}}",
       "closedToast_few": "Закрито {{count}} відгуки: {{outcome}}",
       "closedToast_many": "Закрито {{count}} відгуків: {{outcome}}",

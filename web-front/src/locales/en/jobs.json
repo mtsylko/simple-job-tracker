@@ -97,7 +97,6 @@
       "closeAs": "Close as",
       "reopen": "Reopen",
       "export": "Export CSV",
-      "clear": "Clear selection",
       "closedToast_one": "{{count}} application closed as {{outcome}}",
       "closedToast_other": "{{count}} applications closed as {{outcome}}",
       "reopenedToast_one": "{{count}} application reopened",

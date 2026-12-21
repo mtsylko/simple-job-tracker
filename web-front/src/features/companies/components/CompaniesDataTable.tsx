@@ -8,19 +8,19 @@ import type {
 } from '@tanstack/react-table';
 import { normalizeCompanyName, type CompanySummary } from '@job-tracker/shared';
 
-import { DataTable } from '@/components/DataTable/DataTable';
-import { SELECT_COLUMN_ID } from '@/components/DataTable/column-pinning';
-import { selectColumn } from '@/components/DataTable/select-column';
-import { useDataTable } from '@/components/DataTable/use-data-table';
 import {
+  DataTable,
+  SELECT_COLUMN_ID,
+  selectColumn,
+  useDataTable,
   useTableLayout,
   type TableLayoutConfig
-} from '@/components/DataTable/use-table-layout';
-import { NoValue } from '@/components/NoValue';
+} from '@job-tracker/ui/data-table';
+import { NoValue } from '@job-tracker/ui/list';
 import { StatusBadge } from '@/components/StatusBadge';
 import { CompanyListName } from '@/features/companies/components/CompanyListName';
 import { CompanyRowMenu } from '@/features/companies/components/CompanyRowMenu';
-import { useAtRootSize } from '@/hooks/use-root-font-size';
+import { useAtRootSize } from '@job-tracker/ui/hooks/use-root-font-size';
 import { formatDisplayDate } from '@/lib/format-date';
 
 const PINNED_COLUMN_IDS = [SELECT_COLUMN_ID, 'name'];

@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { Table } from '@tanstack/react-table';
 
-import { ColumnPicker } from '@/components/DataTable/ColumnPicker';
-import { GroupByPicker } from '@/components/DataTable/GroupByPicker';
+import { ColumnPicker, GroupByPicker } from '@job-tracker/ui/data-table';
 import {
   SelectField,
   type SelectFieldOption

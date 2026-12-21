@@ -1,4 +1,4 @@
-import { NoValue } from '@/components/NoValue';
+import { NoValue } from '@job-tracker/ui/list';
 
 export function DateCell({ value }: { value: string }) {
   const trimmed = value.trim();

@@ -99,7 +99,6 @@
       "closeAs": "Закрыць як",
       "reopen": "Адкрыць зноў",
       "export": "Экспарт у CSV",
-      "clear": "Зняць вылучэнне",
       "closedToast_one": "Закрыты {{count}} водгук: {{outcome}}",
       "closedToast_few": "Закрыта {{count}} водгукі: {{outcome}}",
       "closedToast_many": "Закрыта {{count}} водгукаў: {{outcome}}",

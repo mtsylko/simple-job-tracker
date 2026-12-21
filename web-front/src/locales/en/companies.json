@@ -34,7 +34,6 @@
     "selection": {
       "toolbar": "Selected companies",
       "selected": "{{count}} selected",
-      "clear": "Clear selection",
       "merge": "Merge"
     }
   },
