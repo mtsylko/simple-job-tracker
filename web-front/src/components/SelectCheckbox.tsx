@@ -1,4 +1,4 @@
-import { Checkbox } from '@/components/ui/checkbox';
+import { Checkbox } from '@job-tracker/ui/components/checkbox';
 
 /** The label fills the cell, so a near miss toggles the box instead of opening the row. */
 export function SelectCheckbox({

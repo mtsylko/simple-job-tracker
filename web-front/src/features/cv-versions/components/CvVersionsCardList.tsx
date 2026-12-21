@@ -11,7 +11,7 @@ import {
   ROW_OPENER_CLASS,
   rowOpenHandlers
 } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import { CvRowMenu } from './CvRowMenu';
 

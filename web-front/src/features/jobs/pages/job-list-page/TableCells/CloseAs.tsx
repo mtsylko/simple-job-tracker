@@ -4,12 +4,12 @@ import { useTranslation } from 'react-i18next';
 import {
   DropdownMenuContent,
   DropdownMenuItem
-} from '@/components/ui/dropdown-menu';
+} from '@job-tracker/ui/components/dropdown-menu';
 import {
   DropdownMenuSub,
   DropdownMenuSubTrigger
-} from '@/components/ui/dropdown-menu-sub';
-import { Sheet } from '@/components/ui/sheet';
+} from '@job-tracker/ui/components/dropdown-menu-sub';
+import { Sheet } from '@job-tracker/ui/components/sheet';
 import type { JobRow } from '@/features/jobs/types';
 import { useJobOutcomeOptions } from '@/features/jobs/use-job-outcome-options';
 

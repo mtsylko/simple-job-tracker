@@ -8,13 +8,13 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
+} from '@job-tracker/ui/components/dropdown-menu';
 import { useCurrentUser } from '@/features/auth/use-current-user';
 import { clearTaxonomyCache } from '@/features/taxonomies/taxonomy-store';
 import { useAnalyticsConsentStore } from '@/lib/analytics-consent-store';
 import { isAnalyticsEnabled } from '@/lib/google-analytics';
 import { GitHubIcon, SOURCE_REPO_URL } from '@/lib/source-repo';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import { ROUTES } from '@/app/routes';
 import { LanguageSubmenu } from '@/app/LanguageSubmenu';

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { ROUTES } from '@/app/routes';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import { trackLogin } from '@/lib/analytics-events';
 import { keepReturnTo } from '@/lib/session-expiry';
 

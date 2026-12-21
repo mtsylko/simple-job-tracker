@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useSortable } from '@dnd-kit/react/sortable';
 import { GripVertical } from 'lucide-react';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** Drags by its handle only, so inputs keep text selection; `Field` already owns `group/field`. */
 export function SortableFormField({

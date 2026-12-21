@@ -6,7 +6,7 @@ import {
   type JobPreset
 } from '@job-tracker/shared';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** Step one: one card per profession preset, and "Other" as a row of its own. */
 export function PresetPickStep({

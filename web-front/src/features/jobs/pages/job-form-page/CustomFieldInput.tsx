@@ -5,12 +5,16 @@ import type {
 } from '@job-tracker/shared';
 
 import { ClearableSelectField } from '@/components/ClearableSelectField';
-import { CheckboxField } from '@/components/ui/checkbox-field';
+import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
 import { LocalizedDatePicker } from '@/components/LocalizedDatePicker';
-import { Field, FieldError, FieldLabel } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
-import { MultiSelectField } from '@/components/ui/multi-select-field';
-import { Textarea } from '@/components/ui/textarea';
+import {
+  Field,
+  FieldError,
+  FieldLabel
+} from '@job-tracker/ui/components/field';
+import { Input } from '@job-tracker/ui/components/input';
+import { MultiSelectField } from '@job-tracker/ui/components/multi-select-field';
+import { Textarea } from '@job-tracker/ui/components/textarea';
 import {
   LOCALE_DATE_DISPLAY_FORMAT,
   LOCALE_DATE_PLACEHOLDER

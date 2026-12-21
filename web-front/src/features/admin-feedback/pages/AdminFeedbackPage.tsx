@@ -4,7 +4,7 @@ import type { AdminFeedback } from '@job-tracker/shared';
 
 import { EmptyState } from '@/components/EmptyState';
 import { PageTabs } from '@/components/PageTabs';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Skeleton } from '@job-tracker/ui/components/skeleton';
 import { FeedbackItem } from '@/features/admin-feedback/components/FeedbackItem';
 import type { AdminFeedbackState } from '@/features/admin-feedback/use-admin-feedback';
 import { pageTabParser, usePageTab } from '@/hooks/use-page-tab';

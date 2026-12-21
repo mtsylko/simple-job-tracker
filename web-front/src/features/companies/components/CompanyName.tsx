@@ -6,7 +6,7 @@ import { companyPath } from '@/app/routes';
 import type { CompanyPageState } from '@/features/companies/company-paths';
 import { useListSearch } from '@/hooks/use-list-search';
 import { ROW_OPENER, ROW_OPENER_CLASS } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** Name over a fixed-height subline, so rows match on both tabs with or without the marker. */
 export function CompanyName({

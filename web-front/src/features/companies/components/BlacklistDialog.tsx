@@ -2,8 +2,8 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Modal } from '@/components/Modal';
-import { Field, FieldLabel } from '@/components/ui/field';
-import { Textarea } from '@/components/ui/textarea';
+import { Field, FieldLabel } from '@job-tracker/ui/components/field';
+import { Textarea } from '@job-tracker/ui/components/textarea';
 
 interface BlacklistDialogProps {
   company: string | null;

@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
-import { Checkbox } from '@/components/ui/checkbox';
-import { cn } from '@/lib/utils';
+import { Checkbox } from '@job-tracker/ui/components/checkbox';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 export type PresetChoice = {
   key: string;

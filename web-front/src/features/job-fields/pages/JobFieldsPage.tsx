@@ -9,12 +9,12 @@ import type {
 import { EmptyState } from '@/components/EmptyState';
 import { ListTable } from '@/components/ListTable/ListTable';
 import { ListTableLabels } from '@/components/ListTable/ListTableLabels';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import { AddJobFieldDialog } from '@/features/job-fields/components/AddJobFieldDialog';
 import { JobFieldRow } from '@/features/job-fields/components/JobFieldRow';
 import { JOB_FIELD_GRID_CLASS } from '@/features/job-fields/job-field-grid';
 import type { JobFieldsState } from '@/features/job-fields/use-job-fields';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 export function JobFieldsPage({
   state,

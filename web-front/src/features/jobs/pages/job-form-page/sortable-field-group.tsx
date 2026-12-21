@@ -2,8 +2,8 @@ import type { ReactElement } from 'react';
 import { DragDropProvider } from '@dnd-kit/react';
 import { move } from '@dnd-kit/helpers';
 
-import { FieldGroup } from '@/components/ui/field';
-import { cn } from '@/lib/utils';
+import { FieldGroup } from '@job-tracker/ui/components/field';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import { SortableFormField } from './sortable-form-field';
 

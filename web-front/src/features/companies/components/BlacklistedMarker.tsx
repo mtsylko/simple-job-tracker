@@ -5,7 +5,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger
-} from '@/components/ui/tooltip';
+} from '@job-tracker/ui/components/tooltip';
 
 /** The red dot and word a blacklisted company carries wherever it is listed, reason in the tooltip. */
 export function BlacklistedMarker({

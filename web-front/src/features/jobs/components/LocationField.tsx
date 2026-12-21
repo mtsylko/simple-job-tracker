@@ -2,11 +2,15 @@ import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MapPin } from 'lucide-react';
 
-import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import {
+  Field,
+  FieldError,
+  FieldLabel
+} from '@job-tracker/ui/components/field';
 import {
   SearchComboboxField,
   type SearchComboboxOption
-} from '@/components/ui/search-combobox-field';
+} from '@job-tracker/ui/components/search-combobox-field';
 import { suggestLocations } from '@/features/jobs/job-api';
 import { useSearchComboboxLabels } from '@/lib/ui-labels';
 

@@ -6,7 +6,7 @@ import { GroupByPicker } from '@/components/DataTable/GroupByPicker';
 import {
   SelectField,
   type SelectFieldOption
-} from '@/components/ui/select-field';
+} from '@job-tracker/ui/components/select-field';
 import type { JobRow, JobScope } from '@/features/jobs/types';
 
 interface ListToolbarProps {

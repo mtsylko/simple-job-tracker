@@ -10,9 +10,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem
-} from '@/components/ui/sidebar';
+} from '@job-tracker/ui/components/sidebar';
 import { getViewAs } from '@/lib/view-as';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** The sidebar's foot row, after shadcn's NavSecondary; the layout owns the dialog it opens. */
 export function FeedbackNavItem({

@@ -1,0 +1,325 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/golos-text';
+@import '@fontsource-variable/jetbrains-mono';
+/* The primitives' own classes, wherever the package is installed. */
+@source '..';
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================================
+   Job Tracker — cool neutral palette
+   Blue accent on slate. Golos Text for everything: headings (by weight and
+   size, never a second face), UI, body and figures (tabular). JetBrains Mono
+   for code and raw text. Both carry Cyrillic, so every locale sets the same
+   faces.
+
+   The --warm-* / --clay-* token names predate this palette and are kept
+   because ~80 call sites generate Tailwind utilities from them (bg-clay,
+   text-ink-2, border-warm-line). Renaming is mechanical but belongs in its
+   own commit — read them as "surface" and "accent".
+   ========================================================================= */
+
+:root {
+  /* Type stacks */
+  --sans:    'Golos Text Variable', 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono:    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  /* Raw brand palette ------------------------------------------------------ */
+  --warm-bg:        #f5f7fa;   /* page background */
+  --warm-surface:   #ffffff;   /* cards / inputs hover */
+  --warm-surface-2: #eceff4;   /* sidebar / muted strip */
+  --warm-line:      #dde2ea;   /* hairline border — decorative, 1.2:1 */
+  /* Stronger border: rims checkboxes and inputs, which are UI components under
+     WCAG 1.4.11 and therefore need 3:1, not the hairline's decorative weight.
+     3.65:1 on --warm-surface, 3.17:1 on the darker --warm-surface-2. */
+  --warm-line-2:    #79879b;
+
+  /* Text colours are tuned so every one of them clears WCAG AA (4.5:1) against
+     all three light surfaces — --warm-surface-2 is the darkest and therefore
+     the binding constraint. Verify with the ratios in the comments below
+     before retuning any of them; --ink-3 alone backs ~100 call sites via
+     --muted-foreground, so a small nudge here is a site-wide change. */
+  --ink:    #1b2431;           /* primary text        — 13.6:1 on surface-2 */
+  --ink-2:  #4a5568;           /* secondary text      —  6.5:1 on surface-2 */
+  --ink-3:  #616b7e;           /* tertiary / placeholder — 4.7:1 on surface-2 */
+
+  /* Table row hover. Opaque on purpose: the jobs table pins its first and last
+     column, and a translucent tint would let the scrolled columns show through
+     them. Both inputs flip per theme, so this needs no dark counterpart. */
+  --row-hover: color-mix(in srgb, var(--ink) 3%, var(--warm-surface));
+
+  --clay:        #1d5bbf;      /* primary accent — 5.5:1 as text, 6.4:1 under white */
+  --clay-hover:  #17499a;
+  --clay-soft:   #dde8f9;      /* accent backgrounds (chips, focus halo) */
+  --clay-ink:    #17427f;      /* accent foreground on light — 8.0:1 on clay-soft */
+
+  --ok:     #1c6b45;
+  --warn:   #7d5a12;
+  /* --danger is the solid fill (button backgrounds under white text); it must
+     stay dark in BOTH themes for `bg-danger text-white` to hold up. Danger text
+     and icons on a surface use --danger-ink, which flips per theme. */
+  --danger:     #b02a1d;
+  --danger-ink: var(--danger);
+
+  font: 17px/1.55 var(--sans);
+  letter-spacing: -0.005em;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--warm-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* shadcn token mapping --------------------------------------------------- */
+  --background:           var(--warm-bg);
+  --foreground:           var(--ink);
+  --card:                 var(--warm-surface);
+  --card-foreground:      var(--ink);
+  --popover:              var(--warm-surface);
+  --popover-foreground:   var(--ink);
+  --primary:              var(--clay);
+  --primary-foreground:   #ffffff;
+  --secondary:            var(--warm-surface-2);
+  --secondary-foreground: var(--ink);
+  --muted:                var(--warm-surface-2);
+  --muted-foreground:     var(--ink-3);
+  --accent:               var(--clay-soft);
+  --accent-foreground:    var(--clay-ink);
+  --destructive:          var(--danger);
+  --input:                var(--warm-line);
+  --border:               var(--warm-line);
+  --ring:                 color-mix(in srgb, var(--clay) 55%, transparent);
+
+  --radius: 0.5rem;
+
+  --sidebar:                       var(--warm-surface-2);
+  --sidebar-foreground:            var(--ink-2);
+  --sidebar-primary:               var(--clay);
+  --sidebar-primary-foreground:    #ffffff;
+  --sidebar-accent:                var(--warm-surface);
+  --sidebar-accent-foreground:     var(--ink);
+  --sidebar-border:                var(--warm-line);
+  --sidebar-ring:                  var(--ring);
+}
+
+/* Dark theme: the same roles, retuned for a dark surface ------------------ */
+.dark {
+  color-scheme: dark;
+
+  --warm-bg:        #111620;
+  --warm-surface:   #161c27;
+  --warm-surface-2: #1d2532;
+  --warm-line:      #2a3444;
+  --warm-line-2:    #586880;    /* 3.0:1 on surface — see the light-mode note */
+
+  --ink:    #e7ecf4;           /* 13.0:1 on surface-2 */
+  --ink-2:  #b2bccd;           /*  8.1:1 on surface-2 */
+  --ink-3:  #8a95a8;           /*  5.1:1 on surface-2 */
+
+  --clay:        #6aa5f5;
+  /* Hover LIGHTENS here — the light theme darkens on hover, and inheriting that
+     direction made link hover drop contrast (4.05:1) instead of raising it. */
+  --clay-hover:  #8dbcff;
+  --clay-soft:   rgba(106, 165, 245, 0.18);
+  --clay-ink:    #a8c9fb;
+
+  /* Status colours inherit from :root, where they are tuned for dark-on-light.
+     On a dark surface they invert: the light --danger sits at 2.34:1 and --ok at
+     2.38:1. --danger itself stays put so `bg-danger text-white` keeps working;
+     only the text-role tokens lighten. */
+  --danger-ink: #e0796c;
+  --ok:         #5aa87c;
+  --warn:       #c9a03c;
+
+  --background:           var(--warm-bg);
+  --foreground:           var(--ink);
+  --card:                 var(--warm-surface);
+  --card-foreground:      var(--ink);
+  --popover:              var(--warm-surface);
+  --popover-foreground:   var(--ink);
+  --primary:              var(--clay);
+  --primary-foreground:   #111620;
+  --secondary:            var(--warm-surface-2);
+  --secondary-foreground: var(--ink);
+  --muted:                var(--warm-surface-2);
+  --muted-foreground:     var(--ink-3);
+  --accent:               var(--clay-soft);
+  --accent-foreground:    var(--clay-ink);
+  --destructive:          #c33b2b;
+  --input:                var(--warm-line);
+  --border:               var(--warm-line);
+  --ring:                 color-mix(in srgb, var(--clay) 60%, transparent);
+
+  --sidebar:                       var(--warm-surface-2);
+  --sidebar-foreground:            var(--ink-2);
+  --sidebar-primary:               var(--clay);
+  --sidebar-primary-foreground:    #111620;
+  --sidebar-accent:                var(--warm-surface);
+  --sidebar-accent-foreground:     var(--ink);
+  --sidebar-border:                var(--warm-line);
+  --sidebar-ring:                  var(--ring);
+}
+
+/* Typography -------------------------------------------------------------- */
+/* Layered, so a class on the element wins; unlayered, these beat every utility. */
+@layer base {
+  h1, h2, h3, h4 {
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 24px 0 6px;
+    @media (width < theme(--breakpoint-lg)) {
+      font-size: 1.875rem;
+      margin: 18px 0 6px;
+    }
+  }
+  h2 {
+    font-size: 1.375rem;
+    line-height: 1.2;
+    margin: 0 0 8px;
+    @media (width < theme(--breakpoint-lg)) {
+      font-size: 1.1875rem;
+    }
+  }
+  h3 { font-size: 1.125rem; line-height: 1.25; margin: 0 0 4px; }
+
+  a { color: var(--clay); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--clay-hover); }
+
+  code, kbd, samp, pre {
+    font-family: var(--mono);
+    font-feature-settings: 'tnum';
+  }
+}
+
+::placeholder { color: var(--ink-3); }
+
+::selection { background: var(--clay-soft); color: var(--clay-ink); }
+
+/* Toast action (Undo): in the toast's own colour, not sonner's ink-on-white default. Outranks sonner's three-attribute rule. */
+[data-sonner-toast][data-rich-colors] [data-button][data-action] {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  color: inherit;
+}
+[data-sonner-toast][data-rich-colors] [data-button][data-action]:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+/* The extra attribute outranks sonner's own rules, so toasts use the app's text sizes. */
+[data-sonner-toaster] [data-sonner-toast][data-styled=true] { font-size: 13px; }
+[data-sonner-toaster] [data-sonner-toast][data-styled=true] [data-button] { font-size: 12px; }
+
+/* Tailwind layer ---------------------------------------------------------- */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--sans);
+    font-size: 14px;
+  }
+  html {
+    font-family: var(--sans);
+  }
+
+  .font-mono {
+    font-family: var(--mono);
+    font-feature-settings: 'tnum';
+  }
+  /* Figures stay in the text face; tabular digits keep columns aligned. */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Section labels — use class="section-label" */
+  .section-label {
+    font-size: 13px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+}
+
+/* Theme inline (Tailwind v4 token export) --------------------------------- */
+@theme inline {
+  --font-sans:  'Golos Text Variable', sans-serif;
+  --font-mono:  'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-background:            var(--background);
+  --color-foreground:            var(--foreground);
+  --color-card:                  var(--card);
+  --color-card-foreground:       var(--card-foreground);
+  --color-popover:               var(--popover);
+  --color-popover-foreground:    var(--popover-foreground);
+  --color-primary:               var(--primary);
+  --color-primary-foreground:    var(--primary-foreground);
+  --color-secondary:             var(--secondary);
+  --color-secondary-foreground:  var(--secondary-foreground);
+  --color-muted:                 var(--muted);
+  --color-muted-foreground:      var(--muted-foreground);
+  --color-accent:                var(--accent);
+  --color-accent-foreground:     var(--accent-foreground);
+  --color-destructive:           var(--destructive);
+  --color-border:                var(--border);
+  --color-input:                 var(--input);
+  --color-ring:                  var(--ring);
+
+  --color-sidebar:                       var(--sidebar);
+  --color-sidebar-foreground:            var(--sidebar-foreground);
+  --color-sidebar-primary:               var(--sidebar-primary);
+  --color-sidebar-primary-foreground:    var(--sidebar-primary-foreground);
+  --color-sidebar-accent:                var(--sidebar-accent);
+  --color-sidebar-accent-foreground:     var(--sidebar-accent-foreground);
+  --color-sidebar-border:                var(--sidebar-border);
+  --color-sidebar-ring:                  var(--sidebar-ring);
+
+  /* Raw brand palette — usable as Tailwind utilities (bg-clay, text-ink-2, etc.) */
+  --color-warm-bg:        var(--warm-bg);
+  --color-warm-surface:   var(--warm-surface);
+  --color-warm-surface-2: var(--warm-surface-2);
+  --color-warm-line:      var(--warm-line);
+  --color-warm-line-2:    var(--warm-line-2);
+  --color-row-hover:      var(--row-hover);
+  --color-ink:            var(--ink);
+  --color-ink-2:          var(--ink-2);
+  --color-ink-3:          var(--ink-3);
+  --color-clay:           var(--clay);
+  --color-clay-hover:     var(--clay-hover);
+  --color-clay-soft:      var(--clay-soft);
+  --color-clay-ink:       var(--clay-ink);
+  --color-ok:             var(--ok);
+  --color-warn:           var(--warn);
+  --color-danger:         var(--danger);
+  --color-danger-ink:     var(--danger-ink);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Text is fixed in px and never passes 14px; text-base and up are for headings, which follow the root. */
+  --text-2xs: 12px;  /* micro labels, kbd hints, counters */
+  --text-xs:  13px;
+  --text-xs--line-height: calc(17 / 13);
+  --text-sm:  14px;
+
+  /* Display headings: tighter leading than leading-tight (1.25), less tracking than tracking-tight (-0.025em). */
+  --leading-display:  1.08;
+  --tracking-display: -0.01em;
+
+  --color-danger-hover: #93231a;
+
+  --shadow-popover: 0 1px 2px rgba(0, 0, 0, .05), 0 12px 24px -8px rgba(27, 36, 49, .18), 0 32px 64px -16px rgba(27, 36, 49, .22);
+  --shadow-danger: 0 1px 0 rgba(0, 0, 0, .05), 0 1px 2px rgba(176, 42, 29, .25);
+}

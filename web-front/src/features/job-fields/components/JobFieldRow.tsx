@@ -10,9 +10,9 @@ import {
 import { ListTableCell } from '@/components/ListTable/ListTableCell';
 import { ListTableRow } from '@/components/ListTable/ListTableRow';
 import { Modal } from '@/components/Modal';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
+import { Button } from '@job-tracker/ui/components/button';
+import { Checkbox } from '@job-tracker/ui/components/checkbox';
+import { Input } from '@job-tracker/ui/components/input';
 import { JOB_FIELD_GRID_CLASS } from '@/features/job-fields/job-field-grid';
 import {
   useFieldTypeChange,

@@ -5,13 +5,13 @@ import { ArrowLeft, FileText } from 'lucide-react';
 import { ROUTES } from '@/app/routes';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadingState } from '@/components/LoadingState';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import {
   Card,
   CardDescription,
   CardHeader,
   CardTitle
-} from '@/components/ui/card';
+} from '@job-tracker/ui/components/card';
 import { CvVersionFormPage } from '@/features/cv-versions/pages/cv-version-form-page';
 import { useCvVersionsStore } from '@/features/cv-versions/cv-version-store';
 import type { CvVersionFormValues } from '@/features/cv-versions/types';

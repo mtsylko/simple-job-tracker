@@ -4,19 +4,24 @@ import { RefreshCw } from 'lucide-react';
 import { z } from 'zod';
 
 import { LocalizedDatePicker } from '@/components/LocalizedDatePicker';
-import { CheckboxField } from '@/components/ui/checkbox-field';
+import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
 import {
   LOCALE_DATE_DISPLAY_FORMAT,
   LOCALE_DATE_PLACEHOLDER
 } from '@/lib/format-date';
-import { Field, FieldError, FieldLabel, FieldSet } from '@/components/ui/field';
+import {
+  Field,
+  FieldError,
+  FieldLabel,
+  FieldSet
+} from '@job-tracker/ui/components/field';
 import { FormSectionLegend } from '@/components/FormSection';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput
-} from '@/components/ui/input-group';
+} from '@job-tracker/ui/components/input-group';
 import { CompanyCombobox } from '@/features/jobs/components/CompanyCombobox';
 import type { JobFormValues } from '@/features/jobs/types';
 

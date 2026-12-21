@@ -8,10 +8,10 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
+} from '@job-tracker/ui/components/dropdown-menu';
 import { LANGUAGES, isLanguage } from '@/app/language';
 import { setLanguage } from '@/i18n';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** The signed-out counterpart of the user menu's language submenu. */
 export function SignInLanguageSwitch() {

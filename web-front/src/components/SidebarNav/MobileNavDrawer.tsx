@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ROUTES } from '@/app/routes';
 import { SidebarUserMenu } from '@/components/SidebarUserMenu';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 
 // The phone's navigation, after Material 3's modal navigation drawer.
 export function MobileNavDrawer({

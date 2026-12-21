@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { Spinner } from '@/components/ui/spinner';
+import { Spinner } from '@job-tracker/ui/components/spinner';
 
 /** Shown while an auth gate waits on the session probe, so a slow API never shows a blank page. */
 export function AuthGateLoader() {

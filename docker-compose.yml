@@ -36,6 +36,7 @@ services:
       - ./yarn.lock:/app/yarn.lock:ro
       - ./.yarnrc.yml:/app/.yarnrc.yml:ro
       - ./web-front/package.json:/app/web-front/package.json:ro
+      - ./ui/package.json:/app/ui/package.json:ro
       - ./web-api:/app/web-api
       - ./shared:/app/shared
 
@@ -58,6 +59,7 @@ services:
       - ./.yarnrc.yml:/app/.yarnrc.yml:ro
       - ./web-api/package.json:/app/web-api/package.json:ro
       - ./web-front:/app/web-front
+      - ./ui:/app/ui
       # A host Vite shares the bind mount and would delete this one's optimized deps.
       - front_vite_cache:/app/web-front/node_modules/.vite
       - ./shared:/app/shared

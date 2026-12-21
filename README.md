@@ -47,11 +47,12 @@ TypeScript end to end.
 
 ## Architecture
 
-A Yarn 4 monorepo with three workspaces:
+A Yarn 4 monorepo with four workspaces:
 
 ```
 web-api/    the REST API
 web-front/  the single-page app
+ui/         the shadcn components and the theme the app is drawn with
 shared/     types and constants that both sides import
 ```
 

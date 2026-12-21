@@ -15,10 +15,10 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
+} from '@job-tracker/ui/components/dropdown-menu';
 import { isClosed, type JobRow } from '@/features/jobs/types.ts';
 import { ROW_OPENER } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import type { OutcomePick } from '../use-status-change';
 import { CloseAsSheet, CloseAsSubmenu } from './CloseAs';

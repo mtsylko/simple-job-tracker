@@ -12,7 +12,7 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@/components/ui/table';
+} from '@job-tracker/ui/components/table';
 import { AnalyticsCard } from '@/features/analytics/components/AnalyticsCard';
 import {
   MIN_COMPANIES_FOR_RATE,
@@ -26,7 +26,7 @@ import {
   ROW_OPENER_CLASS,
   rowOpenHandlers
 } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 const COLLAPSED_ROW_COUNT = 5;
 

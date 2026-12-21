@@ -8,7 +8,7 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput
-} from '@/components/ui/input-group';
+} from '@job-tracker/ui/components/input-group';
 import {
   AdminUsersTable,
   AdminUsersTableSkeleton
@@ -20,7 +20,7 @@ import {
   summarizeActivity
 } from '@/features/admin-users/user-activity';
 import { SCROLLING_FRAME_CLASS } from '@/lib/scrolling-table';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 export function AdminUsersPage({
   state,

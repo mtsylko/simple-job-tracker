@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LogOut } from 'lucide-react';
 
-import { SidebarTrigger } from '@/components/ui/sidebar';
+import { SidebarTrigger } from '@job-tracker/ui/components/sidebar';
 
 import { useRouteMeta } from './route-meta';
 

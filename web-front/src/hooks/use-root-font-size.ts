@@ -20,7 +20,7 @@ function subscribe(onChange: () => void): () => void {
   return () => window.removeEventListener('resize', handleResize);
 }
 
-/** The root font size in px, as index.css sets it; re-read on resize in case a media rule changes it. */
+/** The root font size in px, as the ui theme sets it; re-read on resize in case a media rule changes it. */
 export function useRootFontSize(): number {
   return useSyncExternalStore(subscribe, getRootFontSize);
 }

@@ -1,17 +1,17 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 
-import { CheckboxField } from '@/components/ui/checkbox-field';
+import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
   FieldSet
-} from '@/components/ui/field';
+} from '@job-tracker/ui/components/field';
 import { FormSectionLegend } from '@/components/FormSection';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@job-tracker/ui/components/input';
+import { Textarea } from '@job-tracker/ui/components/textarea';
 import { companyPath } from '@/app/routes';
 import {
   companiesBackPath,

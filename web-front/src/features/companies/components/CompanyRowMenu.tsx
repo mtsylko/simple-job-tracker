@@ -8,10 +8,10 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
+} from '@job-tracker/ui/components/dropdown-menu';
 import { canDelete } from '@/features/companies/company-paths';
 import { ROW_OPENER } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** One menu per row, as in the applications table; the items follow the company's blacklist state. */
 export function CompanyRowMenu({

@@ -11,11 +11,11 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@/components/ui/table';
+} from '@job-tracker/ui/components/table';
 import { CompanyListName } from '@/features/companies/components/CompanyListName';
 import { CompanyRowMenu } from '@/features/companies/components/CompanyRowMenu';
 import { ROW_OPEN_CLASS, rowOpenHandlers } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** The Companies list on a phone, where the desktop table's other columns and ticking do not fit. */
 export function CompaniesPhoneTable({

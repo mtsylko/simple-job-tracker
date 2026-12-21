@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 
 import { ROW_OPEN_CLASS, rowOpenHandlers } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import { LIST_TABLE_ROW_CLASS } from './list-table-classes';
 

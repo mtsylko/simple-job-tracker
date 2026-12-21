@@ -1,8 +1,8 @@
 import type { ComponentProps } from 'react';
 
-import { FieldLegend } from '@/components/ui/field';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { cn } from '@/lib/utils';
+import { FieldLegend } from '@job-tracker/ui/components/field';
+import { useIsMobile } from '@job-tracker/ui/hooks/use-mobile';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 // Phones have no room for section names, so there the legend is for screen readers only
 export function FormSectionLegend({

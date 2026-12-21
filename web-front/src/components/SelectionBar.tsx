@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { X } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 
 /** Floats over a table's foot, so it never shifts the list: the selected count, the actions, and Clear. */
 export function SelectionBar({

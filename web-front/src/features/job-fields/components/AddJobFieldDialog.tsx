@@ -8,10 +8,14 @@ import {
 } from '@job-tracker/shared';
 
 import { Modal } from '@/components/Modal';
-import { CheckboxField } from '@/components/ui/checkbox-field';
-import { Field, FieldError, FieldLabel } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
-import { SelectField } from '@/components/ui/select-field';
+import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
+import {
+  Field,
+  FieldError,
+  FieldLabel
+} from '@job-tracker/ui/components/field';
+import { Input } from '@job-tracker/ui/components/input';
+import { SelectField } from '@job-tracker/ui/components/select-field';
 
 import { OptionsEditor } from './OptionsEditor';
 

@@ -8,15 +8,15 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel
-} from '@/components/ui/dropdown-menu';
+} from '@job-tracker/ui/components/dropdown-menu';
 import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem
-} from '@/components/ui/sidebar';
-import { cn } from '@/lib/utils';
+} from '@job-tracker/ui/components/sidebar';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import {
   NAV_ROW_CLASS,

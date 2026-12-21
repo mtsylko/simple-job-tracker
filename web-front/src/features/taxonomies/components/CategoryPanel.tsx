@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { EmptyState, type EmptyStateContent } from '@/components/EmptyState';
 import { ListTable } from '@/components/ListTable/ListTable';
 import { ListTableLabels } from '@/components/ListTable/ListTableLabels';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** The frame every category list sits in: column labels and rows. */
 export function CategoryPanel({

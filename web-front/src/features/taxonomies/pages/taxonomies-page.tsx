@@ -11,7 +11,7 @@ import {
   CATEGORY_KIND_BY_SLUG,
   type CategorySlug
 } from '@/features/taxonomies/categories';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import { AddOptionDialog } from '@/features/taxonomies/components/AddOptionDialog';
 import { TaxonomySection } from '@/features/taxonomies/components/taxonomy-section';
 import { StatusManagerSection } from '@/features/taxonomies/components/StatusManager/StatusManagerSection';

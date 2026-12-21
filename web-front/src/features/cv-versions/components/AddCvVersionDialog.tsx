@@ -2,9 +2,9 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Modal } from '@/components/Modal';
-import { Field, FieldLabel } from '@/components/ui/field';
-import { FileUploadField } from '@/components/ui/file-upload-field';
-import { Input } from '@/components/ui/input';
+import { Field, FieldLabel } from '@job-tracker/ui/components/field';
+import { FileUploadField } from '@job-tracker/ui/components/file-upload-field';
+import { Input } from '@job-tracker/ui/components/input';
 import { useCvVersionsStore } from '@/features/cv-versions/cv-version-store';
 import { emptyCvVersionFormValues } from '@/features/cv-versions/types';
 import { useCvAttachmentUpload } from '@/features/cv-versions/use-cv-attachment-upload';

@@ -7,7 +7,7 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet
-} from '@/components/ui/field';
+} from '@job-tracker/ui/components/field';
 import { ClearableSelectField } from '@/components/ClearableSelectField';
 import { type JobFormValues } from '@/features/jobs/types';
 import { statusBadgeStyle } from '@/features/jobs/status-badge-colors';

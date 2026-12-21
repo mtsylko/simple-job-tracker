@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { jobEditPath } from '@/app/routes';
 import { LoadingState } from '@/components/LoadingState';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import { useJobsStore } from '@/features/jobs/job-store';
 import { JobListPage } from '@/features/jobs/pages/job-list-page';
 import { getPersistedListSearch } from '@/features/jobs/pages/job-list-page/use-job-list-url-filters';

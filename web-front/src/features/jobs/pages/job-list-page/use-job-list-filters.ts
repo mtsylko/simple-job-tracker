@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { normalizeCompanyName } from '@job-tracker/shared';
 
-import type { SelectFieldOption } from '@/components/ui/select-field';
+import type { SelectFieldOption } from '@job-tracker/ui/components/select-field';
 import {
   getJobScopeOptions,
   isClosed,

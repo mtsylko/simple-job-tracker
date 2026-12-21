@@ -4,10 +4,10 @@ import type { JobStatusColor, JobStatusOption } from '@job-tracker/shared';
 
 import { LIST_TABLE_SECOND_LINE_CLASS } from '@/components/ListTable/list-table-classes';
 import { ListTableRow } from '@/components/ListTable/ListTableRow';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
+import { Checkbox } from '@job-tracker/ui/components/checkbox';
+import { Input } from '@job-tracker/ui/components/input';
 import { notifyActionError } from '@/lib/notifications';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import {
   resolveAccentHex,

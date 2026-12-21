@@ -1,9 +1,12 @@
 import { memo, type ReactNode, type Ref } from 'react';
 import { flexRender, type Row, type TableState } from '@tanstack/react-table';
 
-import { FrameTableCell, FrameTableRow } from '@/components/ui/frame-table';
+import {
+  FrameTableCell,
+  FrameTableRow
+} from '@job-tracker/ui/components/frame-table';
 import { ROW_CELL, rowOpenHandlers, ROW_OPEN_CLASS } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 import {
   SELECT_COLUMN_ID,
   pinnedCellClass,

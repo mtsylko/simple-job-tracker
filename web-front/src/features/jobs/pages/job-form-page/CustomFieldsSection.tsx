@@ -5,7 +5,7 @@ import type {
   JobFieldDefinition
 } from '@job-tracker/shared';
 
-import { FieldSet } from '@/components/ui/field';
+import { FieldSet } from '@job-tracker/ui/components/field';
 import { FormSectionLegend } from '@/components/FormSection';
 
 import { CustomFieldInput } from './CustomFieldInput';

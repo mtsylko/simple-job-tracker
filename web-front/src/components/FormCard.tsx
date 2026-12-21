@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
-import { useIsMobile } from '@/hooks/use-mobile';
-import { cn } from '@/lib/utils';
+import { useIsMobile } from '@job-tracker/ui/hooks/use-mobile';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 type FormCardProps = {
   className?: string;

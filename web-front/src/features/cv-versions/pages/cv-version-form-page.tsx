@@ -9,7 +9,7 @@ import { FormActionsFooter } from '@/components/FormActionsFooter';
 import { FormCard } from '@/components/FormCard';
 import { FormPageHead } from '@/components/FormPageHead';
 import { UnsavedChangesDialog } from '@/components/UnsavedChangesDialog';
-import { CheckboxField } from '@/components/ui/checkbox-field';
+import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
 import {
   Field,
   FieldDescription,
@@ -17,14 +17,14 @@ import {
   FieldGroup,
   FieldLabel,
   FieldSet
-} from '@/components/ui/field';
+} from '@job-tracker/ui/components/field';
 import {
   FormSectionDivider,
   FormSectionLegend
 } from '@/components/FormSection';
-import { FileUploadField } from '@/components/ui/file-upload-field';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { FileUploadField } from '@job-tracker/ui/components/file-upload-field';
+import { Input } from '@job-tracker/ui/components/input';
+import { Textarea } from '@job-tracker/ui/components/textarea';
 import { isParsableUrl } from '@/features/utils';
 import { useUnsavedChangesGuard } from '@/hooks/use-unsaved-changes-guard';
 import { dirtyKeys } from '@/lib/dirty-fields';

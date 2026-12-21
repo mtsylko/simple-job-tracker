@@ -1,14 +1,14 @@
 import { useEffect, useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import {
   Card,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle
-} from '@/components/ui/card';
+} from '@job-tracker/ui/components/card';
 import { useAnalyticsConsentStore } from '@/lib/analytics-consent-store';
 import { isAnalyticsEnabled } from '@/lib/google-analytics';
 

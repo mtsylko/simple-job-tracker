@@ -3,7 +3,7 @@ import { Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Modal } from '@/components/Modal';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import { ROW_OPENER } from '@/lib/row-open';
 
 /** Edit and Delete, always in view, as they were before the redesign. Edit is also what a click on the row does. */

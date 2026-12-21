@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import local from '../eslint-rules/one-line-comments.mjs'
 
-const TYPE_TOKEN = 'Size text with text-2xs, text-xs or text-sm (12, 13 and 14px in index.css), not a value of its own.'
+const TYPE_TOKEN = 'Size text with text-2xs, text-xs or text-sm (12, 13 and 14px in the ui theme), not a value of its own.'
 const HEADING_TYPE = 'Only headings go above 14px: a heading takes font-medium or a *Title component; other text takes text-sm or smaller.'
 const NUMBER = ":matches(Literal[value=/^\\d+(\\.\\d+)?(px|rem|em)?$/], Literal[raw=/^\\d/])"
 const ARBITRARY_SIZE = '/(\\btext-\\[(length:)?|\\[font-size:)(\\d*\\.?\\d+(px|rem|em)\\]|calc\\(|clamp\\()|\\btext-\\(length:/'
@@ -30,7 +30,6 @@ export default defineConfig([
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/components/ui/**'],
     plugins: { local },
     rules: {
       'local/one-line-comments': 'error',

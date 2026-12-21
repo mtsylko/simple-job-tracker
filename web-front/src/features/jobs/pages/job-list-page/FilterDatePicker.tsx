@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import { LocalizedDatePicker } from '@/components/LocalizedDatePicker';
 
 type FilterDatePickerProps = {

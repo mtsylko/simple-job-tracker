@@ -2,14 +2,14 @@ import { ChevronDown, CircleCheck, Download, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { SelectionBar } from '@/components/SelectionBar';
-import { Button } from '@/components/ui/button';
-import { buttonVariants } from '@/components/ui/button-variants';
+import { Button } from '@job-tracker/ui/components/button';
+import { buttonVariants } from '@job-tracker/ui/components/button-variants';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
-import { cn } from '@/lib/utils';
+} from '@job-tracker/ui/components/dropdown-menu';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import { OutcomeItems } from './TableCells/CloseAs';
 

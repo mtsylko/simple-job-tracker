@@ -1,6 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** Where every list shows it: under the table as in shadcn's data table, or in the toolbar on phones, where the foot of the list is a long scroll away. */
 const PLACEMENT_CLASS = {

@@ -5,8 +5,8 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet
-} from '@/components/ui/field';
-import { SelectField } from '@/components/ui/select-field';
+} from '@job-tracker/ui/components/field';
+import { SelectField } from '@job-tracker/ui/components/select-field';
 import { DEFAULT_LANGUAGE, LANGUAGES, isLanguage } from '@/app/language';
 import { THEME_MODES, type ThemeMode } from '@/app/theme';
 import { useThemeStore } from '@/app/theme-store';

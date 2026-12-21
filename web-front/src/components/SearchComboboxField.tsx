@@ -8,8 +8,8 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList
-} from '@/components/ui/combobox';
-import { cn } from '@/lib/utils';
+} from '@job-tracker/ui/components/combobox';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 export type SearchComboboxOption = {
   value: string;

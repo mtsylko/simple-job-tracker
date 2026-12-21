@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { ROW_CELL } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import { LIST_TABLE_CELL_CLASS } from './list-table-classes';
 

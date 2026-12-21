@@ -1,13 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import type { CompanySummary } from '@job-tracker/shared';
 
-import { TableCell, TableRow } from '@/components/ui/table';
+import { TableCell, TableRow } from '@job-tracker/ui/components/table';
 import { CompanyName } from '@/features/companies/components/CompanyName';
 import { CompanyRowMenu } from '@/features/companies/components/CompanyRowMenu';
 import { companyTypeKey } from '@/features/companies/company-type';
 import { formatDisplayDate } from '@/lib/format-date';
 import { ROW_OPEN_CLASS, rowOpenHandlers } from '@/lib/row-open';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 export function BlacklistRow({
   company,

@@ -4,8 +4,8 @@ import type { JobTaxonomyOption } from '@job-tracker/shared';
 
 import { LIST_TABLE_SECOND_LINE_CLASS } from '@/components/ListTable/list-table-classes';
 import { ListTableRow } from '@/components/ListTable/ListTableRow';
-import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
+import { Input } from '@job-tracker/ui/components/input';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import { DefaultChip } from '@/features/taxonomies/components/DefaultChip';
 import { RowActions } from '@/features/taxonomies/components/RowActions';

@@ -6,13 +6,13 @@ import { ArrowLeft, Briefcase } from 'lucide-react';
 import { ROUTES } from '@/app/routes';
 import { EmptyState } from '@/components/EmptyState';
 import { LoadingState } from '@/components/LoadingState';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import {
   Card,
   CardDescription,
   CardHeader,
   CardTitle
-} from '@/components/ui/card';
+} from '@job-tracker/ui/components/card';
 import { useCvVersionsLoadState } from '@/features/cv-versions/use-cv-versions-load-state';
 import { useJobsStore } from '@/features/jobs/job-store';
 import { JobFormPage } from '@/features/jobs/pages/job-form-page';

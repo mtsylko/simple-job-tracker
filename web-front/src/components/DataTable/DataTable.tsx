@@ -6,11 +6,11 @@ import {
   FrameTableBody,
   FrameTableHeader,
   FrameTableRow
-} from '@/components/ui/frame-table';
+} from '@job-tracker/ui/components/frame-table';
 import { VirtualSpacerRow } from '@/components/VirtualSpacerRow';
 import { useRootFontSize } from '@/hooks/use-root-font-size';
 import { useListScroller, useVirtualRows } from '@/hooks/use-virtual-rows';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 import { DataTableHeaderCell } from './DataTableHeaderCell';
 import { DataTableRow } from './DataTableRow';
 

@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { FileUploadFieldLabels } from '@/components/ui/file-upload-field';
-import type { SearchComboboxFieldLabels } from '@/components/ui/search-combobox-field';
+import type { FileUploadFieldLabels } from '@job-tracker/ui/components/file-upload-field';
+import type { SearchComboboxFieldLabels } from '@job-tracker/ui/components/search-combobox-field';
 
 /** The vendored file upload's built-in copy, in the UI language. */
 export function useFileUploadLabels(): FileUploadFieldLabels {

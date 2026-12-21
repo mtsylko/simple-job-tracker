@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import type { CompanySummary } from '@job-tracker/shared';
 
 import { Modal } from '@/components/Modal';
-import { Field, FieldLabel } from '@/components/ui/field';
-import { Textarea } from '@/components/ui/textarea';
+import { Field, FieldLabel } from '@job-tracker/ui/components/field';
+import { Textarea } from '@job-tracker/ui/components/textarea';
 
 export function ReasonDialog({
   open,

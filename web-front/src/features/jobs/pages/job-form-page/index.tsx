@@ -24,7 +24,7 @@ import { useUnsavedChangesGuard } from '@/hooks/use-unsaved-changes-guard';
 import { dirtyKeys } from '@/lib/dirty-fields';
 import { formatDisplayDate } from '@/lib/format-date';
 import { notify } from '@/lib/notifications';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 import {
   emptyJobFormValues,
   type JobFormValues,

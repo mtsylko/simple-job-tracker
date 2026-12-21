@@ -7,7 +7,7 @@ import {
 } from '@job-tracker/shared';
 
 import { Modal } from '@/components/Modal';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import { notify } from '@/lib/notifications';
 
 import { applyPreset, skipOnboarding } from './onboarding-api';

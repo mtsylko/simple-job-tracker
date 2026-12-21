@@ -8,8 +8,8 @@ import { EmptyState } from '@/components/EmptyState';
 import { MatchingCount } from '@/components/MatchingCount';
 import { Modal } from '@/components/Modal';
 import { NoValue } from '@/components/NoValue';
-import { Button } from '@/components/ui/button';
-import { SelectField } from '@/components/ui/select-field';
+import { Button } from '@job-tracker/ui/components/button';
+import { SelectField } from '@job-tracker/ui/components/select-field';
 import {
   Table,
   TableBody,
@@ -17,7 +17,7 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@/components/ui/table';
+} from '@job-tracker/ui/components/table';
 import {
   attachmentLabel,
   downloadAttachment
@@ -38,7 +38,7 @@ import {
   rowOpenHandlers
 } from '@/lib/row-open';
 import { SCROLLING_FRAME_CLASS } from '@/lib/scrolling-table';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** Which versions the list shows, as the applications list scopes its rows. */
 type CvScope = 'active' | 'archived' | 'all';

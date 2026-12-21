@@ -3,14 +3,14 @@ import { Columns3 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Table } from '@tanstack/react-table';
 
-import { buttonVariants } from '@/components/ui/button-variants';
-import { CheckboxField } from '@/components/ui/checkbox-field';
+import { buttonVariants } from '@job-tracker/ui/components/button-variants';
+import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger
-} from '@/components/ui/popover';
-import { cn } from '@/lib/utils';
+} from '@job-tracker/ui/components/popover';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import { ColumnWidthButtons } from './ColumnWidthButtons';
 

@@ -1,9 +1,9 @@
 import { useRef, type ComponentProps } from 'react';
 import { X } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
-import { SelectField } from '@/components/ui/select-field';
-import { cn } from '@/lib/utils';
+import { Button } from '@job-tracker/ui/components/button';
+import { SelectField } from '@job-tracker/ui/components/select-field';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 type ClearableSelectFieldProps = Omit<
   ComponentProps<typeof SelectField>,

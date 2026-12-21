@@ -3,9 +3,9 @@ import { Check, Pencil } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { useAppFooterAction } from '@/app/app-footer-action-hooks';
-import { Button } from '@/components/ui/button';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { cn } from '@/lib/utils';
+import { Button } from '@job-tracker/ui/components/button';
+import { useIsMobile } from '@job-tracker/ui/hooks/use-mobile';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 type FormActionsFooterProps = {
   formId: string;

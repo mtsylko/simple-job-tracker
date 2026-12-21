@@ -5,11 +5,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
+} from '@job-tracker/ui/components/dropdown-menu';
 import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem
-} from '@/components/ui/dropdown-menu-radio';
+} from '@job-tracker/ui/components/dropdown-menu-radio';
 import type { JobRow } from '@/features/jobs/types';
 import { ROW_OPENER } from '@/lib/row-open';
 

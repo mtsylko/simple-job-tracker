@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import {
   SearchComboboxField,
   type SearchComboboxOption
-} from '@/components/ui/search-combobox-field';
+} from '@job-tracker/ui/components/search-combobox-field';
 import { normalizeCompanyName } from '@/features/jobs/components/company-combobox-utils';
 import { useSearchComboboxLabels } from '@/lib/ui-labels';
 

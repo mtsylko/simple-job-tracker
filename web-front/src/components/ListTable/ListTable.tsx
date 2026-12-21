@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** The frame a list sits in; its width is the container the rows' `@` queries read. */
 export function ListTable({

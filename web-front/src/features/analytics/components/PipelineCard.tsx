@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AnalyticsCard } from '@/features/analytics/components/AnalyticsCard';
 import type { PipelineCounts } from '@/features/analytics/analytics-stats';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** The longest bar stops short of the column, so its end reads as an end. */
 const BAR_REACH = 88;

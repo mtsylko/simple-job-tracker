@@ -1,14 +1,14 @@
 import { Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@/components/ui/button.tsx';
+import { Button } from '@job-tracker/ui/components/button';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput
-} from '@/components/ui/input-group.tsx';
-import { type SelectFieldOption } from '@/components/ui/select-field.tsx';
-import { cn } from '@/lib/utils';
+} from '@job-tracker/ui/components/input-group';
+import { type SelectFieldOption } from '@job-tracker/ui/components/select-field';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 import { FilterPopover } from './FilterPopover';
 import {

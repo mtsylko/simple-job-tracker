@@ -3,13 +3,13 @@ import { ArrowLeft, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { useAppHeaderAction } from '@/app/app-header-action-hooks';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger
-} from '@/components/ui/tooltip';
-import { useIsMobile } from '@/hooks/use-mobile';
+} from '@job-tracker/ui/components/tooltip';
+import { useIsMobile } from '@job-tracker/ui/hooks/use-mobile';
 
 type FormPageHeadProps = {
   title: string;

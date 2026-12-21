@@ -3,8 +3,11 @@ import { Outlet, useLocation, useOutletContext } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import { AppSidebar } from '@/components/app-sidebar';
-import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
-import { TooltipProvider } from '@/components/ui/tooltip';
+import {
+  SidebarInset,
+  SidebarProvider
+} from '@job-tracker/ui/components/sidebar';
+import { TooltipProvider } from '@job-tracker/ui/components/tooltip';
 import { ViewAsBanner } from '@/features/admin-users/components/ViewAsBanner';
 import type { CurrentUser } from '@/features/auth/use-current-user';
 import { FeedbackDialog } from '@/features/feedback/components/FeedbackDialog';

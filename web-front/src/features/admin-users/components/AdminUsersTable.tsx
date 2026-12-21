@@ -4,9 +4,9 @@ import type { AdminUserSummary } from '@job-tracker/shared';
 
 import { EmptyState } from '@/components/EmptyState';
 import { NoValue } from '@/components/NoValue';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Badge } from '@job-tracker/ui/components/badge';
+import { Button } from '@job-tracker/ui/components/button';
+import { Skeleton } from '@job-tracker/ui/components/skeleton';
 import {
   Table,
   TableBody,
@@ -14,7 +14,7 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@/components/ui/table';
+} from '@job-tracker/ui/components/table';
 import { describeRecency } from '@/features/admin-users/user-activity';
 import { useDateLocale } from '@/lib/date-locale';
 import { formatDisplayDate } from '@/lib/format-date';

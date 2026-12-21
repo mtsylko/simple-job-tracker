@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Sheet, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetTrigger } from '@job-tracker/ui/components/sheet';
 import type { JobRow } from '@/features/jobs/types';
 
 import { useStatusChoices, useStatusPillLabel } from '../use-status-choices';

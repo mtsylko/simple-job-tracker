@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import { ROUTES } from '@/app/routes';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 
 export const Header = () => {
   const { t } = useTranslation('jobs');

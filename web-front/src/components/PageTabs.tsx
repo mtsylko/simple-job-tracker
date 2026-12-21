@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@job-tracker/ui/components/tabs';
 
 export interface PageTab<K extends string> {
   key: K;

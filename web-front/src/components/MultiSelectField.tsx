@@ -1,13 +1,13 @@
 import { Check, ChevronsUpDown } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
-import { buttonVariants } from '@/components/ui/button-variants';
+import { buttonVariants } from '@job-tracker/ui/components/button-variants';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger
-} from '@/components/ui/popover';
-import { cn } from '@/lib/utils';
+} from '@job-tracker/ui/components/popover';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 export type MultiSelectFieldOption = {
   value: string;

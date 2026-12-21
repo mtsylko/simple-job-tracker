@@ -18,7 +18,7 @@ import { EmptyState, type EmptyStateAction } from '@/components/EmptyState';
 import { BlacklistDialog } from '@/features/companies/components/BlacklistDialog';
 import { useCompanyBlacklisting } from '@/features/companies/use-company-blacklisting';
 import { useCvVersionsLoadState } from '@/features/cv-versions/use-cv-versions-load-state';
-import { useIsMobile } from '@/hooks/use-mobile';
+import { useIsMobile } from '@job-tracker/ui/hooks/use-mobile';
 
 import { BulkActionBar } from './BulkActionBar';
 import { EmptyResult } from './EmptyResult';

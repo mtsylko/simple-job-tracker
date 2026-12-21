@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { FEEDBACK_KINDS, type FeedbackKind } from '@job-tracker/shared';
 
 import { FEEDBACK_KIND_ICONS } from '@/features/feedback/feedback-kind-icons';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 import { handleRadioGroupKeyDown, radioTabIndex } from '@/lib/radio-group-keys';
 
 export function FeedbackKindPicker({

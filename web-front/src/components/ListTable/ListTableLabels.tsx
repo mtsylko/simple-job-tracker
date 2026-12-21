@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** The column labels over the rows: give it the rows' grid template and one child per column, empty ones included. */
 export function ListTableLabels({

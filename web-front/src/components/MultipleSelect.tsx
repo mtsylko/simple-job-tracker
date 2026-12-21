@@ -16,7 +16,7 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxValue
-} from '@/components/ui/combobox';
+} from '@job-tracker/ui/components/combobox';
 
 const SEARCH_MIN_LETTERS = 3;
 const SEARCH_DEBOUNCE_MS = 300;

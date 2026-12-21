@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react';
 import type { TFunction } from 'i18next';
 
-import { Field, FieldLabel, FieldSet } from '@/components/ui/field';
+import { Field, FieldLabel, FieldSet } from '@job-tracker/ui/components/field';
 import { FormSectionLegend } from '@/components/FormSection';
-import { Input } from '@/components/ui/input';
+import { Input } from '@job-tracker/ui/components/input';
 import type { JobFormValues } from '@/features/jobs/types';
 
 import type { SectionField } from './form-field-order';

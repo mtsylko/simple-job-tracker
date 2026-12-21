@@ -3,7 +3,7 @@ import { Check, Reply, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { AdminFeedback } from '@job-tracker/shared';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import { FEEDBACK_KIND_ICONS } from '@/features/feedback/feedback-kind-icons';
 import { useDateLocale } from '@/lib/date-locale';
 

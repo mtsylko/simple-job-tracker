@@ -7,7 +7,7 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger
-} from '@/components/ui/popover';
+} from '@job-tracker/ui/components/popover';
 import { statusBadgeStyle } from '@/features/jobs/status-badge-colors';
 import { handleRadioGroupKeyDown, radioTabIndex } from '@/lib/radio-group-keys';
 

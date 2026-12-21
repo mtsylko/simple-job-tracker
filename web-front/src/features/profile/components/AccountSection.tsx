@@ -5,15 +5,15 @@ import { useTranslation } from 'react-i18next';
 
 import { Modal } from '@/components/Modal';
 import { FormCard } from '@/components/FormCard';
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import {
   Field,
   FieldDescription,
   FieldLabel,
   FieldLegend,
   FieldSet
-} from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+} from '@job-tracker/ui/components/field';
+import { Input } from '@job-tracker/ui/components/input';
 import { ROUTES } from '@/app/routes';
 import { clearTaxonomyCache } from '@/features/taxonomies/taxonomy-store';
 

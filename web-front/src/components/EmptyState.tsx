@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@job-tracker/ui/components/button';
 import {
   Empty,
   EmptyContent,
@@ -8,8 +8,8 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle
-} from '@/components/ui/empty';
-import { cn } from '@/lib/utils';
+} from '@job-tracker/ui/components/empty';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 export interface EmptyStateAction {
   label: string;

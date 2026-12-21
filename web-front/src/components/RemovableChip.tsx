@@ -1,8 +1,8 @@
 import { Combobox as ComboboxPrimitive } from '@base-ui/react';
 import { X } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
-import { ComboboxChip } from '@/components/ui/combobox';
+import { Button } from '@job-tracker/ui/components/button';
+import { ComboboxChip } from '@job-tracker/ui/components/combobox';
 
 /** A chip whose remove button reads out its name. */
 export function RemovableChip({

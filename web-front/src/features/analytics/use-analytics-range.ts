@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next';
 import { useNavigate } from 'react-router-dom';
 import { createSerializer, parseAsStringLiteral, useQueryState } from 'nuqs';
 
-import type { SelectFieldOption } from '@/components/ui/select-field';
+import type { SelectFieldOption } from '@job-tracker/ui/components/select-field';
 import type { JobRow } from '@/features/jobs/types';
 
 /** Rolling windows in months, plus the unbounded `all`. */

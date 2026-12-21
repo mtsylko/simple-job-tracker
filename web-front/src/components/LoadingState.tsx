@@ -3,9 +3,9 @@ import {
   EmptyDescription,
   EmptyHeader,
   EmptyMedia
-} from '@/components/ui/empty';
-import { Spinner } from '@/components/ui/spinner';
-import { cn } from '@/lib/utils';
+} from '@job-tracker/ui/components/empty';
+import { Spinner } from '@job-tracker/ui/components/spinner';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 export interface LoadingStateProps {
   /** What is loading, as one short line ending in an ellipsis. */

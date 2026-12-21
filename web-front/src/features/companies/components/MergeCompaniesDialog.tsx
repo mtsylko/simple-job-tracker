@@ -4,7 +4,7 @@ import { normalizeCompanyName, type CompanySummary } from '@job-tracker/shared';
 
 import { Modal } from '@/components/Modal';
 import { handleRadioGroupKeyDown, radioTabIndex } from '@/lib/radio-group-keys';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** The one with the most applications, then the shortest name, as "Northwind" over "Northwind Poland". */
 function likelyName(companies: CompanySummary[]): string {

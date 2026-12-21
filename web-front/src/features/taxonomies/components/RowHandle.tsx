@@ -6,8 +6,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
-import { cn } from '@/lib/utils';
+} from '@job-tracker/ui/components/dropdown-menu';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** The drag grip; its menu, Move up and Move down, is what the keyboard and touch screens get instead. */
 export function RowHandle({

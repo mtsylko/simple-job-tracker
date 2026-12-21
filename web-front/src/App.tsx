@@ -3,7 +3,7 @@ import { RouterProvider } from 'react-router-dom';
 
 import { router } from '@/app/AppRoutes';
 import { CookieConsentBanner } from '@/components/CookieConsentBanner';
-import { Toaster } from '@/components/ui/sonner';
+import { Toaster } from '@job-tracker/ui/components/sonner';
 import { queryClient } from '@/lib/query-client';
 
 function App() {

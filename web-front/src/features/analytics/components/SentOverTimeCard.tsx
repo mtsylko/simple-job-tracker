@@ -9,7 +9,7 @@ import {
   type SentSeries
 } from '@/features/analytics/analytics-stats';
 import { useThinnedLabels } from '@/features/analytics/use-thinned-labels';
-import { cn } from '@/lib/utils';
+import { cn } from '@job-tracker/ui/lib/utils';
 
 /** Bars carry their count on top only while there is room to read it; past that the axis shows. */
 const MAX_LABELLED_BINS = 12;

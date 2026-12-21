@@ -29,5 +29,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "../shared/src"]
+  "include": ["src", "../shared/src", "../ui/src"]
 }

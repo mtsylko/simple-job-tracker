@@ -2,8 +2,8 @@ import { useId, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { flexRender, type Header } from '@tanstack/react-table';
 
-import { FrameTableHead } from '@/components/ui/frame-table';
-import { cn } from '@/lib/utils';
+import { FrameTableHead } from '@job-tracker/ui/components/frame-table';
+import { cn } from '@job-tracker/ui/lib/utils';
 import { SortIndicator } from './SortIndicator';
 import {
   SELECT_COLUMN_ID,

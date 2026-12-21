@@ -2,7 +2,12 @@ import type { ReactElement } from 'react';
 import { useMemo, useState } from 'react';
 import type { TFunction } from 'i18next';
 
-import { Field, FieldError, FieldLabel, FieldSet } from '@/components/ui/field';
+import {
+  Field,
+  FieldError,
+  FieldLabel,
+  FieldSet
+} from '@job-tracker/ui/components/field';
 import { ClearableSelectField } from '@/components/ClearableSelectField';
 import { FormSectionLegend } from '@/components/FormSection';
 import { AddCvVersionDialog } from '@/features/cv-versions/components/AddCvVersionDialog';

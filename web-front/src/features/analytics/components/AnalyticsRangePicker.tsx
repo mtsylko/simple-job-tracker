@@ -7,7 +7,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue
-} from '@/components/ui/select';
+} from '@job-tracker/ui/components/select';
 import {
   DEFAULT_ANALYTICS_RANGE,
   getAnalyticsRangeOptions,

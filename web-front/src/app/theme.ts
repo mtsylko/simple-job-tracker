@@ -44,7 +44,7 @@ export function resolveTheme(mode: ThemeMode): ResolvedTheme {
   return mode;
 }
 
-/** `index.css` sets `color-scheme` on `:root` and `.dark`, so native controls follow the class. */
+/** The ui theme (`globals.css`) sets `color-scheme` on `:root` and `.dark`, so native controls follow the class. */
 export function applyTheme(theme: ResolvedTheme): void {
   document.documentElement.classList.toggle('dark', theme === 'dark');
 }

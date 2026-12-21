@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Modal } from '@/components/Modal';
-import { FieldError } from '@/components/ui/field';
+import { FieldError } from '@job-tracker/ui/components/field';
 
 import { OptionsEditor } from './OptionsEditor';
 

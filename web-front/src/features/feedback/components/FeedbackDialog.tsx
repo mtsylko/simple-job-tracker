@@ -13,8 +13,8 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet
-} from '@/components/ui/field';
-import { Textarea } from '@/components/ui/textarea';
+} from '@job-tracker/ui/components/field';
+import { Textarea } from '@job-tracker/ui/components/textarea';
 import { sendFeedback } from '@/features/feedback/feedback-api';
 import { notify } from '@/lib/notifications';
 
