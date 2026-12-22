@@ -5,14 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Building2 } from 'lucide-react';
 import type { CompanyDetails } from '@job-tracker/shared';
 
-import { EmptyState, FormPage, LoadingState } from '@job-tracker/ui/page';
-import { Button } from '@job-tracker/ui/components/button';
 import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from '@job-tracker/ui/components/card';
+  EmptyState,
+  FormPage,
+  LoadingState,
+  PageError
+} from '@job-tracker/ui/page';
 import {
   getCompanyDetails,
   updateCompany
@@ -132,23 +130,11 @@ export function CompanyRoute() {
   }
 
   return (
-    <FormPage>
-      <Card className="max-w-3xl">
-        <CardHeader>
-          <CardTitle className="text-base">{t('details.loadFailed')}</CardTitle>
-          <CardDescription className="text-destructive">
-            {state.message}
-          </CardDescription>
-          <div className="flex gap-2 pt-2">
-            <Button variant="outline" onClick={retry}>
-              {t('details.retry')}
-            </Button>
-            <Button variant="outline" onClick={goBack}>
-              {t('details.back')}
-            </Button>
-          </div>
-        </CardHeader>
-      </Card>
-    </FormPage>
+    <PageError
+      title={t('details.loadFailed')}
+      error={state.message}
+      retry={{ label: t('details.retry'), onClick: retry }}
+      back={{ label: t('details.back'), onClick: goBack }}
+    />
   );
 }

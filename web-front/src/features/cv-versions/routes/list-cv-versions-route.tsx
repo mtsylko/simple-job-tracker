@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { FormPage, LoadingState } from '@job-tracker/ui/page';
-import { Button } from '@job-tracker/ui/components/button';
+import { LoadingState, PageError } from '@job-tracker/ui/page';
 import { CvVersionsListPage } from '@/features/cv-versions/pages/cv-versions-list-page';
 import { useCvVersionsStore } from '@/features/cv-versions/cv-version-store';
 import { useCvVersionsLoadState } from '@/features/cv-versions/use-cv-versions-load-state';
@@ -21,19 +20,14 @@ export function ListCvVersionsRoute() {
 
   if (error) {
     return (
-      <FormPage>
-        <section className="rounded-lg border bg-card p-4">
-          <h1 className="m-0 text-2xl font-medium text-foreground">
-            {t('route.loadListErrorTitle')}
-          </h1>
-          <p className="mt-2 text-sm text-destructive">{error}</p>
-          <div className="mt-4">
-            <Button variant="outline" onClick={() => void refreshCvVersions()}>
-              {t('route.retry')}
-            </Button>
-          </div>
-        </section>
-      </FormPage>
+      <PageError
+        title={t('route.loadListErrorTitle')}
+        error={error}
+        retry={{
+          label: t('route.retry'),
+          onClick: () => void refreshCvVersions()
+        }}
+      />
     );
   }
 

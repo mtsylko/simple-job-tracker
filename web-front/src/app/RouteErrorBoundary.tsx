@@ -1,28 +1,20 @@
 import { Component, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@job-tracker/ui/components/button';
-import { FormPage } from '@job-tracker/ui/page';
+import { PageError } from '@job-tracker/ui/page';
 
 function RouteErrorFallback() {
   const { t } = useTranslation('common');
 
   return (
-    <FormPage>
-      <section role="alert" className="rounded-lg border bg-card p-4">
-        <h1 className="m-0 text-2xl font-medium text-foreground">
-          {t('errorBoundary.title')}
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {t('errorBoundary.body')}
-        </p>
-        <div className="mt-4">
-          <Button variant="outline" onClick={() => window.location.reload()}>
-            {t('errorBoundary.reload')}
-          </Button>
-        </div>
-      </section>
-    </FormPage>
+    <PageError
+      title={t('errorBoundary.title')}
+      hint={t('errorBoundary.body')}
+      retry={{
+        label: t('errorBoundary.reload'),
+        onClick: () => window.location.reload()
+      }}
+    />
   );
 }
 

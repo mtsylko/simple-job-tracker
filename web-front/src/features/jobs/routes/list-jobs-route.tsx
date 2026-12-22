@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { FormPage, LoadingState } from '@job-tracker/ui/page';
+import { LoadingState, PageError } from '@job-tracker/ui/page';
 import { jobEditPath } from '@/app/routes';
-import { Button } from '@job-tracker/ui/components/button';
 import { useJobsStore } from '@/features/jobs/job-store';
 import { JobListPage } from '@/features/jobs/pages/job-list-page';
 import { getPersistedListSearch } from '@/features/jobs/pages/job-list-page/use-job-list-url-filters';
@@ -39,19 +38,11 @@ export function ListJobsRoute() {
 
   if (error) {
     return (
-      <FormPage>
-        <section className="rounded-lg border bg-card p-4">
-          <h1 className="m-0 text-2xl font-medium text-foreground">
-            {t('route.loadErrorTitle')}
-          </h1>
-          <p className="mt-2 text-sm text-destructive">{error}</p>
-          <div className="mt-4">
-            <Button variant="outline" onClick={() => void refreshJobs()}>
-              {t('route.retry')}
-            </Button>
-          </div>
-        </section>
-      </FormPage>
+      <PageError
+        title={t('route.loadErrorTitle')}
+        error={error}
+        retry={{ label: t('route.retry'), onClick: () => void refreshJobs() }}
+      />
     );
   }
 

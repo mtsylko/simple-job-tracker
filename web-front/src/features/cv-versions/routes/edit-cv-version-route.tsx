@@ -2,15 +2,13 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, FileText } from 'lucide-react';
 
-import { EmptyState, FormPage, LoadingState } from '@job-tracker/ui/page';
-import { ROUTES } from '@/app/routes';
-import { Button } from '@job-tracker/ui/components/button';
 import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from '@job-tracker/ui/components/card';
+  EmptyState,
+  FormPage,
+  LoadingState,
+  PageError
+} from '@job-tracker/ui/page';
+import { ROUTES } from '@/app/routes';
 import { CvVersionFormPage } from '@/features/cv-versions/pages/cv-version-form-page';
 import { useCvVersionsStore } from '@/features/cv-versions/cv-version-store';
 import type { CvVersionFormValues } from '@/features/cv-versions/types';
@@ -32,26 +30,22 @@ export function EditCvVersionRoute() {
 
   if (error && !cvVersion) {
     return (
-      <FormPage>
-        <Card className="max-w-3xl">
-          <CardHeader>
-            <CardTitle className="text-base">
-              {t('route.loadErrorTitle')}
-            </CardTitle>
-            <CardDescription className="text-destructive">
-              {error}
-            </CardDescription>
-            <div className="pt-2">
-              <Button
-                variant="outline"
-                onClick={() => void refreshCvVersions()}
-              >
-                {t('route.retry')}
-              </Button>
-            </div>
-          </CardHeader>
-        </Card>
-      </FormPage>
+      <PageError
+        title={t('route.loadErrorTitle')}
+        error={error}
+        retry={{
+          label: t('route.retry'),
+          onClick: () => void refreshCvVersions()
+        }}
+        back={{
+          label: t('form.backToCvVersions'),
+          onClick: () => {
+            // The list waits for a retry too, so without this it opens on the same failure
+            void refreshCvVersions();
+            handleCancel();
+          }
+        }}
+      />
     );
   }
 

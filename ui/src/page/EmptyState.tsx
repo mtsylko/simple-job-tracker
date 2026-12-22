@@ -18,11 +18,15 @@ export interface EmptyStateAction {
 }
 
 export interface EmptyStateProps {
-  /** The section's sidebar icon, or SearchX when a search or filter found nothing. */
+  /** The section's sidebar icon, SearchX when a search or filter found nothing, or a warning sign for a failure. */
   icon: LucideIcon;
   title: string;
   hint?: string;
+  /** What went wrong, in red under the title. */
+  error?: string;
   action?: EmptyStateAction;
+  /** A quieter button beside the action, drawn only with one. */
+  secondaryAction?: EmptyStateAction;
   /** Draws the list frame itself, for a page that has no list to sit in. */
   framed?: boolean;
   /** Makes the title the page's heading, for a page with no other, such as a not-found route. */
@@ -36,18 +40,33 @@ export type EmptyStateContent = Pick<
   'icon' | 'title' | 'hint' | 'action'
 >;
 
-/** The one empty state on shadcn's Empty: a sentence, an optional hint and at most one action. */
+function ActionButton({
+  action: { label, onClick, icon: Icon },
+  variant
+}: {
+  action: EmptyStateAction;
+  variant: 'outline' | 'ghost';
+}) {
+  return (
+    <Button variant={variant} size="lg" className="gap-1.5" onClick={onClick}>
+      {Icon && <Icon className="size-3.5" aria-hidden="true" />}
+      {label}
+    </Button>
+  );
+}
+
+/** The one empty state on shadcn's Empty: a sentence, an optional hint and an action; `PageError` draws failures on it. */
 export function EmptyState({
   icon: Icon,
   title,
   hint,
+  error,
   action,
+  secondaryAction,
   framed = false,
   pageHeading = false,
   className
 }: EmptyStateProps) {
-  const ActionIcon = action?.icon;
-
   return (
     <Empty
       className={cn(
@@ -69,20 +88,20 @@ export function EmptyState({
         {hint && (
           <EmptyDescription className="text-sm">{hint}</EmptyDescription>
         )}
+        {error && (
+          <EmptyDescription className="text-sm wrap-anywhere text-danger-ink">
+            {error}
+          </EmptyDescription>
+        )}
       </EmptyHeader>
       {action && (
         <EmptyContent>
-          <Button
-            variant="outline"
-            size="lg"
-            className="gap-1.5"
-            onClick={action.onClick}
-          >
-            {ActionIcon && (
-              <ActionIcon className="size-3.5" aria-hidden="true" />
+          <div className="flex flex-wrap justify-center gap-2">
+            <ActionButton action={action} variant="outline" />
+            {secondaryAction && (
+              <ActionButton action={secondaryAction} variant="ghost" />
             )}
-            {action.label}
-          </Button>
+          </div>
         </EmptyContent>
       )}
     </Empty>
