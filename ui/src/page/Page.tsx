@@ -7,7 +7,7 @@ interface PageProps {
   children: ReactNode;
 }
 
-/** A page that fills the screen: `PageHead`, tabs if it has them, then what scrolls. */
+/** A page that fills the flex column around it, which needs a height: `PageHead`, tabs if it has them, then what scrolls. */
 export function Page({ className, children }: PageProps) {
   return (
     <main className={cn('flex min-h-0 flex-1 flex-col', className)}>

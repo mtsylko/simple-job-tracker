@@ -60,8 +60,11 @@
   /* --danger is the solid fill (button backgrounds under white text); it must
      stay dark in BOTH themes for `bg-danger text-white` to hold up. Danger text
      and icons on a surface use --danger-ink, which flips per theme. */
-  --danger:     #b02a1d;
-  --danger-ink: var(--danger);
+  --danger:       #b02a1d;
+  --danger-hover: #93231a;
+  --danger-ink:   var(--danger);
+
+  --shadow-tint: #1b2431;      /* the colour of --shadow-popover, in both themes */
 
   font: 17px/1.55 var(--sans);
   letter-spacing: -0.005em;
@@ -101,7 +104,7 @@
   --sidebar:                       var(--warm-surface-2);
   --sidebar-foreground:            var(--ink-2);
   --sidebar-primary:               var(--clay);
-  --sidebar-primary-foreground:    #ffffff;
+  --sidebar-primary-foreground:    var(--primary-foreground);
   --sidebar-accent:                var(--warm-surface);
   --sidebar-accent-foreground:     var(--ink);
   --sidebar-border:                var(--warm-line);
@@ -148,7 +151,7 @@
   --popover:              var(--warm-surface);
   --popover-foreground:   var(--ink);
   --primary:              var(--clay);
-  --primary-foreground:   #111620;
+  --primary-foreground:   var(--warm-bg);
   --secondary:            var(--warm-surface-2);
   --secondary-foreground: var(--ink);
   --muted:                var(--warm-surface-2);
@@ -163,7 +166,7 @@
   --sidebar:                       var(--warm-surface-2);
   --sidebar-foreground:            var(--ink-2);
   --sidebar-primary:               var(--clay);
-  --sidebar-primary-foreground:    #111620;
+  --sidebar-primary-foreground:    var(--primary-foreground);
   --sidebar-accent:                var(--warm-surface);
   --sidebar-accent-foreground:     var(--ink);
   --sidebar-border:                var(--warm-line);
@@ -178,25 +181,7 @@
     color: var(--ink);
     letter-spacing: -0.015em;
   }
-  h1 {
-    font-size: 2.5rem;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    margin: 24px 0 6px;
-    @media (width < theme(--breakpoint-lg)) {
-      font-size: 1.875rem;
-      margin: 18px 0 6px;
-    }
-  }
-  h2 {
-    font-size: 1.375rem;
-    line-height: 1.2;
-    margin: 0 0 8px;
-    @media (width < theme(--breakpoint-lg)) {
-      font-size: 1.1875rem;
-    }
-  }
-  h3 { font-size: 1.125rem; line-height: 1.25; margin: 0 0 4px; }
+  h1 { letter-spacing: -0.02em; }
 
   a { color: var(--clay); text-underline-offset: 3px; text-decoration-thickness: 1px; }
   a:hover { color: var(--clay-hover); }
@@ -246,19 +231,13 @@
   .num {
     font-variant-numeric: tabular-nums;
   }
-
-  /* Section labels — use class="section-label" */
-  .section-label {
-    font-size: 13px;
-    color: var(--ink-3);
-    font-weight: 500;
-  }
 }
 
 /* Theme inline (Tailwind v4 token export) --------------------------------- */
+/* `inline` copies each value into the utilities, where an app's :root cannot reach it: a colour or a font here is a var() of :root. */
 @theme inline {
-  --font-sans:  'Golos Text Variable', sans-serif;
-  --font-mono:  'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-sans:  var(--sans);
+  --font-mono:  var(--mono);
 
   --color-background:            var(--background);
   --color-foreground:            var(--foreground);
@@ -305,6 +284,7 @@
   --color-ok:             var(--ok);
   --color-warn:           var(--warn);
   --color-danger:         var(--danger);
+  --color-danger-hover:   var(--danger-hover);
   --color-danger-ink:     var(--danger-ink);
 
   --radius-sm: calc(var(--radius) * 0.6);
@@ -325,10 +305,8 @@
   --leading-display:  1.08;
   --tracking-display: -0.01em;
 
-  --color-danger-hover: #93231a;
-
-  --shadow-popover: 0 1px 2px rgba(0, 0, 0, .05), 0 12px 24px -8px rgba(27, 36, 49, .18), 0 32px 64px -16px rgba(27, 36, 49, .22);
-  --shadow-danger: 0 1px 0 rgba(0, 0, 0, .05), 0 1px 2px rgba(176, 42, 29, .25);
+  --shadow-popover: 0 1px 2px rgba(0, 0, 0, .05), 0 12px 24px -8px color-mix(in srgb, var(--shadow-tint) 18%, transparent), 0 32px 64px -16px color-mix(in srgb, var(--shadow-tint) 22%, transparent);
+  --shadow-danger: 0 1px 0 rgba(0, 0, 0, .05), 0 1px 2px color-mix(in srgb, var(--danger) 25%, transparent);
 }
 
 /* PageTabs' strip; unlayered, so it wins over the vendored tabs' utilities. */

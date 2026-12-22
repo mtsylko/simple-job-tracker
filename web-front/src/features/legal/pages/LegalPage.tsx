@@ -44,7 +44,7 @@ export function LegalPage({ document }: { document: LegalDocument }) {
         </div>
 
         <header className="flex flex-col gap-3">
-          <h1 className="m-0 text-4xl font-medium leading-display tracking-display text-ink">
+          <h1 className="text-4xl font-medium leading-display tracking-display text-ink">
             {t(`${document}.title`)}
           </h1>
           <p className="text-sm text-ink-3">
@@ -63,7 +63,9 @@ export function LegalPage({ document }: { document: LegalDocument }) {
           aria-label={t('nav.contents')}
           className="rounded-2xl border border-border bg-card p-5"
         >
-          <p className="section-label">{t('nav.contents')}</p>
+          <p className="text-xs/normal font-medium text-ink-3">
+            {t('nav.contents')}
+          </p>
           <ol className="mt-3 flex list-decimal flex-col gap-1.5 pl-5 text-sm">
             {sectionKeys.map((key) => (
               <li key={key}>
@@ -85,7 +87,7 @@ export function LegalPage({ document }: { document: LegalDocument }) {
               id={key}
               className="flex scroll-mt-6 flex-col gap-3"
             >
-              <h2 className="m-0 text-xl font-medium text-ink">
+              <h2 className="text-xl font-medium text-ink">
                 {i + 1}. {t(`${document}.sections.${key}.title`)}
               </h2>
               <LegalText

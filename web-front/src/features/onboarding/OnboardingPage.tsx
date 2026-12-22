@@ -345,7 +345,7 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="m-0 text-2xl font-medium leading-tight tracking-display text-foreground outline-none"
+              className="text-2xl font-medium leading-tight tracking-display text-foreground outline-none"
             >
               {titles[step].title}
             </h1>

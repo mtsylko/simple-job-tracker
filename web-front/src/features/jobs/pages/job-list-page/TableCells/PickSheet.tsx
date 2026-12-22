@@ -31,7 +31,7 @@ export function PickSheetContent({
       className="max-h-[85dvh] overflow-y-auto"
     >
       <div className="px-4 pt-4 pr-12 pb-1">
-        <SheetTitle className="truncate">
+        <SheetTitle className="mb-2 truncate">
           {row.company.trim() || t('list.table.noCompany')}
         </SheetTitle>
         {row.role && (

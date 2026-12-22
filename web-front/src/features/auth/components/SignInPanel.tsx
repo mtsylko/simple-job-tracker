@@ -17,7 +17,7 @@ export function SignInPanel() {
     <div className="flex w-72 max-w-full flex-col items-center text-center">
       <img src="/icon.svg" alt="" className="size-12 shrink-0" />
 
-      <h1 className="mt-8 mb-0 text-lg font-medium text-ink">
+      <h1 className="mt-8 text-lg font-medium text-ink">
         {t('signIn.heading')}
       </h1>
 

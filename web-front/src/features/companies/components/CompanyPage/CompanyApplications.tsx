@@ -23,7 +23,7 @@ export function CompanyApplications({
       <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2
           id="company-applications-title"
-          className="m-0 font-sans text-sm font-medium text-foreground"
+          className="font-sans text-sm font-medium text-foreground"
         >
           {t('details.sections.applications')}{' '}
           <span className="num font-normal text-muted-foreground">

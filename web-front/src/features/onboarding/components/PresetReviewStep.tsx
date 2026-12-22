@@ -44,7 +44,7 @@ export function PresetReviewStep({
             <div className="flex items-baseline justify-between gap-3">
               <h2
                 id={titleId}
-                className="m-0 font-sans text-sm font-semibold tracking-normal text-foreground"
+                className="font-sans text-sm font-semibold tracking-normal text-foreground"
               >
                 {group.title}{' '}
                 <span className="font-normal text-ink-3">

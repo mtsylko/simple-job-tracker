@@ -43,7 +43,7 @@ export function PresetChoiceStep({
             {group.title && (
               <h2
                 id={titleId}
-                className="m-0 font-sans text-sm font-semibold tracking-normal text-ink-2"
+                className="font-sans text-sm font-semibold tracking-normal text-ink-2"
               >
                 {group.title}
               </h2>

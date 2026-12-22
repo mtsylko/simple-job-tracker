@@ -74,7 +74,7 @@ export function HeardBackSum({
       </PopoverTrigger>
 
       <PopoverContent align="start" className="gap-3 p-3">
-        <PopoverTitle>{t('kpi.heard.sum.title')}</PopoverTitle>
+        <PopoverTitle className="mb-2">{t('kpi.heard.sum.title')}</PopoverTitle>
         <dl className="flex flex-col gap-1.5">
           {rows.map((row) => (
             <div

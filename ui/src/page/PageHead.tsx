@@ -28,7 +28,7 @@ export function PageHead({
     >
       {/* The title is trimmed to its capitals, so the buttons centre on them */}
       <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-6 gap-y-4">
-        <h1 className="m-0 text-2xl font-medium leading-tight tracking-display text-foreground [text-box:cap_alphabetic]">
+        <h1 className="text-2xl font-medium leading-tight tracking-display text-foreground [text-box:cap_alphabetic]">
           {title}
         </h1>
         {actions && (

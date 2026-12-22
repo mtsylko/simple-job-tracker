@@ -48,7 +48,7 @@ export function FormPageHead({
           <X className="size-5" aria-hidden="true" />
         </Button>
         {/* The padding keeps descenders inside the clip that truncate sets on a cap-trimmed box */}
-        <h1 className="m-0 min-w-0 truncate py-1.5 text-lg font-medium tracking-display text-foreground [text-box:cap_alphabetic]">
+        <h1 className="min-w-0 truncate py-1.5 text-lg font-medium tracking-display text-foreground [text-box:cap_alphabetic]">
           {title}
         </h1>
       </>
@@ -87,7 +87,7 @@ export function FormPageHead({
       {/* A flex column, so the title's margin adds to the line's mt-2 instead of collapsing into it */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Margins of half the h-9 row left after the capitals: the first line sits on the arrow even when a long title wraps */}
-        <h1 className="m-0 my-[calc((2.25rem-1cap)/2)] text-2xl font-medium leading-display tracking-display text-foreground [text-box:cap_alphabetic]">
+        <h1 className="my-[calc((2.25rem-1cap)/2)] text-2xl font-medium leading-display tracking-display text-foreground [text-box:cap_alphabetic]">
           {title}
         </h1>
         {meta && <div className="mt-2">{meta}</div>}
