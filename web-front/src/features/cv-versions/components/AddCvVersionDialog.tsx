@@ -79,7 +79,6 @@ export function AddCvVersionDialog({
       open={open}
       title={t('form.newCvVersionTitle')}
       confirmLabel={t('addDialog.confirm')}
-      cancelLabel={t('addDialog.cancel')}
       confirmPending={isSubmitting}
       confirmDisabled={name.trim().length === 0 || uploadPercent !== null}
       initialFocus={nameRef}

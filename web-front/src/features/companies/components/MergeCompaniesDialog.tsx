@@ -51,7 +51,6 @@ export function MergeCompaniesDialog({
       title={t('merge.title', { count: shown.length })}
       description={t('merge.body', { count: applicationCount })}
       confirmLabel={t('merge.confirm')}
-      cancelLabel={t('form.cancel')}
       confirmPending={isPending}
       confirmDisabled={!into}
       onConfirm={() => {

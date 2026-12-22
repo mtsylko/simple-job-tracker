@@ -97,7 +97,6 @@ export function AddJobFieldDialog({
       open={open}
       title={t('addDialog.title')}
       confirmLabel={t('addDialog.confirm')}
-      cancelLabel={t('form.cancel')}
       confirmPending={isSubmitting}
       confirmDisabled={!canSubmit}
       initialFocus={labelRef}

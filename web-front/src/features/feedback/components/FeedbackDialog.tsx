@@ -70,7 +70,6 @@ export function FeedbackDialog({
       open={open}
       title={t('dialog.title')}
       description={t('dialog.description', { email })}
-      cancelLabel={t('dialog.cancel')}
       confirmLabel={isSending ? t('dialog.sending') : t('dialog.send')}
       confirmPending={isSending}
       confirmDisabled={message.trim().length === 0}

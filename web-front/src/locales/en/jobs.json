@@ -86,8 +86,7 @@
     "deleteDialog": {
       "title": "Delete the {{company}} application?",
       "body": "This application will be permanently removed, along with its status, notes and CV link. This can't be undone.",
-      "confirm": "Delete",
-      "cancel": "Cancel"
+      "confirm": "Delete"
     },
     "bulk": {
       "toolbar": "Selected applications",

@@ -52,8 +52,7 @@
   "form": {
     "reasonLabel": "Прычына (неабавязкова)",
     "reasonPlaceholder": "Чаму вы пазбягаеце гэтай кампаніі",
-    "save": "Захаваць",
-    "cancel": "Скасаваць"
+    "save": "Захаваць"
   },
   "validation": {
     "companyRequired": "Пазначце кампанію"

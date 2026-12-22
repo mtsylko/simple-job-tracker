@@ -78,8 +78,7 @@
   "deleteDialog": {
     "title": "Usunąć tę wersję CV?",
     "body": "<name>{{name}}</name> zostanie trwale usunięta. Aplikacje, które się do niej odwoływały, stracą powiązanie z CV",
-    "confirm": "Usuń",
-    "cancel": "Anuluj"
+    "confirm": "Usuń"
   },
   "empty": {
     "title": "Nie masz jeszcze wersji CV",
@@ -93,7 +92,6 @@
   },
   "addDialog": {
     "confirm": "Dodaj",
-    "cancel": "Anuluj",
     "duplicate": "Wersja CV o tej nazwie już istnieje"
   }
 }

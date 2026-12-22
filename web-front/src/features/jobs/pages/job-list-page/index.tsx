@@ -355,7 +355,6 @@ export function JobListPage({
         })}
         description={t('list.deleteDialog.body')}
         confirmLabel={t('list.deleteDialog.confirm')}
-        cancelLabel={t('list.deleteDialog.cancel')}
         confirmPending={deletingJobId !== null}
         onConfirm={() => void confirmDelete()}
         onCancel={cancelDelete}

@@ -40,7 +40,6 @@ export function BlacklistDialog({
       })}
       description={t('blacklistDialog.body')}
       confirmLabel={t('blacklistDialog.confirm')}
-      cancelLabel={t('form.cancel')}
       confirmPending={isPending}
       initialFocus={fieldRef}
       onConfirm={() => onConfirm(reason)}

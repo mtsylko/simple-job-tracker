@@ -52,8 +52,7 @@
   "form": {
     "reasonLabel": "Причина (необязательно)",
     "reasonPlaceholder": "Почему вы избегаете эту компанию",
-    "save": "Сохранить",
-    "cancel": "Отмена"
+    "save": "Сохранить"
   },
   "validation": {
     "companyRequired": "Укажите компанию"

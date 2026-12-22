@@ -52,8 +52,7 @@
   "form": {
     "reasonLabel": "Reason (optional)",
     "reasonPlaceholder": "Why you're avoiding this company",
-    "save": "Save",
-    "cancel": "Cancel"
+    "save": "Save"
   },
   "validation": {
     "companyRequired": "Company is required"

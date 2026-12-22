@@ -27,7 +27,6 @@
       "phrase": "usuń moje konto",
       "phraseLabel": "Wpisz „{{phrase}}”, aby potwierdzić",
       "confirm": "Usuń konto",
-      "cancel": "Anuluj",
       "failed": "Nie udało się usunąć konta — spróbuj ponownie"
     }
   }

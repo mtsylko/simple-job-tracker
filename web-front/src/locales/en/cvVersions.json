@@ -78,8 +78,7 @@
   "deleteDialog": {
     "title": "Delete this CV version?",
     "body": "<name>{{name}}</name> will be permanently removed. Applications that referenced it will lose the CV link",
-    "confirm": "Delete",
-    "cancel": "Cancel"
+    "confirm": "Delete"
   },
   "empty": {
     "title": "No CV versions yet",
@@ -93,7 +92,6 @@
   },
   "addDialog": {
     "confirm": "Add",
-    "cancel": "Cancel",
     "duplicate": "A CV version with this name already exists"
   }
 }

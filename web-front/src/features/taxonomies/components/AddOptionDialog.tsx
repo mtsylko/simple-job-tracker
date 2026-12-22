@@ -73,7 +73,6 @@ export function AddOptionDialog({
       open={open}
       title={title}
       confirmLabel={t('addButton')}
-      cancelLabel={t('cancel')}
       confirmPending={isSubmitting}
       confirmDisabled={draft.trim().length === 0}
       initialFocus={fieldRef}

@@ -449,7 +449,6 @@ export function CompaniesPage({
         title={t('removeDialog.title', { company: pendingRemoval?.name ?? '' })}
         description={t('removeDialog.body')}
         confirmLabel={t('removeDialog.confirm')}
-        cancelLabel={t('form.cancel')}
         confirmPending={isRemoving}
         onConfirm={() => void confirmRemoval()}
         onCancel={() => setIsRemoveOpen(false)}
@@ -461,7 +460,6 @@ export function CompaniesPage({
         title={t('deleteDialog.title', { company: pendingDelete?.name ?? '' })}
         description={t('deleteDialog.body')}
         confirmLabel={t('deleteDialog.confirm')}
-        cancelLabel={t('form.cancel')}
         confirmPending={isDeleting}
         onConfirm={() => void confirmDelete()}
         onCancel={() => setIsDeleteOpen(false)}

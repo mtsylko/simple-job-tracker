@@ -81,7 +81,6 @@
     "grey": "Szary"
   },
   "addButton": "Dodaj",
-  "cancel": "Anuluj",
   "save": "Zapisz",
   "edit": "Edytuj",
   "renameLabel": "Zmień nazwę {{value}}",

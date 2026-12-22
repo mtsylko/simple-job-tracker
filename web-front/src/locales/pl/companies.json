@@ -52,8 +52,7 @@
   "form": {
     "reasonLabel": "Powód (opcjonalnie)",
     "reasonPlaceholder": "Dlaczego unikasz tej firmy",
-    "save": "Zapisz",
-    "cancel": "Anuluj"
+    "save": "Zapisz"
   },
   "validation": {
     "companyRequired": "Firma jest wymagana"

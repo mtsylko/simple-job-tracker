@@ -273,7 +273,6 @@ export function JobFieldRow({
             count: typeChange.pending.count
           })}
           confirmLabel={t('typeChangeDialog.confirm')}
-          cancelLabel={t('form.cancel')}
           confirmPending={typeChange.isChanging}
           onConfirm={() => void typeChange.confirm()}
           onCancel={typeChange.cancel}
@@ -286,7 +285,6 @@ export function JobFieldRow({
         title={t('deleteDialog.title', { label: definition.label })}
         description={t('deleteDialog.body')}
         confirmLabel={t('form.delete')}
-        cancelLabel={t('form.cancel')}
         confirmPending={isDeleting}
         onConfirm={() => void confirmDelete()}
         onCancel={() => setIsDeleteOpen(false)}

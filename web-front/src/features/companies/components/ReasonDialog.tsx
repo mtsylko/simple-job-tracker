@@ -38,7 +38,6 @@ export function ReasonDialog({
       title={t('reasonDialog.title', { company: company?.name ?? '' })}
       description={t('reasonDialog.body')}
       confirmLabel={t('form.save')}
-      cancelLabel={t('form.cancel')}
       confirmPending={isPending}
       initialFocus={fieldRef}
       onConfirm={() => onConfirm(reason.trim() || null)}

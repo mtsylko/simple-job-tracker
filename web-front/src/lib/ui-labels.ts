@@ -81,7 +81,8 @@ export function useTranslatedUiLabels(): UiLabels {
         remove: (value) => t('form.removeChip', { value })
       },
       modal: {
-        close: t('dialog.close')
+        close: t('dialog.close'),
+        cancel: t('form.cancel')
       },
       unsavedChanges: {
         title: t('form.discardDialog.title'),

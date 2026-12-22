@@ -88,8 +88,7 @@
     "deleteDialog": {
       "title": "Usunąć aplikację do {{company}}?",
       "body": "Aplikacja zostanie trwale usunięta razem ze statusem, notatkami i powiązanym CV. Tej operacji nie można cofnąć.",
-      "confirm": "Usuń",
-      "cancel": "Anuluj"
+      "confirm": "Usuń"
     },
     "bulk": {
       "toolbar": "Zaznaczone aplikacje",

@@ -432,7 +432,6 @@ export function CvVersionsListPage({
           />
         }
         confirmLabel={t('deleteDialog.confirm')}
-        cancelLabel={t('deleteDialog.cancel')}
         confirmPending={deletingId === pendingDeleteId}
         onConfirm={() => {
           if (pendingDeleteId) {

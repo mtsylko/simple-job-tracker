@@ -58,7 +58,6 @@ export function OptionsDialog({
       open={open}
       title={t('optionsDialog.title', { label })}
       confirmLabel={t('form.save')}
-      cancelLabel={t('form.cancel')}
       confirmPending={isSaving}
       initialFocus={inputRef}
       onConfirm={() => void save()}

@@ -27,7 +27,6 @@
       "phrase": "delete my account",
       "phraseLabel": "Type “{{phrase}}” to confirm",
       "confirm": "Delete account",
-      "cancel": "Cancel",
       "failed": "Could not delete the account — please try again"
     }
   }

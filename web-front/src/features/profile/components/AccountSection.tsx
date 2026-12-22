@@ -151,7 +151,6 @@ export function AccountSection() {
         title={t('account.delete.confirmTitle')}
         description={t('account.delete.confirmBody')}
         confirmLabel={t('account.delete.confirm')}
-        cancelLabel={t('account.delete.cancel')}
         confirmPending={isDeleting}
         confirmDisabled={!phraseMatches}
         initialFocus={phraseInputRef}

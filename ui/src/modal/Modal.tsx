@@ -10,7 +10,8 @@ type Props = {
   description?: ReactNode;
   /** A field or a list under the description. */
   children?: ReactNode;
-  cancelLabel: string;
+  /** Cancel's word when a dialog needs another, as `UnsavedChangesDialog`'s "Keep editing". */
+  cancelLabel?: string;
   confirmLabel: string;
   /** Keeps the confirm button disabled while the action is in flight. */
   confirmPending?: boolean;
@@ -95,7 +96,7 @@ export function Modal({
               variant="outline"
               onClick={onCancel}
             >
-              {cancelLabel}
+              {cancelLabel ?? text.cancel}
             </Button>
             <Button
               type="button"

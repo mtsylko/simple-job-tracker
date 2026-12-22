@@ -64,7 +64,6 @@ export function RowActions({
         title={t('deleteDialog.title', { value })}
         description={t('deleteDialog.body')}
         confirmLabel={t('delete')}
-        cancelLabel={t('cancel')}
         confirmPending={isDeleting}
         onConfirm={() => void confirmDelete()}
         onCancel={() => setIsDeleteOpen(false)}

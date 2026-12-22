@@ -45,6 +45,7 @@ export type RemovableChipLabels = {
 
 export type ModalLabels = {
   close: string;
+  cancel: string;
 };
 
 export type UnsavedChangesLabels = {
@@ -94,7 +95,8 @@ export const UI_LABELS: UiLabels = {
     remove: (value) => `Remove ${value}`
   },
   modal: {
-    close: 'Close'
+    close: 'Close',
+    cancel: 'Cancel'
   },
   unsavedChanges: {
     title: 'Discard unsaved changes?',

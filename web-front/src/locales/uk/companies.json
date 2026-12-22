@@ -52,8 +52,7 @@
   "form": {
     "reasonLabel": "Причина (необов’язково)",
     "reasonPlaceholder": "Чому ви уникаєте цієї компанії",
-    "save": "Зберегти",
-    "cancel": "Скасувати"
+    "save": "Зберегти"
   },
   "validation": {
     "companyRequired": "Вкажіть компанію"
