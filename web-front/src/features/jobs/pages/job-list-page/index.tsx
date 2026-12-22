@@ -5,7 +5,7 @@ import { Briefcase, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Modal } from '@job-tracker/ui/modal';
-import { EmptyState, type EmptyStateAction } from '@job-tracker/ui/page';
+import { EmptyState, type EmptyStateAction, Page } from '@job-tracker/ui/page';
 import { ROUTES } from '@/app/routes';
 import { isClosed, type JobRow } from '@/features/jobs/types';
 import { exportApplicationsCSV } from '@/features/jobs/export-applications-csv';
@@ -230,7 +230,7 @@ export function JobListPage({
   };
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col">
+    <Page>
       <Header />
 
       {/* Nothing to switch between until the first application */}
@@ -245,7 +245,7 @@ export function JobListPage({
 
       {!hasJobs && (
         // md:pb-12 is pb-7 plus the count's row (mt-3 h-5 -mb-3), so the frame ends where the list's does
-        <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 pb-7 sm:px-7 md:pb-12">
+        <div className="flex min-h-0 flex-1 flex-col px-(--page-gutter) pt-4 pb-7 md:pb-12">
           <EmptyState
             framed
             className="flex-1"
@@ -263,7 +263,7 @@ export function JobListPage({
 
       {hasJobs && (
         <>
-          <div className="flex min-h-0 flex-1 flex-col px-4 pb-7 sm:px-7">
+          <div className="flex min-h-0 flex-1 flex-col px-(--page-gutter) pb-7">
             {/* shadcn's data-table toolbar: filters left, view controls right, one 8px gap, sized by the container */}
             <div className="@container flex flex-wrap items-center gap-2 py-4">
               <Filters
@@ -366,6 +366,6 @@ export function JobListPage({
         onConfirm={(reason) => void confirmBlacklist(reason)}
         onCancel={cancelBlacklist}
       />
-    </main>
+    </Page>
   );
 }

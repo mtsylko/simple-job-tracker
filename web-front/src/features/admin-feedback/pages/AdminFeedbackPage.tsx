@@ -2,7 +2,13 @@ import { MessageSquareText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { AdminFeedback } from '@job-tracker/shared';
 
-import { EmptyState, PageTabs } from '@job-tracker/ui/page';
+import {
+  EmptyState,
+  Page,
+  PageBody,
+  PageHead,
+  PageTabs
+} from '@job-tracker/ui/page';
 import { Skeleton } from '@job-tracker/ui/components/skeleton';
 import { FeedbackItem } from '@/features/admin-feedback/components/FeedbackItem';
 import type { AdminFeedbackState } from '@/features/admin-feedback/use-admin-feedback';
@@ -30,18 +36,19 @@ export function AdminFeedbackPage({
   const ready = !state.isLoading && !state.error;
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col">
-      <div className="flex flex-col gap-1 px-4 pb-4 pt-5 sm:px-7 sm:pb-5 sm:pt-7">
-        <div className="flex min-h-9 items-center">
-          <h1 className="m-0 text-2xl font-medium leading-tight tracking-display text-foreground [text-box:cap_alphabetic]">
-            {t('page.title')}
-          </h1>
-        </div>
-        <p className="num min-h-5 text-sm text-muted-foreground">
-          {ready &&
-            t('page.summary', { open: open.length, count: state.items.length })}
-        </p>
-      </div>
+    <Page>
+      <PageHead
+        title={t('page.title')}
+        description={
+          <span className="num block min-h-5">
+            {ready &&
+              t('page.summary', {
+                open: open.length,
+                count: state.items.length
+              })}
+          </span>
+        }
+      />
 
       <PageTabs
         tabs={[
@@ -60,7 +67,7 @@ export function AdminFeedbackPage({
         onChange={setTab}
       />
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-7 sm:px-7">
+      <PageBody className="pt-4">
         <div className="overflow-hidden rounded-xl border border-warm-line bg-card">
           {state.error ? (
             <p className="px-5 py-4 text-sm text-destructive">{state.error}</p>
@@ -94,7 +101,7 @@ export function AdminFeedbackPage({
             </ul>
           )}
         </div>
-      </div>
-    </main>
+      </PageBody>
+    </Page>
   );
 }

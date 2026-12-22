@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
+import { Page, PageBody, PageHead } from '@job-tracker/ui/page';
 import { AccountSection } from '@/features/profile/components/AccountSection';
 
 /** Public build: the account tab alone. */
@@ -7,18 +8,12 @@ export function ProfileRoute() {
   const { t } = useTranslation('profile');
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col">
-      <div className="px-4 pb-3 pt-5 sm:px-7 sm:pt-7">
-        <div className="flex min-h-9 items-center">
-          <h1 className="m-0 text-2xl font-medium leading-tight tracking-display text-foreground [text-box:cap_alphabetic]">
-            {t('page.title')}
-          </h1>
-        </div>
-      </div>
+    <Page>
+      <PageHead className="pb-3 sm:pb-3" title={t('page.title')} />
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-7 pt-5 sm:px-7">
+      <PageBody className="pt-5">
         <AccountSection />
-      </div>
-    </main>
+      </PageBody>
+    </Page>
   );
 }

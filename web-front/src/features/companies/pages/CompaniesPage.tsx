@@ -9,7 +9,13 @@ import {
   type CompanySummary
 } from '@job-tracker/shared';
 
-import { EmptyState, PageTabs } from '@job-tracker/ui/page';
+import {
+  EmptyState,
+  Page,
+  PageBody,
+  PageHead,
+  PageTabs
+} from '@job-tracker/ui/page';
 import { Modal } from '@job-tracker/ui/modal';
 import { ROUTES } from '@/app/routes';
 
@@ -257,23 +263,17 @@ export function CompaniesPage({
   };
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col">
-      <div className="flex flex-col gap-1 px-4 pb-4 pt-5 sm:px-7 sm:pb-5 sm:pt-7">
-        {/* One list, so one way to add to it: the same button on both tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-          <h1 className="m-0 text-2xl font-medium leading-tight tracking-display text-foreground [text-box:cap_alphabetic]">
-            {t('page.title')}
-          </h1>
-          <Button
-            size="lg"
-            className="shrink-0 gap-1.5"
-            onClick={openNewCompany}
-          >
+    <Page>
+      {/* One list, so one way to add to it: the same button on both tabs */}
+      <PageHead
+        title={t('page.title')}
+        actions={
+          <Button size="lg" className="gap-1.5" onClick={openNewCompany}>
             <Plus className="size-3.5" aria-hidden="true" />
             {t('page.newCompany')}
           </Button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Until the first list arrives only the header shows, so nothing appears only to go */}
       {!state.isLoading && !isFirstRun && (
@@ -296,9 +296,9 @@ export function CompaniesPage({
       )}
 
       {!state.isLoading && (
-        <div
+        <PageBody
           className={cn(
-            'min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-7 sm:px-7 md:flex md:flex-col md:overflow-visible',
+            'pt-4 md:flex md:flex-col md:overflow-visible',
             fillsPage && 'flex flex-col'
           )}
         >
@@ -418,7 +418,7 @@ export function CompaniesPage({
               )}
             </div>
           </div>
-        </div>
+        </PageBody>
       )}
 
       <BlacklistDialog
@@ -464,6 +464,6 @@ export function CompaniesPage({
         onConfirm={() => void confirmDelete()}
         onCancel={() => setIsDeleteOpen(false)}
       />
-    </main>
+    </Page>
   );
 }

@@ -39,7 +39,7 @@ export function AppFooterActionPanel() {
       {/* Phones trim the bar so its taller full-width button keeps the bar's height */}
       <div
         className={cn(
-          'flex w-full items-center px-4 sm:px-7',
+          'flex w-full items-center px-(--page-gutter)',
           isMobile ? 'py-2' : 'py-3.5'
         )}
       >

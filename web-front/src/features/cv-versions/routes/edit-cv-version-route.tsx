@@ -2,7 +2,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, FileText } from 'lucide-react';
 
-import { EmptyState, LoadingState } from '@job-tracker/ui/page';
+import { EmptyState, FormPage, LoadingState } from '@job-tracker/ui/page';
 import { ROUTES } from '@/app/routes';
 import { Button } from '@job-tracker/ui/components/button';
 import {
@@ -59,7 +59,7 @@ export function EditCvVersionRoute() {
 
   if (!cvVersion) {
     return (
-      <main className="mx-auto w-full max-w-[960px] px-4 py-7 sm:px-7">
+      <FormPage className="pb-7 max-md:pt-7">
         <EmptyState
           framed
           pageHeading
@@ -72,7 +72,7 @@ export function EditCvVersionRoute() {
             onClick: () => navigate(ROUTES.cvVersions)
           }}
         />
-      </main>
+      </FormPage>
     );
   }
 

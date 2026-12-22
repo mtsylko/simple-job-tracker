@@ -7,6 +7,8 @@ import {
 import { Spinner } from '@job-tracker/ui/components/spinner';
 import { cn } from '@job-tracker/ui/lib/utils';
 
+import { Page } from './Page';
+
 export interface LoadingStateProps {
   /** What is loading, as one short line ending in an ellipsis. */
   label: string;
@@ -43,9 +45,5 @@ export function LoadingState({
     return state;
   }
 
-  return (
-    <main className="flex min-h-0 flex-1 flex-col px-4 py-7 sm:px-7">
-      {state}
-    </main>
-  );
+  return <Page className="px-(--page-gutter) py-7">{state}</Page>;
 }

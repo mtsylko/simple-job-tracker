@@ -1,6 +1,7 @@
 import { Fragment, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Page, PageHead } from '@job-tracker/ui/page';
 import { AnalyticsKpis } from '@/features/analytics/components/AnalyticsKpis';
 import { AnalyticsRangePicker } from '@/features/analytics/components/AnalyticsRangePicker';
 import { ClosedOutcomesCard } from '@/features/analytics/components/ClosedOutcomesCard';
@@ -154,22 +155,17 @@ export function AnalyticsPage({
   })();
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col">
+    <Page>
       {/* Header inside the scroller, so a scrollbar narrows it and the cards together and they stay aligned. */}
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="z-10 flex flex-col gap-1 bg-background px-4 pt-5 pb-4 sm:sticky sm:top-0 sm:px-7 sm:pt-7 sm:pb-5">
-          <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-6 gap-y-4">
-            <h1 className="m-0 text-2xl font-medium leading-tight tracking-display text-foreground [text-box:cap_alphabetic]">
-              {t('page.title')}
-            </h1>
-            <div className="flex shrink-0 items-center gap-2">
-              <AnalyticsRangePicker value={range} onChange={setRange} />
-            </div>
-          </div>
-          <p className="text-sm text-muted-foreground">{finding}</p>
-        </div>
+        <PageHead
+          className="z-10 bg-background sm:sticky sm:top-0"
+          title={t('page.title')}
+          description={finding}
+          actions={<AnalyticsRangePicker value={range} onChange={setRange} />}
+        />
 
-        <div className="@container px-4 pb-7 sm:px-7">
+        <div className="@container px-(--page-gutter) pb-7">
           <div className="flex flex-col gap-4">
             <AnalyticsKpis
               items={[
@@ -226,6 +222,6 @@ export function AnalyticsPage({
           </div>
         </div>
       </div>
-    </main>
+    </Page>
   );
 }

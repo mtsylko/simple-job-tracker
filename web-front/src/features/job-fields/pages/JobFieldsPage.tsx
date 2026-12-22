@@ -6,7 +6,7 @@ import type {
   UpdateJobFieldInput
 } from '@job-tracker/shared';
 
-import { EmptyState } from '@job-tracker/ui/page';
+import { EmptyState, Page, PageBody, PageHead } from '@job-tracker/ui/page';
 import { ListTable, ListTableLabels } from '@job-tracker/ui/list';
 import { Button } from '@job-tracker/ui/components/button';
 import { AddJobFieldDialog } from '@/features/job-fields/components/AddJobFieldDialog';
@@ -32,29 +32,25 @@ export function JobFieldsPage({
   const [editingId, setEditingId] = useState<string | null>(null);
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col">
+    <Page>
       {/* As wide as the list below, so the button and subtitle end where it does */}
-      <div className="max-w-3xl box-content px-4 pb-5 pt-5 sm:px-7 sm:pb-6 sm:pt-7">
-        {/* The same row as on Categories: the title, its action on its right */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-          <h1 className="m-0 text-2xl font-medium leading-display tracking-display text-foreground [text-box:cap_alphabetic]">
-            {t('page.title')}
-          </h1>
+      <PageHead
+        className="box-content max-w-3xl gap-2 pb-5 sm:pb-6"
+        title={t('page.title')}
+        description={t('page.subtitle')}
+        actions={
           <Button
             size="lg"
-            className="shrink-0 gap-1.5"
+            className="gap-1.5"
             onClick={() => setIsAddOpen(true)}
           >
             <Plus className="size-3.5" aria-hidden="true" />
             {t('common:form.addNew')}
           </Button>
-        </div>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {t('page.subtitle')}
-        </p>
-      </div>
+        }
+      />
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-7 sm:px-7">
+      <PageBody>
         {/* No frame until the first list arrives */}
         {!state.isLoading && (
           <ListTable className="max-w-3xl">
@@ -120,13 +116,13 @@ export function JobFieldsPage({
             )}
           </ListTable>
         )}
-      </div>
+      </PageBody>
 
       <AddJobFieldDialog
         open={isAddOpen}
         onAdd={onAdd}
         onClose={() => setIsAddOpen(false)}
       />
-    </main>
+    </Page>
   );
 }

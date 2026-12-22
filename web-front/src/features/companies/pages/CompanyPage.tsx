@@ -4,6 +4,7 @@ import { normalizeCompanyName, type CompanyDetails } from '@job-tracker/shared';
 
 import { FormCard } from '@job-tracker/ui/form';
 import { UnsavedChangesDialog } from '@job-tracker/ui/modal';
+import { FormPage } from '@job-tracker/ui/page';
 import { FormActionsFooter } from '@/components/FormActionsFooter';
 import { FormPageHead } from '@/components/FormPageHead';
 import { BlacklistedMarker } from '@/features/companies/components/BlacklistedMarker';
@@ -151,7 +152,7 @@ export function CompanyPage({
   }
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 py-7 pb-16 sm:px-7 max-md:pt-4">
+    <FormPage>
       <FormPageHead
         title={
           details ? values.name.trim() || details.name : t('details.newTitle')
@@ -234,6 +235,6 @@ export function CompanyPage({
         onKeepEditing={guard.keepEditing}
         onDiscard={guard.discard}
       />
-    </main>
+    </FormPage>
   );
 }

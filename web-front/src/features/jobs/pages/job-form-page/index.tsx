@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 import { FormCard, FormSectionDivider } from '@job-tracker/ui/form';
 import { UnsavedChangesDialog } from '@job-tracker/ui/modal';
+import { FormPage } from '@job-tracker/ui/page';
 import { ROUTES } from '@/app/routes';
 import { FormActionsFooter } from '@/components/FormActionsFooter';
 import { FormPageHead } from '@/components/FormPageHead';
@@ -262,7 +263,7 @@ export function JobFormPage({
   const backTo = ROUTES.applications;
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 py-7 pb-16 sm:px-7 max-md:pt-4">
+    <FormPage>
       <FormPageHead
         title={
           mode === 'create'
@@ -434,6 +435,6 @@ export function JobFormPage({
         onKeepEditing={guard.keepEditing}
         onDiscard={guard.discard}
       />
-    </main>
+    </FormPage>
   );
 }

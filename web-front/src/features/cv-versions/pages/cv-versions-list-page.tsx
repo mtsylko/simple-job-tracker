@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { ExternalLink, FileText, Plus, Search, SearchX } from 'lucide-react';
 
-import { EmptyState } from '@job-tracker/ui/page';
+import { EmptyState, Page, PageHead } from '@job-tracker/ui/page';
 import { Modal } from '@job-tracker/ui/modal';
 import { cvVersionEditPath, ROUTES } from '@/app/routes';
 import {
@@ -178,13 +178,11 @@ export function CvVersionsListPage({
       : undefined;
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col">
+    <Page>
       {/* ── Page header ── */}
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 pt-5 pb-4 sm:px-7 sm:pt-7 sm:pb-5">
-        <h1 className="m-0 text-2xl font-medium leading-display tracking-display text-foreground [text-box:cap_alphabetic]">
-          {t('list.title')}
-        </h1>
-        <div className="flex shrink-0 items-center gap-2">
+      <PageHead
+        title={t('list.title')}
+        actions={
           <Button
             size="lg"
             className="gap-1.5"
@@ -193,13 +191,13 @@ export function CvVersionsListPage({
             <Plus className="size-3.5" aria-hidden="true" />
             {t('list.newCvVersion')}
           </Button>
-        </div>
-      </div>
+        }
+      />
 
       {/* ── Empty state ── */}
       {!hasVersions && (
         // Fills the page and ends where the list's frame does, above the count's row, as the empty applications list does
-        <div className="flex min-h-0 flex-1 flex-col px-4 pt-4 pb-7 sm:px-7 md:pb-12">
+        <div className="flex min-h-0 flex-1 flex-col px-(--page-gutter) pt-4 pb-7 md:pb-12">
           <EmptyState
             framed
             className="flex-1"
@@ -219,7 +217,7 @@ export function CvVersionsListPage({
       {hasVersions && (
         <>
           {/* Filter bar */}
-          <div className="flex flex-wrap items-center gap-2 px-4 py-4 sm:px-7">
+          <div className="flex flex-wrap items-center gap-2 px-(--page-gutter) py-4">
             <label className="flex w-[220px] items-center gap-1.5 rounded-md border border-warm-line bg-card px-2.5 py-[7px] text-sm">
               <Search
                 className="size-3.5 shrink-0 text-muted-foreground"
@@ -253,7 +251,7 @@ export function CvVersionsListPage({
 
           {filtered.length === 0 ? (
             // Full height, like the empty list, in place of both the cards and the table
-            <div className="flex min-h-0 flex-1 flex-col px-4 pb-7 sm:px-7">
+            <div className="flex min-h-0 flex-1 flex-col px-(--page-gutter) pb-7">
               <EmptyState
                 framed
                 className="flex-1"
@@ -269,7 +267,7 @@ export function CvVersionsListPage({
             </div>
           ) : (
             // Phones scroll this box; on desktop the table frame scrolls instead, as on the applications list
-            <div className="min-h-0 flex-1 overflow-y-auto md:flex md:flex-col md:overflow-visible md:px-7 md:pb-7">
+            <div className="min-h-0 flex-1 overflow-y-auto md:flex md:flex-col md:overflow-visible md:px-(--page-gutter) md:pb-7">
               {/* Phones get cards, as the applications list does */}
               <div className="mx-4 mb-20 md:hidden">
                 <CvVersionsCardList
@@ -452,6 +450,6 @@ export function CvVersionsListPage({
           }}
         />
       )}
-    </main>
+    </Page>
   );
 }

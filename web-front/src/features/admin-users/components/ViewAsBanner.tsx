@@ -17,7 +17,7 @@ export function ViewAsBanner() {
   return (
     <div
       role="status"
-      className="flex shrink-0 items-center gap-3 border-b border-warm-line bg-clay-soft px-4 py-2 text-sm text-clay-ink sm:px-7"
+      className="flex shrink-0 items-center gap-3 border-b border-warm-line bg-clay-soft px-(--page-gutter) py-2 text-sm text-clay-ink"
     >
       <Eye className="size-4 shrink-0" aria-hidden="true" />
       <p className="min-w-0 flex-1 truncate">

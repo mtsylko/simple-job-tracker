@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Building2 } from 'lucide-react';
 import type { CompanyDetails } from '@job-tracker/shared';
 
-import { EmptyState, LoadingState } from '@job-tracker/ui/page';
+import { EmptyState, FormPage, LoadingState } from '@job-tracker/ui/page';
 import { Button } from '@job-tracker/ui/components/button';
 import {
   Card,
@@ -110,7 +110,7 @@ export function CompanyRoute() {
 
   if (state.kind === 'notFound') {
     return (
-      <main className="mx-auto w-full max-w-[960px] px-4 py-7 sm:px-7">
+      <FormPage className="pb-7 max-md:pt-7">
         <EmptyState
           framed
           pageHeading
@@ -123,7 +123,7 @@ export function CompanyRoute() {
             onClick: goBack
           }}
         />
-      </main>
+      </FormPage>
     );
   }
 
@@ -132,7 +132,7 @@ export function CompanyRoute() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-[960px] px-4 py-7 sm:px-7">
+    <FormPage className="pb-7 max-md:pt-7">
       <Card className="max-w-3xl">
         <CardHeader>
           <CardTitle className="text-base">{t('details.loadFailed')}</CardTitle>
@@ -149,6 +149,6 @@ export function CompanyRoute() {
           </div>
         </CardHeader>
       </Card>
-    </main>
+    </FormPage>
   );
 }

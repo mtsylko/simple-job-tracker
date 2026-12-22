@@ -12,6 +12,7 @@ import {
   type CategorySlug
 } from '@/features/taxonomies/categories';
 import { Button } from '@job-tracker/ui/components/button';
+import { Page, PageHead } from '@job-tracker/ui/page';
 import { AddOptionDialog } from '@/features/taxonomies/components/AddOptionDialog';
 import { TaxonomySection } from '@/features/taxonomies/components/taxonomy-section';
 import { StatusManagerSection } from '@/features/taxonomies/components/StatusManager/StatusManagerSection';
@@ -69,53 +70,48 @@ export function TaxonomiesPage({
   };
 
   return (
-    <main className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-7 pt-5 sm:px-7 sm:pt-7">
+    <Page>
+      <div className="min-h-0 flex-1 overflow-y-auto pb-7">
         {/* As wide as Custom fields: a short list keeps its figures near its names */}
-        <div className="max-w-3xl">
-          {/* The same row as on Applications: the title, its actions on its right */}
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-            <h1 className="m-0 text-2xl font-medium leading-display tracking-display text-foreground [text-box:cap_alphabetic]">
-              {t(`sections.${kind}.title`)}
-            </h1>
+        <PageHead
+          className="box-content max-w-3xl gap-2 pb-5 sm:pb-6"
+          title={t(`sections.${kind}.title`)}
+          description={t(`sections.${kind}.description`)}
+          actions={
             <Button
               size="lg"
-              className="shrink-0 gap-1.5"
+              className="gap-1.5"
               onClick={() => setIsAddOpen(true)}
             >
               <Plus className="size-3.5" aria-hidden="true" />
               {t('common:form.addNew')}
             </Button>
-          </div>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t(`sections.${kind}.description`)}
-          </p>
-
-          <div className="mt-5 sm:mt-6">
-            {kind === 'status' ? (
-              <StatusManagerSection
-                state={statusState}
-                empty={empty}
-                onRename={onStatusRename}
-                onColorChange={onStatusColorChange}
-                onToggleTab={onStatusToggleTab}
-                onDelete={onStatusDelete}
-                onSetDefault={onStatusSetDefault}
-                onReorder={onStatusReorder}
-              />
-            ) : (
-              <TaxonomySection
-                // Fresh rows per list, so an open rename never carries over.
-                key={kind}
-                state={state[kind]}
-                empty={empty}
-                onRename={(id, value) => onRename(kind, id, value)}
-                onDelete={(id) => onDelete(kind, id)}
-                onSetDefault={(id) => onSetDefault(kind, id)}
-                onReorder={(orderedIds) => onReorder(kind, orderedIds)}
-              />
-            )}
-          </div>
+          }
+        />
+        <div className="box-content max-w-3xl px-(--page-gutter)">
+          {kind === 'status' ? (
+            <StatusManagerSection
+              state={statusState}
+              empty={empty}
+              onRename={onStatusRename}
+              onColorChange={onStatusColorChange}
+              onToggleTab={onStatusToggleTab}
+              onDelete={onStatusDelete}
+              onSetDefault={onStatusSetDefault}
+              onReorder={onStatusReorder}
+            />
+          ) : (
+            <TaxonomySection
+              // Fresh rows per list, so an open rename never carries over.
+              key={kind}
+              state={state[kind]}
+              empty={empty}
+              onRename={(id, value) => onRename(kind, id, value)}
+              onDelete={(id) => onDelete(kind, id)}
+              onSetDefault={(id) => onSetDefault(kind, id)}
+              onReorder={(orderedIds) => onReorder(kind, orderedIds)}
+            />
+          )}
         </div>
       </div>
 
@@ -134,6 +130,6 @@ export function TaxonomiesPage({
         }
         onClose={() => setIsAddOpen(false)}
       />
-    </main>
+    </Page>
   );
 }

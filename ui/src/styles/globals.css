@@ -95,6 +95,9 @@
 
   --radius: 0.5rem;
 
+  /* A page's side margins: its title, tabs, body and the bottom bar all start on them. */
+  --page-gutter: 1rem;
+
   --sidebar:                       var(--warm-surface-2);
   --sidebar-foreground:            var(--ink-2);
   --sidebar-primary:               var(--clay);
@@ -103,6 +106,10 @@
   --sidebar-accent-foreground:     var(--ink);
   --sidebar-border:                var(--warm-line);
   --sidebar-ring:                  var(--ring);
+}
+
+@media (width >= theme(--breakpoint-sm)) {
+  :root { --page-gutter: 1.75rem; }
 }
 
 /* Dark theme: the same roles, retuned for a dark surface ------------------ */
@@ -328,12 +335,11 @@
 .jt-tabs {
   display: flex;
   border-bottom: 1px solid var(--warm-line);
-  padding: 0 1.75rem;
+  padding: 0 var(--page-gutter);
 }
-/* Phones: the page's 1rem gutter, and a long strip scrolls sideways instead of overflowing. */
+/* Phones: a long strip scrolls sideways instead of overflowing. */
 @media (width < theme(--breakpoint-sm)) {
   .jt-tabs {
-    padding: 0 1rem;
     overflow-x: auto;
     scrollbar-width: none;
   }
