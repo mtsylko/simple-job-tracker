@@ -9,7 +9,7 @@ import {
   FieldLabel,
   FieldSet
 } from '@job-tracker/ui/components/field';
-import { FormSectionLegend } from '@/components/FormSection';
+import { FormSectionLegend } from '@job-tracker/ui/form';
 import { Input } from '@job-tracker/ui/components/input';
 import { Textarea } from '@job-tracker/ui/components/textarea';
 import { companyPath } from '@/app/routes';

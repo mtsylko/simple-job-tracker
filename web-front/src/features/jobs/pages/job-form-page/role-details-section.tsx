@@ -8,8 +8,7 @@ import {
   FieldLabel,
   FieldSet
 } from '@job-tracker/ui/components/field';
-import { ClearableSelectField } from '@/components/ClearableSelectField';
-import { FormSectionLegend } from '@/components/FormSection';
+import { ClearableSelectField, FormSectionLegend } from '@job-tracker/ui/form';
 import { AddCvVersionDialog } from '@/features/cv-versions/components/AddCvVersionDialog';
 import {
   createJobContractTypeOption,

@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
+import { LoadingState } from '@job-tracker/ui/page';
 import { jobEditPath } from '@/app/routes';
-import { LoadingState } from '@/components/LoadingState';
 import { Button } from '@job-tracker/ui/components/button';
 import { useJobsStore } from '@/features/jobs/job-store';
 import { JobListPage } from '@/features/jobs/pages/job-list-page';

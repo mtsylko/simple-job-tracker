@@ -4,6 +4,8 @@ import type { Row, RowSelectionState } from '@tanstack/react-table';
 import { Briefcase, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { Modal } from '@job-tracker/ui/modal';
+import { EmptyState, type EmptyStateAction } from '@job-tracker/ui/page';
 import { ROUTES } from '@/app/routes';
 import { isClosed, type JobRow } from '@/features/jobs/types';
 import { exportApplicationsCSV } from '@/features/jobs/export-applications-csv';
@@ -15,8 +17,6 @@ import {
   useTableLayout
 } from '@job-tracker/ui/data-table';
 import { MatchingCount } from '@job-tracker/ui/list';
-import { Modal } from '@/components/Modal';
-import { EmptyState, type EmptyStateAction } from '@/components/EmptyState';
 import { BlacklistDialog } from '@/features/companies/components/BlacklistDialog';
 import { useCompanyBlacklisting } from '@/features/companies/use-company-blacklisting';
 import { useCvVersionsLoadState } from '@/features/cv-versions/use-cv-versions-load-state';

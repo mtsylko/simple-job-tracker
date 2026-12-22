@@ -2,7 +2,7 @@ import { Eye, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { AdminUserSummary } from '@job-tracker/shared';
 
-import { EmptyState } from '@/components/EmptyState';
+import { EmptyState } from '@job-tracker/ui/page';
 import { NoValue } from '@job-tracker/ui/list';
 import { Badge } from '@job-tracker/ui/components/badge';
 import { Button } from '@job-tracker/ui/components/button';

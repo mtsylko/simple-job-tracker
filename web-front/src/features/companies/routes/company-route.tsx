@@ -5,8 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Building2 } from 'lucide-react';
 import type { CompanyDetails } from '@job-tracker/shared';
 
-import { EmptyState } from '@/components/EmptyState';
-import { LoadingState } from '@/components/LoadingState';
+import { EmptyState, LoadingState } from '@job-tracker/ui/page';
 import { Button } from '@job-tracker/ui/components/button';
 import {
   Card,

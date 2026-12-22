@@ -6,7 +6,7 @@ import type {
   UpdateJobFieldInput
 } from '@job-tracker/shared';
 
-import { EmptyState } from '@/components/EmptyState';
+import { EmptyState } from '@job-tracker/ui/page';
 import { ListTable, ListTableLabels } from '@job-tracker/ui/list';
 import { Button } from '@job-tracker/ui/components/button';
 import { AddJobFieldDialog } from '@/features/job-fields/components/AddJobFieldDialog';

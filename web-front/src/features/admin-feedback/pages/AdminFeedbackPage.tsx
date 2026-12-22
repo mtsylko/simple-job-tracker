@@ -2,8 +2,7 @@ import { MessageSquareText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { AdminFeedback } from '@job-tracker/shared';
 
-import { EmptyState } from '@/components/EmptyState';
-import { PageTabs } from '@/components/PageTabs';
+import { EmptyState, PageTabs } from '@job-tracker/ui/page';
 import { Skeleton } from '@job-tracker/ui/components/skeleton';
 import { FeedbackItem } from '@/features/admin-feedback/components/FeedbackItem';
 import type { AdminFeedbackState } from '@/features/admin-feedback/use-admin-feedback';

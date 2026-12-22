@@ -8,7 +8,7 @@ import {
   FieldLegend,
   FieldSet
 } from '@job-tracker/ui/components/field';
-import { ClearableSelectField } from '@/components/ClearableSelectField';
+import { ClearableSelectField } from '@job-tracker/ui/form';
 import { type JobFormValues } from '@/features/jobs/types';
 import { statusBadgeStyle } from '@/features/jobs/status-badge-colors';
 import { handleRadioGroupKeyDown, radioTabIndex } from '@/lib/radio-group-keys';

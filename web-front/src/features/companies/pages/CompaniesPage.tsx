@@ -9,16 +9,15 @@ import {
   type CompanySummary
 } from '@job-tracker/shared';
 
+import { EmptyState, PageTabs } from '@job-tracker/ui/page';
+import { Modal } from '@job-tracker/ui/modal';
 import { ROUTES } from '@/app/routes';
 
-import { EmptyState } from '@/components/EmptyState';
 import {
   MatchingCount,
   SelectionBar,
   SCROLLING_FRAME_CLASS
 } from '@job-tracker/ui/list';
-import { Modal } from '@/components/Modal';
-import { PageTabs } from '@/components/PageTabs';
 import { Button } from '@job-tracker/ui/components/button';
 import {
   InputGroup,

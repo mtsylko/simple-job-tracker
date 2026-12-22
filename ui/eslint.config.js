@@ -35,6 +35,15 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        paths: ['react-i18next', 'i18next', 'react-router', 'react-router-dom', 'nuqs', '@tanstack/react-query', '@job-tracker/shared'],
+        patterns: [{ regex: '^@/', message: 'Import inside the package by its name, @job-tracker/ui/...' }],
+      }],
+    },
+  },
+  {
     files: ['src/labels/**'],
     rules: {
       'no-restricted-syntax': ['error', ...TYPE_SCALE],

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { STATUS_COLOR_PRESETS, type JobStatusColor } from '@job-tracker/shared';
 
-import { Modal } from '@/components/Modal';
+import { Modal } from '@job-tracker/ui/modal';
 import { Field, FieldLabel } from '@job-tracker/ui/components/field';
 import { Input } from '@job-tracker/ui/components/input';
 

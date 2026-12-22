@@ -3,6 +3,7 @@ import type { TFunction } from 'i18next';
 import { RefreshCw } from 'lucide-react';
 import { z } from 'zod';
 
+import { FormSectionLegend } from '@job-tracker/ui/form';
 import { LocalizedDatePicker } from '@/components/LocalizedDatePicker';
 import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
 import {
@@ -15,7 +16,6 @@ import {
   FieldLabel,
   FieldSet
 } from '@job-tracker/ui/components/field';
-import { FormSectionLegend } from '@/components/FormSection';
 import {
   InputGroup,
   InputGroupAddon,

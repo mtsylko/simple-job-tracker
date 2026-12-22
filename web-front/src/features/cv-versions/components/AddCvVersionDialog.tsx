@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Modal } from '@/components/Modal';
+import { Modal } from '@job-tracker/ui/modal';
 import { Field, FieldLabel } from '@job-tracker/ui/components/field';
 import { FileUploadField } from '@job-tracker/ui/components/file-upload-field';
 import { Input } from '@job-tracker/ui/components/input';

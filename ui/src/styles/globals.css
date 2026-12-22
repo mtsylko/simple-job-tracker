@@ -323,3 +323,54 @@
   --shadow-popover: 0 1px 2px rgba(0, 0, 0, .05), 0 12px 24px -8px rgba(27, 36, 49, .18), 0 32px 64px -16px rgba(27, 36, 49, .22);
   --shadow-danger: 0 1px 0 rgba(0, 0, 0, .05), 0 1px 2px rgba(176, 42, 29, .25);
 }
+
+/* PageTabs' strip; unlayered, so it wins over the vendored tabs' utilities. */
+.jt-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--warm-line);
+  padding: 0 1.75rem;
+}
+/* Phones: the page's 1rem gutter, and a long strip scrolls sideways instead of overflowing. */
+@media (width < theme(--breakpoint-sm)) {
+  .jt-tabs {
+    padding: 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .jt-tabs::-webkit-scrollbar { display: none; }
+}
+.jt-tab {
+  padding: 0.625rem 0.875rem 0.75rem;
+  font-size: 14px;
+  /* --ink-2 (6.6:1), not --ink-3, which sat on the AA floor at this size. */
+  color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.12s;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.jt-tab:hover { color: var(--ink); }
+.jt-tab[data-active] {
+  color: var(--ink);
+  border-bottom-color: var(--clay);
+  font-weight: 500;
+}
+.jt-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.125rem;
+  padding: 1px 0.375rem;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--warm-surface-2);
+  color: var(--ink-2);
+}
+.jt-tab[data-active] .jt-tab-count {
+  background: var(--clay-soft);
+  color: var(--clay-ink);
+}

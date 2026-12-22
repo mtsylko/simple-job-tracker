@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { JobStatusColor } from '@job-tracker/shared';
 import { useTranslation } from 'react-i18next';
 
-import type { EmptyStateContent } from '@/components/EmptyState';
+import type { EmptyStateContent } from '@job-tracker/ui/page';
 import { CategoryPanel } from '@/features/taxonomies/components/CategoryPanel';
 import { DefaultChipSpacer } from '@/features/taxonomies/components/DefaultChip';
 import { STATUS_GRID_CLASS } from '@/features/taxonomies/taxonomy-grid';

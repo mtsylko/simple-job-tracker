@@ -3,8 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { ExternalLink, FileText, Plus, Search, SearchX } from 'lucide-react';
 
+import { EmptyState } from '@job-tracker/ui/page';
+import { Modal } from '@job-tracker/ui/modal';
 import { cvVersionEditPath, ROUTES } from '@/app/routes';
-import { EmptyState } from '@/components/EmptyState';
 import {
   MatchingCount,
   NoValue,
@@ -14,7 +15,6 @@ import {
   rowOpenHandlers,
   SCROLLING_FRAME_CLASS
 } from '@job-tracker/ui/list';
-import { Modal } from '@/components/Modal';
 import { Button } from '@job-tracker/ui/components/button';
 import { SelectField } from '@job-tracker/ui/components/select-field';
 import {

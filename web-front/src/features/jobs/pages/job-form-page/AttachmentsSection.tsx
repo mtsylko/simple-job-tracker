@@ -10,7 +10,7 @@ import {
 
 import { Button } from '@job-tracker/ui/components/button';
 import { FieldSet } from '@job-tracker/ui/components/field';
-import { FormSectionLegend } from '@/components/FormSection';
+import { FormSectionLegend } from '@job-tracker/ui/form';
 import { FileUploadField } from '@job-tracker/ui/components/file-upload-field';
 import { Spinner } from '@job-tracker/ui/components/spinner';
 import { downloadJobAttachment } from '@/features/jobs/job-attachments-api';

@@ -1,6 +1,6 @@
-import { useTranslation } from 'react-i18next';
+import { useUiLabels } from '@job-tracker/ui/labels';
 
-import { Modal } from '@/components/Modal';
+import { Modal } from './Modal';
 
 type Props = {
   open: boolean;
@@ -15,16 +15,16 @@ export function UnsavedChangesDialog({
   onKeepEditing,
   onDiscard
 }: Props) {
-  const { t } = useTranslation('common');
+  const text = useUiLabels().unsavedChanges;
 
   return (
     <Modal
       open={open}
       tone="danger"
-      title={t('form.discardDialog.title')}
-      description={t('form.discardDialog.body')}
-      cancelLabel={t('form.discardDialog.keepEditing')}
-      confirmLabel={t('form.discardDialog.discardChanges')}
+      title={text.title}
+      description={text.body}
+      cancelLabel={text.keepEditing}
+      confirmLabel={text.discard}
       onConfirm={onDiscard}
       onCancel={onKeepEditing}
     >

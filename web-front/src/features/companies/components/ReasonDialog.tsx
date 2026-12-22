@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CompanySummary } from '@job-tracker/shared';
 
-import { Modal } from '@/components/Modal';
+import { Modal } from '@job-tracker/ui/modal';
 import { Field, FieldLabel } from '@job-tracker/ui/components/field';
 import { Textarea } from '@job-tracker/ui/components/textarea';
 

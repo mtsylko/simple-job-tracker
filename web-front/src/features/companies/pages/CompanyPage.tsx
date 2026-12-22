@@ -2,10 +2,10 @@ import { SyntheticEvent, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { normalizeCompanyName, type CompanyDetails } from '@job-tracker/shared';
 
+import { FormCard } from '@job-tracker/ui/form';
+import { UnsavedChangesDialog } from '@job-tracker/ui/modal';
 import { FormActionsFooter } from '@/components/FormActionsFooter';
-import { FormCard } from '@/components/FormCard';
 import { FormPageHead } from '@/components/FormPageHead';
-import { UnsavedChangesDialog } from '@/components/UnsavedChangesDialog';
 import { BlacklistedMarker } from '@/features/companies/components/BlacklistedMarker';
 import { CompanyApplications } from '@/features/companies/components/CompanyPage/CompanyApplications';
 import { CompanyFields } from '@/features/companies/components/CompanyPage/CompanyFields';

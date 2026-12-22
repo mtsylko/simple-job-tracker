@@ -3,9 +3,8 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Briefcase } from 'lucide-react';
 
+import { EmptyState, LoadingState } from '@job-tracker/ui/page';
 import { ROUTES } from '@/app/routes';
-import { EmptyState } from '@/components/EmptyState';
-import { LoadingState } from '@/components/LoadingState';
 import { Button } from '@job-tracker/ui/components/button';
 import {
   Card,

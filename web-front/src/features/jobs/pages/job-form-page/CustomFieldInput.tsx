@@ -4,7 +4,7 @@ import type {
   JobFieldDefinition
 } from '@job-tracker/shared';
 
-import { ClearableSelectField } from '@/components/ClearableSelectField';
+import { ClearableSelectField } from '@job-tracker/ui/form';
 import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
 import { LocalizedDatePicker } from '@/components/LocalizedDatePicker';
 import {

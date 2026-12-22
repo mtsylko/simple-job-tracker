@@ -4,11 +4,15 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
+import {
+  FormCard,
+  FormSectionDivider,
+  FormSectionLegend
+} from '@job-tracker/ui/form';
+import { UnsavedChangesDialog } from '@job-tracker/ui/modal';
 import { ROUTES } from '@/app/routes';
 import { FormActionsFooter } from '@/components/FormActionsFooter';
-import { FormCard } from '@/components/FormCard';
 import { FormPageHead } from '@/components/FormPageHead';
-import { UnsavedChangesDialog } from '@/components/UnsavedChangesDialog';
 import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
 import {
   Field,
@@ -18,10 +22,6 @@ import {
   FieldLabel,
   FieldSet
 } from '@job-tracker/ui/components/field';
-import {
-  FormSectionDivider,
-  FormSectionLegend
-} from '@/components/FormSection';
 import { FileUploadField } from '@job-tracker/ui/components/file-upload-field';
 import { Input } from '@job-tracker/ui/components/input';
 import { Textarea } from '@job-tracker/ui/components/textarea';

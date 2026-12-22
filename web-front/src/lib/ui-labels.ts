@@ -76,6 +76,18 @@ export function useTranslatedUiLabels(): UiLabels {
       },
       selectionBar: {
         clear: t('list.clearSelection')
+      },
+      removableChip: {
+        remove: (value) => t('form.removeChip', { value })
+      },
+      modal: {
+        close: t('dialog.close')
+      },
+      unsavedChanges: {
+        title: t('form.discardDialog.title'),
+        body: t('form.discardDialog.body'),
+        keepEditing: t('form.discardDialog.keepEditing'),
+        discard: t('form.discardDialog.discardChanges')
       }
     }),
     [t]

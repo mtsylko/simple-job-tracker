@@ -3,8 +3,8 @@ import { Download, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { Modal } from '@/components/Modal';
-import { FormCard } from '@/components/FormCard';
+import { Modal } from '@job-tracker/ui/modal';
+import { FormCard } from '@job-tracker/ui/form';
 import { Button } from '@job-tracker/ui/components/button';
 import {
   Field,

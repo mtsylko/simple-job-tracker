@@ -6,7 +6,7 @@ import {
   type FeedbackKind
 } from '@job-tracker/shared';
 
-import { Modal } from '@/components/Modal';
+import { Modal } from '@job-tracker/ui/modal';
 import {
   Field,
   FieldDescription,

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { Modal } from '@/components/Modal';
+import { Modal } from '@job-tracker/ui/modal';
 import { Button } from '@job-tracker/ui/components/button';
 import { ROW_OPENER } from '@job-tracker/ui/list';
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { normalizeCompanyName, type CompanySummary } from '@job-tracker/shared';
 
-import { Modal } from '@/components/Modal';
+import { Modal } from '@job-tracker/ui/modal';
 import { handleRadioGroupKeyDown, radioTabIndex } from '@/lib/radio-group-keys';
 import { cn } from '@job-tracker/ui/lib/utils';
 

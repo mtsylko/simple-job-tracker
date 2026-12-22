@@ -1,7 +1,7 @@
 import { SlidersHorizontal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { ClearableSelectField } from '@/components/ClearableSelectField';
+import { ClearableSelectField } from '@job-tracker/ui/form';
 import { buttonVariants } from '@job-tracker/ui/components/button-variants';
 import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
 import { Field, FieldLabel } from '@job-tracker/ui/components/field';

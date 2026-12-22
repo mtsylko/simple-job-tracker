@@ -99,6 +99,7 @@
     "addNew": "Dodaj",
     "cancel": "Anuluj",
     "unsavedChanges": "Niezapisane zmiany",
+    "removeChip": "Usuń: {{value}}",
     "discardDialog": {
       "title": "Odrzucić niezapisane zmiany?",
       "body": "Masz zmiany, które nie zostały jeszcze zapisane. Jeśli teraz wyjdziesz, przepadną",

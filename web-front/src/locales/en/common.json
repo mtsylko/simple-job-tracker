@@ -99,6 +99,7 @@
     "addNew": "Add new",
     "cancel": "Cancel",
     "unsavedChanges": "Unsaved changes",
+    "removeChip": "Remove {{value}}",
     "discardDialog": {
       "title": "Discard unsaved changes?",
       "body": "You have changes that haven't been saved yet. If you leave now, they will be lost",

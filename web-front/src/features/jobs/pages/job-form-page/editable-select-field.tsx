@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ClearableSelectField } from '@/components/ClearableSelectField';
+import { ClearableSelectField } from '@job-tracker/ui/form';
 
 import { useJobFieldOptions } from './use-job-field-options';
 

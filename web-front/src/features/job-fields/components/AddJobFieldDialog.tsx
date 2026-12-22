@@ -7,7 +7,7 @@ import {
   type JobFieldType
 } from '@job-tracker/shared';
 
-import { Modal } from '@/components/Modal';
+import { Modal } from '@job-tracker/ui/modal';
 import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
 import {
   Field,

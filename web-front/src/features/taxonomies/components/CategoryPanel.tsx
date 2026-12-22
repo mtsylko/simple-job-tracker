@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { EmptyState, type EmptyStateContent } from '@/components/EmptyState';
+import { EmptyState, type EmptyStateContent } from '@job-tracker/ui/page';
 import { ListTable, ListTableLabels } from '@job-tracker/ui/list';
 import { cn } from '@job-tracker/ui/lib/utils';
 

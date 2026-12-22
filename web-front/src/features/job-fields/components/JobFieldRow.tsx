@@ -8,7 +8,7 @@ import {
 } from '@job-tracker/shared';
 
 import { ListTableCell, ListTableRow, ROW_OPENER } from '@job-tracker/ui/list';
-import { Modal } from '@/components/Modal';
+import { Modal } from '@job-tracker/ui/modal';
 import { Button } from '@job-tracker/ui/components/button';
 import { Checkbox } from '@job-tracker/ui/components/checkbox';
 import { Input } from '@job-tracker/ui/components/input';

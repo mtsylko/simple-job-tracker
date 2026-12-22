@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 
-import type { EmptyStateAction } from '@/components/EmptyState';
+import type { EmptyStateAction } from '@job-tracker/ui/page';
 import {
   VirtualSpacerItem,
   useListScroller,

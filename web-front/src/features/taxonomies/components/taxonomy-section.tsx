@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { EmptyStateContent } from '@/components/EmptyState';
+import type { EmptyStateContent } from '@job-tracker/ui/page';
 import { CategoryPanel } from '@/features/taxonomies/components/CategoryPanel';
 import { DefaultChipSpacer } from '@/features/taxonomies/components/DefaultChip';
 import { TaxonomyRow } from '@/features/taxonomies/components/taxonomy-row';

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { LoadingState } from '@/components/LoadingState';
+import { LoadingState } from '@job-tracker/ui/page';
 import { Button } from '@job-tracker/ui/components/button';
 import { CvVersionsListPage } from '@/features/cv-versions/pages/cv-versions-list-page';
 import { useCvVersionsStore } from '@/features/cv-versions/cv-version-store';

@@ -10,12 +10,11 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
+import { FormCard, FormSectionDivider } from '@job-tracker/ui/form';
+import { UnsavedChangesDialog } from '@job-tracker/ui/modal';
 import { ROUTES } from '@/app/routes';
 import { FormActionsFooter } from '@/components/FormActionsFooter';
-import { FormCard } from '@/components/FormCard';
 import { FormPageHead } from '@/components/FormPageHead';
-import { FormSectionDivider } from '@/components/FormSection';
-import { UnsavedChangesDialog } from '@/components/UnsavedChangesDialog';
 import { StatusBadge } from '@/components/StatusBadge';
 import { normalizeCompanyName } from '@/features/jobs/components/company-combobox-utils';
 

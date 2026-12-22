@@ -6,7 +6,7 @@ import type {
 } from '@job-tracker/shared';
 
 import { FieldSet } from '@job-tracker/ui/components/field';
-import { FormSectionLegend } from '@/components/FormSection';
+import { FormSectionLegend } from '@job-tracker/ui/form';
 
 import { CustomFieldInput } from './CustomFieldInput';
 import type { CustomFieldErrors } from './custom-field-validation';

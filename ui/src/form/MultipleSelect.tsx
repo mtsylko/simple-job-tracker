@@ -6,8 +6,6 @@ import {
   type KeyboardEvent
 } from 'react';
 
-import { CHIPS_BOX_CLASS } from '@/components/chips-box-class';
-import { RemovableChip } from '@/components/RemovableChip';
 import {
   Combobox,
   ComboboxChips,
@@ -18,6 +16,9 @@ import {
   ComboboxValue
 } from '@job-tracker/ui/components/combobox';
 
+import { CHIPS_BOX_CLASS } from './chips-box-class';
+import { RemovableChip } from './RemovableChip';
+
 const SEARCH_MIN_LETTERS = 3;
 const SEARCH_DEBOUNCE_MS = 300;
 /** Typed or pasted, these end one value and start the next. */
@@ -27,8 +28,6 @@ type MultipleSelectProps = {
   id: string;
   values: string[];
   onChange: (values: string[]) => void;
-  /** Accessible name of each chip's remove button. */
-  removeLabel: (value: string) => string;
   /** Two values with one key are the same value; the first spelling stays. */
   keyOf?: (value: string) => string;
   /** Suggestions while typing; without it the field takes free text only. */
@@ -45,7 +44,6 @@ export function MultipleSelect({
   id,
   values,
   onChange,
-  removeLabel,
   keyOf = byLowercase,
   onSearch,
   placeholder,
@@ -182,11 +180,7 @@ export function MultipleSelect({
           {(selected: string[]) => (
             <>
               {selected.map((value) => (
-                <RemovableChip
-                  key={value}
-                  label={value}
-                  removeLabel={removeLabel(value)}
-                />
+                <RemovableChip key={value} label={value} />
               ))}
               <ComboboxChipsInput
                 id={id}

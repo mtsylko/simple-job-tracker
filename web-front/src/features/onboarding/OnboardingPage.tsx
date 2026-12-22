@@ -6,7 +6,7 @@ import {
   type ApplyPresetInput
 } from '@job-tracker/shared';
 
-import { Modal } from '@/components/Modal';
+import { Modal } from '@job-tracker/ui/modal';
 import { Button } from '@job-tracker/ui/components/button';
 import { notify } from '@/lib/notifications';
 

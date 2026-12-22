@@ -1,9 +1,8 @@
 import { useRef, type ReactNode, type RefObject } from 'react';
 import { X } from 'lucide-react';
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
-import { useTranslation } from 'react-i18next';
-
 import { Button } from '@job-tracker/ui/components/button';
+import { useUiLabels } from '@job-tracker/ui/labels';
 
 type Props = {
   open: boolean;
@@ -41,7 +40,7 @@ export function Modal({
   onConfirm,
   onCancel
 }: Props) {
-  const { t } = useTranslation('common');
+  const text = useUiLabels().modal;
   const cancelRef = useRef<HTMLButtonElement>(null);
 
   return (
@@ -69,7 +68,7 @@ export function Modal({
                   variant="ghost"
                   size="icon-lg"
                   className="-mr-2 shrink-0 text-muted-foreground hover:text-foreground"
-                  aria-label={t('dialog.close')}
+                  aria-label={text.close}
                 />
               }
             >

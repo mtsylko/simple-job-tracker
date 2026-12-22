@@ -39,6 +39,21 @@ export type SelectionBarLabels = {
   clear: string;
 };
 
+export type RemovableChipLabels = {
+  remove: (value: string) => string;
+};
+
+export type ModalLabels = {
+  close: string;
+};
+
+export type UnsavedChangesLabels = {
+  title: string;
+  body: string;
+  keepEditing: string;
+  discard: string;
+};
+
 /** Every word the package's own components show, by component; an app passes its language through `UiLabelsProvider`. */
 export type UiLabels = {
   dataTable: DataTableLabels;
@@ -46,6 +61,9 @@ export type UiLabels = {
   groupByPicker: GroupByPickerLabels;
   matchingCount: MatchingCountLabels;
   selectionBar: SelectionBarLabels;
+  removableChip: RemovableChipLabels;
+  modal: ModalLabels;
+  unsavedChanges: UnsavedChangesLabels;
 };
 
 export const UI_LABELS: UiLabels = {
@@ -71,6 +89,18 @@ export const UI_LABELS: UiLabels = {
   },
   selectionBar: {
     clear: 'Clear selection'
+  },
+  removableChip: {
+    remove: (value) => `Remove ${value}`
+  },
+  modal: {
+    close: 'Close'
+  },
+  unsavedChanges: {
+    title: 'Discard unsaved changes?',
+    body: "You have changes that haven't been saved yet. If you leave now, they will be lost",
+    keepEditing: 'Keep editing',
+    discard: 'Discard changes'
   }
 };
 

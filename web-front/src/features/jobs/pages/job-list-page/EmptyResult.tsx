@@ -1,7 +1,7 @@
 import { SearchX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { EmptyState, type EmptyStateAction } from '@/components/EmptyState';
+import { EmptyState, type EmptyStateAction } from '@job-tracker/ui/page';
 import { cn } from '@job-tracker/ui/lib/utils';
 
 export const EmptyResult = ({
