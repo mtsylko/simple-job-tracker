@@ -269,7 +269,7 @@ export function CvVersionsListPage({
             // Phones scroll this box; on desktop the table frame scrolls instead, as on the applications list
             <div className="min-h-0 flex-1 overflow-y-auto md:flex md:flex-col md:overflow-visible md:px-(--page-gutter) md:pb-7">
               {/* Phones get cards, as the applications list does */}
-              <div className="mx-4 mb-20 md:hidden">
+              <div className="mx-(--page-gutter) mb-20 md:hidden">
                 <CvVersionsCardList
                   cvVersions={filtered}
                   deletingId={deletingId}

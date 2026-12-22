@@ -74,7 +74,7 @@ export function TaxonomiesPage({
       <div className="min-h-0 flex-1 overflow-y-auto pb-7">
         {/* As wide as Custom fields: a short list keeps its figures near its names */}
         <PageHead
-          className="box-content max-w-3xl gap-2 pb-5 sm:pb-6"
+          className="box-content max-w-3xl"
           title={t(`sections.${kind}.title`)}
           description={t(`sections.${kind}.description`)}
           actions={

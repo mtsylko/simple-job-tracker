@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { LoadingState } from '@job-tracker/ui/page';
+import { FormPage, LoadingState } from '@job-tracker/ui/page';
 import { Button } from '@job-tracker/ui/components/button';
 import { useCvVersionsLoadState } from '@/features/cv-versions/use-cv-versions-load-state';
 import { useJobsLoadState } from '@/features/jobs/use-jobs-load-state';
@@ -17,7 +17,7 @@ export function AnalyticsRoute() {
 
   if (error) {
     return (
-      <main className="mx-auto w-full max-w-4xl py-8 md:py-10">
+      <FormPage>
         <section className="rounded-lg border bg-card p-4">
           <h1 className="m-0 text-2xl font-medium text-foreground">
             {t('route.errorTitle')}
@@ -29,7 +29,7 @@ export function AnalyticsRoute() {
             </Button>
           </div>
         </section>
-      </main>
+      </FormPage>
     );
   }
 

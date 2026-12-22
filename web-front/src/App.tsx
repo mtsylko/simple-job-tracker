@@ -7,6 +7,14 @@ import { CookieConsentBanner } from '@/components/CookieConsentBanner';
 import { Toaster } from '@job-tracker/ui/components/sonner';
 import { queryClient } from '@/lib/query-client';
 
+// On the page's margins, above a form's save bar while one is up
+const TOAST_OFFSET = {
+  bottom: 'calc(var(--app-footer-height, 0px) + var(--page-gutter))',
+  right: 'var(--page-gutter)',
+  // Sonner places a toast by its left edge on phones
+  left: 'var(--page-gutter)'
+};
+
 function App() {
   return (
     <AppUiLabelsProvider>
@@ -15,17 +23,10 @@ function App() {
       </QueryClientProvider>
       {/* Outside the routes, so it shows on the sign-in page as well */}
       <CookieConsentBanner />
-      {/* On the page gutter, above a form's save bar while one is up; rem, so it follows the root size */}
       <Toaster
         position="bottom-right"
-        offset={{
-          bottom: 'calc(var(--app-footer-height, 0px) + 1.75rem)',
-          right: '1.75rem'
-        }}
-        mobileOffset={{
-          bottom: 'calc(var(--app-footer-height, 0px) + 1rem)',
-          right: '1rem'
-        }}
+        offset={TOAST_OFFSET}
+        mobileOffset={TOAST_OFFSET}
         expand
         richColors
         closeButton

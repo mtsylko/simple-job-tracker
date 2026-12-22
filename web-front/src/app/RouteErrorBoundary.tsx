@@ -2,12 +2,13 @@ import { Component, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@job-tracker/ui/components/button';
+import { FormPage } from '@job-tracker/ui/page';
 
 function RouteErrorFallback() {
   const { t } = useTranslation('common');
 
   return (
-    <main className="mx-auto w-full max-w-4xl py-8 md:py-10">
+    <FormPage>
       <section role="alert" className="rounded-lg border bg-card p-4">
         <h1 className="m-0 text-2xl font-medium text-foreground">
           {t('errorBoundary.title')}
@@ -21,7 +22,7 @@ function RouteErrorFallback() {
           </Button>
         </div>
       </section>
-    </main>
+    </FormPage>
   );
 }
 

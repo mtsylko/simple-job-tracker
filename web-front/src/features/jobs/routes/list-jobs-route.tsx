@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { LoadingState } from '@job-tracker/ui/page';
+import { FormPage, LoadingState } from '@job-tracker/ui/page';
 import { jobEditPath } from '@/app/routes';
 import { Button } from '@job-tracker/ui/components/button';
 import { useJobsStore } from '@/features/jobs/job-store';
@@ -39,7 +39,7 @@ export function ListJobsRoute() {
 
   if (error) {
     return (
-      <main className="mx-auto w-full max-w-4xl py-8 md:py-10">
+      <FormPage>
         <section className="rounded-lg border bg-card p-4">
           <h1 className="m-0 text-2xl font-medium text-foreground">
             {t('route.loadErrorTitle')}
@@ -51,7 +51,7 @@ export function ListJobsRoute() {
             </Button>
           </div>
         </section>
-      </main>
+      </FormPage>
     );
   }
 

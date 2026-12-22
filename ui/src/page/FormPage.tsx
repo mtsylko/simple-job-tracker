@@ -7,7 +7,7 @@ interface FormPageProps {
   children: ReactNode;
 }
 
-/** A page of one centred column, for a form and for the messages shown in its place. */
+/** A page of one centred column: a form, or a message in place of any page, such as a load error. */
 export function FormPage({ className, children }: FormPageProps) {
   return (
     <main

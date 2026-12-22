@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { LoadingState } from '@job-tracker/ui/page';
+import { FormPage, LoadingState } from '@job-tracker/ui/page';
 import { Button } from '@job-tracker/ui/components/button';
 import { CvVersionsListPage } from '@/features/cv-versions/pages/cv-versions-list-page';
 import { useCvVersionsStore } from '@/features/cv-versions/cv-version-store';
@@ -21,7 +21,7 @@ export function ListCvVersionsRoute() {
 
   if (error) {
     return (
-      <main className="mx-auto w-full max-w-4xl py-8 md:py-10">
+      <FormPage>
         <section className="rounded-lg border bg-card p-4">
           <h1 className="m-0 text-2xl font-medium text-foreground">
             {t('route.loadListErrorTitle')}
@@ -33,7 +33,7 @@ export function ListCvVersionsRoute() {
             </Button>
           </div>
         </section>
-      </main>
+      </FormPage>
     );
   }
 

@@ -9,9 +9,9 @@ export function ProfileRoute() {
 
   return (
     <Page>
-      <PageHead className="pb-3 sm:pb-3" title={t('page.title')} />
+      <PageHead title={t('page.title')} />
 
-      <PageBody className="pt-5">
+      <PageBody>
         <AccountSection />
       </PageBody>
     </Page>

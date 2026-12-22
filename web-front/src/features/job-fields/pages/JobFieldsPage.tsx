@@ -35,7 +35,7 @@ export function JobFieldsPage({
     <Page>
       {/* As wide as the list below, so the button and subtitle end where it does */}
       <PageHead
-        className="box-content max-w-3xl gap-2 pb-5 sm:pb-6"
+        className="box-content max-w-3xl"
         title={t('page.title')}
         description={t('page.subtitle')}
         actions={

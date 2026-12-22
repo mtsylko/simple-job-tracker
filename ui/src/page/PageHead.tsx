@@ -19,9 +19,10 @@ export function PageHead({
   className
 }: PageHeadProps) {
   return (
+    // Phones get the wider gap: there a long title drops the buttons onto their own row, right above the description
     <div
       className={cn(
-        'flex flex-col gap-1 px-(--page-gutter) pt-5 pb-4 sm:pt-7 sm:pb-5',
+        'flex flex-col gap-2 px-(--page-gutter) pt-5 pb-4 sm:gap-1 sm:pt-7 sm:pb-5',
         className
       )}
     >

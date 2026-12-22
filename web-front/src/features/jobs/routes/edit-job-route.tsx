@@ -59,31 +59,29 @@ export function EditJobRoute() {
 
   if (error) {
     return (
-      <main className="mx-auto w-full max-w-6xl py-8 md:py-10">
-        <section className="w-full max-w-3xl">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">
-                {t('route.loadJobErrorTitle')}
-              </CardTitle>
-              <CardDescription className="text-destructive">
-                {error}
-              </CardDescription>
-              <div className="pt-2">
-                <Button variant="outline" onClick={() => void refreshJobs()}>
-                  {t('route.retry')}
-                </Button>
-              </div>
-            </CardHeader>
-          </Card>
-        </section>
-      </main>
+      <FormPage>
+        <Card className="max-w-3xl">
+          <CardHeader>
+            <CardTitle className="text-base">
+              {t('route.loadJobErrorTitle')}
+            </CardTitle>
+            <CardDescription className="text-destructive">
+              {error}
+            </CardDescription>
+            <div className="pt-2">
+              <Button variant="outline" onClick={() => void refreshJobs()}>
+                {t('route.retry')}
+              </Button>
+            </div>
+          </CardHeader>
+        </Card>
+      </FormPage>
     );
   }
 
   if (!job) {
     return (
-      <FormPage className="pb-7 max-md:pt-7">
+      <FormPage>
         <EmptyState
           framed
           pageHeading

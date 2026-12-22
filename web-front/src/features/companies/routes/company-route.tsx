@@ -110,7 +110,7 @@ export function CompanyRoute() {
 
   if (state.kind === 'notFound') {
     return (
-      <FormPage className="pb-7 max-md:pt-7">
+      <FormPage>
         <EmptyState
           framed
           pageHeading
@@ -132,7 +132,7 @@ export function CompanyRoute() {
   }
 
   return (
-    <FormPage className="pb-7 max-md:pt-7">
+    <FormPage>
       <Card className="max-w-3xl">
         <CardHeader>
           <CardTitle className="text-base">{t('details.loadFailed')}</CardTitle>
