@@ -9,14 +9,14 @@
 @custom-variant dark (&:is(.dark *));
 
 /* =========================================================================
-   Job Tracker — cool neutral palette
+   Cool neutral palette
    Blue accent on slate. Golos Text for everything: headings (by weight and
    size, never a second face), UI, body and figures (tabular). JetBrains Mono
    for code and raw text. Both carry Cyrillic, so every locale sets the same
    faces.
 
    The --warm-* / --clay-* token names predate this palette and are kept
-   because ~80 call sites generate Tailwind utilities from them (bg-clay,
+   because apps generate Tailwind utilities from them (bg-clay,
    text-ink-2, border-warm-line). Renaming is mechanical but belongs in its
    own commit — read them as "surface" and "accent".
    ========================================================================= */
@@ -39,15 +39,15 @@
   /* Text colours are tuned so every one of them clears WCAG AA (4.5:1) against
      all three light surfaces — --warm-surface-2 is the darkest and therefore
      the binding constraint. Verify with the ratios in the comments below
-     before retuning any of them; --ink-3 alone backs ~100 call sites via
-     --muted-foreground, so a small nudge here is a site-wide change. */
+     before retuning any of them; --ink-3 also backs --muted-foreground, so a
+     small nudge here changes every screen. */
   --ink:    #1b2431;           /* primary text        — 13.6:1 on surface-2 */
   --ink-2:  #4a5568;           /* secondary text      —  6.5:1 on surface-2 */
   --ink-3:  #616b7e;           /* tertiary / placeholder — 4.7:1 on surface-2 */
 
-  /* Table row hover. Opaque on purpose: the jobs table pins its first and last
-     column, and a translucent tint would let the scrolled columns show through
-     them. Both inputs flip per theme, so this needs no dark counterpart. */
+  /* Table row hover. Opaque on purpose: a list table pins its first columns,
+     and a translucent tint would let the scrolled ones show through them. Both
+     inputs flip per theme, so this needs no dark counterpart. */
   --row-hover: color-mix(in srgb, var(--ink) 3%, var(--warm-surface));
 
   --clay:        #1d5bbf;      /* primary accent — 5.5:1 as text, 6.4:1 under white */
@@ -332,20 +332,20 @@
 }
 
 /* PageTabs' strip; unlayered, so it wins over the vendored tabs' utilities. */
-.jt-tabs {
+.page-tabs {
   display: flex;
   border-bottom: 1px solid var(--warm-line);
   padding: 0 var(--page-gutter);
 }
 /* Phones: a long strip scrolls sideways instead of overflowing. */
 @media (width < theme(--breakpoint-sm)) {
-  .jt-tabs {
+  .page-tabs {
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .jt-tabs::-webkit-scrollbar { display: none; }
+  .page-tabs::-webkit-scrollbar { display: none; }
 }
-.jt-tab {
+.page-tab {
   padding: 0.625rem 0.875rem 0.75rem;
   font-size: 14px;
   /* --ink-2 (6.6:1), not --ink-3, which sat on the AA floor at this size. */
@@ -359,13 +359,13 @@
   align-items: center;
   gap: 0.375rem;
 }
-.jt-tab:hover { color: var(--ink); }
-.jt-tab[data-active] {
+.page-tab:hover { color: var(--ink); }
+.page-tab[data-active] {
   color: var(--ink);
   border-bottom-color: var(--clay);
   font-weight: 500;
 }
-.jt-tab-count {
+.page-tab-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -376,7 +376,7 @@
   background: var(--warm-surface-2);
   color: var(--ink-2);
 }
-.jt-tab[data-active] .jt-tab-count {
+.page-tab[data-active] .page-tab-count {
   background: var(--clay-soft);
   color: var(--clay-ink);
 }

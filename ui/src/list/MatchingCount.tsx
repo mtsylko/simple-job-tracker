@@ -3,7 +3,7 @@ import { cn } from '@job-tracker/ui/lib/utils';
 
 /** Where every list shows it: under the table as in shadcn's data table, or in the toolbar on phones, where the foot of the list is a long scroll away. */
 const PLACEMENT_CLASS = {
-  // -mb-3 takes 12px of the page's pb-7, so the count sits on the sidebar email's baseline; the border stands for the frame's own
+  // -mb-3 takes 12px of the page's bottom padding, so the count sits nearer the page's foot; the border stands for the frame's own
   footer: 'mt-3 -mb-3 hidden h-5 border-l border-transparent md:block',
   toolbar: 'ml-auto md:hidden'
 } as const;
