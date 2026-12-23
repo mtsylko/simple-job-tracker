@@ -140,7 +140,7 @@
      On a dark surface they invert: the light --danger sits at 2.34:1 and --ok at
      2.38:1. --danger itself stays put so `bg-danger text-white` keeps working;
      only the text-role tokens lighten. */
-  --danger-ink: #e0796c;
+  --danger-ink: #e48479;       /* 4.6:1 on a hovered soft button over surface-2 */
   --ok:         #5aa87c;
   --warn:       #c9a03c;
 
@@ -254,6 +254,8 @@
   --color-accent:                var(--accent);
   --color-accent-foreground:     var(--accent-foreground);
   --color-destructive:           var(--destructive);
+  /* `text-destructive` alone reads this; fills, borders and rings keep --destructive. */
+  --text-color-destructive:      var(--danger-ink);
   --color-border:                var(--border);
   --color-input:                 var(--input);
   --color-ring:                  var(--ring);
