@@ -52,7 +52,7 @@ export function Modal({
       }}
     >
       <AlertDialogPrimitive.Portal>
-        <AlertDialogPrimitive.Backdrop className="fixed inset-0 z-50 backdrop-blur-[2px] [background:color-mix(in_oklab,var(--ink)_38%,transparent)] duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
+        <AlertDialogPrimitive.Backdrop className="fixed inset-0 z-50 backdrop-blur-[2px] bg-backdrop duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
 
         <AlertDialogPrimitive.Popup
           initialFocus={initialFocus ?? cancelRef}

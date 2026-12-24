@@ -65,6 +65,7 @@
   --danger-ink:   var(--danger);
 
   --shadow-tint: #1b2431;      /* the colour of --shadow-popover, in both themes */
+  --backdrop: color-mix(in oklab, var(--ink) 38%, transparent);   /* behind an open Modal */
 
   font: 17px/1.55 var(--sans);
   letter-spacing: -0.005em;
@@ -143,6 +144,9 @@
   --danger-ink: #e48479;       /* 4.6:1 on a hovered soft button over surface-2 */
   --ok:         #5aa87c;
   --warn:       #c9a03c;
+
+  /* Black, not --ink: --ink is light here and would fog the page instead of dimming it. */
+  --backdrop: rgba(0, 0, 0, 0.6);
 
   --background:           var(--warm-bg);
   --foreground:           var(--ink);
@@ -259,6 +263,7 @@
   --color-border:                var(--border);
   --color-input:                 var(--input);
   --color-ring:                  var(--ring);
+  --color-backdrop:              var(--backdrop);
 
   --color-sidebar:                       var(--sidebar);
   --color-sidebar-foreground:            var(--sidebar-foreground);
