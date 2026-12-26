@@ -10,7 +10,6 @@ import {
   PopoverContent,
   PopoverTrigger
 } from '@job-tracker/ui/components/popover';
-import { type SelectFieldOption } from '@job-tracker/ui/components/select-field';
 import {
   LOCALE_DATE_DISPLAY_FORMAT,
   LOCALE_DATE_PLACEHOLDER
@@ -29,12 +28,12 @@ type FilterPopoverProps = {
     name: K,
     value: JobFilterValues[K]
   ) => void;
-  roleOptions: SelectFieldOption[];
-  typeOptions: SelectFieldOption[];
-  employmentTypeOptions: SelectFieldOption[];
-  contractTypeOptions: SelectFieldOption[];
-  levelOptions: SelectFieldOption[];
-  outcomeOptions: SelectFieldOption[];
+  roleOptions: string[];
+  typeOptions: string[];
+  employmentTypeOptions: string[];
+  contractTypeOptions: string[];
+  levelOptions: string[];
+  outcomeOptions: string[];
 };
 
 /** Holds every filter except the company search and the scope. */
@@ -81,6 +80,7 @@ export function FilterPopover({
               options={roleOptions}
               value={values.role}
               onChange={(value) => onChange('role', value)}
+              renderOption={(option) => option || t('list.filters.allRoles')}
               clearLabel={t('list.filters.clearFilter')}
             />
           </Field>
@@ -94,6 +94,7 @@ export function FilterPopover({
               options={levelOptions}
               value={values.level}
               onChange={(value) => onChange('level', value)}
+              renderOption={(option) => option || t('list.filters.allLevels')}
               clearLabel={t('list.filters.clearFilter')}
             />
           </Field>
@@ -107,6 +108,7 @@ export function FilterPopover({
               options={typeOptions}
               value={values.type}
               onChange={(value) => onChange('type', value)}
+              renderOption={(option) => option || t('list.filters.allTypes')}
               clearLabel={t('list.filters.clearFilter')}
             />
           </Field>
@@ -120,6 +122,9 @@ export function FilterPopover({
               options={employmentTypeOptions}
               value={values.employmentType}
               onChange={(value) => onChange('employmentType', value)}
+              renderOption={(option) =>
+                option || t('list.filters.allEmploymentTypes')
+              }
               clearLabel={t('list.filters.clearFilter')}
             />
           </Field>
@@ -133,6 +138,9 @@ export function FilterPopover({
               options={contractTypeOptions}
               value={values.contractType}
               onChange={(value) => onChange('contractType', value)}
+              renderOption={(option) =>
+                option || t('list.filters.allContractTypes')
+              }
               clearLabel={t('list.filters.clearFilter')}
             />
           </Field>
@@ -146,6 +154,7 @@ export function FilterPopover({
               options={outcomeOptions}
               value={values.outcome}
               onChange={(value) => onChange('outcome', value)}
+              renderOption={(option) => option || t('list.filters.allOutcomes')}
               clearLabel={t('list.filters.clearFilter')}
             />
           </Field>

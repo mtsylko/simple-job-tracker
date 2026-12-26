@@ -75,10 +75,10 @@ export function RoleDetailsSection({
   // A new key per open gives the dialog a blank form, and keeps the old one through the fade-out
   const [addCvKey, setAddCvKey] = useState(0);
 
-  const mergedCvOptions = useMemo(() => {
-    const valuesToMerge = normalizeUniqueValues([...cvOptions, values.cv]);
-    return valuesToMerge.map((value) => ({ value, label: value }));
-  }, [cvOptions, values.cv]);
+  const mergedCvOptions = useMemo(
+    () => normalizeUniqueValues([...cvOptions, values.cv]),
+    [cvOptions, values.cv]
+  );
 
   const fields = {
     role: (
@@ -195,11 +195,13 @@ export function RoleDetailsSection({
           options={mergedCvOptions}
           value={values.cv}
           onChange={(value) => onFieldChange('cv', value)}
-          onAddNewOption={() => {
-            setAddCvKey((key) => key + 1);
-            setIsAddingCv(true);
+          addNew={{
+            label: t('form.addNew.cv'),
+            onPick: () => {
+              setAddCvKey((key) => key + 1);
+              setIsAddingCv(true);
+            }
           }}
-          addNewOptionLabel={t('form.addNew.cv')}
           placeholder={t('form.placeholders.selectCv')}
           clearLabel={clearLabelFor(t('form.fields.cvUsed'))}
         />

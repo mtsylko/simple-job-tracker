@@ -1,33 +1,35 @@
-import { useRef, type ComponentProps } from 'react';
+import { useRef } from 'react';
 import { X } from 'lucide-react';
 
 import { Button } from '@job-tracker/ui/components/button';
-import { SelectField } from '@job-tracker/ui/components/select-field';
 import { cn } from '@job-tracker/ui/lib/utils';
 
-type ClearableSelectFieldProps = Omit<
-  ComponentProps<typeof SelectField>,
-  'className'
+import { OptionSelect, type OptionSelectProps } from './OptionSelect';
+
+type ClearableSelectFieldProps<Option extends string> = Omit<
+  OptionSelectProps<Option>,
+  'className' | 'onChange'
 > & {
+  /** Clearing gives an empty string. */
+  onChange: (value: Option | '') => void;
   /** Without it the field has no clear button, as a required field should. */
   clearLabel?: string;
 };
 
 /** A select with a clear button inside it while a value is picked. */
-export function ClearableSelectField({
+export function ClearableSelectField<Option extends string>({
   clearLabel,
   ...selectProps
-}: ClearableSelectFieldProps) {
+}: ClearableSelectFieldProps<Option>) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canClear =
     clearLabel !== undefined &&
     Boolean(selectProps.value) &&
-    !selectProps.disabled &&
-    !selectProps.isAddingNewOption;
+    !selectProps.disabled;
 
   return (
     <div ref={containerRef} className="relative">
-      <SelectField
+      <OptionSelect
         {...selectProps}
         // Keep the value from running under the clear button while it shows.
         className={cn(canClear && '[&_[data-slot=select-value]]:pr-8')}

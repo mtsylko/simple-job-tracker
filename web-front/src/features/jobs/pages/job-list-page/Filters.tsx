@@ -7,7 +7,6 @@ import {
   InputGroupAddon,
   InputGroupInput
 } from '@job-tracker/ui/components/input-group';
-import { type SelectFieldOption } from '@job-tracker/ui/components/select-field';
 import { cn } from '@job-tracker/ui/lib/utils';
 
 import { FilterPopover } from './FilterPopover';
@@ -23,12 +22,12 @@ type JobListFilterBarProps = {
     value: JobFilterValues[K]
   ) => void;
   onClearAll: () => void;
-  roleOptions: SelectFieldOption[];
-  typeOptions: SelectFieldOption[];
-  employmentTypeOptions: SelectFieldOption[];
-  contractTypeOptions: SelectFieldOption[];
-  levelOptions: SelectFieldOption[];
-  outcomeOptions: SelectFieldOption[];
+  roleOptions: string[];
+  typeOptions: string[];
+  employmentTypeOptions: string[];
+  contractTypeOptions: string[];
+  levelOptions: string[];
+  outcomeOptions: string[];
   className?: string;
 };
 

@@ -1,4 +1,5 @@
 import { type ComponentProps, type ReactNode } from 'react';
+import { Plus } from 'lucide-react';
 
 import {
   Select,
@@ -6,10 +7,16 @@ import {
   SelectGroup,
   SelectItem,
   SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue
 } from '@job-tracker/ui/components/select';
 import { cn } from '@job-tracker/ui/lib/utils';
+
+const ADD_NEW = '__option-select-add-new__';
+
+/** `pr-7` keeps the text clear of the absolutely placed tick; the rest centres an icon on its text. */
+const ITEM_CLASS = 'pr-7 *:first:items-center';
 
 export type OptionGroup<Option extends string> = {
   label: string;
@@ -27,6 +34,8 @@ export type OptionSelectProps<Option extends string> = Omit<
   /** Draws an option in the list and as the picked value; without it the option is its own text. */
   renderOption?: (option: Option) => ReactNode;
   placeholder?: string;
+  /** A last row that opens a way to add an option, and picks nothing itself. */
+  addNew?: { label: string; onPick: () => void };
 };
 
 /** A select drawn from a list of values; the other props go to its trigger. */
@@ -36,6 +45,7 @@ export function OptionSelect<Option extends string>({
   onChange,
   renderOption = (option) => option,
   placeholder,
+  addNew,
   disabled,
   className,
   ...triggerProps
@@ -46,6 +56,11 @@ export function OptionSelect<Option extends string>({
   const picked = listed.find((option) => option === value);
 
   function handleChange(next: string | null) {
+    if (next === ADD_NEW) {
+      addNew?.onPick();
+      return;
+    }
+
     const option = listed.find((option) => option === next);
     if (option !== undefined) {
       onChange(option);
@@ -53,12 +68,9 @@ export function OptionSelect<Option extends string>({
   }
 
   const drawItem = (option: Option) => (
-    // `pr-7` keeps the text clear of the absolutely placed tick; the rest centres an icon on its text.
-    <SelectItem
-      key={option}
-      value={option}
-      className="pr-7 *:first:items-center"
-    >
+    <SelectItem key={option} value={option} className={ITEM_CLASS}>
+      {/* Lines the options up with the text beside the plus. */}
+      {addNew && <span className="w-3.5 shrink-0" aria-hidden="true" />}
       {renderOption(option)}
     </SelectItem>
   );
@@ -85,6 +97,15 @@ export function OptionSelect<Option extends string>({
               {entry.options.map(drawItem)}
             </SelectGroup>
           )
+        )}
+        {addNew && (
+          <>
+            {listed.length > 0 && <SelectSeparator className="my-0" />}
+            <SelectItem value={ADD_NEW} className={ITEM_CLASS}>
+              <Plus className="text-muted-foreground" aria-hidden="true" />
+              {addNew.label}
+            </SelectItem>
+          </>
         )}
       </SelectContent>
     </Select>

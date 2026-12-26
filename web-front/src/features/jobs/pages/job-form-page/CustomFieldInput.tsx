@@ -117,7 +117,7 @@ export function CustomFieldInput({
         return (
           <ClearableSelectField
             id={inputId}
-            options={toOptions(definition.options)}
+            options={definition.options ?? []}
             value={asString(value)}
             // The API takes null for no value; an empty string is not one of the options.
             onChange={(next) => onChange(next || null)}

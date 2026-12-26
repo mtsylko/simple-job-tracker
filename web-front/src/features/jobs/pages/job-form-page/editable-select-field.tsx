@@ -1,8 +1,8 @@
 import { useRef } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { ClearableSelectField } from '@job-tracker/ui/form';
 
+import { NewOptionInput } from './NewOptionInput';
 import { useJobFieldOptions } from './use-job-field-options';
 
 export function EditableSelectField({
@@ -27,47 +27,47 @@ export function EditableSelectField({
   /** Without it the field cannot be emptied, as Role cannot. */
   clearLabel?: string;
 }) {
-  const { t } = useTranslation('common');
   const fieldState = useJobFieldOptions({
     values,
     currentValue: value,
     onPersist
   });
 
-  const selectedValue = fieldState.isAddingNew ? '' : value.trim();
   // Cancelling "add new" puts back what was selected before it.
   const valueBeforeAdding = useRef('');
 
   return (
     <>
-      <ClearableSelectField
-        id={id}
-        options={fieldState.mergedOptions}
-        value={selectedValue}
-        onChange={(nextValue) => {
-          fieldState.setIsAddingNew(false);
-          onChange(nextValue);
-        }}
-        onAddNewOption={() => {
-          valueBeforeAdding.current = value;
-          fieldState.setIsAddingNew(true);
-          onChange('');
-        }}
-        addNewOptionLabel={addNewOptionLabel}
-        isAddingNewOption={fieldState.isAddingNew}
-        newOptionValue={value}
-        onNewOptionValueChange={onChange}
-        onAcceptAddNewOption={() => fieldState.handleAccept(onChange)}
-        onCancelAddNewOption={() => {
-          fieldState.setIsAddingNew(false);
-          onChange(valueBeforeAdding.current);
-        }}
-        newOptionPlaceholder={newOptionPlaceholder}
-        acceptAddNewOptionLabel={t('selectField.accept')}
-        cancelAddNewOptionLabel={t('selectField.cancel')}
-        placeholder={placeholder}
-        clearLabel={clearLabel}
-      />
+      {fieldState.isAddingNew ? (
+        <NewOptionInput
+          id={id}
+          value={value}
+          onChange={onChange}
+          onAccept={() => fieldState.handleAccept(onChange)}
+          onCancel={() => {
+            fieldState.setIsAddingNew(false);
+            onChange(valueBeforeAdding.current);
+          }}
+          placeholder={newOptionPlaceholder}
+        />
+      ) : (
+        <ClearableSelectField
+          id={id}
+          options={fieldState.mergedOptions}
+          value={value.trim()}
+          onChange={onChange}
+          addNew={{
+            label: addNewOptionLabel,
+            onPick: () => {
+              valueBeforeAdding.current = value;
+              fieldState.setIsAddingNew(true);
+              onChange('');
+            }
+          }}
+          placeholder={placeholder}
+          clearLabel={clearLabel}
+        />
+      )}
       {fieldState.error && (
         <p className="mt-1 text-xs text-destructive">{fieldState.error}</p>
       )}

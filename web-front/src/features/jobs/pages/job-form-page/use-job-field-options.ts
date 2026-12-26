@@ -18,11 +18,7 @@ export function useJobFieldOptions({
 
   // Keeps the job's saved value listed even after its option was deleted.
   const mergedOptions = useMemo(
-    () =>
-      normalizeUniqueValues([...values, currentValue]).map((value) => ({
-        value,
-        label: value
-      })),
+    () => normalizeUniqueValues([...values, currentValue]),
     [values, currentValue]
   );
 

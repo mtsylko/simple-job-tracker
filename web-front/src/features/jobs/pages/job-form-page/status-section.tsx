@@ -94,11 +94,9 @@ export function StatusSection({
         </FieldLabel>
         <ClearableSelectField
           id="job-outcome"
-          options={outcomeOptions.map((value) => ({ value, label: value }))}
+          options={outcomeOptions}
           value={values.outcome}
-          onChange={(value) =>
-            onFieldChange('outcome', value as JobFormValues['outcome'])
-          }
+          onChange={(value) => onFieldChange('outcome', value)}
           placeholder={t('form.placeholders.noOutcomeYet')}
           clearLabel={t('selectField.clearField', {
             ns: 'common',
