@@ -2,18 +2,24 @@ import { useTranslation } from 'react-i18next';
 import type { Table } from '@tanstack/react-table';
 
 import { ColumnPicker, GroupByPicker } from '@job-tracker/ui/data-table';
+import { OptionSelect } from '@job-tracker/ui/form';
 import {
-  SelectField,
-  type SelectFieldOption
-} from '@job-tracker/ui/components/select-field';
-import type { JobRow, JobScope } from '@/features/jobs/types';
+  JOB_SCOPE_VALUES,
+  type JobRow,
+  type JobScope
+} from '@/features/jobs/types';
+
+const SCOPE_LABELS = {
+  open: 'list.filters.scopeOpen',
+  closed: 'list.filters.scopeClosed',
+  all: 'list.filters.scopeAll'
+} as const satisfies Record<JobScope, string>;
 
 interface ListToolbarProps {
   table: Table<JobRow>;
   hiddenColumnCount: number;
   onResetColumns: () => void;
   scope: JobScope;
-  scopeOptions: SelectFieldOption[];
   onScopeChange: (scope: JobScope) => void;
 }
 
@@ -22,7 +28,6 @@ export const ListToolbar = ({
   hiddenColumnCount,
   onResetColumns,
   scope,
-  scopeOptions,
   onScopeChange
 }: ListToolbarProps) => {
   const { t } = useTranslation('jobs');
@@ -34,12 +39,13 @@ export const ListToolbar = ({
       <label htmlFor="job-list-scope" className="sr-only">
         {t('list.filters.scopeLabel')}
       </label>
-      <SelectField
+      <OptionSelect
         id="job-list-scope"
         className="w-40"
-        options={scopeOptions}
+        options={JOB_SCOPE_VALUES}
         value={scope}
-        onChange={(value) => onScopeChange(value as JobScope)}
+        onChange={onScopeChange}
+        renderOption={(option) => t(SCOPE_LABELS[option])}
       />
 
       {/* Table-only controls, hidden on the phone card list. */}

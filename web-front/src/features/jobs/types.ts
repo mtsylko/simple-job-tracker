@@ -1,4 +1,3 @@
-import type { TFunction } from 'i18next';
 import type { JobCustomFields, JobStatusColor } from '@job-tracker/shared';
 
 export type JobRole = string;
@@ -18,16 +17,6 @@ export const JOB_SCOPE_VALUES = ['open', 'closed', 'all'] as const;
 export type JobScope = (typeof JOB_SCOPE_VALUES)[number];
 
 export const DEFAULT_JOB_SCOPE: JobScope = 'open';
-
-export function getJobScopeOptions(
-  t: TFunction<'jobs'>
-): { value: JobScope; label: string }[] {
-  return [
-    { value: 'open', label: t('list.filters.scopeOpen') },
-    { value: 'closed', label: t('list.filters.scopeClosed') },
-    { value: 'all', label: t('list.filters.scopeAll') }
-  ];
-}
 
 /** An outcome ("why it ended") is set, whatever stage the application reached. */
 export function isClosed(row: JobRow): boolean {

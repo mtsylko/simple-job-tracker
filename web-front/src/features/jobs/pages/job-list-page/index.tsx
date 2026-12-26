@@ -108,8 +108,7 @@ export function JobListPage({
     employmentTypeOptions,
     contractTypeOptions,
     levelOptions,
-    outcomeOptions,
-    scopeOptions
+    outcomeOptions
   } = useJobFilterOptions(jobs);
 
   // A URL tab that is no longer a tab status (renamed or un-flagged) falls back to `all`.
@@ -283,7 +282,6 @@ export function JobListPage({
                 hiddenColumnCount={layout.hiddenColumnCount}
                 onResetColumns={layout.resetLayout}
                 scope={filterValues.scope}
-                scopeOptions={scopeOptions}
                 onScopeChange={(scope) => setFilter('scope', scope)}
               />
 

@@ -3,12 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { normalizeCompanyName } from '@job-tracker/shared';
 
 import type { SelectFieldOption } from '@job-tracker/ui/components/select-field';
-import {
-  getJobScopeOptions,
-  isClosed,
-  type JobRow,
-  type JobScope
-} from '@/features/jobs/types';
+import { isClosed, type JobRow, type JobScope } from '@/features/jobs/types';
 import type { JobFilterValues } from '@/features/jobs/pages/job-list-page/use-job-list-url-filters';
 import { useJobOutcomeOptions } from '@/features/jobs/use-job-outcome-options';
 import { useJobTaxonomyOptions } from '@/features/jobs/use-job-taxonomy-options';
@@ -112,8 +107,7 @@ export function useJobFilterOptions(jobs: JobRow[]) {
         t('list.filters.allOutcomes'),
         outcomeList,
         jobs.map((job) => job.outcome)
-      ),
-      scopeOptions: getJobScopeOptions(t)
+      )
     }),
     [jobs, taxonomy, outcomeList, t]
   );

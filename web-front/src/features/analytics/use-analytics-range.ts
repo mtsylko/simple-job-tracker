@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useMemo } from 'react';
-import type { TFunction } from 'i18next';
 import { useNavigate } from 'react-router-dom';
 import { createSerializer, parseAsStringLiteral, useQueryState } from 'nuqs';
 
-import type { SelectFieldOption } from '@job-tracker/ui/components/select-field';
 import type { JobRow } from '@/features/jobs/types';
 
 /** Rolling windows in months, plus the unbounded `all`. */
@@ -54,15 +52,6 @@ export function useJobsInRange(
     if (!cutoff) return jobs;
     return jobs.filter((job) => job.appliedAt >= cutoff);
   }, [jobs, range]);
-}
-
-export function getAnalyticsRangeOptions(
-  t: TFunction<'analytics'>
-): SelectFieldOption[] {
-  return ANALYTICS_RANGE_VALUES.map((value) => ({
-    value,
-    label: t(`range.options.${value}`)
-  }));
 }
 
 const RANGE_PARSER = parseAsStringLiteral(ANALYTICS_RANGE_VALUES).withDefault(

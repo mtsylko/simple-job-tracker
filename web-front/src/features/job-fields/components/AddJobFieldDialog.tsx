@@ -15,7 +15,7 @@ import {
   FieldLabel
 } from '@job-tracker/ui/components/field';
 import { Input } from '@job-tracker/ui/components/input';
-import { SelectField } from '@job-tracker/ui/components/select-field';
+import { OptionSelect } from '@job-tracker/ui/form';
 
 import { OptionsEditor } from './OptionsEditor';
 
@@ -48,11 +48,6 @@ export function AddJobFieldDialog({
 
   const hasOptions = jobFieldTypeHasOptions(values.type);
   const canSubmit = !isSubmitting && values.label.trim().length > 0;
-
-  const typeOptions = JOB_FIELD_TYPES.map((type) => ({
-    value: type,
-    label: t(`types.${type}`)
-  }));
 
   const update = (patch: Partial<Values>) =>
     setValues((prev) => ({ ...prev, ...patch }));
@@ -127,12 +122,13 @@ export function AddJobFieldDialog({
 
         <Field className="gap-1.5">
           <FieldLabel htmlFor={`${id}-type`}>{t('form.typeLabel')}</FieldLabel>
-          <SelectField
+          <OptionSelect
             id={`${id}-type`}
-            options={typeOptions}
+            options={JOB_FIELD_TYPES}
             value={values.type}
             disabled={isSubmitting}
-            onChange={(next) => update({ type: next as JobFieldType })}
+            onChange={(type) => update({ type })}
+            renderOption={(type) => t(`types.${type}`)}
           />
         </Field>
 

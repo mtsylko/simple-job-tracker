@@ -1,16 +1,8 @@
-import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { OptionSelect } from '@job-tracker/ui/form';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@job-tracker/ui/components/select';
-import {
-  DEFAULT_ANALYTICS_RANGE,
-  getAnalyticsRangeOptions,
+  ANALYTICS_RANGE_VALUES,
   type AnalyticsRange
 } from '@/features/analytics/use-analytics-range';
 
@@ -25,29 +17,16 @@ export function AnalyticsRangePicker({
   onChange
 }: AnalyticsRangePickerProps) {
   const { t } = useTranslation('analytics');
-  const options = useMemo(() => getAnalyticsRangeOptions(t), [t]);
-  const selected = options.find((option) => option.value === value);
 
   return (
-    <Select
+    // Fixed width, so the trigger does not resize between labels.
+    <OptionSelect
+      id="analytics-range"
+      className="w-44"
+      options={ANALYTICS_RANGE_VALUES}
       value={value}
-      onValueChange={(next) =>
-        onChange((next ?? DEFAULT_ANALYTICS_RANGE) as AnalyticsRange)
-      }
-    >
-      {/* Fixed width, so the trigger does not resize between labels. */}
-      <SelectTrigger id="analytics-range" className="w-44">
-        <SelectValue>{selected?.label ?? ''}</SelectValue>
-      </SelectTrigger>
-      {/* Opens below the trigger: aligned with the selected item, the list clips at the top of the page. */}
-      <SelectContent align="start" alignItemWithTrigger={false}>
-        {/* `pr-7` keeps the label clear of the absolutely placed tick. */}
-        {options.map((option) => (
-          <SelectItem key={option.value} value={option.value} className="pr-7">
-            <span>{option.label}</span>
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+      onChange={onChange}
+      renderOption={(range) => t(`range.options.${range}`)}
+    />
   );
 }

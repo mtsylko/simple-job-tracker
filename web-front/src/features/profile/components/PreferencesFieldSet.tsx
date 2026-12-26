@@ -6,9 +6,9 @@ import {
   FieldLegend,
   FieldSet
 } from '@job-tracker/ui/components/field';
-import { SelectField } from '@job-tracker/ui/components/select-field';
+import { OptionSelect } from '@job-tracker/ui/form';
 import { DEFAULT_LANGUAGE, LANGUAGES, isLanguage } from '@/app/language';
-import { THEME_MODES, type ThemeMode } from '@/app/theme';
+import { THEME_MODES } from '@/app/theme';
 import { useThemeStore } from '@/app/theme-store';
 import { setLanguage } from '@/i18n';
 import {
@@ -18,14 +18,6 @@ import {
 import { isAnalyticsEnabled } from '@/lib/google-analytics';
 
 const ANALYTICS_CONSENTS: readonly AnalyticsConsent[] = ['granted', 'denied'];
-
-function isThemeMode(value: string): value is ThemeMode {
-  return (THEME_MODES as readonly string[]).includes(value);
-}
-
-function isAnalyticsConsent(value: string): value is AnalyticsConsent {
-  return (ANALYTICS_CONSENTS as readonly string[]).includes(value);
-}
 
 export function PreferencesFieldSet() {
   const { t, i18n } = useTranslation(['profile', 'common']);
@@ -43,32 +35,28 @@ export function PreferencesFieldSet() {
           <FieldLabel htmlFor="preferences-language">
             {t('language.label', { ns: 'common' })}
           </FieldLabel>
-          <SelectField
+          <OptionSelect
             id="preferences-language"
-            options={LANGUAGES.map((language) => ({
-              value: language,
-              label: t(`language.${language}`, { ns: 'common' })
-            }))}
+            options={LANGUAGES}
+            renderOption={(language) =>
+              t(`language.${language}`, { ns: 'common' })
+            }
             value={isLanguage(current) ? current : DEFAULT_LANGUAGE}
-            onChange={(next) => {
-              if (isLanguage(next)) setLanguage(next);
-            }}
+            onChange={setLanguage}
           />
         </Field>
         <Field className="gap-1.5">
           <FieldLabel htmlFor="preferences-theme">
             {t('theme.label', { ns: 'common' })}
           </FieldLabel>
-          <SelectField
+          <OptionSelect
             id="preferences-theme"
-            options={THEME_MODES.map((themeMode) => ({
-              value: themeMode,
-              label: t(`theme.${themeMode}`, { ns: 'common' })
-            }))}
+            options={THEME_MODES}
+            renderOption={(themeMode) =>
+              t(`theme.${themeMode}`, { ns: 'common' })
+            }
             value={mode}
-            onChange={(next) => {
-              if (isThemeMode(next)) setMode(next);
-            }}
+            onChange={setMode}
           />
         </Field>
         {isAnalyticsEnabled && (
@@ -77,16 +65,14 @@ export function PreferencesFieldSet() {
               {t('cookieConsent.title', { ns: 'common' })}
             </FieldLabel>
             {/* Unanswered reads as blocked: nothing loads before a yes. */}
-            <SelectField
+            <OptionSelect
               id="preferences-analytics"
-              options={ANALYTICS_CONSENTS.map((option) => ({
-                value: option,
-                label: t(`account.preferences.analytics.${option}`)
-              }))}
+              options={ANALYTICS_CONSENTS}
+              renderOption={(option) =>
+                t(`account.preferences.analytics.${option}`)
+              }
               value={consent ?? 'denied'}
-              onChange={(next) => {
-                if (isAnalyticsConsent(next)) chooseConsent(next);
-              }}
+              onChange={chooseConsent}
             />
           </Field>
         )}

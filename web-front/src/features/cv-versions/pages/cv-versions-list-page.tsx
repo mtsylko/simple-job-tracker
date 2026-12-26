@@ -4,6 +4,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { ExternalLink, FileText, Plus, Search, SearchX } from 'lucide-react';
 
 import { EmptyState, Page, PageHead } from '@job-tracker/ui/page';
+import { OptionSelect } from '@job-tracker/ui/form';
 import { Modal } from '@job-tracker/ui/modal';
 import { cvVersionEditPath, ROUTES } from '@/app/routes';
 import {
@@ -16,7 +17,6 @@ import {
   SCROLLING_FRAME_CLASS
 } from '@job-tracker/ui/list';
 import { Button } from '@job-tracker/ui/components/button';
-import { SelectField } from '@job-tracker/ui/components/select-field';
 import {
   Table,
   TableBody,
@@ -41,7 +41,9 @@ import {
 import { cn } from '@job-tracker/ui/lib/utils';
 
 /** Which versions the list shows, as the applications list scopes its rows. */
-type CvScope = 'active' | 'archived' | 'all';
+const CV_SCOPES = ['active', 'archived', 'all'] as const;
+
+type CvScope = (typeof CV_SCOPES)[number];
 
 // ─── List page ────────────────────────────────────────────────────────────────
 
@@ -138,11 +140,6 @@ export function CvVersionsListPage({
     if (scope === 'archived') return !cv.enabled;
     return true;
   });
-  const scopeOptions = [
-    { value: 'active', label: t('list.scope.active') },
-    { value: 'archived', label: t('list.scope.archived') },
-    { value: 'all', label: t('list.scope.all') }
-  ];
 
   // Search filtering
   const filtered = search.trim()
@@ -234,12 +231,13 @@ export function CvVersionsListPage({
             <label htmlFor="cv-list-scope" className="sr-only">
               {t('list.scopeLabel')}
             </label>
-            <SelectField
+            <OptionSelect
               id="cv-list-scope"
               className="w-40"
-              options={scopeOptions}
+              options={CV_SCOPES}
               value={scope}
-              onChange={(value) => setScope(value as CvScope)}
+              onChange={setScope}
+              renderOption={(option) => t(`list.scope.${option}`)}
             />
 
             <MatchingCount
