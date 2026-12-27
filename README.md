@@ -47,12 +47,12 @@ TypeScript end to end.
 
 ## Architecture
 
-A Yarn 4 monorepo with four workspaces:
+A Yarn 4 monorepo. The UI components and the theme come from
+[mtsylko/ui](https://github.com/mtsylko/ui). The main workspaces:
 
 ```
 web-api/    the REST API
 web-front/  the single-page app
-ui/         the shadcn components and the theme the app is drawn with
 shared/     types and constants that both sides import
 ```
 

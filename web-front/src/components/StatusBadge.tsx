@@ -1,5 +1,5 @@
 import { statusBadgeStyle } from '@/features/jobs/status-badge-colors';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 export function StatusBadge({
   status,

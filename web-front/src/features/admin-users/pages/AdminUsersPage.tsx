@@ -3,13 +3,13 @@ import { Search, SearchX, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { AdminUserSummary } from '@job-tracker/shared';
 
-import { MatchingCount, SCROLLING_FRAME_CLASS } from '@job-tracker/ui/list';
-import { Page, PageBody, PageHead } from '@job-tracker/ui/page';
+import { MatchingCount, SCROLLING_FRAME_CLASS } from '@mtsylko/ui/list';
+import { Page, PageBody, PageHead } from '@mtsylko/ui/page';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput
-} from '@job-tracker/ui/components/input-group';
+} from '@mtsylko/ui/components/input-group';
 import {
   AdminUsersTable,
   AdminUsersTableSkeleton
@@ -20,7 +20,7 @@ import {
   sortByActivity,
   summarizeActivity
 } from '@/features/admin-users/user-activity';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 export function AdminUsersPage({
   state,

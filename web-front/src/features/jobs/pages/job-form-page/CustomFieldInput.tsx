@@ -4,16 +4,12 @@ import type {
   JobFieldDefinition
 } from '@job-tracker/shared';
 
-import { ClearableSelectField, MultiSelectField } from '@job-tracker/ui/form';
-import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
+import { ClearableSelectField, MultiSelectField } from '@mtsylko/ui/form';
+import { CheckboxField } from '@mtsylko/ui/components/checkbox-field';
 import { LocalizedDatePicker } from '@/components/LocalizedDatePicker';
-import {
-  Field,
-  FieldError,
-  FieldLabel
-} from '@job-tracker/ui/components/field';
-import { Input } from '@job-tracker/ui/components/input';
-import { Textarea } from '@job-tracker/ui/components/textarea';
+import { Field, FieldError, FieldLabel } from '@mtsylko/ui/components/field';
+import { Input } from '@mtsylko/ui/components/input';
+import { Textarea } from '@mtsylko/ui/components/textarea';
 import {
   LOCALE_DATE_DISPLAY_FORMAT,
   LOCALE_DATE_PLACEHOLDER

@@ -1,7 +1,7 @@
 import {
   SELECT_COLUMN_ID,
   type TableLayoutConfig
-} from '@job-tracker/ui/data-table';
+} from '@mtsylko/ui/data-table';
 
 /** The checkbox, the company, then its menu. */
 export const JOB_PINNED_COLUMN_IDS = [SELECT_COLUMN_ID, 'company', 'actions'];

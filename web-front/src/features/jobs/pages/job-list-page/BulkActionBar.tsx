@@ -1,15 +1,15 @@
 import { ChevronDown, CircleCheck, Download, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { SelectionBar } from '@job-tracker/ui/list';
-import { Button } from '@job-tracker/ui/components/button';
-import { buttonVariants } from '@job-tracker/ui/components/button-variants';
+import { SelectionBar } from '@mtsylko/ui/list';
+import { Button } from '@mtsylko/ui/components/button';
+import { buttonVariants } from '@mtsylko/ui/components/button-variants';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger
-} from '@job-tracker/ui/components/dropdown-menu';
-import { cn } from '@job-tracker/ui/lib/utils';
+} from '@mtsylko/ui/components/dropdown-menu';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 import { OutcomeItems } from './TableCells/CloseAs';
 

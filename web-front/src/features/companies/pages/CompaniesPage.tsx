@@ -15,21 +15,21 @@ import {
   PageBody,
   PageHead,
   PageTabs
-} from '@job-tracker/ui/page';
-import { Modal } from '@job-tracker/ui/modal';
+} from '@mtsylko/ui/page';
+import { Modal } from '@mtsylko/ui/modal';
 import { ROUTES } from '@/app/routes';
 
 import {
   MatchingCount,
   SelectionBar,
   SCROLLING_FRAME_CLASS
-} from '@job-tracker/ui/list';
-import { Button } from '@job-tracker/ui/components/button';
+} from '@mtsylko/ui/list';
+import { Button } from '@mtsylko/ui/components/button';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput
-} from '@job-tracker/ui/components/input-group';
+} from '@mtsylko/ui/components/input-group';
 import { BlacklistDialog } from '@/features/companies/components/BlacklistDialog';
 import { BlacklistPanel } from '@/features/companies/components/BlacklistPanel';
 import { CompaniesDataTable } from '@/features/companies/components/CompaniesDataTable';
@@ -44,9 +44,9 @@ import { sortCompanies } from '@/features/companies/sort-companies';
 import type { CompaniesTab } from '@/features/companies/types';
 import type { CompaniesState } from '@/features/companies/use-companies';
 import { useCompanyBlacklisting } from '@/features/companies/use-company-blacklisting';
-import { useIsMobile } from '@job-tracker/ui/hooks/use-mobile';
+import { useIsMobile } from '@mtsylko/ui/hooks/use-mobile';
 import { notify } from '@/lib/notifications';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 export function CompaniesPage({
   state,

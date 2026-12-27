@@ -6,14 +6,14 @@ import type {
   UpdateJobFieldInput
 } from '@job-tracker/shared';
 
-import { EmptyState, Page, PageBody, PageHead } from '@job-tracker/ui/page';
-import { ListTable, ListTableLabels } from '@job-tracker/ui/list';
-import { Button } from '@job-tracker/ui/components/button';
+import { EmptyState, Page, PageBody, PageHead } from '@mtsylko/ui/page';
+import { ListTable, ListTableLabels } from '@mtsylko/ui/list';
+import { Button } from '@mtsylko/ui/components/button';
 import { AddJobFieldDialog } from '@/features/job-fields/components/AddJobFieldDialog';
 import { JobFieldRow } from '@/features/job-fields/components/JobFieldRow';
 import { JOB_FIELD_GRID_CLASS } from '@/features/job-fields/job-field-grid';
 import type { JobFieldsState } from '@/features/job-fields/use-job-fields';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 export function JobFieldsPage({
   state,

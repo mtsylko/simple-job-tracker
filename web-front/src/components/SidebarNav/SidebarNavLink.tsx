@@ -4,8 +4,8 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   SidebarMenuButton,
   SidebarMenuItem
-} from '@job-tracker/ui/components/sidebar';
-import { cn } from '@job-tracker/ui/lib/utils';
+} from '@mtsylko/ui/components/sidebar';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 export type SidebarNavItem = {
   title: string;

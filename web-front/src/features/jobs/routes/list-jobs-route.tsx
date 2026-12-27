@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { LoadingState, PageError } from '@job-tracker/ui/page';
+import { LoadingState, PageError } from '@mtsylko/ui/page';
 import { jobEditPath } from '@/app/routes';
 import { useJobsStore } from '@/features/jobs/job-store';
 import { JobListPage } from '@/features/jobs/pages/job-list-page';

@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
 
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 type AnalyticsCardProps = {
   title: string;

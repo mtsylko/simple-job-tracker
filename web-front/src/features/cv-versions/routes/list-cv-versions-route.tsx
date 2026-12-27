@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { LoadingState, PageError } from '@job-tracker/ui/page';
+import { LoadingState, PageError } from '@mtsylko/ui/page';
 import { CvVersionsListPage } from '@/features/cv-versions/pages/cv-versions-list-page';
 import { useCvVersionsStore } from '@/features/cv-versions/cv-version-store';
 import { useCvVersionsLoadState } from '@/features/cv-versions/use-cv-versions-load-state';

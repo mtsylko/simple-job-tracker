@@ -1,20 +1,20 @@
 import { SlidersHorizontal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { ClearableSelectField } from '@job-tracker/ui/form';
-import { buttonVariants } from '@job-tracker/ui/components/button-variants';
-import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
-import { Field, FieldLabel } from '@job-tracker/ui/components/field';
+import { ClearableSelectField } from '@mtsylko/ui/form';
+import { buttonVariants } from '@mtsylko/ui/components/button-variants';
+import { CheckboxField } from '@mtsylko/ui/components/checkbox-field';
+import { Field, FieldLabel } from '@mtsylko/ui/components/field';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger
-} from '@job-tracker/ui/components/popover';
+} from '@mtsylko/ui/components/popover';
 import {
   LOCALE_DATE_DISPLAY_FORMAT,
   LOCALE_DATE_PLACEHOLDER
 } from '@/lib/format-date';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 import { FilterDatePicker } from './FilterDatePicker';
 import {

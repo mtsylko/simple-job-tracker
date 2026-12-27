@@ -5,8 +5,8 @@ import type {
   JobFieldDefinition
 } from '@job-tracker/shared';
 
-import { FieldSet } from '@job-tracker/ui/components/field';
-import { FormSectionLegend } from '@job-tracker/ui/form';
+import { FieldSet } from '@mtsylko/ui/components/field';
+import { FormSectionLegend } from '@mtsylko/ui/form';
 
 import { CustomFieldInput } from './CustomFieldInput';
 import type { CustomFieldErrors } from './custom-field-validation';

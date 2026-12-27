@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CompanySummary } from '@job-tracker/shared';
 
-import { NoValue, ROW_OPEN_CLASS, rowOpenHandlers } from '@job-tracker/ui/list';
+import { NoValue, ROW_OPEN_CLASS, rowOpenHandlers } from '@mtsylko/ui/list';
 import { StatusBadge } from '@/components/StatusBadge';
 import {
   Table,
@@ -11,10 +11,10 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@job-tracker/ui/components/table';
+} from '@mtsylko/ui/components/table';
 import { CompanyListName } from '@/features/companies/components/CompanyListName';
 import { CompanyRowMenu } from '@/features/companies/components/CompanyRowMenu';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 /** The Companies list on a phone, where the desktop table's other columns and ticking do not fit. */
 export function CompaniesPhoneTable({

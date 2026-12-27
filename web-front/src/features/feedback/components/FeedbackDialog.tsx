@@ -6,15 +6,15 @@ import {
   type FeedbackKind
 } from '@job-tracker/shared';
 
-import { Modal } from '@job-tracker/ui/modal';
+import { Modal } from '@mtsylko/ui/modal';
 import {
   Field,
   FieldDescription,
   FieldLabel,
   FieldLegend,
   FieldSet
-} from '@job-tracker/ui/components/field';
-import { Textarea } from '@job-tracker/ui/components/textarea';
+} from '@mtsylko/ui/components/field';
+import { Textarea } from '@mtsylko/ui/components/textarea';
 import { sendFeedback } from '@/features/feedback/feedback-api';
 import { notify } from '@/lib/notifications';
 

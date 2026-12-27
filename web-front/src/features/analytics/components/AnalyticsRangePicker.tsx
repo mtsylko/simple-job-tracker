@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { SelectField } from '@job-tracker/ui/form';
+import { SelectField } from '@mtsylko/ui/form';
 import {
   ANALYTICS_RANGE_VALUES,
   type AnalyticsRange

@@ -3,9 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { ExternalLink, FileText, Plus, Search, SearchX } from 'lucide-react';
 
-import { EmptyState, Page, PageHead } from '@job-tracker/ui/page';
-import { SelectField } from '@job-tracker/ui/form';
-import { Modal } from '@job-tracker/ui/modal';
+import { EmptyState, Page, PageHead } from '@mtsylko/ui/page';
+import { SelectField } from '@mtsylko/ui/form';
+import { Modal } from '@mtsylko/ui/modal';
 import { cvVersionEditPath, ROUTES } from '@/app/routes';
 import {
   MatchingCount,
@@ -15,8 +15,8 @@ import {
   ROW_OPENER_CLASS,
   rowOpenHandlers,
   SCROLLING_FRAME_CLASS
-} from '@job-tracker/ui/list';
-import { Button } from '@job-tracker/ui/components/button';
+} from '@mtsylko/ui/list';
+import { Button } from '@mtsylko/ui/components/button';
 import {
   Table,
   TableBody,
@@ -24,7 +24,7 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@job-tracker/ui/components/table';
+} from '@mtsylko/ui/components/table';
 import {
   attachmentLabel,
   downloadAttachment
@@ -38,7 +38,7 @@ import {
   notifyActionError,
   notifyActionSuccess
 } from '@/lib/notifications';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 /** Which versions the list shows, as the applications list scopes its rows. */
 const CV_SCOPES = ['active', 'archived', 'all'] as const;

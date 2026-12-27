@@ -1,11 +1,11 @@
 import { useCallback } from 'react';
 
-import type { EmptyStateAction } from '@job-tracker/ui/page';
+import type { EmptyStateAction } from '@mtsylko/ui/page';
 import {
   VirtualSpacerItem,
   useListScroller,
   useVirtualRows
-} from '@job-tracker/ui/list';
+} from '@mtsylko/ui/list';
 import type { JobRow } from '@/features/jobs/types';
 
 import { EmptyResult } from './EmptyResult';

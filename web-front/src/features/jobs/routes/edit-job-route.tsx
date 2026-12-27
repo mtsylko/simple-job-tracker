@@ -8,7 +8,7 @@ import {
   FormPage,
   LoadingState,
   PageError
-} from '@job-tracker/ui/page';
+} from '@mtsylko/ui/page';
 import { ROUTES } from '@/app/routes';
 import { useCvVersionsLoadState } from '@/features/cv-versions/use-cv-versions-load-state';
 import { useJobsStore } from '@/features/jobs/job-store';

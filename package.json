@@ -8,7 +8,6 @@
   "workspaces": [
     "web-api",
     "web-front",
-    "ui",
     "shared",
     "e2e"
   ],

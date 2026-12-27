@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 
-import { ClearableSelectField } from '@job-tracker/ui/form';
+import { ClearableSelectField } from '@mtsylko/ui/form';
 
 import { NewOptionInput } from './NewOptionInput';
 import { useJobFieldOptions } from './use-job-field-options';

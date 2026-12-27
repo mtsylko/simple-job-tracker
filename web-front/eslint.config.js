@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import local from '../eslint-rules/one-line-comments.mjs'
-import { TYPE_SCALE } from '../eslint-rules/type-scale.mjs'
+import { TYPE_SCALE } from '@mtsylko/ui/eslint/type-scale'
 
 const MISSING_LABELS = 'Pass `labels` from src/lib/ui-labels.ts, or this ui component shows its English copy in every language.'
 const LABELLED = '/^(FileUploadField|SearchComboboxField)$/'

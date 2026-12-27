@@ -3,17 +3,17 @@ import { Download, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { Modal } from '@job-tracker/ui/modal';
-import { FormCard } from '@job-tracker/ui/form';
-import { Button } from '@job-tracker/ui/components/button';
+import { Modal } from '@mtsylko/ui/modal';
+import { FormCard } from '@mtsylko/ui/form';
+import { Button } from '@mtsylko/ui/components/button';
 import {
   Field,
   FieldDescription,
   FieldLabel,
   FieldLegend,
   FieldSet
-} from '@job-tracker/ui/components/field';
-import { Input } from '@job-tracker/ui/components/input';
+} from '@mtsylko/ui/components/field';
+import { Input } from '@mtsylko/ui/components/input';
 import { ROUTES } from '@/app/routes';
 import { clearTaxonomyCache } from '@/features/taxonomies/taxonomy-store';
 

@@ -7,11 +7,11 @@ import {
   type JobFieldType
 } from '@job-tracker/shared';
 
-import { ListTableCell, ListTableRow, ROW_OPENER } from '@job-tracker/ui/list';
-import { Modal } from '@job-tracker/ui/modal';
-import { Button } from '@job-tracker/ui/components/button';
-import { Checkbox } from '@job-tracker/ui/components/checkbox';
-import { Input } from '@job-tracker/ui/components/input';
+import { ListTableCell, ListTableRow, ROW_OPENER } from '@mtsylko/ui/list';
+import { Modal } from '@mtsylko/ui/modal';
+import { Button } from '@mtsylko/ui/components/button';
+import { Checkbox } from '@mtsylko/ui/components/checkbox';
+import { Input } from '@mtsylko/ui/components/input';
 import { JOB_FIELD_GRID_CLASS } from '@/features/job-fields/job-field-grid';
 import {
   useFieldTypeChange,

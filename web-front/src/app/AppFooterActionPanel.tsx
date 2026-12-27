@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 
-import { useIsMobile } from '@job-tracker/ui/hooks/use-mobile';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { useIsMobile } from '@mtsylko/ui/hooks/use-mobile';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 import { useAppFooterActionNode } from './app-footer-action-hooks';
 

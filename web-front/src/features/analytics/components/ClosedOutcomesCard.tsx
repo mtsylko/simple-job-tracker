@@ -8,10 +8,10 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@job-tracker/ui/components/table';
+} from '@mtsylko/ui/components/table';
 import { AnalyticsCard } from '@/features/analytics/components/AnalyticsCard';
 import type { ClosedSummary } from '@/features/analytics/analytics-stats';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 const EDGE_CELL = 'first:pl-5 last:pr-5';
 const HEAD = cn('h-9 text-xs font-normal text-ink-3', EDGE_CELL);

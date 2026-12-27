@@ -2,14 +2,11 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { JobStatusColor, JobStatusOption } from '@job-tracker/shared';
 
-import {
-  LIST_TABLE_SECOND_LINE_CLASS,
-  ListTableRow
-} from '@job-tracker/ui/list';
-import { Checkbox } from '@job-tracker/ui/components/checkbox';
-import { Input } from '@job-tracker/ui/components/input';
+import { LIST_TABLE_SECOND_LINE_CLASS, ListTableRow } from '@mtsylko/ui/list';
+import { Checkbox } from '@mtsylko/ui/components/checkbox';
+import { Input } from '@mtsylko/ui/components/input';
 import { notifyActionError } from '@/lib/notifications';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 import {
   resolveAccentHex,

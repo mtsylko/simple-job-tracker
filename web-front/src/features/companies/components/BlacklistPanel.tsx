@@ -8,7 +8,7 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@job-tracker/ui/components/table';
+} from '@mtsylko/ui/components/table';
 import { BlacklistRow } from '@/features/companies/components/BlacklistRow';
 
 export function BlacklistPanel({

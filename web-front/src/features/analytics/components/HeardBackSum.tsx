@@ -1,19 +1,19 @@
 import { Info } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { buttonVariants } from '@job-tracker/ui/components/button-variants';
+import { buttonVariants } from '@mtsylko/ui/components/button-variants';
 import {
   Popover,
   PopoverContent,
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger
-} from '@job-tracker/ui/components/popover';
+} from '@mtsylko/ui/components/popover';
 import {
   percent,
   SAME_COMPANY_DAYS
 } from '@/features/analytics/analytics-stats';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 type SumRow = {
   label: string;

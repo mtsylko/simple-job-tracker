@@ -2,9 +2,9 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { STATUS_COLOR_PRESETS, type JobStatusColor } from '@job-tracker/shared';
 
-import { Modal } from '@job-tracker/ui/modal';
-import { Field, FieldLabel } from '@job-tracker/ui/components/field';
-import { Input } from '@job-tracker/ui/components/input';
+import { Modal } from '@mtsylko/ui/modal';
+import { Field, FieldLabel } from '@mtsylko/ui/components/field';
+import { Input } from '@mtsylko/ui/components/input';
 
 import { ColorSwatchPicker } from './StatusManager/ColorSwatchPicker';
 

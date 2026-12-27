@@ -1,10 +1,10 @@
 import type { ReactElement } from 'react';
 import type { TFunction } from 'i18next';
 
-import { Field, FieldLabel, FieldSet } from '@job-tracker/ui/components/field';
-import { FormSectionLegend } from '@job-tracker/ui/form';
-import { LabelHint } from '@job-tracker/ui/components/label';
-import { Textarea } from '@job-tracker/ui/components/textarea';
+import { Field, FieldLabel, FieldSet } from '@mtsylko/ui/components/field';
+import { FormSectionLegend } from '@mtsylko/ui/form';
+import { LabelHint } from '@mtsylko/ui/components/label';
+import { Textarea } from '@mtsylko/ui/components/textarea';
 import type { JobFormValues } from '@/features/jobs/types';
 
 import type { SectionField } from './form-field-order';

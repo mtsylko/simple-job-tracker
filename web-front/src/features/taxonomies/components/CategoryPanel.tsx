@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
-import { EmptyState, type EmptyStateContent } from '@job-tracker/ui/page';
-import { ListTable, ListTableLabels } from '@job-tracker/ui/list';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { EmptyState, type EmptyStateContent } from '@mtsylko/ui/page';
+import { ListTable, ListTableLabels } from '@mtsylko/ui/list';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 /** The frame every category list sits in: column labels and rows. */
 export function CategoryPanel({

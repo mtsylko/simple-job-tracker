@@ -7,15 +7,11 @@ import {
   type JobFieldType
 } from '@job-tracker/shared';
 
-import { Modal } from '@job-tracker/ui/modal';
-import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
-import {
-  Field,
-  FieldError,
-  FieldLabel
-} from '@job-tracker/ui/components/field';
-import { Input } from '@job-tracker/ui/components/input';
-import { SelectField } from '@job-tracker/ui/form';
+import { Modal } from '@mtsylko/ui/modal';
+import { CheckboxField } from '@mtsylko/ui/components/checkbox-field';
+import { Field, FieldError, FieldLabel } from '@mtsylko/ui/components/field';
+import { Input } from '@mtsylko/ui/components/input';
+import { SelectField } from '@mtsylko/ui/form';
 
 import { OptionsEditor } from './OptionsEditor';
 

@@ -1,7 +1,7 @@
 import { Fragment, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Page, PageHead } from '@job-tracker/ui/page';
+import { Page, PageHead } from '@mtsylko/ui/page';
 import { AnalyticsKpis } from '@/features/analytics/components/AnalyticsKpis';
 import { AnalyticsRangePicker } from '@/features/analytics/components/AnalyticsRangePicker';
 import { ClosedOutcomesCard } from '@/features/analytics/components/ClosedOutcomesCard';

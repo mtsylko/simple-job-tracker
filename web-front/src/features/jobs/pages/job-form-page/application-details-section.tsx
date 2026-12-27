@@ -3,9 +3,9 @@ import type { TFunction } from 'i18next';
 import { RefreshCw } from 'lucide-react';
 import { z } from 'zod';
 
-import { FormSectionLegend } from '@job-tracker/ui/form';
+import { FormSectionLegend } from '@mtsylko/ui/form';
 import { LocalizedDatePicker } from '@/components/LocalizedDatePicker';
-import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
+import { CheckboxField } from '@mtsylko/ui/components/checkbox-field';
 import {
   LOCALE_DATE_DISPLAY_FORMAT,
   LOCALE_DATE_PLACEHOLDER
@@ -15,13 +15,13 @@ import {
   FieldError,
   FieldLabel,
   FieldSet
-} from '@job-tracker/ui/components/field';
+} from '@mtsylko/ui/components/field';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput
-} from '@job-tracker/ui/components/input-group';
+} from '@mtsylko/ui/components/input-group';
 import { CompanyCombobox } from '@/features/jobs/components/CompanyCombobox';
 import type { JobFormValues } from '@/features/jobs/types';
 

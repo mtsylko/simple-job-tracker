@@ -4,7 +4,7 @@ import { Check, Monitor, Moon, Sun } from 'lucide-react';
 import {
   DropdownMenuItem,
   DropdownMenuLabel
-} from '@job-tracker/ui/components/dropdown-menu';
+} from '@mtsylko/ui/components/dropdown-menu';
 
 import { THEME_MODES, type ThemeMode } from '@/app/theme';
 import { useThemeStore } from '@/app/theme-store';

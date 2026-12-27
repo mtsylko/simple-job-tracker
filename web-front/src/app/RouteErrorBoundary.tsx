@@ -1,7 +1,7 @@
 import { Component, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { PageError } from '@job-tracker/ui/page';
+import { PageError } from '@mtsylko/ui/page';
 
 function RouteErrorFallback() {
   const { t } = useTranslation('common');

@@ -4,11 +4,11 @@ import { Check, Languages } from 'lucide-react';
 import {
   DropdownMenuContent,
   DropdownMenuItem
-} from '@job-tracker/ui/components/dropdown-menu';
+} from '@mtsylko/ui/components/dropdown-menu';
 import {
   DropdownMenuSub,
   DropdownMenuSubTrigger
-} from '@job-tracker/ui/components/dropdown-menu-sub';
+} from '@mtsylko/ui/components/dropdown-menu-sub';
 import { setLanguage } from '@/i18n';
 
 import { LANGUAGES, isLanguage } from '@/app/language';

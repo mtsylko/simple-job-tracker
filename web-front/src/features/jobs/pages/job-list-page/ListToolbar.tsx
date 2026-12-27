@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import type { Table } from '@tanstack/react-table';
 
-import { ColumnPicker, GroupByPicker } from '@job-tracker/ui/data-table';
-import { SelectField } from '@job-tracker/ui/form';
+import { ColumnPicker, GroupByPicker } from '@mtsylko/ui/data-table';
+import { SelectField } from '@mtsylko/ui/form';
 import {
   JOB_SCOPE_VALUES,
   type JobRow,

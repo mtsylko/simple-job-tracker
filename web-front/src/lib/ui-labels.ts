@@ -1,9 +1,9 @@
 import { createElement, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import type { FileUploadFieldLabels } from '@job-tracker/ui/components/file-upload-field';
-import type { SearchComboboxFieldLabels } from '@job-tracker/ui/components/search-combobox-field';
-import type { UiLabels } from '@job-tracker/ui/labels';
+import type { FileUploadFieldLabels } from '@mtsylko/ui/components/file-upload-field';
+import type { SearchComboboxFieldLabels } from '@mtsylko/ui/components/search-combobox-field';
+import type { UiLabels } from '@mtsylko/ui/labels';
 
 /** The vendored file upload's built-in copy, in the UI language. */
 export function useFileUploadLabels(): FileUploadFieldLabels {
@@ -43,7 +43,7 @@ export function useSearchComboboxLabels(): SearchComboboxFieldLabels {
   );
 }
 
-/** The words of `@job-tracker/ui`'s own components, in the UI language, for `UiLabelsProvider`. */
+/** The words of `@mtsylko/ui`'s own components, in the UI language, for `UiLabelsProvider`. */
 export function useTranslatedUiLabels(): UiLabels {
   const { t } = useTranslation('common');
 

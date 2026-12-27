@@ -1,4 +1,4 @@
-import { NoValue } from '@job-tracker/ui/list';
+import { NoValue } from '@mtsylko/ui/list';
 
 export function TypeBadge({ value }: { value: string }) {
   if (!value) return <NoValue />;

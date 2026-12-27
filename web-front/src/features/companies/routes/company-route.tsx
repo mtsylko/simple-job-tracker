@@ -10,7 +10,7 @@ import {
   FormPage,
   LoadingState,
   PageError
-} from '@job-tracker/ui/page';
+} from '@mtsylko/ui/page';
 import {
   getCompanyDetails,
   updateCompany

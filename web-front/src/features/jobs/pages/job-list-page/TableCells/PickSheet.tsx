@@ -2,13 +2,13 @@ import { useId, type ReactNode } from 'react';
 import { Check, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@job-tracker/ui/components/button';
+import { Button } from '@mtsylko/ui/components/button';
 import {
   SheetClose,
   SheetContent,
   SheetDescription,
   SheetTitle
-} from '@job-tracker/ui/components/sheet';
+} from '@mtsylko/ui/components/sheet';
 import type { JobRow } from '@/features/jobs/types';
 import { handleRadioGroupKeyDown, radioTabIndex } from '@/lib/radio-group-keys';
 

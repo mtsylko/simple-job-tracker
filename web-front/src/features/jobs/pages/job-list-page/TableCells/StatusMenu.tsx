@@ -5,13 +5,13 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger
-} from '@job-tracker/ui/components/dropdown-menu';
+} from '@mtsylko/ui/components/dropdown-menu';
 import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem
-} from '@job-tracker/ui/components/dropdown-menu-radio';
+} from '@mtsylko/ui/components/dropdown-menu-radio';
 import type { JobRow } from '@/features/jobs/types';
-import { ROW_OPENER } from '@job-tracker/ui/list';
+import { ROW_OPENER } from '@mtsylko/ui/list';
 
 import { useStatusChoices, useStatusPillLabel } from '../use-status-choices';
 import type { StatusPick } from '../use-status-change';

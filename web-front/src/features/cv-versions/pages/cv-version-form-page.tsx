@@ -8,13 +8,13 @@ import {
   FormCard,
   FormSectionDivider,
   FormSectionLegend
-} from '@job-tracker/ui/form';
-import { UnsavedChangesDialog } from '@job-tracker/ui/modal';
-import { FormPage } from '@job-tracker/ui/page';
+} from '@mtsylko/ui/form';
+import { UnsavedChangesDialog } from '@mtsylko/ui/modal';
+import { FormPage } from '@mtsylko/ui/page';
 import { ROUTES } from '@/app/routes';
 import { FormActionsFooter } from '@/components/FormActionsFooter';
 import { FormPageHead } from '@/components/FormPageHead';
-import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
+import { CheckboxField } from '@mtsylko/ui/components/checkbox-field';
 import {
   Field,
   FieldDescription,
@@ -22,10 +22,10 @@ import {
   FieldGroup,
   FieldLabel,
   FieldSet
-} from '@job-tracker/ui/components/field';
-import { FileUploadField } from '@job-tracker/ui/components/file-upload-field';
-import { Input } from '@job-tracker/ui/components/input';
-import { Textarea } from '@job-tracker/ui/components/textarea';
+} from '@mtsylko/ui/components/field';
+import { FileUploadField } from '@mtsylko/ui/components/file-upload-field';
+import { Input } from '@mtsylko/ui/components/input';
+import { Textarea } from '@mtsylko/ui/components/textarea';
 import { isParsableUrl } from '@/features/utils';
 import { useUnsavedChangesGuard } from '@/hooks/use-unsaved-changes-guard';
 import { dirtyKeys } from '@/lib/dirty-fields';

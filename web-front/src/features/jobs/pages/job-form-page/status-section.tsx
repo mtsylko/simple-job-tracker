@@ -7,8 +7,8 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet
-} from '@job-tracker/ui/components/field';
-import { ClearableSelectField } from '@job-tracker/ui/form';
+} from '@mtsylko/ui/components/field';
+import { ClearableSelectField } from '@mtsylko/ui/form';
 import { type JobFormValues } from '@/features/jobs/types';
 import { statusBadgeStyle } from '@/features/jobs/status-badge-colors';
 import { handleRadioGroupKeyDown, radioTabIndex } from '@/lib/radio-group-keys';

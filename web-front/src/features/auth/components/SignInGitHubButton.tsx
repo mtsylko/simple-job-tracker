@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@job-tracker/ui/components/button';
+import { Button } from '@mtsylko/ui/components/button';
 import { GitHubIcon, SOURCE_REPO_URL } from '@/lib/source-repo';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 export function SignInGitHubButton({ className }: { className?: string }) {
   const { t } = useTranslation('common');

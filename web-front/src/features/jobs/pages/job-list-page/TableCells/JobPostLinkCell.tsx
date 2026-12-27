@@ -1,7 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { NoValue } from '@job-tracker/ui/list';
+import { NoValue } from '@mtsylko/ui/list';
 
 export function JobPostLinkCell({ href }: { href: string }) {
   const { t } = useTranslation('jobs');

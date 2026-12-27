@@ -4,7 +4,7 @@ import { RouterProvider } from 'react-router-dom';
 import { router } from '@/app/AppRoutes';
 import { AppUiLabelsProvider } from '@/app/app-ui-labels-provider';
 import { CookieConsentBanner } from '@/components/CookieConsentBanner';
-import { Toaster } from '@job-tracker/ui/components/sonner';
+import { Toaster } from '@mtsylko/ui/components/sonner';
 import { queryClient } from '@/lib/query-client';
 
 // On the page's margins, above a form's save bar while one is up

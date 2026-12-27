@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { Modal } from '@job-tracker/ui/modal';
-import { Button } from '@job-tracker/ui/components/button';
-import { ROW_OPENER } from '@job-tracker/ui/list';
+import { Modal } from '@mtsylko/ui/modal';
+import { Button } from '@mtsylko/ui/components/button';
+import { ROW_OPENER } from '@mtsylko/ui/list';
 
 /** Edit and Delete, always in view, as they were before the redesign. Edit is also what a click on the row does. */
 export function RowActions({

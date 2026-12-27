@@ -1,9 +1,9 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@job-tracker/ui/components/button';
-import { Checkbox } from '@job-tracker/ui/components/checkbox';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { Button } from '@mtsylko/ui/components/button';
+import { Checkbox } from '@mtsylko/ui/components/checkbox';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 export type PresetValueGroup = {
   key: string;

@@ -6,8 +6,8 @@ import {
   type ApplyPresetInput
 } from '@job-tracker/shared';
 
-import { Modal } from '@job-tracker/ui/modal';
-import { Button } from '@job-tracker/ui/components/button';
+import { Modal } from '@mtsylko/ui/modal';
+import { Button } from '@mtsylko/ui/components/button';
 import { notify } from '@/lib/notifications';
 
 import { applyPreset, skipOnboarding } from './onboarding-api';

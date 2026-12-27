@@ -1,8 +1,8 @@
 import { Check, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@job-tracker/ui/components/button';
-import { Input } from '@job-tracker/ui/components/input';
+import { Button } from '@mtsylko/ui/components/button';
+import { Input } from '@mtsylko/ui/components/input';
 
 /** Takes the place of a select while a new option is typed. Leaving it cancels. */
 export function NewOptionInput({

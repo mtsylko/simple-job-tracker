@@ -15,12 +15,12 @@ import {
   useDataTable,
   useTableLayout,
   type TableLayoutConfig
-} from '@job-tracker/ui/data-table';
-import { NoValue } from '@job-tracker/ui/list';
+} from '@mtsylko/ui/data-table';
+import { NoValue } from '@mtsylko/ui/list';
 import { StatusBadge } from '@/components/StatusBadge';
 import { CompanyListName } from '@/features/companies/components/CompanyListName';
 import { CompanyRowMenu } from '@/features/companies/components/CompanyRowMenu';
-import { useAtRootSize } from '@job-tracker/ui/hooks/use-root-font-size';
+import { useAtRootSize } from '@mtsylko/ui/hooks/use-root-font-size';
 import { formatDisplayDate } from '@/lib/format-date';
 
 const PINNED_COLUMN_IDS = [SELECT_COLUMN_ID, 'name'];

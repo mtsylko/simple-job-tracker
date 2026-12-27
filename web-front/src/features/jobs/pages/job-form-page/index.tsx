@@ -10,9 +10,9 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { FormCard, FormSectionDivider } from '@job-tracker/ui/form';
-import { UnsavedChangesDialog } from '@job-tracker/ui/modal';
-import { FormPage } from '@job-tracker/ui/page';
+import { FormCard, FormSectionDivider } from '@mtsylko/ui/form';
+import { UnsavedChangesDialog } from '@mtsylko/ui/modal';
+import { FormPage } from '@mtsylko/ui/page';
 import { ROUTES } from '@/app/routes';
 import { FormActionsFooter } from '@/components/FormActionsFooter';
 import { FormPageHead } from '@/components/FormPageHead';
@@ -24,7 +24,7 @@ import { useUnsavedChangesGuard } from '@/hooks/use-unsaved-changes-guard';
 import { dirtyKeys } from '@/lib/dirty-fields';
 import { formatDisplayDate } from '@/lib/format-date';
 import { notify } from '@/lib/notifications';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 import {
   emptyJobFormValues,
   type JobFormValues,

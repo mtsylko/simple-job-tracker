@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { type PageTab, PageTabs } from '@job-tracker/ui/page';
+import { type PageTab, PageTabs } from '@mtsylko/ui/page';
 
 import { ALL_TAB, type TabKey } from './use-job-list-filters';
 

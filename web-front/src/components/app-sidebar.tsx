@@ -41,9 +41,9 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarTrigger
-} from '@job-tracker/ui/components/sidebar';
+} from '@mtsylko/ui/components/sidebar';
 import { useListSearch } from '@/hooks/use-list-search';
-import { useIsMobile } from '@job-tracker/ui/hooks/use-mobile';
+import { useIsMobile } from '@mtsylko/ui/hooks/use-mobile';
 
 export function AppSidebar({
   mobileNavOpen,

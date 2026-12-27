@@ -2,11 +2,11 @@ import { Eye, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { AdminUserSummary } from '@job-tracker/shared';
 
-import { EmptyState } from '@job-tracker/ui/page';
-import { NoValue } from '@job-tracker/ui/list';
-import { Badge } from '@job-tracker/ui/components/badge';
-import { Button } from '@job-tracker/ui/components/button';
-import { Skeleton } from '@job-tracker/ui/components/skeleton';
+import { EmptyState } from '@mtsylko/ui/page';
+import { NoValue } from '@mtsylko/ui/list';
+import { Badge } from '@mtsylko/ui/components/badge';
+import { Button } from '@mtsylko/ui/components/button';
+import { Skeleton } from '@mtsylko/ui/components/skeleton';
 import {
   Table,
   TableBody,
@@ -14,7 +14,7 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@job-tracker/ui/components/table';
+} from '@mtsylko/ui/components/table';
 import { describeRecency } from '@/features/admin-users/user-activity';
 import { useDateLocale } from '@/lib/date-locale';
 import { formatDisplayDate } from '@/lib/format-date';

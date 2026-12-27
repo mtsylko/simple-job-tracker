@@ -8,18 +8,18 @@ import {
   type JobAttachment
 } from '@job-tracker/shared';
 
-import { Button } from '@job-tracker/ui/components/button';
-import { FieldSet } from '@job-tracker/ui/components/field';
-import { FormSectionLegend } from '@job-tracker/ui/form';
-import { FileUploadField } from '@job-tracker/ui/components/file-upload-field';
-import { Spinner } from '@job-tracker/ui/components/spinner';
+import { Button } from '@mtsylko/ui/components/button';
+import { FieldSet } from '@mtsylko/ui/components/field';
+import { FormSectionLegend } from '@mtsylko/ui/form';
+import { FileUploadField } from '@mtsylko/ui/components/file-upload-field';
+import { Spinner } from '@mtsylko/ui/components/spinner';
 import { downloadJobAttachment } from '@/features/jobs/job-attachments-api';
 import { readErrorMessage } from '@/features/utils';
 import i18n from '@/i18n';
 import { formatDisplayDateTime } from '@/lib/format-date';
 import { notify } from '@/lib/notifications';
 import { useFileUploadLabels } from '@/lib/ui-labels';
-import { cn } from '@job-tracker/ui/lib/utils';
+import { cn } from '@mtsylko/ui/lib/utils';
 
 import type { JobAttachmentsState } from './use-job-attachments';
 
