@@ -13,17 +13,16 @@ import {
 } from '@job-tracker/ui/components/select';
 import { cn } from '@job-tracker/ui/lib/utils';
 
-const ADD_NEW = '__option-select-add-new__';
+import { OPTION_ITEM_CLASS, OPTION_LIST_CLASS } from './option-item-class';
 
-/** `pr-7` keeps the text clear of the absolutely placed tick; the rest centres an icon on its text. */
-const ITEM_CLASS = 'pr-7 *:first:items-center';
+const ADD_NEW = '__select-field-add-new__';
 
 export type OptionGroup<Option extends string> = {
   label: string;
   options: readonly Option[];
 };
 
-export type OptionSelectProps<Option extends string> = Omit<
+export type SelectFieldProps<Option extends string> = Omit<
   ComponentProps<typeof SelectTrigger>,
   'children' | 'defaultValue' | 'onChange' | 'value'
 > & {
@@ -39,7 +38,7 @@ export type OptionSelectProps<Option extends string> = Omit<
 };
 
 /** A select drawn from a list of values; the other props go to its trigger. */
-export function OptionSelect<Option extends string>({
+export function SelectField<Option extends string>({
   options,
   value,
   onChange,
@@ -49,7 +48,7 @@ export function OptionSelect<Option extends string>({
   disabled,
   className,
   ...triggerProps
-}: OptionSelectProps<Option>) {
+}: SelectFieldProps<Option>) {
   const listed = options.flatMap((entry) =>
     typeof entry === 'string' ? [entry] : entry.options
   );
@@ -68,7 +67,7 @@ export function OptionSelect<Option extends string>({
   }
 
   const drawItem = (option: Option) => (
-    <SelectItem key={option} value={option} className={ITEM_CLASS}>
+    <SelectItem key={option} value={option} className={OPTION_ITEM_CLASS}>
       {/* Lines the options up with the text beside the plus. */}
       {addNew && <span className="w-3.5 shrink-0" aria-hidden="true" />}
       {renderOption(option)}
@@ -87,7 +86,11 @@ export function OptionSelect<Option extends string>({
           {picked === undefined ? undefined : renderOption(picked)}
         </SelectValue>
       </SelectTrigger>
-      <SelectContent align="start" alignItemWithTrigger={false}>
+      <SelectContent
+        align="start"
+        alignItemWithTrigger={false}
+        className={OPTION_LIST_CLASS}
+      >
         {options.map((entry) =>
           typeof entry === 'string' ? (
             drawItem(entry)
@@ -101,7 +104,7 @@ export function OptionSelect<Option extends string>({
         {addNew && (
           <>
             {listed.length > 0 && <SelectSeparator className="my-0" />}
-            <SelectItem value={ADD_NEW} className={ITEM_CLASS}>
+            <SelectItem value={ADD_NEW} className={OPTION_ITEM_CLASS}>
               <Plus className="text-muted-foreground" aria-hidden="true" />
               {addNew.label}
             </SelectItem>

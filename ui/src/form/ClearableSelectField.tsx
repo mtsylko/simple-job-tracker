@@ -4,10 +4,10 @@ import { X } from 'lucide-react';
 import { Button } from '@job-tracker/ui/components/button';
 import { cn } from '@job-tracker/ui/lib/utils';
 
-import { OptionSelect, type OptionSelectProps } from './OptionSelect';
+import { SelectField, type SelectFieldProps } from './SelectField';
 
 type ClearableSelectFieldProps<Option extends string> = Omit<
-  OptionSelectProps<Option>,
+  SelectFieldProps<Option>,
   'className' | 'onChange'
 > & {
   /** Clearing gives an empty string. */
@@ -29,7 +29,7 @@ export function ClearableSelectField<Option extends string>({
 
   return (
     <div ref={containerRef} className="relative">
-      <OptionSelect
+      <SelectField
         {...selectProps}
         // Keep the value from running under the clear button while it shows.
         className={cn(canClear && '[&_[data-slot=select-value]]:pr-8')}

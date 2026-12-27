@@ -4,7 +4,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { ExternalLink, FileText, Plus, Search, SearchX } from 'lucide-react';
 
 import { EmptyState, Page, PageHead } from '@job-tracker/ui/page';
-import { OptionSelect } from '@job-tracker/ui/form';
+import { SelectField } from '@job-tracker/ui/form';
 import { Modal } from '@job-tracker/ui/modal';
 import { cvVersionEditPath, ROUTES } from '@/app/routes';
 import {
@@ -231,7 +231,7 @@ export function CvVersionsListPage({
             <label htmlFor="cv-list-scope" className="sr-only">
               {t('list.scopeLabel')}
             </label>
-            <OptionSelect
+            <SelectField
               id="cv-list-scope"
               className="w-40"
               options={CV_SCOPES}

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { OptionSelect } from '@job-tracker/ui/form';
+import { SelectField } from '@job-tracker/ui/form';
 import {
   ANALYTICS_RANGE_VALUES,
   type AnalyticsRange
@@ -20,7 +20,7 @@ export function AnalyticsRangePicker({
 
   return (
     // Fixed width, so the trigger does not resize between labels.
-    <OptionSelect
+    <SelectField
       id="analytics-range"
       className="w-44"
       options={ANALYTICS_RANGE_VALUES}

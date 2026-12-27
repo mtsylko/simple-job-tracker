@@ -80,6 +80,9 @@ export function useTranslatedUiLabels(): UiLabels {
       removableChip: {
         remove: (value) => t('form.removeChip', { value })
       },
+      multiSelectField: {
+        empty: t('multiSelect.empty')
+      },
       modal: {
         close: t('dialog.close'),
         cancel: t('form.cancel')

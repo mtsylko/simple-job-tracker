@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { Table } from '@tanstack/react-table';
 
 import { ColumnPicker, GroupByPicker } from '@job-tracker/ui/data-table';
-import { OptionSelect } from '@job-tracker/ui/form';
+import { SelectField } from '@job-tracker/ui/form';
 import {
   JOB_SCOPE_VALUES,
   type JobRow,
@@ -39,7 +39,7 @@ export const ListToolbar = ({
       <label htmlFor="job-list-scope" className="sr-only">
         {t('list.filters.scopeLabel')}
       </label>
-      <OptionSelect
+      <SelectField
         id="job-list-scope"
         className="w-40"
         options={JOB_SCOPE_VALUES}

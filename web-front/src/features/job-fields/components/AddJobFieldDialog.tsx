@@ -15,7 +15,7 @@ import {
   FieldLabel
 } from '@job-tracker/ui/components/field';
 import { Input } from '@job-tracker/ui/components/input';
-import { OptionSelect } from '@job-tracker/ui/form';
+import { SelectField } from '@job-tracker/ui/form';
 
 import { OptionsEditor } from './OptionsEditor';
 
@@ -122,7 +122,7 @@ export function AddJobFieldDialog({
 
         <Field className="gap-1.5">
           <FieldLabel htmlFor={`${id}-type`}>{t('form.typeLabel')}</FieldLabel>
-          <OptionSelect
+          <SelectField
             id={`${id}-type`}
             options={JOB_FIELD_TYPES}
             value={values.type}

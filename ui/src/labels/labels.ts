@@ -43,6 +43,10 @@ export type RemovableChipLabels = {
   remove: (value: string) => string;
 };
 
+export type MultiSelectFieldLabels = {
+  empty: string;
+};
+
 export type ModalLabels = {
   close: string;
   cancel: string;
@@ -63,6 +67,7 @@ export type UiLabels = {
   matchingCount: MatchingCountLabels;
   selectionBar: SelectionBarLabels;
   removableChip: RemovableChipLabels;
+  multiSelectField: MultiSelectFieldLabels;
   modal: ModalLabels;
   unsavedChanges: UnsavedChangesLabels;
 };
@@ -93,6 +98,9 @@ export const UI_LABELS: UiLabels = {
   },
   removableChip: {
     remove: (value) => `Remove ${value}`
+  },
+  multiSelectField: {
+    empty: 'No options available'
   },
   modal: {
     close: 'Close',

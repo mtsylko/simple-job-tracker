@@ -6,7 +6,7 @@ import {
   FieldLegend,
   FieldSet
 } from '@job-tracker/ui/components/field';
-import { OptionSelect } from '@job-tracker/ui/form';
+import { SelectField } from '@job-tracker/ui/form';
 import { DEFAULT_LANGUAGE, LANGUAGES, isLanguage } from '@/app/language';
 import { THEME_MODES } from '@/app/theme';
 import { useThemeStore } from '@/app/theme-store';
@@ -35,7 +35,7 @@ export function PreferencesFieldSet() {
           <FieldLabel htmlFor="preferences-language">
             {t('language.label', { ns: 'common' })}
           </FieldLabel>
-          <OptionSelect
+          <SelectField
             id="preferences-language"
             options={LANGUAGES}
             renderOption={(language) =>
@@ -49,7 +49,7 @@ export function PreferencesFieldSet() {
           <FieldLabel htmlFor="preferences-theme">
             {t('theme.label', { ns: 'common' })}
           </FieldLabel>
-          <OptionSelect
+          <SelectField
             id="preferences-theme"
             options={THEME_MODES}
             renderOption={(themeMode) =>
@@ -65,7 +65,7 @@ export function PreferencesFieldSet() {
               {t('cookieConsent.title', { ns: 'common' })}
             </FieldLabel>
             {/* Unanswered reads as blocked: nothing loads before a yes. */}
-            <OptionSelect
+            <SelectField
               id="preferences-analytics"
               options={ANALYTICS_CONSENTS}
               renderOption={(option) =>

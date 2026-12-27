@@ -4,7 +4,7 @@ import type {
   JobFieldDefinition
 } from '@job-tracker/shared';
 
-import { ClearableSelectField } from '@job-tracker/ui/form';
+import { ClearableSelectField, MultiSelectField } from '@job-tracker/ui/form';
 import { CheckboxField } from '@job-tracker/ui/components/checkbox-field';
 import { LocalizedDatePicker } from '@/components/LocalizedDatePicker';
 import {
@@ -13,7 +13,6 @@ import {
   FieldLabel
 } from '@job-tracker/ui/components/field';
 import { Input } from '@job-tracker/ui/components/input';
-import { MultiSelectField } from '@job-tracker/ui/components/multi-select-field';
 import { Textarea } from '@job-tracker/ui/components/textarea';
 import {
   LOCALE_DATE_DISPLAY_FORMAT,
@@ -26,10 +25,6 @@ function asString(value: JobCustomFieldValue): string {
 
 function asStringArray(value: JobCustomFieldValue): string[] {
   return Array.isArray(value) ? value : [];
-}
-
-function toOptions(options: string[] | null) {
-  return (options ?? []).map((option) => ({ value: option, label: option }));
 }
 
 /** One user-defined field, drawn with the same primitives as the built-in fields so both look alike. */
@@ -136,11 +131,10 @@ export function CustomFieldInput({
         return (
           <MultiSelectField
             id={inputId}
-            options={toOptions(definition.options)}
+            options={definition.options ?? []}
             values={asStringArray(value)}
-            onChange={(next) => onChange(next)}
+            onChange={onChange}
             placeholder={t('form.placeholders.selectType')}
-            emptyLabel={t('multiSelect.empty', { ns: 'common' })}
           />
         );
       case 'text':
